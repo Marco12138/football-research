@@ -334,6 +334,171 @@ def plot_pass_pressure_comparison(
     return output
 
 
+def plot_pressure_validation_dashboard(
+    pressure_data: pd.DataFrame,
+    validation_summary: pd.DataFrame,
+    output_path: str | Path,
+) -> Path:
+    """Plot full-match pressure distance, outliers, and label agreement."""
+    if pressure_data.empty:
+        raise ValueError("Pressure validation dashboard requires at least one pass.")
+
+    output = Path(output_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    data = pressure_data.copy()
+    distances = pd.to_numeric(
+        data["nearest_defender_distance_m"], errors="coerce"
+    )
+    statsbomb = data["statsbomb_under_pressure"].astype(bool)
+    geometric = data["geometric_under_pressure"].astype(bool)
+    summary_values = validation_summary.set_index("metric")["value"]
+
+    fig, axes = plt.subplots(2, 2, figsize=(15, 10.5))
+    pressure_color = "#c62828"
+    no_pressure_color = "#1565c0"
+
+    bins = np.linspace(0, max(12.0, float(distances.max()) + 0.5), 25)
+    axes[0, 0].hist(
+        distances[~statsbomb],
+        bins=bins,
+        color=no_pressure_color,
+        alpha=0.72,
+        label="StatsBomb: not under pressure",
+    )
+    axes[0, 0].hist(
+        distances[statsbomb],
+        bins=bins,
+        color=pressure_color,
+        alpha=0.72,
+        label="StatsBomb: under pressure",
+    )
+    axes[0, 0].axvline(
+        DEFAULT_CONFIG.pressure_high_max_m,
+        color="#ef6c00",
+        linestyle="--",
+        linewidth=1.5,
+        label="2 m / 4 m geometric thresholds",
+    )
+    axes[0, 0].axvline(
+        DEFAULT_CONFIG.pressure_medium_max_m,
+        color="#ef6c00",
+        linestyle="--",
+        linewidth=1.5,
+    )
+    axes[0, 0].set(
+        title="A. Nearest-defender distance distribution",
+        xlabel="Nearest visible opponent distance (m)",
+        ylabel="Completed passes",
+    )
+    axes[0, 0].legend(fontsize=8.5)
+
+    event_order = np.arange(1, len(data) + 1)
+    outliers = data["distance_outlier"].astype(bool)
+    axes[0, 1].scatter(
+        event_order[~outliers],
+        distances[~outliers],
+        s=13,
+        color="#607d8b",
+        alpha=0.58,
+        label="Regular observation",
+    )
+    axes[0, 1].scatter(
+        event_order[outliers],
+        distances[outliers],
+        s=34,
+        color=pressure_color,
+        marker="x",
+        linewidths=1.5,
+        label="1.5 IQR high-distance outlier",
+    )
+    axes[0, 1].set(
+        title="B. Chronological distance and outlier check",
+        xlabel="Completed-pass order",
+        ylabel="Nearest visible opponent distance (m)",
+    )
+    axes[0, 1].legend(fontsize=8.5)
+
+    band_order = ["high", "medium", "low"]
+    grouped = (
+        data.groupby("distance_pressure_band", observed=False)
+        .agg(
+            sample_size=("event_id", "size"),
+            statsbomb_pressure_rate=("statsbomb_under_pressure", "mean"),
+        )
+        .reindex(band_order)
+        .fillna(0)
+    )
+    band_colors = ["#c62828", "#ef6c00", "#2e7d32"]
+    bars = axes[1, 0].bar(
+        grouped.index,
+        grouped["statsbomb_pressure_rate"] * 100,
+        color=band_colors,
+        alpha=0.84,
+    )
+    for bar, count in zip(bars, grouped["sample_size"].astype(int)):
+        axes[1, 0].text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height() + 2,
+            f"n={count}",
+            ha="center",
+            va="bottom",
+            fontsize=9,
+        )
+    axes[1, 0].set_ylim(0, 105)
+    axes[1, 0].set(
+        title="C. StatsBomb pressure rate by distance band",
+        xlabel="Geometric distance band",
+        ylabel="StatsBomb under_pressure rate (%)",
+    )
+
+    confusion = np.array(
+        [
+            [int((~statsbomb & ~geometric).sum()), int((~statsbomb & geometric).sum())],
+            [int((statsbomb & ~geometric).sum()), int((statsbomb & geometric).sum())],
+        ]
+    )
+    matrix = axes[1, 1].imshow(confusion, cmap="Blues", vmin=0)
+    for row in range(2):
+        for column in range(2):
+            axes[1, 1].text(
+                column,
+                row,
+                str(confusion[row, column]),
+                ha="center",
+                va="center",
+                fontsize=16,
+                fontweight="bold",
+                color="#111111",
+            )
+    axes[1, 1].set_xticks([0, 1], ["Geometric: no", "Geometric: yes"])
+    axes[1, 1].set_yticks([0, 1], ["StatsBomb: no", "StatsBomb: yes"])
+    axes[1, 1].set_title(
+        "D. Binary label agreement\n"
+        f"Agreement {float(summary_values['agreement_rate']):.1%} | "
+        f"F1 {float(summary_values['f1_score']):.2f} | "
+        f"Kappa {float(summary_values['cohen_kappa']):.2f}"
+    )
+    fig.colorbar(matrix, ax=axes[1, 1], fraction=0.046, pad=0.04, label="Passes")
+
+    fig.suptitle(
+        "Completed Pass Pressure Validation | Bayer Leverkusen vs Borussia Dortmund",
+        fontsize=17,
+        y=0.995,
+    )
+    fig.text(
+        0.5,
+        0.008,
+        f"Data: StatsBomb Open Data | snapshot: {DEFAULT_CONFIG.statsbomb_360_commit} | "
+        "geometric pressure proxy = nearest visible opponent within 4 m",
+        ha="center",
+        fontsize=8.5,
+    )
+    fig.tight_layout(rect=(0, 0.03, 1, 0.97))
+    fig.savefig(output, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+    return output
+
+
 def _draw_pass_arrows(ax, frame: pd.DataFrame, color: str, alpha: float, linestyle: str) -> None:
     """Draw pass arrows for a subset of pass events."""
     for _, row in frame.iterrows():

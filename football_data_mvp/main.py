@@ -14,13 +14,18 @@ from src.data_loader import (
     validate_three_sixty_event_links,
 )
 from src.metrics import save_basic_metric_tables
-from src.pressure_metrics import build_pass_pressure_comparison
+from src.pressure_metrics import (
+    build_completed_pass_pressure_dataset,
+    build_pass_pressure_comparison,
+    summarize_pressure_validation,
+)
 from src.preprocess import extract_passes, extract_shots, filter_match, preprocess_events, standardize_coordinates, summarize_events, summarize_match
 from src.visualizations import (
     plot_360_pass_frame,
     plot_heatmap,
     plot_pass_map,
     plot_pass_pressure_comparison,
+    plot_pressure_validation_dashboard,
     plot_pass_success_map,
 )
 
@@ -53,6 +58,11 @@ def main() -> None:
         three_sixty,
         DEFAULT_CONFIG.comparison_pass_event_ids,
     )
+    all_pass_pressure = build_completed_pass_pressure_dataset(
+        raw_events,
+        three_sixty,
+    )
+    pressure_validation = summarize_pressure_validation(all_pass_pressure)
     selected_pressure = pressure_comparison.loc[
         pressure_comparison["event_id"].eq(DEFAULT_CONFIG.selected_pass_event_id)
     ].iloc[0].to_dict()
@@ -96,6 +106,15 @@ def main() -> None:
         pressure_comparison,
         FIGURE_DIR / f"pass_pressure_comparison_{DEFAULT_CONFIG.match_id}.png",
     )
+    all_pass_pressure_path = TABLE_DIR / "all_completed_pass_pressure_360.csv"
+    all_pass_pressure.to_csv(all_pass_pressure_path, index=False)
+    pressure_validation_path = TABLE_DIR / "pressure_validation_summary.csv"
+    pressure_validation.to_csv(pressure_validation_path, index=False)
+    pressure_validation_figure_path = plot_pressure_validation_dashboard(
+        all_pass_pressure,
+        pressure_validation,
+        FIGURE_DIR / f"pass_pressure_validation_{DEFAULT_CONFIG.match_id}.png",
+    )
 
     print("Football data MVP complete")
     print(f"Data file: {events_path}")
@@ -120,6 +139,9 @@ def main() -> None:
     print(f"360 player positions: {player_positions_path}")
     print(f"Pass pressure comparison: {pressure_comparison_path}")
     print(f"Pass pressure figure: {pressure_comparison_figure_path}")
+    print(f"All completed-pass pressure data: {all_pass_pressure_path}")
+    print(f"Pressure validation summary: {pressure_validation_path}")
+    print(f"Pressure validation figure: {pressure_validation_figure_path}")
 
 
 if __name__ == "__main__":

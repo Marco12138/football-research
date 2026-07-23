@@ -22,6 +22,7 @@
 - 生成成功与不成功传球分布图 `pass_success_map.png`；
 - 接入一条真实 StatsBomb 360 freeze-frame，生成单次传球球员站位图；
 - 计算传球人与最近防守人的几何距离，并完成三脚传球的压力对照；
+- 将距离指标扩展到本场全部可用的360成功传球，完成分布、异常值和标签一致性检查；
 - 保存标准化核心事件数据 `data/processed/clean_events.csv`；
 - 提供一个展示型 notebook。
 
@@ -69,6 +70,30 @@ StatsBomb Open Data 的 360 freeze-frame 不提供普通位置点的球员姓名
 | 远距离低压 | Kossonou → Frimpong | 55:09 | 6.70m | 否 |
 
 三脚事件均为勒沃库森成功地面禁区进入传球，以减少传球结果、高度和目标区域差异。距离分层是项目的可解释启发式指标，不等同于 StatsBomb 官方 `under_pressure` 标签，也尚未经过大样本验证。
+
+## 全场成功传球压力验证
+
+项目进一步处理了本场所有具有可用 360 freeze-frame、传球人位置和至少一名可见对手的成功传球，共得到 `724` 个样本，其中勒沃库森 `522` 次、多特蒙德 `202` 次。
+
+![Completed-pass pressure validation](outputs/figures/pass_pressure_validation_3895158.png)
+
+主要结果如下：
+
+| 指标 | 结果 |
+| --- | ---: |
+| StatsBomb `under_pressure=True` | 109 次 |
+| 几何代理有压力（最近对手 < 4m） | 450 次 |
+| 总体一致率 | 51.8% |
+| 几何代理精确率 | 23.3% |
+| 几何代理召回率 | 96.3% |
+| F1 | 0.376 |
+| Cohen's kappa | 0.176 |
+
+StatsBomb 有压样本的最近防守人距离中位数为 `1.45m`，无压样本为 `3.66m`，说明距离与压力标记在总体方向上有关。小于 `2m` 的高压距离层中，StatsBomb 有压比例为 `48.8%`；`2–4m` 层为 `8.1%`；大于等于 `4m` 层仅为 `1.5%`。
+
+但以 `4m` 直接二分会产生 `345` 个假阳性，一致率和 kappa 均较低。这表明最近防守人距离适合做高敏感度筛查，却不足以单独重建 StatsBomb 压力标注。真实压力还与防守者朝向、接近速度、是否主动施压、持球人身体姿态及可见区域有关。
+
+按 `1.5 × IQR` 规则识别出 `49` 个高距离异常值，阈值约为 `9.84m`。其中部分来自门将或远离主要对抗区域的传球，说明 StatsBomb 360 只记录事件时刻可见球员，最近“可见”对手不一定等于全场真实最近对手。
 
 ## 默认数据来源
 
@@ -144,6 +169,7 @@ python main.py
 - `outputs/figures/pass_success_map.png`
 - `outputs/figures/player_positions_360_3895158.png`
 - `outputs/figures/pass_pressure_comparison_3895158.png`
+- `outputs/figures/pass_pressure_validation_3895158.png`
 
 表格：
 
@@ -154,6 +180,8 @@ python main.py
 - `outputs/tables/player_touch_summary.csv`
 - `outputs/tables/selected_pass_360.csv`
 - `outputs/tables/pass_pressure_comparison.csv`
+- `outputs/tables/all_completed_pass_pressure_360.csv`
+- `outputs/tables/pressure_validation_summary.csv`
 
 处理后数据：
 
@@ -186,6 +214,8 @@ football_data_mvp/
 │   ├── preprocess.py
 │   ├── visualizations.py
 │   └── config.py
+├── tests/
+│   └── test_pressure_metrics.py
 ├── outputs/
 │   ├── figures/
 │   └── tables/
@@ -202,7 +232,9 @@ football_data_mvp/
 - StatsBomb 360 是事件时刻 freeze-frame 数据，不是连续 tracking data；
 - StatsBomb Open Data 的 360 位置点缺少普通球员姓名和 ID，不能完整标注所有可见球员；
 - 米制距离通过球场尺度换算得到，是近似值而非光学追踪测量；
-- 当前只比较三脚传球，距离阈值尚不能视为经过验证的压力模型；
+- 单场724次成功传球的验证显示，单一距离阈值对 StatsBomb 压力标签具有高召回、低精确特征；
+- StatsBomb 360 仅包含相机可见区域，异常的大距离可能反映对手不可见，而非真正无人施压；
+- 最近防守人距离未考虑防守者朝向、速度、动作意图和持球人身体姿态；
 - 当前尚未评价传球线路压力、接球点压力、传球价值或跑动扰动。
 
 ## 2026-07-23 完成记录
@@ -213,10 +245,11 @@ football_data_mvp/
 - 接入固定版本 StatsBomb 360，验证 `3312/3312` 个事件 UUID 直接匹配；
 - 生成 Wirtz 在第 `43:31` 分钟禁区进入传球的真实球员站位图；
 - 计算最近防守人距离，并生成高、中、低三脚传球压力对照表与对照图；
+- 将指标扩展至 `724` 次可用成功传球，完成距离分布、IQR异常值与标签一致性验证；
 - 将结果、解释边界和下一步计划整理到[今日进展文档](docs/progress_2026-07-23.md)。
 
 ## 下一步计划
 
-1. 将相同距离指标扩展到本场全部有360数据的成功传球，检查分布和异常值；
-2. 比较距离分层与 StatsBomb `under_pressure` 标签的一致性；
-3. 完成单场内部验证后，再评估传球线路压力和简化空间威胁。
+1. 对距离阈值做敏感性分析，比较 `1.5m–5m` 下的精确率、召回率和 F1；
+2. 在距离之外加入防守者相对方向、传球线路邻近度和接球点压力；
+3. 先验证可解释的复合压力指标，再进入简化空间威胁研究。

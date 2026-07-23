@@ -1,0 +1,21 @@
+metric,value,interpretation_zh
+sample_size,724.0,有360且可计算最近防守人距离的成功传球
+statsbomb_pressure_count,109.0,StatsBomb under_pressure=True
+geometric_pressure_count,450.0,最近防守人距离小于 4 米
+true_positive,105.0,两种标签均判定有压力
+false_positive,345.0,仅几何代理判定有压力
+false_negative,4.0,仅StatsBomb判定有压力
+true_negative,270.0,两种标签均判定无压力
+agreement_rate,0.518,两种二元标签的总体一致率
+precision,0.2333,几何有压样本中StatsBomb有压比例
+recall,0.9633,StatsBomb有压样本被几何规则识别的比例
+specificity,0.439,StatsBomb无压样本被几何规则识别的比例
+f1_score,0.3757,几何压力标签的F1值
+cohen_kappa,0.1759,扣除随机一致后的标签一致性
+distance_median_all,3.1835,全部样本最近防守人距离中位数
+distance_median_statsbomb_pressure,1.453,StatsBomb有压样本距离中位数
+distance_median_statsbomb_no_pressure,3.659,StatsBomb无压样本距离中位数
+distance_outlier_count,49.0,按1.5倍IQR规则识别的高距离异常值
+high_distance_band_count,168.0,high几何距离分层样本数
+medium_distance_band_count,283.0,medium几何距离分层样本数
+low_distance_band_count,273.0,low几何距离分层样本数
