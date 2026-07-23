@@ -1,0 +1,701 @@
+{
+  "run_metadata": {
+    "generated_at_utc": "2026-07-14T08:33:55.433194+00:00",
+    "prediction_cutoff_utc": "2026-07-14T08:33:55.433194+00:00",
+    "prematch_guard": "Run is allowed only before kickoff_utc; results dated on kickoff day are excluded.",
+    "market_calibration_enabled": false
+  },
+  "match": {
+    "home_team": "France",
+    "away_team": "Spain",
+    "competition": "2026 FIFA World Cup",
+    "round_name": "Semi-final",
+    "venue": "Dallas Stadium",
+    "city": "Dallas",
+    "kickoff_utc": "2026-07-14T19:00:00+00:00",
+    "data_start": "2023-07-14T00:00:00+00:00",
+    "min_prediction_lead_minutes": 1,
+    "source_urls": {
+      "results_csv_url": "https://raw.githubusercontent.com/martj42/international_results/master/results.csv",
+      "fifa_match_centre_url": "https://www.fifa.com/en/match-centre/match/17/285023/289290/400021541?date=2026-07-14&gender=2",
+      "world_football_elo_url": "https://eloratings.net/"
+    }
+  },
+  "sources": [
+    {
+      "name": "martj42/international_results results.csv",
+      "url": "https://raw.githubusercontent.com/martj42/international_results/master/results.csv",
+      "retrieved_at_utc": "2026-07-14T08:33:55.433413+00:00",
+      "used_as_model_input": true,
+      "notes": "National-team match dates, teams, scores, tournament labels, venues and neutral flags.",
+      "guard": {
+        "data_start_utc": "2023-07-14T00:00:00+00:00",
+        "data_cutoff_utc": "2026-07-14T19:00:00+00:00",
+        "coarse_date_guard": "Excluded every result dated on or after kickoff date because the source is date-granular.",
+        "max_match_date_used": "2026-07-11",
+        "completed_rows_used": "3221"
+      }
+    },
+    {
+      "name": "FIFA match centre",
+      "url": "https://www.fifa.com/en/match-centre/match/17/285023/289290/400021541?date=2026-07-14&gender=2",
+      "retrieved_at_utc": "2026-07-14T08:33:55.433413+00:00",
+      "used_as_model_input": false,
+      "notes": "Fixture metadata cross-check: France vs Spain, FIFA World Cup semi-final, Dallas Stadium, 2026-07-14 19:00 UTC."
+    },
+    {
+      "name": "World Football Elo Ratings",
+      "url": "https://eloratings.net/",
+      "retrieved_at_utc": "2026-07-14T08:33:55.433413+00:00",
+      "used_as_model_input": false,
+      "notes": "External rating snapshot for audit only: {'Spain': 2190, 'France': 2163}. Internal Elo is computed from the results CSV."
+    },
+    {
+      "name": "AP prematch preview",
+      "url": "https://apnews.com/article/world-cup-semifinals-france-spain-1fcbd397cb402688024b706f222b1b93",
+      "retrieved_at_utc": "2026-07-14T08:33:55.433413+00:00",
+      "used_as_model_input": false,
+      "notes": "Prematch context and tournament form cross-check; not used to set lambdas."
+    },
+    {
+      "name": "FourFourTwo World Cup scores page",
+      "url": "https://www.fourfourtwo.com/competition/all-of-the-world-cup-scores-so-far-at-the-2026-tournament",
+      "retrieved_at_utc": "2026-07-14T08:33:55.433413+00:00",
+      "used_as_model_input": false,
+      "notes": "Public score cross-check for recent World Cup knockout results; not used if absent from CSV input."
+    },
+    {
+      "name": "Team-news preview",
+      "url": "https://www.barcablaugranes.com/world-cup-2026/126534/france-spain-world-cup-2026-team-news-preview-lineups-prediction",
+      "retrieved_at_utc": "2026-07-14T08:33:55.433413+00:00",
+      "used_as_model_input": false,
+      "notes": "Prematch availability note; final official lineups are marked unavailable."
+    },
+    {
+      "name": "Public betting-odds article",
+      "url": "https://www.thesun.ie/sport/17288125/irish-tv-channel-spain-france-stream-time-odds/",
+      "retrieved_at_utc": "2026-07-14T08:33:55.433413+00:00",
+      "used_as_model_input": false,
+      "notes": "External market comparison only; default model does not calibrate with market odds."
+    }
+  ],
+  "missing_data": [
+    "No public structured pre-kickoff feed with complete xG, shot locations, pressures, progressive passes and box entries for all 2026 matches was ingested.",
+    "No legal full tracking feed or SkillCorner-style dataset was available; spatial outputs are labelled scenario simulation.",
+    "StatsBomb 360 for the target match cannot exist before kickoff; historical StatsBomb 360 is not used as if it were France-Spain 2026 tracking.",
+    "Official final starting lineups were not available as structured input at model runtime; lineup adjustment is set to 0.",
+    "Reliable penalty-taker and goalkeeper penalty datasets were not available; penalty simulation uses a near-50/50 Elo-capped prior.",
+    "Public market odds are included only as an external comparison and are not model inputs while calibration_with_market=false."
+  ],
+  "base_model": {
+    "lambda_france_base": 0.9923100298045271,
+    "lambda_spain_base": 1.0159950899480061,
+    "score_probability_matrix_0_to_5": [
+      [
+        0.13421596198486746,
+        0.1363627583692736,
+        0.06927194647747417,
+        0.023459985830751616,
+        0.00595880760357336,
+        0.0012108238534350756
+      ],
+      [
+        0.1331838452374471,
+        0.13531413282164143,
+        0.06873924727368,
+        0.023279579238926918,
+        0.005912984550701323,
+        0.0012015126540901922
+      ],
+      [
+        0.06607983271852634,
+        0.06713678558660836,
+        0.034105322255443084,
+        0.011550279984208212,
+        0.002933756937870069,
+        0.0005961365287953775
+      ],
+      [
+        0.021857226924799678,
+        0.02220683523547583,
+        0.011281017781263909,
+        0.0038204862251267607,
+        0.0009703988114856955,
+        0.00019718408555216945
+      ],
+      [
+        0.00542228637529807,
+        0.005509016333594811,
+        0.0027985667726878475,
+        0.0009477766999808304,
+        0.00024073411838691202,
+        4.891693645281292e-05
+      ],
+      [
+        0.0010761178309361419,
+        0.0010933304324366186,
+        0.0005554091755231674,
+        0.0001880976650812028,
+        4.7776576038296643e-05,
+        9.70815333388739e-06
+      ]
+    ],
+    "outcome_probabilities": {
+      "france_win_90": 0.33995455857663054,
+      "draw_90": 0.30770662311934993,
+      "spain_win_90": 0.3523387972183344,
+      "tail_probability_above_grid": 2.108568508685238e-08,
+      "over_2_5": 0.3255715013050845,
+      "under_2_5": 0.6744284986949155,
+      "both_teams_to_score": 0.4014546340123664
+    },
+    "team_profiles": {
+      "France": {
+        "matches_used": 42,
+        "date_range": [
+          "2023-09-07",
+          "2026-07-09"
+        ],
+        "weighted_goals_for": 2.513221805490738,
+        "weighted_goals_against": 0.7051014469058797,
+        "last5_goals_for_per_match": 2.6,
+        "last5_goals_against_per_match": 0.2,
+        "last15_goals_for_per_match": 2.6,
+        "last15_goals_against_per_match": 0.7333333333333333,
+        "attack_index": 1.75,
+        "defense_concede_index": 0.45,
+        "recent_matches": [
+          {
+            "date": "2026-06-04",
+            "team": "France",
+            "opponent": "Ivory Coast",
+            "goals_for": 1,
+            "goals_against": 2,
+            "tournament": "Friendly"
+          },
+          {
+            "date": "2026-06-08",
+            "team": "France",
+            "opponent": "Northern Ireland",
+            "goals_for": 3,
+            "goals_against": 1,
+            "tournament": "Friendly"
+          },
+          {
+            "date": "2026-06-16",
+            "team": "France",
+            "opponent": "Senegal",
+            "goals_for": 3,
+            "goals_against": 1,
+            "tournament": "FIFA World Cup"
+          },
+          {
+            "date": "2026-06-22",
+            "team": "France",
+            "opponent": "Iraq",
+            "goals_for": 3,
+            "goals_against": 0,
+            "tournament": "FIFA World Cup"
+          },
+          {
+            "date": "2026-06-26",
+            "team": "France",
+            "opponent": "Norway",
+            "goals_for": 4,
+            "goals_against": 1,
+            "tournament": "FIFA World Cup"
+          },
+          {
+            "date": "2026-06-30",
+            "team": "France",
+            "opponent": "Sweden",
+            "goals_for": 3,
+            "goals_against": 0,
+            "tournament": "FIFA World Cup"
+          },
+          {
+            "date": "2026-07-04",
+            "team": "France",
+            "opponent": "Paraguay",
+            "goals_for": 1,
+            "goals_against": 0,
+            "tournament": "FIFA World Cup"
+          },
+          {
+            "date": "2026-07-09",
+            "team": "France",
+            "opponent": "Morocco",
+            "goals_for": 2,
+            "goals_against": 0,
+            "tournament": "FIFA World Cup"
+          }
+        ]
+      },
+      "Spain": {
+        "matches_used": 43,
+        "date_range": [
+          "2023-09-08",
+          "2026-07-10"
+        ],
+        "weighted_goals_for": 2.5316218760039497,
+        "weighted_goals_against": 0.5386670015584838,
+        "last5_goals_for_per_match": 2.2,
+        "last5_goals_against_per_match": 0.2,
+        "last15_goals_for_per_match": 2.4,
+        "last15_goals_against_per_match": 0.3333333333333333,
+        "attack_index": 1.7267154917768215,
+        "defense_concede_index": 0.45,
+        "recent_matches": [
+          {
+            "date": "2026-06-04",
+            "team": "Spain",
+            "opponent": "Iraq",
+            "goals_for": 1,
+            "goals_against": 1,
+            "tournament": "Friendly"
+          },
+          {
+            "date": "2026-06-08",
+            "team": "Spain",
+            "opponent": "Peru",
+            "goals_for": 3,
+            "goals_against": 1,
+            "tournament": "Friendly"
+          },
+          {
+            "date": "2026-06-15",
+            "team": "Spain",
+            "opponent": "Cape Verde",
+            "goals_for": 0,
+            "goals_against": 0,
+            "tournament": "FIFA World Cup"
+          },
+          {
+            "date": "2026-06-21",
+            "team": "Spain",
+            "opponent": "Saudi Arabia",
+            "goals_for": 4,
+            "goals_against": 0,
+            "tournament": "FIFA World Cup"
+          },
+          {
+            "date": "2026-06-26",
+            "team": "Spain",
+            "opponent": "Uruguay",
+            "goals_for": 1,
+            "goals_against": 0,
+            "tournament": "FIFA World Cup"
+          },
+          {
+            "date": "2026-07-02",
+            "team": "Spain",
+            "opponent": "Austria",
+            "goals_for": 3,
+            "goals_against": 0,
+            "tournament": "FIFA World Cup"
+          },
+          {
+            "date": "2026-07-06",
+            "team": "Spain",
+            "opponent": "Portugal",
+            "goals_for": 1,
+            "goals_against": 0,
+            "tournament": "FIFA World Cup"
+          },
+          {
+            "date": "2026-07-10",
+            "team": "Spain",
+            "opponent": "Belgium",
+            "goals_for": 2,
+            "goals_against": 1,
+            "tournament": "FIFA World Cup"
+          }
+        ]
+      }
+    },
+    "internal_elo": {
+      "France": 2211.3057659302503,
+      "Spain": 2233.4955362525093
+    },
+    "global_goal_rate": 1.41054248642674,
+    "model_parameters": {
+      "decay_rate": 0.0022,
+      "recent5_weight": 0.23,
+      "recent15_weight": 0.15,
+      "adjusted_recent_weight": 0.62,
+      "opponent_strength_exponent": 0.35,
+      "elo_scale": 1200.0,
+      "knockout_low_risk_factor": 0.91,
+      "neutral_ground_factor": 1.0,
+      "min_lambda": 0.25,
+      "max_lambda": 3.5,
+      "score_matrix_max_goals": 5,
+      "outcome_max_goals": 10,
+      "tactical_adjustment_cap": 0.15,
+      "monte_carlo_runs": 50000,
+      "random_seed": 20260714,
+      "extra_time_goal_scale": 0.286,
+      "penalty_elo_cap": 0.015,
+      "penalty_elo_divisor": 10000.0,
+      "market_calibration_enabled": false
+    }
+  },
+  "spatial_scenarios": {
+    "scenario_metrics": {
+      "spain_possession": {
+        "scenario": "spain_possession",
+        "team": "Spain",
+        "description": "Spain settled possession: midfield control, wide winger, advanced full-back, France mid-block.",
+        "average_effective_threat": 0.5357856712799263,
+        "attacking_third_gain": 12.151268629548404,
+        "box_gain": 4.172946740540805,
+        "total_positive_disturbance": 18.872525932859148,
+        "pass_lane_pressure": 0.580241511855066,
+        "receiver_pressure": 0.5870669257779484,
+        "pressure_discount_rate": 0.0,
+        "transition_threat_score": 0.12225515500227258
+      },
+      "france_transition": {
+        "scenario": "france_transition",
+        "team": "France",
+        "description": "France defensive transition into first forward pass behind Spain's high line.",
+        "average_effective_threat": 0.5374539386767594,
+        "attacking_third_gain": 22.93860436719805,
+        "box_gain": 4.878673285229511,
+        "total_positive_disturbance": 31.473909709906525,
+        "pass_lane_pressure": 0.5733044068136194,
+        "receiver_pressure": 0.20727521908186525,
+        "pressure_discount_rate": 0.46592171301569196,
+        "transition_threat_score": 0.17403777048785202
+      },
+      "france_possession": {
+        "scenario": "france_possession",
+        "team": "France",
+        "description": "France positional attack with four attackers across channels against Spain pressure.",
+        "average_effective_threat": 0.5755501557278612,
+        "attacking_third_gain": 15.340637349039255,
+        "box_gain": 2.1999810024766155,
+        "total_positive_disturbance": 28.26289392292427,
+        "pass_lane_pressure": 0.6866137996096394,
+        "receiver_pressure": 0.5833514808680891,
+        "pressure_discount_rate": 0.0,
+        "transition_threat_score": 0.13772034628391167
+      },
+      "spain_transition": {
+        "scenario": "spain_transition",
+        "team": "Spain",
+        "description": "Spain regain after France error and fast restoration of midfield control.",
+        "average_effective_threat": 0.5562771132479877,
+        "attacking_third_gain": 18.885188611994145,
+        "box_gain": 1.0521133349065135,
+        "total_positive_disturbance": 25.274441351261764,
+        "pass_lane_pressure": 0.5872276615252895,
+        "receiver_pressure": 0.6069651989507598,
+        "pressure_discount_rate": 0.6548323195192801,
+        "transition_threat_score": 0.16960858779770588
+      }
+    },
+    "spatial_model_parameters": {
+      "pitch_length": 120.0,
+      "pitch_width": 80.0,
+      "grid_x": 60,
+      "grid_y": 40,
+      "goal_x": 120.0,
+      "goal_y": 40.0,
+      "attacker_sigma": 7.0,
+      "defender_sigma": 6.0,
+      "attacker_weight": 0.42,
+      "defender_weight": 0.52,
+      "progression_weight": 0.2,
+      "pass_lane_pressure_weight": 0.65,
+      "receiver_pressure_weight": 0.45,
+      "box_x_min": 102.0,
+      "box_y_min": 18.0,
+      "box_y_max": 62.0,
+      "final_third_x": 80.0
+    },
+    "data_status": "scenario_simulation_no_tracking_data"
+  },
+  "tactical_adjustments": {
+    "france": {
+      "components": {
+        "positional_attack_adjustment": -0.013631372753586087,
+        "transition_adjustment": 0.0015466537328350718,
+        "pressure_adjustment": 0.0,
+        "lineup_adjustment": 0.0,
+        "set_piece_adjustment": 0.0
+      },
+      "total_tactical_adjustment": -0.012084719020751014,
+      "rationale": [
+        "France transition scenario receives credit if vertical first pass and runner access beat Spain's counterpress.",
+        "France positional attack is penalized when Spain's compact pressure discounts pass value.",
+        "Lineup and set-piece adjustments are zero because official final starters and reliable set-piece xG inputs were unavailable."
+      ]
+    },
+    "spain": {
+      "components": {
+        "positional_attack_adjustment": 0.013631372753586087,
+        "transition_adjustment": -0.0015466537328350718,
+        "pressure_adjustment": -0.0,
+        "lineup_adjustment": 0.0,
+        "set_piece_adjustment": 0.0
+      },
+      "total_tactical_adjustment": 0.012084719020751014,
+      "rationale": [
+        "Spain positional attack receives credit for stable occupation of wide and half-space channels.",
+        "Spain transition adjustment is lower when the simulated regain creates control but less immediate depth than France.",
+        "Lineup and set-piece adjustments are zero because official final starters and reliable set-piece xG inputs were unavailable."
+      ]
+    },
+    "adjustment_cap": 0.15,
+    "source_metrics": {
+      "positional_diff": -0.38946779295960243,
+      "transition_diff": 0.025777562213917863,
+      "pressure_diff": 0.0
+    }
+  },
+  "final_prediction": {
+    "lambda_france_base": 0.9923100298045271,
+    "lambda_france_adjusted": 0.9803182419128663,
+    "lambda_spain_base": 1.0159950899480061,
+    "lambda_spain_adjusted": 1.0282731051364904,
+    "score_probability_matrix_0_to_5": [
+      [
+        0.13417755121024633,
+        0.13797116722257044,
+        0.07093602026962922,
+        0.02431386727622556,
+        0.00625032395050024,
+        0.001285408003337971
+      ],
+      [
+        0.13153670110660226,
+        0.13525565208629634,
+        0.06953987467901837,
+        0.02383532762233221,
+        0.006127306586540276,
+        0.0012601089139730075
+      ],
+      [
+        0.06447391378792125,
+        0.06629679153100816,
+        0.034085603844088166,
+        0.011683103235070946,
+        0.0030033552102891447,
+        0.0006176538775823751
+      ],
+      [
+        0.02106831793793889,
+        0.021663984706047246,
+        0.011138246411658318,
+        0.0038177197411637573,
+        0.0009814146331968338,
+        0.00020183245446073956
+      ],
+      [
+        0.005163414100245389,
+        0.005309399849964864,
+        0.0027297565350672933,
+        0.0009356450761934243,
+        0.00024052466695077013,
+        4.946500922947771e-05
+      ],
+      [
+        0.001012357806604133,
+        0.0010409803053059985,
+        0.0005352060254614654,
+        0.00018344598722967354,
+        4.7158143728371345e-05,
+        9.69829017680906e-06
+      ]
+    ],
+    "outcome_probabilities": {
+      "france_win_90": 0.33367116708118194,
+      "draw_90": 0.30758702707614427,
+      "spain_win_90": 0.358741784315182,
+      "tail_probability_above_grid": 2.1527491789186115e-08,
+      "over_2_5": 0.32564897278924215,
+      "under_2_5": 0.6743510272107578,
+      "both_teams_to_score": 0.4013618527934155
+    },
+    "simulation": {
+      "runs": 50000,
+      "random_seed": 20260714,
+      "france_win_90_mc": 0.33154,
+      "draw_90_mc": 0.30952,
+      "spain_win_90_mc": 0.35894,
+      "extra_time_probability": 0.30952,
+      "penalty_probability": 0.18942,
+      "france_advance_probability": 0.48282,
+      "spain_advance_probability": 0.51718,
+      "penalty_prior_france": 0.4977810229677741,
+      "penalty_prior_spain": 0.5022189770322258,
+      "top_simulated_scores": [
+        {
+          "score": "0-1",
+          "probability": 0.13798
+        },
+        {
+          "score": "1-1",
+          "probability": 0.1368
+        },
+        {
+          "score": "0-0",
+          "probability": 0.13476
+        },
+        {
+          "score": "1-0",
+          "probability": 0.1291
+        },
+        {
+          "score": "0-2",
+          "probability": 0.07054
+        },
+        {
+          "score": "1-2",
+          "probability": 0.06834
+        },
+        {
+          "score": "2-0",
+          "probability": 0.06622
+        },
+        {
+          "score": "2-1",
+          "probability": 0.06584
+        },
+        {
+          "score": "2-2",
+          "probability": 0.03404
+        },
+        {
+          "score": "0-3",
+          "probability": 0.02512
+        }
+      ]
+    },
+    "top_scores": [
+      {
+        "score": "0-1",
+        "france_goals": 0,
+        "spain_goals": 1,
+        "probability": 0.13797116722257044
+      },
+      {
+        "score": "1-1",
+        "france_goals": 1,
+        "spain_goals": 1,
+        "probability": 0.13525565208629634
+      },
+      {
+        "score": "0-0",
+        "france_goals": 0,
+        "spain_goals": 0,
+        "probability": 0.13417755121024633
+      },
+      {
+        "score": "1-0",
+        "france_goals": 1,
+        "spain_goals": 0,
+        "probability": 0.13153670110660226
+      },
+      {
+        "score": "0-2",
+        "france_goals": 0,
+        "spain_goals": 2,
+        "probability": 0.07093602026962922
+      }
+    ]
+  },
+  "market_comparison": [
+    {
+      "metric": "France 90 win",
+      "model_probability": 0.33367116708118194,
+      "market_implied_probability": 0.4023470243084661,
+      "difference": -0.06867585722728414
+    },
+    {
+      "metric": "Draw 90",
+      "model_probability": 0.30758702707614427,
+      "market_implied_probability": 0.3084660519698239,
+      "difference": -0.0008790248936796363
+    },
+    {
+      "metric": "Spain 90 win",
+      "model_probability": 0.358741784315182,
+      "market_implied_probability": 0.28918692372170995,
+      "difference": 0.06955486059347205
+    },
+    {
+      "metric": "France advance",
+      "model_probability": 0.48282,
+      "market_implied_probability": 0.5575171901133619,
+      "difference": -0.07469719011336184
+    },
+    {
+      "metric": "Spain advance",
+      "model_probability": 0.51718,
+      "market_implied_probability": 0.44248280988663813,
+      "difference": 0.07469719011336184
+    }
+  ],
+  "manual_prior": {
+    "france_win_90": 0.39,
+    "draw_90": 0.31,
+    "spain_win_90": 0.3,
+    "france_advance_probability": 0.55,
+    "spain_advance_probability": 0.45
+  },
+  "manual_prior_comparison": [
+    {
+      "metric": "france_win_90",
+      "model_probability": 0.33367116708118194,
+      "manual_prior_probability": 0.39,
+      "difference_model_minus_prior": -0.05632883291881807
+    },
+    {
+      "metric": "draw_90",
+      "model_probability": 0.30758702707614427,
+      "manual_prior_probability": 0.31,
+      "difference_model_minus_prior": -0.0024129729238557274
+    },
+    {
+      "metric": "spain_win_90",
+      "model_probability": 0.358741784315182,
+      "manual_prior_probability": 0.3,
+      "difference_model_minus_prior": 0.05874178431518201
+    },
+    {
+      "metric": "france_advance_probability",
+      "model_probability": 0.48282,
+      "manual_prior_probability": 0.55,
+      "difference_model_minus_prior": -0.06718000000000002
+    },
+    {
+      "metric": "spain_advance_probability",
+      "model_probability": 0.51718,
+      "manual_prior_probability": 0.45,
+      "difference_model_minus_prior": 0.06717999999999996
+    }
+  ],
+  "figures": {
+    "score_probability_matrix": "/Users/hamiltonyoung/Documents/足球科研/football_spatial_threat/outputs/figures/score_probability_matrix.png",
+    "outcome_probabilities": "/Users/hamiltonyoung/Documents/足球科研/football_spatial_threat/outputs/figures/outcome_probabilities.png",
+    "spain_possession_threat": "/Users/hamiltonyoung/Documents/足球科研/football_spatial_threat/outputs/figures/spain_possession_threat.png",
+    "france_transition_threat": "/Users/hamiltonyoung/Documents/足球科研/football_spatial_threat/outputs/figures/france_transition_threat.png",
+    "tactical_matchup_comparison": "/Users/hamiltonyoung/Documents/足球科研/football_spatial_threat/outputs/figures/tactical_matchup_comparison.png"
+  },
+  "post_match_review_record": {
+    "fields_to_fill_after_match": [
+      "actual_90_score",
+      "extra_time_score",
+      "penalty_score",
+      "official_starting_xi",
+      "xg_by_team",
+      "shots_by_team",
+      "set_piece_xg",
+      "pressure_success",
+      "tracking_or_360_source",
+      "calibration_error_notes"
+    ]
+  }
+}
