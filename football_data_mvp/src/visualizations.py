@@ -499,6 +499,175 @@ def plot_pressure_validation_dashboard(
     return output
 
 
+def plot_pressure_threshold_sensitivity(
+    stability_data: pd.DataFrame,
+    recommendations: pd.DataFrame,
+    output_path: str | Path,
+) -> Path:
+    """Plot overall threshold trade-offs and subgroup threshold stability."""
+    overall = stability_data.loc[stability_data["scope"].eq("overall")].copy()
+    if overall.empty:
+        raise ValueError("Threshold sensitivity figure requires overall results.")
+
+    output = Path(output_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    best_f1 = recommendations.loc[
+        recommendations["scope"].eq("overall")
+        & recommendations["criterion"].eq("f1_score")
+    ]
+    if best_f1.empty:
+        raise ValueError("Threshold sensitivity figure requires an overall F1 optimum.")
+    best_threshold = float(best_f1.iloc[0]["best_threshold_m"])
+
+    fig, axes = plt.subplots(2, 2, figsize=(15, 10.5))
+    thresholds = overall["threshold_m"]
+
+    for metric, color, label in (
+        ("precision", "#1565c0", "Precision"),
+        ("recall", "#c62828", "Recall"),
+        ("f1_score", "#6a1b9a", "F1"),
+    ):
+        axes[0, 0].plot(
+            thresholds,
+            overall[metric],
+            marker="o",
+            markersize=4,
+            linewidth=2,
+            color=color,
+            label=label,
+        )
+    _draw_threshold_references(axes[0, 0], best_threshold)
+    axes[0, 0].set(
+        title="A. Precision-recall trade-off",
+        xlabel="Nearest-opponent threshold (m)",
+        ylabel="Score",
+        ylim=(0, 1.03),
+    )
+    axes[0, 0].legend()
+
+    for metric, color, label in (
+        ("balanced_accuracy", "#2e7d32", "Balanced accuracy"),
+        ("cohen_kappa", "#ef6c00", "Cohen's kappa"),
+        ("accuracy", "#546e7a", "Accuracy"),
+    ):
+        axes[0, 1].plot(
+            thresholds,
+            overall[metric],
+            marker="o",
+            markersize=4,
+            linewidth=2,
+            color=color,
+            label=label,
+        )
+    _draw_threshold_references(axes[0, 1], best_threshold)
+    axes[0, 1].set(
+        title="B. Agreement and classification balance",
+        xlabel="Nearest-opponent threshold (m)",
+        ylabel="Score",
+        ylim=(0, 1.03),
+    )
+    axes[0, 1].legend()
+
+    axes[1, 0].plot(
+        thresholds,
+        overall["predicted_pressure_count"],
+        marker="o",
+        color="#6a1b9a",
+        linewidth=2,
+        label="Geometric pressure predictions",
+    )
+    actual_count = int(overall.iloc[0]["statsbomb_pressure_count"])
+    axes[1, 0].axhline(
+        actual_count,
+        color="#c62828",
+        linestyle="--",
+        linewidth=1.8,
+        label=f"StatsBomb pressure count ({actual_count})",
+    )
+    _draw_threshold_references(axes[1, 0], best_threshold)
+    axes[1, 0].set(
+        title="C. Predicted pressure volume",
+        xlabel="Nearest-opponent threshold (m)",
+        ylabel="Completed passes classified as pressured",
+    )
+    axes[1, 0].legend()
+
+    subgroup = recommendations.loc[
+        recommendations["criterion"].eq("f1_score")
+    ].copy()
+    subgroup["scope_label"] = subgroup["scope"].map(
+        {
+            "overall": "Overall",
+            "team:Bayer Leverkusen": "Leverkusen",
+            "team:Borussia Dortmund": "Dortmund",
+            "period:first_half": "First half",
+            "period:second_half": "Second half",
+        }
+    ).fillna(subgroup["scope"])
+    bars = axes[1, 1].bar(
+        subgroup["scope_label"],
+        subgroup["best_threshold_m"],
+        color=["#263238", "#1565c0", "#f9a825", "#5e35b1", "#00897b"][
+            : len(subgroup)
+        ],
+        alpha=0.86,
+    )
+    for bar, (_, row) in zip(bars, subgroup.iterrows()):
+        axes[1, 1].text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height() + 0.06,
+            f"{row['best_threshold_m']:.2f}m\nF1={row['f1_score']:.2f}",
+            ha="center",
+            va="bottom",
+            fontsize=9,
+        )
+    subgroup_upper = max(2.5, float(subgroup["best_threshold_m"].max()) + 0.5)
+    axes[1, 1].set_ylim(0, subgroup_upper)
+    axes[1, 1].tick_params(axis="x", rotation=18)
+    axes[1, 1].set(
+        title="D. Best F1 threshold across subgroups",
+        ylabel="Best threshold (m)",
+    )
+
+    fig.suptitle(
+        "Nearest-Defender Pressure Threshold Sensitivity | Match 3895158",
+        fontsize=17,
+        y=0.995,
+    )
+    fig.text(
+        0.5,
+        0.008,
+        f"Data: StatsBomb Open Data | snapshot: {DEFAULT_CONFIG.statsbomb_360_commit} | "
+        "threshold grid 1.5-5.0 m in 0.25 m steps",
+        ha="center",
+        fontsize=8.5,
+    )
+    fig.tight_layout(rect=(0, 0.03, 1, 0.97))
+    fig.savefig(output, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+    return output
+
+
+def _draw_threshold_references(ax, best_threshold: float) -> None:
+    """Draw consistent best-F1 and legacy-threshold reference lines."""
+    ax.axvline(
+        best_threshold,
+        color="#6a1b9a",
+        linestyle="--",
+        linewidth=1.3,
+        alpha=0.9,
+        label=f"Best overall F1 ({best_threshold:.2f} m)",
+    )
+    ax.axvline(
+        DEFAULT_CONFIG.pressure_medium_max_m,
+        color="#616161",
+        linestyle=":",
+        linewidth=1.3,
+        alpha=0.9,
+        label=f"Previous rule ({DEFAULT_CONFIG.pressure_medium_max_m:.0f} m)",
+    )
+
+
 def _draw_pass_arrows(ax, frame: pd.DataFrame, color: str, alpha: float, linestyle: str) -> None:
     """Draw pass arrows for a subset of pass events."""
     for _, row in frame.iterrows():

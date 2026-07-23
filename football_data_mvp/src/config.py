@@ -16,6 +16,9 @@ class ProjectConfig:
     physical_pitch_width_m: float = 68.0
     pressure_high_max_m: float = 2.0
     pressure_medium_max_m: float = 4.0
+    pressure_sensitivity_min_m: float = 1.5
+    pressure_sensitivity_max_m: float = 5.0
+    pressure_sensitivity_step_m: float = 0.25
     match_id: int = 3895158
     team_for_plots: str = "Bayer Leverkusen"
     opponent: str = "Borussia Dortmund"

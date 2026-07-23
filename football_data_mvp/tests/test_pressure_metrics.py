@@ -13,6 +13,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.pressure_metrics import summarize_pressure_validation
+from src.threshold_sensitivity import (
+    calculate_threshold_sensitivity,
+    create_pressure_thresholds,
+    summarize_best_thresholds,
+)
 
 
 class PressureValidationTests(unittest.TestCase):
@@ -42,6 +47,34 @@ class PressureValidationTests(unittest.TestCase):
         self.assertTrue(math.isclose(summary["precision"], 0.5))
         self.assertTrue(math.isclose(summary["recall"], 0.5))
         self.assertEqual(summary["distance_outlier_count"], 1)
+
+    def test_threshold_grid_is_inclusive(self) -> None:
+        """Create the complete 1.5m to 5m threshold sequence."""
+        thresholds = create_pressure_thresholds()
+
+        self.assertEqual(len(thresholds), 15)
+        self.assertTrue(math.isclose(thresholds[0], 1.5))
+        self.assertTrue(math.isclose(thresholds[-1], 5.0))
+
+    def test_threshold_sensitivity_selects_best_f1(self) -> None:
+        """Select the threshold with the strongest controlled-sample F1."""
+        frame = pd.DataFrame(
+            {
+                "nearest_defender_distance_m": [1.0, 1.8, 2.8, 4.5],
+                "statsbomb_under_pressure": [True, True, False, False],
+            }
+        )
+        sensitivity = calculate_threshold_sensitivity(
+            frame,
+            thresholds=[1.5, 2.0, 3.0],
+        )
+        recommendations = summarize_best_thresholds(sensitivity)
+        best_f1 = recommendations.loc[
+            recommendations["criterion"].eq("f1_score")
+        ].iloc[0]
+
+        self.assertTrue(math.isclose(best_f1["best_threshold_m"], 2.0))
+        self.assertTrue(math.isclose(best_f1["f1_score"], 1.0))
 
 
 if __name__ == "__main__":

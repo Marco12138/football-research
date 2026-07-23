@@ -1,0 +1,16 @@
+scope,criterion,best_threshold_m,criterion_score,precision,recall,specificity,f1_score,cohen_kappa,balanced_accuracy,sample_size,statsbomb_pressure_count,interpretation_zh
+overall,f1_score,1.75,0.6102,0.5669,0.6606,0.9106,0.6102,0.5348,0.7856,724,109,平衡精确率与召回率
+overall,cohen_kappa,1.75,0.5348,0.5669,0.6606,0.9106,0.6102,0.5348,0.7856,724,109,扣除随机一致后的标签一致性
+overall,balanced_accuracy,2.25,0.8315,0.4429,0.8532,0.8098,0.5831,0.48,0.8315,724,109,平衡有压召回率与无压识别率
+team:Bayer Leverkusen,f1_score,1.75,0.6014,0.5309,0.6935,0.9174,0.6014,0.5394,0.8055,522,62,平衡精确率与召回率
+team:Bayer Leverkusen,cohen_kappa,1.75,0.5394,0.5309,0.6935,0.9174,0.6014,0.5394,0.8055,522,62,扣除随机一致后的标签一致性
+team:Bayer Leverkusen,balanced_accuracy,2.25,0.8684,0.4043,0.9194,0.8174,0.5616,0.4749,0.8684,522,62,平衡有压召回率与无压识别率
+team:Borussia Dortmund,f1_score,2.0,0.6538,0.5965,0.7234,0.8516,0.6538,0.5353,0.7875,202,47,平衡精确率与召回率
+team:Borussia Dortmund,cohen_kappa,2.0,0.5353,0.5965,0.7234,0.8516,0.6538,0.5353,0.7875,202,47,扣除随机一致后的标签一致性
+team:Borussia Dortmund,balanced_accuracy,2.0,0.7875,0.5965,0.7234,0.8516,0.6538,0.5353,0.7875,202,47,平衡有压召回率与无压识别率
+period:first_half,f1_score,1.75,0.6316,0.6,0.6667,0.9097,0.6316,0.5519,0.7882,373,63,平衡精确率与召回率
+period:first_half,cohen_kappa,1.75,0.5519,0.6,0.6667,0.9097,0.6316,0.5519,0.7882,373,63,扣除随机一致后的标签一致性
+period:first_half,balanced_accuracy,2.25,0.8237,0.4538,0.8571,0.7903,0.5934,0.4781,0.8237,373,63,平衡有压召回率与无压识别率
+period:second_half,f1_score,1.75,0.5825,0.5263,0.6522,0.9115,0.5825,0.5117,0.7818,351,46,平衡精确率与召回率
+period:second_half,cohen_kappa,1.5,0.5166,0.5745,0.587,0.9344,0.5806,0.5166,0.7607,351,46,扣除随机一致后的标签一致性
+period:second_half,balanced_accuracy,2.25,0.8387,0.4286,0.8478,0.8295,0.5693,0.4786,0.8387,351,46,平衡有压召回率与无压识别率

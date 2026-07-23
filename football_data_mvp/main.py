@@ -20,12 +20,17 @@ from src.pressure_metrics import (
     summarize_pressure_validation,
 )
 from src.preprocess import extract_passes, extract_shots, filter_match, preprocess_events, standardize_coordinates, summarize_events, summarize_match
+from src.threshold_sensitivity import (
+    build_threshold_stability_analysis,
+    summarize_best_thresholds,
+)
 from src.visualizations import (
     plot_360_pass_frame,
     plot_heatmap,
     plot_pass_map,
     plot_pass_pressure_comparison,
     plot_pressure_validation_dashboard,
+    plot_pressure_threshold_sensitivity,
     plot_pass_success_map,
 )
 
@@ -63,6 +68,8 @@ def main() -> None:
         three_sixty,
     )
     pressure_validation = summarize_pressure_validation(all_pass_pressure)
+    threshold_stability = build_threshold_stability_analysis(all_pass_pressure)
+    threshold_recommendations = summarize_best_thresholds(threshold_stability)
     selected_pressure = pressure_comparison.loc[
         pressure_comparison["event_id"].eq(DEFAULT_CONFIG.selected_pass_event_id)
     ].iloc[0].to_dict()
@@ -115,6 +122,17 @@ def main() -> None:
         pressure_validation,
         FIGURE_DIR / f"pass_pressure_validation_{DEFAULT_CONFIG.match_id}.png",
     )
+    threshold_stability_path = TABLE_DIR / "pressure_threshold_sensitivity.csv"
+    threshold_stability.to_csv(threshold_stability_path, index=False)
+    threshold_recommendations_path = (
+        TABLE_DIR / "pressure_threshold_recommendations.csv"
+    )
+    threshold_recommendations.to_csv(threshold_recommendations_path, index=False)
+    threshold_figure_path = plot_pressure_threshold_sensitivity(
+        threshold_stability,
+        threshold_recommendations,
+        FIGURE_DIR / f"pass_pressure_threshold_sensitivity_{DEFAULT_CONFIG.match_id}.png",
+    )
 
     print("Football data MVP complete")
     print(f"Data file: {events_path}")
@@ -142,6 +160,9 @@ def main() -> None:
     print(f"All completed-pass pressure data: {all_pass_pressure_path}")
     print(f"Pressure validation summary: {pressure_validation_path}")
     print(f"Pressure validation figure: {pressure_validation_figure_path}")
+    print(f"Pressure threshold sensitivity: {threshold_stability_path}")
+    print(f"Pressure threshold recommendations: {threshold_recommendations_path}")
+    print(f"Pressure threshold figure: {threshold_figure_path}")
 
 
 if __name__ == "__main__":
