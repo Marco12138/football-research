@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Analyses · Football Interaction Analytics{% endblock %}
+{% block content %}
+<section class="workspace-header">
+  <div>
+    <p class="eyebrow">Research workspace</p>
+    <h1>Football Interaction Analytics Platform</h1>
+    <p class="lede">Single-match event analysis, spatial visualizations, and an explainable scalar Interaction Field.</p>
+  </div>
+  <div class="header-actions">
+    <button id="open-sample" class="primary" data-sample-id="{{ sample_id }}">Open sample match</button>
+    <a class="button secondary" href="/upload">Upload StatsBomb data</a>
+  </div>
+</section>
+
+<section class="status-strip" aria-label="Model boundary">
+  <span>Model: Gaussian scalar Interaction Field v1</span>
+  <span>Coordinates: 120 × 80</span>
+  <span>Tracking claim: none</span>
+</section>
+
+<section class="content-section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Recent work</p>
+      <h2>Analysis history</h2>
+    </div>
+    <button id="refresh-history" class="text-button">Refresh</button>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Match</th><th>Status</th><th>Revision</th><th>Source</th><th>Updated</th><th></th></tr></thead>
+      <tbody id="history-body"><tr><td colspan="6" class="muted">Loading analyses…</td></tr></tbody>
+    </table>
+  </div>
+  <p id="home-message" class="message" role="status"></p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/home.js"></script>{% endblock %}

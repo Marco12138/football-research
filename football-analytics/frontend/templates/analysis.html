@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Analysis · Football Interaction Analytics{% endblock %}
+{% block content %}
+<div id="analysis-root" data-analysis-id="{{ analysis_id }}">
+  <section class="workspace-header compact">
+    <div>
+      <p class="eyebrow">Analysis <span id="analysis-id">{{ analysis_id }}</span></p>
+      <h1 id="match-title">Loading analysis…</h1>
+      <p id="match-meta" class="lede"></p>
+    </div>
+    <div class="header-actions">
+      <a class="button secondary" id="model-link" href="/analyses/{{ analysis_id }}/model">Model experiment</a>
+      <a class="button secondary" id="report-link" href="/api/football/analyses/{{ analysis_id }}/report">Markdown report</a>
+    </div>
+  </section>
+  <section id="task-status" class="status-strip"><span>Status: loading</span></section>
+  <p id="analysis-message" class="message" role="status"></p>
+
+  <section class="metric-band" id="metric-band"></section>
+
+  <section class="content-section">
+    <div class="section-heading"><div><p class="eyebrow">Team comparison</p><h2>Core match metrics</h2></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Team</th><th>Passes</th><th>Completed</th><th>Completion</th><th>Shots</th><th>Goals</th><th>Touch proxy</th></tr></thead><tbody id="team-metrics"></tbody></table></div>
+  </section>
+
+  <section class="content-section">
+    <div class="section-heading"><div><p class="eyebrow">Spatial outputs</p><h2>Visual analysis</h2></div></div>
+    <div id="visual-grid" class="visual-grid"></div>
+  </section>
+
+  <section class="split-section">
+    <div>
+      <p class="eyebrow">Rule-based summary</p>
+      <h2>Main findings</h2>
+      <ul id="summary-list"></ul>
+    </div>
+    <div>
+      <p class="eyebrow">Evidence boundary</p>
+      <h2>Limitations</h2>
+      <ul id="limitations-list"></ul>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <p class="eyebrow">Model state</p>
+    <h2>Interaction Field parameters</h2>
+    <div id="field-summary" class="definition-grid"></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/analysis.js"></script>{% endblock %}

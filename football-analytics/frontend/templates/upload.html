@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Upload · Football Interaction Analytics{% endblock %}
+{% block content %}
+<section class="workspace-header compact">
+  <div>
+    <p class="eyebrow">New analysis</p>
+    <h1>Upload StatsBomb match data</h1>
+    <p class="lede">Events are required. Match metadata, lineups, and 360 freeze-frames extend the supported views.</p>
+  </div>
+</section>
+
+<form id="upload-form" class="form-layout">
+  <section class="content-section">
+    <h2>Data files</h2>
+    <div class="field-grid">
+      <label>Events JSON <span>required</span><input type="file" name="events_file" accept=".json" required></label>
+      <label>Matches JSON <span>optional</span><input type="file" name="matches_file" accept=".json"></label>
+      <label>Lineups JSON <span>optional</span><input type="file" name="lineups_file" accept=".json"></label>
+      <label>StatsBomb 360 JSON <span>optional</span><input type="file" name="three_sixty_file" accept=".json"></label>
+      <label>Match ID <span>needed when matches contains multiple rows</span><input type="number" name="match_id" min="1"></label>
+    </div>
+  </section>
+  <section class="content-section">
+    <h2>Time segment</h2>
+    <div class="field-grid">
+      <label>Preset<select name="preset"><option value="full_match">Full match</option><option value="first_half">First half</option><option value="second_half">Second half</option><option value="custom">Custom interval</option></select></label>
+      <label>Start second<input type="number" name="start_second" min="0" step="1"></label>
+      <label>End second<input type="number" name="end_second" min="0" step="1"></label>
+      <label>Possession ID<input type="number" name="possession_id" min="1"></label>
+    </div>
+  </section>
+  <div class="form-actions">
+    <button class="primary" type="submit">Start analysis</button>
+    <a class="button secondary" href="/">Cancel</a>
+  </div>
+  <p id="upload-message" class="message" role="status"></p>
+</form>
+{% endblock %}
+{% block scripts %}<script src="/static/js/upload.js"></script>{% endblock %}

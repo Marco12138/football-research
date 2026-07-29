@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Model experiment · Football Interaction Analytics{% endblock %}
+{% block content %}
+<div id="model-root" data-analysis-id="{{ analysis_id }}">
+  <section class="workspace-header compact">
+    <div>
+      <p class="eyebrow">Analysis {{ analysis_id }}</p>
+      <h1>Interaction Field experiment</h1>
+      <p class="lede">Each run creates a new revision and preserves the previous result.</p>
+    </div>
+    <a class="button secondary" href="/analyses/{{ analysis_id }}">Back to results</a>
+  </section>
+  <form id="model-form" class="form-layout">
+    <section class="content-section">
+      <h2>Spatial model</h2>
+      <div class="field-grid">
+        <label>Grid columns<input type="number" name="grid_x" min="20" max="120"></label>
+        <label>Grid rows<input type="number" name="grid_y" min="12" max="80"></label>
+        <label>Influence radius<input type="number" name="influence_radius" min="1" max="30" step="0.5"></label>
+        <label>Decay exponent<input type="number" name="decay_exponent" min="0.5" max="6" step="0.25"></label>
+        <label>Speed weight<input id="speed-weight" type="number" name="speed_weight" min="0" max="3" step="0.1"></label>
+        <label>Direction weight<input id="direction-weight" type="number" name="direction_weight" min="0" max="3" step="0.1"></label>
+        <label>Maximum frames<input type="number" name="max_frames" min="1" max="1000"></label>
+      </div>
+      <p id="position-note" class="note"></p>
+    </section>
+    <section class="content-section">
+      <h2>Segment</h2>
+      <div class="field-grid">
+        <label>Preset<select name="preset"><option value="full_match">Full match</option><option value="first_half">First half</option><option value="second_half">Second half</option><option value="custom">Custom interval</option></select></label>
+        <label>Start second<input type="number" name="start_second" min="0" step="1"></label>
+        <label>End second<input type="number" name="end_second" min="0" step="1"></label>
+        <label>Possession ID<input type="number" name="possession_id" min="1"></label>
+      </div>
+    </section>
+    <div class="form-actions"><button type="submit" class="primary">Create new revision</button><a class="button secondary" href="/analyses/{{ analysis_id }}">Cancel</a></div>
+    <p id="model-message" class="message" role="status"></p>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/model.js"></script>{% endblock %}
