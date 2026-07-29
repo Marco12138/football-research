@@ -67,3 +67,73 @@ class InteractionFieldConfig:
     def to_dict(self) -> dict[str, Any]:
         """Return a JSON-compatible model parameter representation."""
         return asdict(self)
+
+
+@dataclass(frozen=True)
+class TrackingConfig:
+    """Validation, interpolation, and kinematics settings for tracking data."""
+
+    pitch_length: float = 120.0
+    pitch_width: float = 80.0
+    max_gap_seconds: float = 0.20
+    interpolate_short_gaps: bool = False
+    max_interpolation_gap_seconds: float = 0.12
+    smoothing_window: int = 3
+    max_speed_mps: float = 12.0
+    jump_speed_mps: float = 12.0
+    frame_rate_cv_warning: float = 0.10
+
+    def validate(self) -> None:
+        """Raise when tracking validation settings are unsafe or ambiguous."""
+        if self.pitch_length <= 0 or self.pitch_width <= 0:
+            raise ValueError("Tracking pitch dimensions must be positive.")
+        if self.max_gap_seconds <= 0:
+            raise ValueError("max_gap_seconds must be greater than zero.")
+        if self.max_interpolation_gap_seconds <= 0:
+            raise ValueError(
+                "max_interpolation_gap_seconds must be greater than zero."
+            )
+        if self.max_interpolation_gap_seconds > self.max_gap_seconds:
+            raise ValueError(
+                "max_interpolation_gap_seconds cannot exceed max_gap_seconds."
+            )
+        if self.smoothing_window < 1 or self.smoothing_window % 2 == 0:
+            raise ValueError("smoothing_window must be a positive odd integer.")
+        if self.max_speed_mps <= 0 or self.jump_speed_mps <= 0:
+            raise ValueError("Tracking speed thresholds must be positive.")
+        if self.frame_rate_cv_warning < 0:
+            raise ValueError("frame_rate_cv_warning cannot be negative.")
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return tracking settings in JSON-compatible form."""
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class VectorFieldConfig:
+    """Parameters for the experimental player-motion vector aggregation."""
+
+    pitch_length: float = 120.0
+    pitch_width: float = 80.0
+    grid_x: int = 30
+    grid_y: int = 20
+    influence_radius: float = 7.0
+    decay_exponent: float = 2.0
+    minimum_weight: float = 1e-6
+
+    def validate(self) -> None:
+        """Validate vector grid and numerical-stability parameters."""
+        if self.pitch_length <= 0 or self.pitch_width <= 0:
+            raise ValueError("Vector pitch dimensions must be positive.")
+        if not 12 <= self.grid_x <= 120 or not 8 <= self.grid_y <= 80:
+            raise ValueError("Vector grid must stay within 12-120 by 8-80.")
+        if self.influence_radius <= 0 or self.decay_exponent <= 0:
+            raise ValueError(
+                "Vector influence radius and decay exponent must be positive."
+            )
+        if self.minimum_weight <= 0:
+            raise ValueError("minimum_weight must be greater than zero.")
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return vector-field settings in JSON-compatible form."""
+        return asdict(self)

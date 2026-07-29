@@ -15,9 +15,13 @@ from fastapi import (
 )
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 
-from football_analytics import InteractionFieldConfig, SegmentFilter
+from football_analytics import (
+    InteractionFieldConfig,
+    SegmentFilter,
+    TrackingConfig,
+)
 
-from ..schemas import RecalculateRequest
+from ..schemas import ModelFeedbackRequest, RecalculateRequest
 from ..services.analysis import AnalysisService
 from ..services.sample_data import SAMPLE_ID, prepare_sample_inputs
 
@@ -151,6 +155,141 @@ def get_report(
     raise ValueError("format must be markdown or json.")
 
 
+@router.get("/{analysis_id}/animation")
+def get_animation(
+    analysis_id: str,
+    request: Request,
+    revision: int | None = None,
+):
+    """Return cached event-snapshot player positions and scalar fields."""
+    return _service(request).load_animation(analysis_id, revision)
+
+
+@router.post("/{analysis_id}/tracking")
+async def upload_tracking(
+    analysis_id: str,
+    request: Request,
+    tracking_file: UploadFile = File(...),
+    revision: int | None = Form(default=None),
+    interpolate_short_gaps: bool = Form(default=False),
+    max_interpolation_gap_seconds: float = Form(default=0.12),
+    max_gap_seconds: float = Form(default=0.20),
+    smoothing_window: int = Form(default=3),
+    max_speed_mps: float = Form(default=12.0),
+    chunk_duration_seconds: float = Form(default=10.0),
+):
+    """Upload, validate, and chunk a continuous tracking CSV."""
+    service = _service(request)
+    record = service.repository.get(analysis_id)
+    if record is None:
+        raise KeyError(f"Unknown analysis_id: {analysis_id}")
+    selected_revision = revision or int(record.latest_revision)
+    if selected_revision <= 0:
+        raise RuntimeError("Analysis has no completed revision.")
+    destination = service.storage.tracking_source_path(
+        analysis_id,
+        selected_revision,
+    )
+    pending = destination.with_name("source.pending.csv")
+    await _save_csv_upload(tracking_file, pending)
+    try:
+        manifest = service.ingest_tracking(
+            analysis_id,
+            TrackingConfig(
+                interpolate_short_gaps=interpolate_short_gaps,
+                max_interpolation_gap_seconds=max_interpolation_gap_seconds,
+                max_gap_seconds=max_gap_seconds,
+                smoothing_window=smoothing_window,
+                max_speed_mps=max_speed_mps,
+            ),
+            revision=selected_revision,
+            chunk_duration_seconds=chunk_duration_seconds,
+            source_path=pending,
+        )
+    except Exception:
+        pending.unlink(missing_ok=True)
+        raise
+    return {
+        "analysis_id": analysis_id,
+        "revision": selected_revision,
+        "status": "completed",
+        "data_mode": "continuous_tracking",
+        "quality": manifest["quality"],
+        "manifest_url": (
+            f"/api/football/analyses/{analysis_id}/animation/manifest"
+            f"?revision={selected_revision}"
+        ),
+    }
+
+
+@router.get("/{analysis_id}/tracking/quality")
+def get_tracking_quality(
+    analysis_id: str,
+    request: Request,
+    revision: int | None = None,
+):
+    """Return continuous-tracking quality and capability evidence."""
+    return _service(request).load_tracking_quality(analysis_id, revision)
+
+
+@router.get("/{analysis_id}/animation/manifest")
+def get_animation_manifest(
+    analysis_id: str,
+    request: Request,
+    revision: int | None = None,
+):
+    """Return the lightweight chunk and capability manifest."""
+    return _service(request).load_animation_manifest(analysis_id, revision)
+
+
+@router.get("/{analysis_id}/animation/chunks/{chunk_id}")
+def get_animation_chunk(
+    analysis_id: str,
+    chunk_id: str,
+    request: Request,
+    revision: int | None = None,
+):
+    """Return one allow-listed animation chunk."""
+    return _service(request).load_animation_chunk(
+        analysis_id,
+        chunk_id,
+        revision,
+    )
+
+
+@router.post("/{analysis_id}/model-feedback", status_code=201)
+def create_model_feedback(
+    analysis_id: str,
+    payload: ModelFeedbackRequest,
+    request: Request,
+):
+    """Save one coach or researcher review of a selected frame or interval."""
+    return _service(request).create_model_feedback(
+        analysis_id,
+        payload.model_dump(),
+    )
+
+
+@router.get("/{analysis_id}/model-feedback")
+def list_model_feedback(
+    analysis_id: str,
+    request: Request,
+    revision: int | None = None,
+):
+    """List human model reviews without claiming scientific validation."""
+    return {
+        "analysis_id": analysis_id,
+        "revision": revision,
+        "feedback": _service(request).list_model_feedback(
+            analysis_id,
+            revision,
+        ),
+        "interpretation_boundary": (
+            "Feedback is qualitative review evidence, not automatic model validation."
+        ),
+    }
+
+
 @router.get("/{analysis_id}/figures/{filename}")
 def get_figure(
     analysis_id: str,
@@ -201,6 +340,28 @@ async def _save_json_upload(upload: UploadFile, destination: Path) -> Path:
         raise ValueError(f"{upload.filename or destination.name}: invalid JSON.") from exc
     destination.parent.mkdir(parents=True, exist_ok=True)
     temporary = destination.with_suffix(destination.suffix + ".tmp")
+    temporary.write_bytes(content)
+    temporary.replace(destination)
+    return destination
+
+
+async def _save_csv_upload(upload: UploadFile, destination: Path) -> Path:
+    """Save one UTF-8 tracking CSV under a controlled revision path."""
+    if upload.filename and not upload.filename.lower().endswith(".csv"):
+        raise ValueError(f"{upload.filename}: only CSV tracking files are supported.")
+    content = await upload.read()
+    if len(content) > 100 * 1024 * 1024:
+        raise ValueError(
+            f"{upload.filename or destination.name}: file exceeds 100 MB."
+        )
+    try:
+        content.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise ValueError(
+            f"{upload.filename or destination.name}: tracking CSV must be UTF-8."
+        ) from exc
+    temporary = destination.with_suffix(destination.suffix + ".tmp")
+    temporary.parent.mkdir(parents=True, exist_ok=True)
     temporary.write_bytes(content)
     temporary.replace(destination)
     return destination

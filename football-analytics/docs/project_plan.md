@@ -47,6 +47,24 @@
 - Added a complete README, architecture record, data citation, limitations, and
   reproducible sample manifest.
 
+### Research demo iteration: temporal tracking and model review
+
+- Preserved StatsBomb 360 as observed event snapshots and introduced an
+  independent `continuous_tracking` schema.
+- Added long-format CSV validation, explicit quality reporting, optional
+  short-gap interpolation, and gap-safe velocity/direction derivation.
+- Added an independent player-motion vector field alongside the existing scalar
+  Interaction Field.
+- Replaced full-payload browser playback with a manifest, bounded JSON chunks,
+  gzip, nearby chunk caching, and next-chunk prefetch while retaining the legacy
+  animation endpoint.
+- Added display modes, team and layer controls, timestamp playback, clip loops,
+  and visible observed/interpolated frame states.
+- Added revision-scoped human tactical feedback with an explicit
+  non-validation boundary.
+- Added a small tracking interface fixture and expanded automated coverage to
+  24 tests.
+
 ## Verified sample result
 
 - Match: Bayer Leverkusen 1-1 Borussia Dortmund, 2023-12-03
@@ -61,5 +79,6 @@
 - Authentication and shared user identity
 - Production queue and object storage
 - PDF export
-- Continuous tracking
+- Provider-specific optical tracking adapters and full-match tracking samples
+- Binary field transport and Web Worker rendering until larger-sample profiling
 - xT, VAEP, deep learning, and automated player ratings

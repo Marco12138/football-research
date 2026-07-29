@@ -188,6 +188,161 @@ def compute_interaction_field(
     }
 
 
+def compute_interaction_animation(
+    events: pd.DataFrame,
+    three_sixty: dict[str, dict[str, Any]],
+    match: MatchInfo,
+    config: InteractionFieldConfig,
+) -> dict[str, Any]:
+    """Build chronological event-snapshot fields for browser playback.
+
+    StatsBomb 360 contains event-time freeze frames rather than continuous
+    tracking.  The payload therefore preserves observed snapshots and does not
+    interpolate unobserved player trajectories.
+    """
+    config.validate()
+    linked = events.loc[events["event_id"].isin(three_sixty)].copy()
+    if linked.empty:
+        return {
+            "available": False,
+            "reason": "No selected events have a matching player-position frame.",
+            "frames": [],
+        }
+
+    selected = _sample_frames(linked, config.max_frames)
+    animation_grid_x = min(config.grid_x, 60)
+    animation_grid_y = min(config.grid_y, 40)
+    x_values = np.linspace(0, config.pitch_length, animation_grid_x)
+    y_values = np.linspace(0, config.pitch_width, animation_grid_y)
+    x_grid, y_grid = np.meshgrid(x_values, y_values)
+    frames: list[dict[str, Any]] = []
+    dropped_frames = 0
+
+    for _, event in selected.iterrows():
+        event_id = str(event["event_id"])
+        frame = three_sixty[event_id]
+        event_team = str(event["team"])
+        mirror = event_team == match.away_team
+        home_field = np.zeros_like(x_grid, dtype=float)
+        away_field = np.zeros_like(x_grid, dtype=float)
+        players: list[dict[str, Any]] = []
+
+        for player_index, player in enumerate(frame.get("freeze_frame", [])):
+            location = player.get("location")
+            if not _has_xy(location):
+                continue
+            px, py = float(location[0]), float(location[1])
+            vx = _optional_float(player.get("vx"))
+            vy = _optional_float(player.get("vy"))
+            direction_x = _optional_float(player.get("direction_x"))
+            direction_y = _optional_float(player.get("direction_y"))
+            if mirror:
+                px, py = config.pitch_length - px, config.pitch_width - py
+                vx = -vx if vx is not None else None
+                vy = -vy if vy is not None else None
+                direction_x = -direction_x if direction_x is not None else None
+                direction_y = -direction_y if direction_y is not None else None
+
+            player_team = (
+                event_team
+                if bool(player.get("teammate"))
+                else _opponent_team(event_team, match)
+            )
+            influence = gaussian_player_influence(
+                x_grid,
+                y_grid,
+                px,
+                py,
+                config,
+                vx=vx,
+                vy=vy,
+                direction_x=direction_x,
+                direction_y=direction_y,
+            )
+            if player_team == match.home_team:
+                home_field += influence
+            elif player_team == match.away_team:
+                away_field += influence
+            players.append(
+                {
+                    "id": player_index,
+                    "team": player_team,
+                    "x": round(px, 3),
+                    "y": round(py, 3),
+                    "actor": bool(player.get("actor")),
+                    "keeper": bool(player.get("keeper")),
+                }
+            )
+
+        if not players:
+            dropped_frames += 1
+            continue
+
+        advantage = (home_field - away_field) / (
+            home_field + away_field + config.epsilon
+        )
+        ball_x = _optional_float(event.get("location_x"))
+        ball_y = _optional_float(event.get("location_y"))
+        if mirror and ball_x is not None and ball_y is not None:
+            ball_x = config.pitch_length - ball_x
+            ball_y = config.pitch_width - ball_y
+        frames.append(
+            {
+                "event_id": event_id,
+                "event_index": _optional_int(event.get("index")),
+                "elapsed_seconds": round(
+                    float(event.get("elapsed_seconds") or 0), 3
+                ),
+                "period": _optional_int(event.get("period")),
+                "event_type": event.get("event_type"),
+                "event_team": event_team,
+                "event_player": event.get("player"),
+                "ball": (
+                    {"x": round(ball_x, 3), "y": round(ball_y, 3)}
+                    if ball_x is not None and ball_y is not None
+                    else None
+                ),
+                "players": players,
+                "advantage_field": np.round(
+                    np.clip(advantage, -1, 1), 4
+                ).tolist(),
+            }
+        )
+
+    if not frames:
+        return {
+            "available": False,
+            "reason": "Matching frames contain no usable player coordinates.",
+            "frames": [],
+        }
+    return {
+        "available": True,
+        "model_name": "Gaussian scalar interaction field v1",
+        "playback_mode": "Observed event-time snapshots; no trajectory interpolation.",
+        "frame_count_available": int(len(linked)),
+        "frame_count_used": len(frames),
+        "dropped_frame_count": dropped_frames,
+        "grid": {
+            "x": animation_grid_x,
+            "y": animation_grid_y,
+            "pitch_length": config.pitch_length,
+            "pitch_width": config.pitch_width,
+        },
+        "teams": {
+            "home": match.home_team,
+            "away": match.away_team,
+        },
+        "parameters": config.to_dict(),
+        "frames": frames,
+        "limitations": [
+            "Playback advances through observed StatsBomb 360 event snapshots.",
+            "Player motion between snapshots is unknown and is not interpolated.",
+            "Only players inside the provider's visible area appear in each frame.",
+            "The color layer is a scalar influence difference, not a velocity vector field.",
+        ],
+    }
+
+
 def _sample_frames(events: pd.DataFrame, max_frames: int) -> pd.DataFrame:
     """Select at most max_frames deterministically across the requested interval."""
     if len(events) <= max_frames:
@@ -232,5 +387,13 @@ def _optional_float(value: Any) -> float | None:
     """Convert optional provider values to floats."""
     try:
         return float(value) if value is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _optional_int(value: Any) -> int | None:
+    """Convert optional provider values to integers."""
+    try:
+        return int(value) if value is not None and not pd.isna(value) else None
     except (TypeError, ValueError):
         return None

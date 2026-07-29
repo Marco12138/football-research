@@ -23,6 +23,147 @@
     <div class="table-wrap"><table><thead><tr><th>Team</th><th>Passes</th><th>Completed</th><th>Completion</th><th>Shots</th><th>Goals</th><th>Touch proxy</th></tr></thead><tbody id="team-metrics"></tbody></table></div>
   </section>
 
+  <section class="content-section" id="animation-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Temporal spatial analysis</p>
+        <h2>Interaction Field playback</h2>
+      </div>
+      <div class="animation-legend" aria-label="Team color legend">
+        <span><i class="legend-dot home"></i><span id="home-team-label">Home</span></span>
+        <span><i class="legend-dot away"></i><span id="away-team-label">Away</span></span>
+      </div>
+    </div>
+    <div class="animation-status-row">
+      <span class="status-pill" id="data-mode-badge">Loading mode</span>
+      <span class="status-pill" id="observation-badge">Frame status</span>
+      <span id="fps-badge">Frame rate unavailable</span>
+      <span id="smoothing-badge">Smoothing unavailable</span>
+    </div>
+    <div class="animation-shell">
+      <canvas id="interaction-animation" width="960" height="640" aria-label="Animated football Interaction Field"></canvas>
+      <div class="animation-controls playback-controls">
+        <button type="button" class="secondary compact-button" id="previous-frame" aria-label="Previous frame">Previous</button>
+        <button type="button" class="primary compact-button" id="play-pause">Play</button>
+        <button type="button" class="secondary compact-button" id="next-frame" aria-label="Next frame">Next</button>
+        <label class="timeline-label">Timeline
+          <input id="frame-timeline" type="range" min="0" max="0" value="0" step="1">
+        </label>
+        <label class="speed-label">Speed
+          <select id="playback-speed">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+        </label>
+      </div>
+      <div class="animation-controls experiment-controls">
+        <label>Display
+          <select id="display-mode">
+            <option value="positions">Player positions</option>
+            <option value="scalar" selected>Scalar field</option>
+            <option value="vector">Vector field</option>
+            <option value="scalar_vector">Scalar + vector</option>
+          </select>
+        </label>
+        <label>Team view
+          <select id="team-view">
+            <option value="difference" selected>Home-away difference</option>
+            <option value="home">Home only</option>
+            <option value="away">Away only</option>
+          </select>
+        </label>
+        <label>Jump to second
+          <input id="jump-time" type="number" min="0" step="0.1">
+        </label>
+        <button type="button" class="secondary compact-button" id="jump-time-button">Jump</button>
+        <label>Clip
+          <select id="segment-length">
+            <option value="5">5 seconds</option>
+            <option value="10" selected>10 seconds</option>
+            <option value="30">30 seconds</option>
+          </select>
+        </label>
+        <button type="button" class="secondary compact-button" id="set-segment">Set clip start</button>
+        <label class="inline-check"><input id="loop-segment" type="checkbox">Loop clip</label>
+      </div>
+      <div class="layer-controls" aria-label="Animation layers">
+        <label class="inline-check"><input id="layer-labels" type="checkbox" checked>Names</label>
+        <label class="inline-check"><input id="layer-ball" type="checkbox" checked>Ball</label>
+        <label class="inline-check"><input id="layer-trails" type="checkbox">Trails</label>
+        <label class="inline-check"><input id="layer-scalar" type="checkbox" checked>Scalar</label>
+        <label class="inline-check"><input id="layer-vector" type="checkbox" checked>Vectors</label>
+        <label class="inline-check"><input id="layer-pitch" type="checkbox" checked>Pitch</label>
+        <label class="inline-check"><input id="layer-event" type="checkbox" checked>Event</label>
+        <label>Trail length
+          <select id="trail-length">
+            <option value="1">1 second</option>
+            <option value="2" selected>2 seconds</option>
+            <option value="3">3 seconds</option>
+          </select>
+        </label>
+      </div>
+      <div class="animation-meta">
+        <strong id="frame-clock">Loading animation…</strong>
+        <span id="frame-event"></span>
+        <span id="frame-counter"></span>
+        <span id="clip-range">No clip selected</span>
+      </div>
+      <div class="loading-row">
+        <p id="animation-message" class="note" role="status"></p>
+        <button type="button" class="secondary compact-button" id="retry-animation" hidden>Retry chunk</button>
+      </div>
+    </div>
+    <form id="tracking-upload-form" class="tracking-upload-form">
+      <label>Continuous tracking CSV
+        <input type="file" name="tracking_file" accept=".csv" required>
+      </label>
+      <label>Smoothing window
+        <select name="smoothing_window">
+          <option value="1">Off</option>
+          <option value="3" selected>3 frames</option>
+          <option value="5">5 frames</option>
+        </select>
+      </label>
+      <label class="inline-check"><input type="checkbox" name="interpolate_short_gaps">Interpolate short gaps</label>
+      <button type="submit" class="secondary">Import tracking</button>
+      <span id="tracking-upload-message" class="note" role="status"></span>
+    </form>
+  </section>
+
+  <section class="content-section" id="model-validation-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Human model review</p>
+        <h2>Tactical validation log</h2>
+      </div>
+      <span id="feedback-count" class="status-pill">0 reviews</span>
+    </div>
+    <form id="feedback-form" class="feedback-form">
+      <label>Assessment
+        <select name="rating" required>
+          <option value="matches_tactical_intuition">Matches tactical intuition</option>
+          <option value="partially_matches">Partially matches</option>
+          <option value="does_not_match">Does not match</option>
+          <option value="insufficient_data">Insufficient data</option>
+        </select>
+      </label>
+      <label>Notes
+        <textarea name="notes" maxlength="1000" rows="3" placeholder="Brief tactical evidence"></textarea>
+      </label>
+      <button type="submit" class="primary">Save current frame review</button>
+      <p id="feedback-message" class="note" role="status"></p>
+    </form>
+    <div class="table-wrap feedback-table">
+      <table>
+        <thead><tr><th>Frame / interval</th><th>Assessment</th><th>Notes</th><th>Created</th></tr></thead>
+        <tbody id="feedback-body"><tr><td colspan="4" class="muted">No reviews saved.</td></tr></tbody>
+      </table>
+    </div>
+    <p class="evidence-note">Human ratings are review evidence and do not by themselves establish scientific model validity.</p>
+  </section>
+
   <section class="content-section">
     <div class="section-heading"><div><p class="eyebrow">Spatial outputs</p><h2>Visual analysis</h2></div></div>
     <div id="visual-grid" class="visual-grid"></div>

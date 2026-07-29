@@ -7,7 +7,7 @@ from typing import Any
 
 from sqlalchemy import select
 
-from ..database import AnalysisRecord
+from ..database import AnalysisRecord, ModelFeedbackRecord
 
 
 class AnalysisRepository:
@@ -86,6 +86,56 @@ class AnalysisRepository:
     def mark_failed(self, analysis_id: str, message: str) -> None:
         """Persist a concise task error for status polling."""
         self._update(analysis_id, status="failed", error_message=message)
+
+    def create_feedback(
+        self,
+        feedback_id: str,
+        analysis_id: str,
+        revision: int,
+        frame_id: str | None,
+        start_time: float | None,
+        end_time: float | None,
+        model_params: dict[str, Any],
+        rating: str,
+        notes: str | None,
+    ) -> ModelFeedbackRecord:
+        """Persist one human model review without changing analysis results."""
+        with self.session_factory() as session:
+            record = ModelFeedbackRecord(
+                feedback_id=feedback_id,
+                analysis_id=analysis_id,
+                revision=revision,
+                frame_id=frame_id,
+                start_time=start_time,
+                end_time=end_time,
+                model_params_json=model_params,
+                rating=rating,
+                notes=notes,
+            )
+            session.add(record)
+            session.commit()
+            session.refresh(record)
+            return record
+
+    def list_feedback(
+        self,
+        analysis_id: str,
+        revision: int | None = None,
+        limit: int = 100,
+    ) -> list[ModelFeedbackRecord]:
+        """Return recent feedback for one analysis and optional revision."""
+        with self.session_factory() as session:
+            statement = select(ModelFeedbackRecord).where(
+                ModelFeedbackRecord.analysis_id == analysis_id
+            )
+            if revision is not None:
+                statement = statement.where(
+                    ModelFeedbackRecord.revision == revision
+                )
+            statement = statement.order_by(
+                ModelFeedbackRecord.created_at.desc()
+            ).limit(limit)
+            return list(session.scalars(statement))
 
     def _update(self, analysis_id: str, **values: Any) -> None:
         """Update one record or raise when an ID is unknown."""

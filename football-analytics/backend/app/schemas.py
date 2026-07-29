@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any, Literal
+
 from pydantic import BaseModel, Field, model_validator
 
 
@@ -42,3 +44,33 @@ class RecalculateRequest(BaseModel):
 
     segment: SegmentRequest | None = None
     interaction_field: InteractionFieldRequest | None = None
+
+
+class ModelFeedbackRequest(BaseModel):
+    """Human tactical review of one frame or selected playback interval."""
+
+    revision: int = Field(ge=1)
+    frame_id: str | None = Field(default=None, max_length=120)
+    start_time: float | None = Field(default=None, ge=0)
+    end_time: float | None = Field(default=None, ge=0)
+    model_parameters: dict[str, Any] = Field(default_factory=dict)
+    rating: Literal[
+        "matches_tactical_intuition",
+        "partially_matches",
+        "does_not_match",
+        "insufficient_data",
+    ]
+    notes: str | None = Field(default=None, max_length=1000)
+
+    @model_validator(mode="after")
+    def validate_target(self):
+        """Require a frame or interval and reject reversed intervals."""
+        if self.frame_id is None and self.start_time is None:
+            raise ValueError("frame_id or start_time is required")
+        if (
+            self.start_time is not None
+            and self.end_time is not None
+            and self.start_time > self.end_time
+        ):
+            raise ValueError("start_time cannot exceed end_time")
+        return self

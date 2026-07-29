@@ -7,6 +7,7 @@ import numpy as np
 from football_analytics.config import InteractionFieldConfig
 from football_analytics.ingestion import load_statsbomb_bundle
 from football_analytics.interaction_field import (
+    compute_interaction_animation,
     compute_interaction_field,
     gaussian_player_influence,
 )
@@ -78,3 +79,28 @@ def test_multi_frame_advantage_is_bounded(statsbomb_files) -> None:
     assert result["frame_count_used"] == 4
     assert advantage.min() >= -1
     assert advantage.max() <= 1
+
+
+def test_animation_preserves_observed_snapshots(statsbomb_files) -> None:
+    """Return chronological fields and visible players without interpolation."""
+    bundle = load_statsbomb_bundle(
+        statsbomb_files["events"],
+        statsbomb_files["matches"],
+        statsbomb_files["lineups"],
+        statsbomb_files["three_sixty"],
+        match_id=1,
+    )
+    result = compute_interaction_animation(
+        bundle.events,
+        bundle.three_sixty,
+        bundle.match,
+        InteractionFieldConfig(grid_x=20, grid_y=12),
+    )
+
+    assert result["available"] is True
+    assert result["frame_count_used"] == 4
+    assert result["frames"][0]["elapsed_seconds"] == 10
+    assert len(result["frames"][0]["players"]) == 4
+    assert len(result["frames"][0]["advantage_field"]) == 12
+    assert len(result["frames"][0]["advantage_field"][0]) == 20
+    assert "no trajectory interpolation" in result["playback_mode"]

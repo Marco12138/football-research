@@ -48,6 +48,168 @@ def test_analysis_api_and_revision_flow(statsbomb_files) -> None:
     assert payload["interaction_field"]["available"] is True
     assert len(payload["visualizations"]) == 5
 
+    animation = client.get(
+        f"/api/football/analyses/{analysis_id}/animation"
+    )
+    assert animation.status_code == 200
+    animation_payload = animation.json()
+    assert animation_payload["available"] is True
+    assert animation_payload["frame_count_used"] == 4
+    assert animation_payload["frames"][0]["players"]
+
+    event_manifest = client.get(
+        f"/api/football/analyses/{analysis_id}/animation/manifest"
+    )
+    assert event_manifest.status_code == 200
+    assert event_manifest.json()["schema_version"] == 2
+    assert event_manifest.json()["data_mode"] == "event_snapshot"
+    assert event_manifest.json()["total_frames"] == 4
+    event_chunk = client.get(event_manifest.json()["chunks"][0]["url"])
+    assert event_chunk.status_code == 200
+    assert event_chunk.json()["frames"][0]["is_observed"] is True
+    assert event_chunk.json()["frames"][0]["vector_field"] is None
+    actor = next(
+        player
+        for player in event_chunk.json()["frames"][0]["players"]
+        if player["actor"]
+    )
+    assert actor["player_name"] == "Home One"
+    assert all(
+        player["player_id"] is None
+        for player in event_chunk.json()["frames"][0]["players"]
+    )
+    assert event_manifest.json()["capabilities"]["labels"] is True
+
+    tracking_csv = "\n".join(
+        [
+            "frame_id,timestamp,period,entity_type,player_id,player_name,team_id,team_name,x,y",
+            "1,0.00,1,player,101,Home One,10,Home FC,20.0,30.0",
+            "1,0.00,1,player,201,Away One,20,Away FC,80.0,50.0",
+            "1,0.00,1,ball,,,,,60.0,40.0",
+            "2,0.04,1,player,101,Home One,10,Home FC,20.1,30.0",
+            "2,0.04,1,player,201,Away One,20,Away FC,79.9,50.0",
+            "2,0.04,1,ball,,,,,60.1,40.0",
+            "3,0.08,1,player,101,Home One,10,Home FC,20.2,30.0",
+            "3,0.08,1,player,201,Away One,20,Away FC,79.8,50.0",
+            "3,0.08,1,ball,,,,,60.2,40.0",
+        ]
+    )
+    tracking = client.post(
+        f"/api/football/analyses/{analysis_id}/tracking",
+        files={
+            "tracking_file": (
+                "tracking.csv",
+                tracking_csv.encode("utf-8"),
+                "text/csv",
+            )
+        },
+        data={
+            "revision": "1",
+            "smoothing_window": "1",
+            "chunk_duration_seconds": "5",
+        },
+    )
+    assert tracking.status_code == 200
+    assert tracking.json()["quality"]["estimated_fps"] == 25.0
+    assert tracking.json()["quality"]["capabilities"]["vector_field"] is True
+
+    quality = client.get(
+        f"/api/football/analyses/{analysis_id}/tracking/quality?revision=1"
+    )
+    assert quality.status_code == 200
+    assert quality.json()["total_frame_count"] == 3
+
+    tracking_manifest = client.get(
+        f"/api/football/analyses/{analysis_id}/animation/manifest?revision=1"
+    )
+    assert tracking_manifest.status_code == 200
+    tracking_manifest_payload = tracking_manifest.json()
+    assert tracking_manifest_payload["schema_version"] == 2
+    assert tracking_manifest_payload["data_mode"] == "continuous_tracking"
+    assert tracking_manifest_payload["total_frames"] == 3
+    assert tracking_manifest_payload["chunks"][0]["frame_count"] == 3
+    tracking_chunk = client.get(
+        tracking_manifest_payload["chunks"][0]["url"],
+        headers={"Accept-Encoding": "gzip"},
+    )
+    assert tracking_chunk.status_code == 200
+    assert tracking_chunk.json()["frames"][0]["vector_field"]["u"]
+    assert tracking_chunk.json()["frames"][0]["scalar_fields"]["difference"]
+
+    feedback = client.post(
+        f"/api/football/analyses/{analysis_id}/model-feedback",
+        json={
+            "revision": 1,
+            "frame_id": "2",
+            "start_time": 0.04,
+            "end_time": 5.04,
+            "model_parameters": tracking_manifest_payload["model_parameters"],
+            "rating": "partially_matches",
+            "notes": "Pressure shape is plausible but needs more defenders.",
+        },
+    )
+    assert feedback.status_code == 201
+    assert feedback.json()["rating"] == "partially_matches"
+    assert "not proof" in feedback.json()["interpretation_boundary"]
+    feedback_list = client.get(
+        f"/api/football/analyses/{analysis_id}/model-feedback?revision=1"
+    )
+    assert feedback_list.status_code == 200
+    assert len(feedback_list.json()["feedback"]) == 1
+    assert feedback_list.json()["feedback"][0]["frame_id"] == "2"
+
+    invalid_feedback = client.post(
+        f"/api/football/analyses/{analysis_id}/model-feedback",
+        json={
+            "revision": 1,
+            "frame_id": "2",
+            "rating": "scientifically_validated",
+        },
+    )
+    assert invalid_feedback.status_code == 422
+    assert invalid_feedback.json()["error"]["code"] == "validation_error"
+
+    invalid_tracking = client.post(
+        f"/api/football/analyses/{analysis_id}/tracking",
+        files={
+            "tracking_file": (
+                "invalid.csv",
+                b"frame_id,timestamp\n1,0.0\n",
+                "text/csv",
+            )
+        },
+        data={"revision": "1"},
+    )
+    assert invalid_tracking.status_code == 422
+    assert invalid_tracking.json()["error"]["code"] == "invalid_request"
+
+    mismatched_tracking_csv = tracking_csv.replace(
+        "Home FC",
+        "Provider Home",
+    ).replace(
+        "Away FC",
+        "Provider Away",
+    )
+    mismatched_tracking = client.post(
+        f"/api/football/analyses/{analysis_id}/tracking",
+        files={
+            "tracking_file": (
+                "mismatched.csv",
+                mismatched_tracking_csv.encode("utf-8"),
+                "text/csv",
+            )
+        },
+        data={"revision": "1", "smoothing_window": "1"},
+    )
+    assert mismatched_tracking.status_code == 200
+    mismatch_quality = mismatched_tracking.json()["quality"]
+    assert mismatch_quality["team_mapping_complete"] is False
+    assert mismatch_quality["capabilities"]["scalar_field"] is False
+    assert any(
+        row["feature"] == "team_fields"
+        for row in mismatch_quality["unsupported"]
+    )
+
     figure = client.get(payload["visualizations"][0]["url"])
     assert figure.status_code == 200
     assert figure.headers["content-type"] == "image/png"

@@ -30,6 +30,111 @@ Statuses: `queued`, `running`, `completed`, `failed`.
 
 Returns match metadata, segment, data quality, capabilities, metrics, visualization descriptors, Interaction Field arrays, rule-based findings, and limitations.
 
+## Legacy event-snapshot animation
+
+`GET /api/football/analyses/{analysis_id}/animation?revision=1`
+
+Returns chronologically ordered StatsBomb 360 event snapshots for browser
+playback. Each frame includes the observed player positions, event and match
+clock metadata, ball position, and a low-resolution scalar advantage field.
+The response does not interpolate positions between observed events.
+
+Animation artifacts are built lazily, cached with the immutable analysis
+revision, and capped at a 60 × 40 grid to control browser payload and rendering
+cost.
+
+This compatibility endpoint returns the complete legacy event-snapshot payload.
+New clients should use the manifest and chunk endpoints below.
+
+## Continuous tracking upload
+
+`POST /api/football/analyses/{analysis_id}/tracking`
+
+Multipart fields:
+
+- `tracking_file`: required UTF-8 long-format CSV, maximum 100 MB
+- `revision`: optional completed revision
+- `interpolate_short_gaps`: defaults to `false`
+- `max_interpolation_gap_seconds`: defaults to `0.12`
+- `max_gap_seconds`: defaults to `0.20`
+- `smoothing_window`: odd integer, defaults to `3`
+- `max_speed_mps`: defaults to `12.0`
+- `chunk_duration_seconds`: bounded to `5-15`, defaults to `10`
+
+The response includes `data_mode=continuous_tracking`, a data-quality report,
+capability matrix, and manifest URL. The accepted source CSV is retained once
+inside the selected private revision. A rejected upload does not replace the
+previous valid tracking source.
+
+`GET /api/football/analyses/{analysis_id}/tracking/quality?revision=1`
+
+Returns frame-rate, missing-frame, duplicate, coordinate, jump, ball, player,
+team, interpolation, kinematics, warning, and capability evidence. A missing
+tracking source returns the standard error envelope.
+
+## Chunked animation
+
+- `GET /api/football/analyses/{analysis_id}/animation/manifest?revision=1`
+- `GET /api/football/analyses/{analysis_id}/animation/chunks/{chunk_id}?revision=1`
+
+The manifest chooses `continuous_tracking` when a valid tracking source exists
+for the revision; otherwise it returns `event_snapshot`. It describes:
+
+```json
+{
+  "analysis_id": "...",
+  "revision": 1,
+  "data_mode": "continuous_tracking",
+  "total_frames": 251,
+  "observed_frames": 250,
+  "interpolated_frames": 1,
+  "estimated_fps": 25.0,
+  "chunks": [
+    {
+      "chunk_id": "tracking-00000",
+      "start_time": 0.0,
+      "end_time": 9.96,
+      "frame_count": 250,
+      "uncompressed_bytes": 123456,
+      "url": "/api/football/analyses/.../animation/chunks/tracking-00000?revision=1"
+    }
+  ],
+  "capabilities": {},
+  "quality": {},
+  "model_parameters": {},
+  "limitations": []
+}
+```
+
+Chunk IDs are allow-listed by the selected manifest. Continuous chunks contain
+unified players, ball, observed/interpolated flags, optional event metadata,
+independent scalar fields, and optional motion-vector grids. Responses use gzip
+when the client advertises support.
+
+## Human model feedback
+
+- `POST /api/football/analyses/{analysis_id}/model-feedback`
+- `GET /api/football/analyses/{analysis_id}/model-feedback?revision=1`
+
+Request:
+
+```json
+{
+  "revision": 1,
+  "frame_id": "1204",
+  "start_time": 48.16,
+  "end_time": 58.16,
+  "model_parameters": {},
+  "rating": "partially_matches",
+  "notes": "The central overload is plausible; the weak-side space is overstated."
+}
+```
+
+Allowed ratings are `matches_tactical_intuition`, `partially_matches`,
+`does_not_match`, and `insufficient_data`. A frame ID or start time is required.
+Feedback is immutable review evidence associated with one revision. It is not a
+scientific-validation result and does not alter the analysis output.
+
 ## Report and figures
 
 - `GET /api/football/analyses/{analysis_id}/report?format=markdown`

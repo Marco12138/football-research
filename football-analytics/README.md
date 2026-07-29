@@ -16,6 +16,11 @@ Interaction Field（交互场）和结构化报告放进同一个可复现流程
 - 校验 JSON、统一事件字段、按全场/半场/自定义时间/控球回合筛选。
 - 计算传球、传球成功率、射门、进球、事件触球代理和进攻区域分布。
 - 生成事件图、触球热力图、成功传球网络、射门图和 Interaction Field。
+- 按比赛顺序播放 StatsBomb 360 事件快照，支持播放/暂停、时间轴、逐帧和速度控制。
+- 导入统一长表格式的连续 tracking CSV，输出数据质量报告并按短时间块加载。
+- 在连续位置证据足够时估计速度、方向及独立的球员运动向量场。
+- 支持位置、标量场、运动向量场和叠加模式，以及球队视图、图层、轨迹和片段循环。
+- 保存逐帧或区间人工战术评价，作为模型审查记录而非科学有效性证明。
 - 通过 SQLite 保存任务元数据，通过不可变 revision 保留每次重算结果。
 - 导出结构化 JSON、PNG 图表和 Markdown 报告。
 - 提供首页、上传页、分析详情页和模型实验页。
@@ -73,11 +78,67 @@ StatsBomb 360 没有连续速度和朝向观测，因此样例会自动退化为
 高斯；页面会明确显示速度和方向当前不可用。360 是事件发生时的可见区域
 快照，不是连续 tracking data。
 
+动画同样遵守这一证据边界：它按时间顺序播放观测到的事件快照，并逐帧重算
+球员位置和标量优势场；不会在事件之间插值或虚构运动轨迹。当前样例没有速度
+向量，因此不显示物理意义上的向量流场。
+
+## 连续 Tracking 与运动向量场
+
+网站同时支持一套独立的长表 CSV 适配器。最小必需字段为：
+
+| 字段 | 含义 |
+| --- | --- |
+| `frame_id` | 数据提供方的帧标识 |
+| `timestamp` | 当前半场内或统一比赛时钟的秒数 |
+| `period` | 比赛阶段，通常为 1 或 2 |
+| `entity_type` | `player` 或 `ball` |
+| `player_id`, `player_name` | 球员标识和姓名；球行可为空 |
+| `team_id`, `team_name` | 球队标识和名称；球行可为空 |
+| `x`, `y` | 以米为单位的 `120 × 80` 球场坐标 |
+
+可选字段为 `vx`、`vy`、`speed` 和 `orientation`。若没有速度，但同一球员
+存在连续、有效且时间间隔不超过配置阈值的位置，系统按米/秒估计：
+
+```text
+interior: v_i = (position_(i+1) - position_(i-1)) / (time_(i+1) - time_(i-1))
+endpoint: forward or backward difference
+```
+
+位置可使用 1、3 或 5 帧居中移动平均平滑；计算不会跨越半场边界或超过
+`max_gap_seconds` 的时间缺口。超过 `max_speed_mps` 的速度只会被标记为异常，
+不会静默删除。短缺口插值默认关闭；启用后只处理不超过
+`max_interpolation_gap_seconds` 的相邻观测，并在每一帧标记
+`is_interpolated=true` 和 `frame_source=linear_interpolation`。
+
+数据质量报告包含估计帧率、帧间隔稳定性、缺帧比例、重复实体、越界坐标、
+瞬时跳变、球缺失、每帧球员数、球队映射、身份冲突、插值比例和能力矩阵。
+`team_name` 必须与该分析的主客队名称对应；否则球队标量场会被禁用，系统不会
+擅自猜测映射。
+
+运动向量场与标量 Interaction Field 是两个独立结果。对网格点 `g`，系统使用
+球员附近的高斯距离权重聚合真实或估计速度：
+
+```text
+V(g) = sum(weight_i(g) * velocity_i) / (sum(weight_i(g)) + epsilon)
+```
+
+它描述“附近球员运动方向的加权汇总”，不是流体速度场，也不是比赛预测模型。
+速度覆盖率不足 50%，或异常速度占可用速度超过 25% 时，向量层自动禁用并显示
+原因。完整格式、校验规则和模型边界见
+[docs/tracking_data_format.md](docs/tracking_data_format.md)。
+
+项目对 FIFA 2026 Football AI Pro、Enhanced Football Intelligence 与专家
+评审流程的公开资料做了边界清晰的对照，见
+[docs/fifa_ai_pro_reference.md](docs/fifa_ai_pro_reference.md)。该文档只提取
+公开确认的系统结构，不臆测 FIFA 未公开的公式和参数。
+
 ## 项目结构
 
 ```text
 football-analytics/
 ├── analytics/football_analytics/   # 纯 Python 分析包
+│   ├── tracking/                   # 统一时序模型、CSV 校验、运动估计和分块
+│   └── interaction_field/          # 独立标量场与运动向量场
 ├── backend/app/                    # FastAPI、任务、SQLite、文件服务
 ├── frontend/templates/             # Jinja2 页面
 ├── frontend/static/                # 原生 JavaScript 与 CSS
@@ -103,6 +164,8 @@ football-analytics/
 - `matches.json`：比赛双方、日期、赛事和比分。
 - `lineups.json`：完整阵容。
 - `three-sixty.json`：事件 UUID 对应的可见区域和球员 freeze-frame。
+- `tracking CSV`：可在分析详情页导入的连续位置长表；示例见
+  [`data/sample/tracking_sample.csv`](data/sample/tracking_sample.csv)。
 
 稳定事件模型保留：事件 ID、比赛 ID、index、period、minute、second、
 elapsed seconds、球队、球员、事件类型、起终点、传球接收者、传球结果、
@@ -162,8 +225,14 @@ python main.py
 
 ![基础图表展示](docs/screenshots/analysis-visuals.png)
 
+![连续 tracking 的标量场、运动向量和球员姓名](docs/screenshots/tracking-animation.png)
+
+![StatsBomb 360 仅标注可确认的事件执行者](docs/screenshots/event-snapshot-named-actor.png)
+
 模型实验页截图见
 [docs/screenshots/model-experiment.png](docs/screenshots/model-experiment.png)。
+移动端交互场截图见
+[docs/screenshots/tracking-animation-mobile.png](docs/screenshots/tracking-animation-mobile.png)。
 
 ## API
 
@@ -173,6 +242,13 @@ python main.py
 POST /api/football/analyses
 GET  /api/football/analyses/{analysis_id}
 GET  /api/football/analyses/{analysis_id}/results
+GET  /api/football/analyses/{analysis_id}/animation
+POST /api/football/analyses/{analysis_id}/tracking
+GET  /api/football/analyses/{analysis_id}/tracking/quality
+GET  /api/football/analyses/{analysis_id}/animation/manifest
+GET  /api/football/analyses/{analysis_id}/animation/chunks/{chunk_id}
+POST /api/football/analyses/{analysis_id}/model-feedback
+GET  /api/football/analyses/{analysis_id}/model-feedback
 GET  /api/football/analyses/{analysis_id}/report?format=markdown|json
 POST /api/football/analyses/{analysis_id}/recalculate
 ```
@@ -182,6 +258,16 @@ POST /api/football/analyses/{analysis_id}/recalculate
 ```bash
 curl -X POST http://127.0.0.1:8000/api/football/analyses \
   -F sample_id=leverkusen-dortmund-3895158
+```
+
+向已完成的 revision 导入仓库内 tracking 接口样例：
+
+```bash
+curl -X POST \
+  http://127.0.0.1:8000/api/football/analyses/ANALYSIS_ID/tracking \
+  -F tracking_file=@data/sample/tracking_sample.csv \
+  -F revision=1 \
+  -F smoothing_window=3
 ```
 
 重新计算 40:00–50:00：
@@ -224,12 +310,32 @@ var/analyses/{analysis_id}/
     │   ├── pass_network.png
     │   ├── shot_map.png
     │   └── interaction_field.png
+    ├── animation/
+    │   ├── event_snapshot/
+    │   │   ├── manifest.json
+    │   │   └── chunks/
+    │   └── continuous_tracking/
+    │       ├── manifest.json
+    │       └── chunks/
+    ├── tracking/
+    │   ├── source.csv
+    │   └── quality.json
     ├── result.json
     └── report.md
 ```
 
 上传文件、SQLite、下载缓存和运行结果均被 `.gitignore` 排除，不会作为大型
 原始数据提交到仓库。结构化结果中的图表 URL 由后端按白名单提供。
+
+动画先返回轻量 manifest，再按需读取 5–15 秒或至多 20 个事件快照的 JSON
+分块。浏览器只缓存当前附近最多 3 个分块并预取下一块；服务端启用 gzip。
+MVP 保留可读 JSON 以便科研复核，二进制格式和 Web Worker 只在真实大样本
+性能分析证明有必要后再引入。
+
+在固定真实比赛的 200 个事件快照上，旧整包约 3.61 MB；新 manifest 约
+3.7 KB，首个 20 帧块约 434 KB，gzip 后约 109 KB。该结果只证明当前分块
+设计降低首屏传输量，不代表完整 tracking 的性能结论。测量方法见
+[docs/animation_performance_note.md](docs/animation_performance_note.md)。
 
 ## 数据来源与引用
 
@@ -243,7 +349,11 @@ var/analyses/{analysis_id}/
 
 - Interaction Field 是启发式标量影响模型，尚未用比赛结果或专家评分校准。
 - 360 只覆盖事件时刻和摄像机可见区域，不能代表连续空间控制。
-- 样例缺少速度与朝向，相关权重不会产生实际效果。
+- StatsBomb 样例缺少连续速度与朝向，相关权重不会产生实际效果。
+- 连续 tracking 样例只用于验证接口与计算，不代表完整职业比赛采集质量。
+- 速度估计依赖时间戳、坐标尺度和身份映射；平滑及阈值会影响向量结果。
+- 插值默认关闭；即使启用，也只用于短缺口展示并始终标记为插值帧。
+- 人工战术评价是审查记录，不等同于统计验证或模型有效性证明。
 - 全场场图是最多 200 个事件时刻的等距样本平均，不是逐帧平均。
 - 触球数是事件代理，传球网络位置是事件平均位置。
 - MVP 后台任务依赖 FastAPI 进程，不是生产级持久任务队列。
@@ -251,11 +361,11 @@ var/analyses/{analysis_id}/
 
 ## 下一阶段
 
-1. 在 3–5 个明确事件片段上展示单帧 Interaction Field 并记录模型表现。
-2. 加入可解释的最近防守人距离、相对方向、线路邻近度和接球点压力。
-3. 用真实结果和专家评价校准影响半径与衰减参数。
-4. 为外部网站增加 API key、持久任务队列和对象存储。
-5. 在事件证据稳定后，再研究简化传球价值和空间威胁，不提前引入复杂模型。
+1. 用一段来源明确的完整 tracking 片段验证时间戳、坐标和身份映射。
+2. 在 3–5 个战术片段上建立多人独立复核，比较评分一致性与模型参数敏感性。
+3. 在质量合格的真实 tracking 上分析分块大小、浏览器内存和帧率，再决定是否引入二进制传输或 Web Worker。
+4. 加入可解释的最近防守人距离、相对方向、线路邻近度和接球点压力。
+5. 用真实结果和专家评价校准影响半径与衰减参数；在此之前不把模型用于球员排名。
 
 ## 测试
 
@@ -264,5 +374,6 @@ python -m pytest
 ```
 
 测试覆盖合法/损坏数据、缺失可选文件、时间边界、控球回合、高斯对称性、
-半径变化、方向退化、多球员叠加、优势范围、API 创建/查询/结果/报告/重算
-和未知 `analysis_id`。当前版本通过 12 项测试。
+半径变化、方向退化、多球员叠加、优势范围、tracking 排序/缺帧/插值/速度、
+标量和向量场、分块边界、球队映射、API 创建/查询/结果/报告/重算、人工反馈
+和未知 `analysis_id`。当前版本通过 24 项测试。

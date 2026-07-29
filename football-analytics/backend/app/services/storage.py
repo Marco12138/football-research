@@ -38,6 +38,69 @@ class AnalysisStorage:
         """Return the Markdown report path."""
         return self.revision_dir(analysis_id, revision) / "report.md"
 
+    def animation_path(self, analysis_id: str, revision: int) -> Path:
+        """Return the cached event-snapshot animation payload path."""
+        return self.revision_dir(analysis_id, revision) / "animation.json"
+
+    def tracking_dir(self, analysis_id: str, revision: int) -> Path:
+        """Return revision-scoped continuous-tracking storage."""
+        path = self.revision_dir(analysis_id, revision) / "tracking"
+        path.mkdir(parents=True, exist_ok=True)
+        return path
+
+    def tracking_source_path(self, analysis_id: str, revision: int) -> Path:
+        """Return the single retained raw tracking CSV path."""
+        return self.tracking_dir(analysis_id, revision) / "source.csv"
+
+    def tracking_quality_path(self, analysis_id: str, revision: int) -> Path:
+        """Return the tracking quality report path."""
+        return self.tracking_dir(analysis_id, revision) / "quality.json"
+
+    def animation_mode_dir(
+        self,
+        analysis_id: str,
+        revision: int,
+        mode: str,
+    ) -> Path:
+        """Return a safe mode-specific animation cache directory."""
+        if mode not in {"event_snapshot", "continuous_tracking"}:
+            raise ValueError("Unsupported animation data mode.")
+        path = (
+            self.revision_dir(analysis_id, revision)
+            / "animation"
+            / mode
+        )
+        path.mkdir(parents=True, exist_ok=True)
+        return path
+
+    def animation_manifest_path(
+        self,
+        analysis_id: str,
+        revision: int,
+        mode: str,
+    ) -> Path:
+        """Return a mode-specific animation manifest path."""
+        return self.animation_mode_dir(analysis_id, revision, mode) / "manifest.json"
+
+    def animation_chunk_path(
+        self,
+        analysis_id: str,
+        revision: int,
+        mode: str,
+        chunk_id: str,
+    ) -> Path:
+        """Return a safe animation chunk path."""
+        safe_id = Path(chunk_id).name
+        if safe_id != chunk_id or not safe_id.replace("-", "").isalnum():
+            raise ValueError("Invalid animation chunk ID.")
+        chunks = self.animation_mode_dir(
+            analysis_id,
+            revision,
+            mode,
+        ) / "chunks"
+        chunks.mkdir(parents=True, exist_ok=True)
+        return chunks / f"{safe_id}.json"
+
     def figure_path(self, analysis_id: str, revision: int, filename: str) -> Path:
         """Resolve a chart filename while preventing path traversal."""
         safe_name = Path(filename).name
