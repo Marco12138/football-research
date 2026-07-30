@@ -58,12 +58,18 @@ function renderResult(result) {
     `<div class="definition"><span>${label}</span><strong>${value}</strong></div>`,
   ).join("");
   document.getElementById("model-link").hidden = !result.capabilities?.events;
-  const providerEventCount = result.data_quality?.dynamic_event_rows;
+  const providerEventCount = result.data_quality?.dynamic_event_rows
+    || (!result.capabilities?.events
+      ? result.data_quality?.native_event_rows
+      : null);
+  const providerEventLabel = result.data_quality?.dynamic_event_rows
+    ? "Dynamic events"
+    : "Native event rows";
   const standardEventsAvailable = Boolean(result.capabilities?.events);
   const continuousTracking = Boolean(result.capabilities?.continuous_tracking);
   const metricItems = [
     [
-      providerEventCount ? "Dynamic events" : "Events",
+      providerEventCount ? providerEventLabel : "Events",
       providerEventCount || result.metrics.event_count,
     ],
     ["Passes", standardEventsAvailable ? result.metrics.pass_count : "Unavailable"],

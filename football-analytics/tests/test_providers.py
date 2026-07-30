@@ -21,6 +21,7 @@ from football_analytics.providers.coordinates import (
 from football_analytics.providers.metrica import MetricaProvider
 from football_analytics.providers.skillcorner import SkillCornerProvider
 from football_analytics.reporting import write_markdown_report
+from backend.app.api.datasets import _catalog_inputs
 
 
 client = TestClient(app)
@@ -252,3 +253,11 @@ def test_historical_proxy_report_has_title_and_provenance(tmp_path: Path) -> Non
 
     assert text.startswith("# World Cup 2022 — Historical Proxy Report")
     assert "- Provider: StatsBomb" in text
+
+
+def test_metrica_provenance_does_not_assert_redistribution(
+    tmp_path: Path,
+) -> None:
+    """Keep the repository usage statement distinct from a formal license."""
+    inputs = _catalog_inputs("metrica-sample-game-1", tmp_path)
+    assert inputs["provenance"]["public_distribution_allowed"] is False

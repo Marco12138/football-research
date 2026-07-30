@@ -149,7 +149,7 @@ def _catalog_inputs(dataset_id: str, project_root: Path) -> dict[str, object]:
             else "continuous_tracking"
         ),
         "historical_proxy": descriptor.historical_proxy,
-        "public_distribution_allowed": True,
+        "public_distribution_allowed": descriptor.provider_id != "metrica",
         "known_limitations": list(descriptor.limitations),
         "source_version": (
             STATSBOMB_COMMIT
