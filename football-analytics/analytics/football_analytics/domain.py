@@ -49,3 +49,4 @@ class DatasetBundle:
     capabilities: dict[str, bool]
     quality_issues: list[str] = field(default_factory=list)
     source_label: str = "StatsBomb Open Data"
+    provenance: dict[str, Any] = field(default_factory=dict)

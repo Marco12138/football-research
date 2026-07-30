@@ -1,0 +1,193 @@
+"""Dataset catalog, public download, and evidence-layer endpoints."""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from pathlib import Path
+
+from fastapi import APIRouter, BackgroundTasks, Request
+
+from football_analytics import InteractionFieldConfig, SegmentFilter
+from football_analytics.providers import (
+    DATASET_CATALOG,
+    build_default_registry,
+    get_dataset,
+)
+from football_analytics.providers.download import (
+    STATSBOMB_COMMIT,
+    STATSBOMB_WC2022_MATCH_ID,
+    download_open_dataset,
+)
+
+
+router = APIRouter(prefix="/api/football", tags=["football datasets"])
+
+
+@router.get("/datasets")
+def list_datasets(request: Request):
+    """Return catalog capabilities and current local availability."""
+    root = request.app.state.settings.project_root
+    registry = build_default_registry()
+    return {
+        "datasets": [item.to_dict(root) for item in DATASET_CATALOG],
+        "providers": registry.describe(),
+        "capability_rule": (
+            "Features are enabled from declared capabilities, never from "
+            "provider names."
+        ),
+    }
+
+
+@router.post("/datasets/{dataset_id}/download")
+def download_dataset(dataset_id: str, request: Request):
+    """Download one allow-listed public dataset after explicit user action."""
+    descriptor = get_dataset(dataset_id)
+    if descriptor.status == "reference_only":
+        raise ValueError(
+            "This reference has no verified open raw download and is not scraped."
+        )
+    return download_open_dataset(
+        dataset_id,
+        request.app.state.settings.project_root,
+    )
+
+
+@router.post("/datasets/{dataset_id}/analyses", status_code=202)
+def create_dataset_analysis(
+    dataset_id: str,
+    request: Request,
+    background_tasks: BackgroundTasks,
+):
+    """Create an analysis from one supported public catalog sample."""
+    descriptor = get_dataset(dataset_id)
+    if not descriptor.sample_supported:
+        raise ValueError(
+            "This dataset currently supports metadata display only, not analysis."
+        )
+    service = request.app.state.analysis_service
+    analysis_id = service.new_analysis_id()
+    segment = SegmentFilter()
+    field_config = InteractionFieldConfig()
+    inputs = _catalog_inputs(
+        dataset_id,
+        request.app.state.settings.project_root,
+    )
+    status = service.create_record(
+        analysis_id,
+        f"catalog:{dataset_id}",
+        inputs,
+        segment,
+        field_config,
+    )
+    background_tasks.add_task(
+        service.run_catalog_dataset,
+        analysis_id,
+        dataset_id,
+    )
+    return status
+
+
+@router.get("/world-cup-2026")
+def world_cup_2026(request: Request):
+    """Return only the currently supportable 2026 evidence layers."""
+    root = request.app.state.settings.project_root
+    path = (
+        root
+        / "data"
+        / "downloads"
+        / "openfootball"
+        / "world-cup-2026"
+        / "worldcup.json"
+    )
+    registry = build_default_registry()
+    openfootball = registry.get("openfootball")
+    matches = openfootball.load_matches(path) if path.exists() else []
+    fifa = get_dataset("fifa-world-cup-2026-official")
+    metadata = get_dataset("openfootball-world-cup-2026")
+    return {
+        "title": "World Cup 2026 data evidence layers",
+        "official_reference": fifa.to_dict(root),
+        "open_metadata": metadata.to_dict(root),
+        "matches": matches,
+        "match_count": len(matches),
+        "downloaded": path.exists(),
+        "supported": {
+            "schedule_and_results": True,
+            "aggregate_statistics": False,
+            "events": False,
+            "freeze_frames": False,
+            "continuous_tracking": False,
+            "interaction_field": False,
+        },
+        "boundary": (
+            "当前公开数据仅支持赛程、赛果和汇总统计参考，不支持传球网络、"
+            "射门坐标、Interaction Field或球员tracking动画。"
+        ),
+        "statsbomb_boundary": (
+            "当前StatsBomb开放仓库未提供2026世界杯逐事件或360数据。"
+        ),
+    }
+
+
+def _catalog_inputs(dataset_id: str, project_root: Path) -> dict[str, object]:
+    """Build deterministic private inputs and provenance for a catalog sample."""
+    descriptor = get_dataset(dataset_id)
+    provenance = {
+        "provider": {
+            "statsbomb": "StatsBomb",
+            "metrica": "Metrica Sports",
+            "skillcorner": "SkillCorner",
+        }.get(descriptor.provider_id, descriptor.provider_id),
+        "competition": descriptor.competition,
+        "season": descriptor.season,
+        "source_url": descriptor.source_url,
+        "downloaded_at": datetime.now(timezone.utc).isoformat(),
+        "license_or_terms": descriptor.license_or_terms,
+        "data_level": (
+            "events_and_freeze_frames"
+            if descriptor.capabilities.freeze_frames
+            else "continuous_tracking"
+        ),
+        "historical_proxy": descriptor.historical_proxy,
+        "public_distribution_allowed": True,
+        "known_limitations": list(descriptor.limitations),
+        "source_version": (
+            STATSBOMB_COMMIT
+            if dataset_id == "statsbomb-world-cup-2022"
+            else "provider repository master"
+        ),
+    }
+    if dataset_id == "statsbomb-world-cup-2022":
+        root = (
+            project_root
+            / "data"
+            / "downloads"
+            / "statsbomb"
+            / "world-cup-2022"
+            / str(STATSBOMB_WC2022_MATCH_ID)
+        )
+        return {
+            "dataset_id": dataset_id,
+            "dataset_root": str(root),
+            "events": str(root / "events.json"),
+            "matches": str(root / "matches.json"),
+            "lineups": str(root / "lineups.json"),
+            "three_sixty": str(root / "three-sixty.json"),
+            "match_id": STATSBOMB_WC2022_MATCH_ID,
+            "provenance": provenance,
+        }
+    roots = {
+        "metrica-sample-game-1": (
+            project_root / "data" / "downloads" / "metrica" / "sample-game-1"
+        ),
+        "skillcorner-match-1886347": (
+            project_root / "data" / "downloads" / "skillcorner" / "1886347"
+        ),
+    }
+    if dataset_id not in roots:
+        raise ValueError(f"Dataset has no analysis workflow: {dataset_id}")
+    return {
+        "dataset_id": dataset_id,
+        "dataset_root": str(roots[dataset_id]),
+        "provenance": provenance,
+    }

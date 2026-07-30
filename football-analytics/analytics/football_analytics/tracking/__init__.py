@@ -1,5 +1,9 @@
 """Unified event-snapshot and continuous-tracking data support."""
-from .loader import TRACKING_REQUIRED_COLUMNS, load_tracking_csv
+from .loader import (
+    TRACKING_REQUIRED_COLUMNS,
+    load_tracking_csv,
+    load_tracking_dataframe,
+)
 from .kinematics import derive_kinematics
 from .models import (
     TrackingBall,
@@ -16,4 +20,5 @@ __all__ = [
     "TrackingSequence",
     "derive_kinematics",
     "load_tracking_csv",
+    "load_tracking_dataframe",
 ]

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import shutil
 from pathlib import Path
+from typing import Any
 
 import requests
 
@@ -17,7 +18,7 @@ SAMPLE_ID = "leverkusen-dortmund-3895158"
 def prepare_sample_inputs(
     settings: Settings,
     destination: str | Path,
-) -> dict[str, str]:
+) -> dict[str, Any]:
     """Download pinned sample files once and copy them into analysis inputs."""
     target = Path(destination)
     target.mkdir(parents=True, exist_ok=True)
@@ -31,7 +32,7 @@ def prepare_sample_inputs(
         "lineups": f"{base}/lineups/{settings.sample_match_id}.json",
         "three_sixty": f"{base}/three-sixty/{settings.sample_match_id}.json",
     }
-    inputs: dict[str, str] = {}
+    inputs: dict[str, Any] = {}
     for key, url in urls.items():
         filename = "three-sixty.json" if key == "three_sixty" else f"{key}.json"
         cached = settings.sample_cache_dir / filename
@@ -42,6 +43,26 @@ def prepare_sample_inputs(
         destination_path = target / filename
         shutil.copy2(cached, destination_path)
         inputs[key] = str(destination_path)
+    inputs["provenance"] = {
+        "provider": "StatsBomb",
+        "competition": "Bundesliga",
+        "season": "2023/2024",
+        "source_url": (
+            "https://github.com/statsbomb/open-data/tree/"
+            f"{settings.sample_commit}"
+        ),
+        "downloaded_at": None,
+        "license_or_terms": (
+            "StatsBomb Open Data terms; cite StatsBomb when publishing."
+        ),
+        "data_level": "events_and_freeze_frames",
+        "historical_proxy": False,
+        "public_distribution_allowed": True,
+        "source_version": settings.sample_commit,
+        "known_limitations": [
+            "StatsBomb 360 contains event-time freeze frames, not continuous tracking."
+        ],
+    }
     return inputs
 
 

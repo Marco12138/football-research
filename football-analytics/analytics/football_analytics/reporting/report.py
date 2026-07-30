@@ -63,8 +63,14 @@ def write_markdown_report(
     match = result["match"]
     segment = result["segment"]
     metrics = result["metrics"]
+    provenance = result.get("provenance") or {}
+    report_title = (
+        "# World Cup 2022 — Historical Proxy Report"
+        if provenance.get("historical_proxy")
+        else "# Football Interaction Analytics Report"
+    )
     lines = [
-        "# Football Interaction Analytics Report",
+        report_title,
         "",
         "## Match",
         "",
@@ -72,6 +78,11 @@ def write_markdown_report(
         f"- Date: {match.get('match_date') or 'Unavailable'}",
         f"- Segment: {segment['label']}",
         f"- Source: {result['data_source']}",
+        f"- Provider: {provenance.get('provider', 'Unavailable')}",
+        f"- Source URL: {provenance.get('source_url', 'Unavailable')}",
+        f"- License / terms: {provenance.get('license_or_terms', 'Unavailable')}",
+        f"- Data level: {provenance.get('data_level', 'Unavailable')}",
+        f"- Historical proxy: {str(bool(provenance.get('historical_proxy'))).lower()}",
         "",
         "## Core Metrics",
         "",

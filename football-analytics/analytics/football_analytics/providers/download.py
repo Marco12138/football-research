@@ -1,0 +1,237 @@
+"""User-triggered downloads for explicitly public football datasets."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable
+
+import requests
+
+
+STATSBOMB_COMMIT = "b0bc9f22dd77c206ddedc1d742893b3bbe64baec"
+STATSBOMB_WC2022_MATCH_ID = 3869685
+SKILLCORNER_MATCH_ID = 1886347
+
+
+@dataclass(frozen=True)
+class DownloadItem:
+    """One public file and its validation rule."""
+
+    url: str
+    output: Path
+    validator: Callable[[Path], None]
+
+
+def download_open_dataset(
+    dataset_id: str,
+    project_root: str | Path,
+    force: bool = False,
+) -> dict[str, object]:
+    """Download one allow-listed public sample after an explicit user action."""
+    root = Path(project_root)
+    items, attribution, size_note = _download_plan(dataset_id, root)
+    downloaded: list[str] = []
+    reused: list[str] = []
+    for item in items:
+        if item.output.exists() and not force:
+            item.validator(item.output)
+            reused.append(str(item.output))
+            continue
+        _stream_download(item.url, item.output, force=force)
+        item.validator(item.output)
+        downloaded.append(str(item.output))
+    return {
+        "dataset_id": dataset_id,
+        "attribution": attribution,
+        "size_note": size_note,
+        "downloaded": downloaded,
+        "reused": reused,
+    }
+
+
+def _download_plan(
+    dataset_id: str,
+    project_root: Path,
+) -> tuple[list[DownloadItem], str, str]:
+    """Build a fixed allow-list of public-source download URLs."""
+    base = project_root / "data" / "downloads"
+    if dataset_id == "statsbomb-world-cup-2022":
+        target = base / "statsbomb" / "world-cup-2022" / str(
+            STATSBOMB_WC2022_MATCH_ID
+        )
+        raw = (
+            "https://raw.githubusercontent.com/hudl/open-data/"
+            f"{STATSBOMB_COMMIT}/data"
+        )
+        return (
+            [
+                DownloadItem(
+                    f"{raw}/events/{STATSBOMB_WC2022_MATCH_ID}.json",
+                    target / "events.json",
+                    _validate_json,
+                ),
+                DownloadItem(
+                    f"{raw}/matches/43/106.json",
+                    target / "matches.json",
+                    _validate_json,
+                ),
+                DownloadItem(
+                    f"{raw}/lineups/{STATSBOMB_WC2022_MATCH_ID}.json",
+                    target / "lineups.json",
+                    _validate_json,
+                ),
+                DownloadItem(
+                    f"{raw}/three-sixty/{STATSBOMB_WC2022_MATCH_ID}.json",
+                    target / "three-sixty.json",
+                    _validate_json,
+                ),
+            ],
+            "Data: StatsBomb Open Data; cite StatsBomb when publishing.",
+            "One match: events, match list, lineups, and 360 freeze frames.",
+        )
+    if dataset_id == "openfootball-world-cup-2026":
+        target = base / "openfootball" / "world-cup-2026"
+        return (
+            [
+                DownloadItem(
+                    (
+                        "https://raw.githubusercontent.com/openfootball/"
+                        "worldcup.json/master/2026/worldcup.json"
+                    ),
+                    target / "worldcup.json",
+                    _validate_json,
+                )
+            ],
+            "Source: OpenFootball World Cup data (CC0).",
+            "Small schedule and results JSON only; no events or tracking.",
+        )
+    if dataset_id == "metrica-sample-game-1":
+        target = base / "metrica" / "sample-game-1"
+        raw = (
+            "https://raw.githubusercontent.com/metrica-sports/sample-data/"
+            "master/data/Sample_Game_1"
+        )
+        names = (
+            "Sample_Game_1_RawTrackingData_Home_Team.csv",
+            "Sample_Game_1_RawTrackingData_Away_Team.csv",
+            "Sample_Game_1_RawEventsData.csv",
+        )
+        return (
+            [
+                DownloadItem(
+                    f"{raw}/{name}",
+                    target / name,
+                    _validate_csv,
+                )
+                for name in names
+            ],
+            "Source: Metrica Sports Sample Data; acknowledgement requested.",
+            "About 66 MB; anonymized home/away tracking plus events.",
+        )
+    if dataset_id == "skillcorner-match-1886347":
+        target = base / "skillcorner" / str(SKILLCORNER_MATCH_ID)
+        raw = (
+            "https://raw.githubusercontent.com/SkillCorner/opendata/master/"
+            f"data/matches/{SKILLCORNER_MATCH_ID}"
+        )
+        media = (
+            "https://media.githubusercontent.com/media/SkillCorner/opendata/"
+            f"master/data/matches/{SKILLCORNER_MATCH_ID}"
+        )
+        names = {
+            "match": f"{SKILLCORNER_MATCH_ID}_match.json",
+            "tracking": f"{SKILLCORNER_MATCH_ID}_tracking_extrapolated.jsonl",
+            "dynamic": f"{SKILLCORNER_MATCH_ID}_dynamic_events.csv",
+            "phases": f"{SKILLCORNER_MATCH_ID}_phases_of_play.csv",
+        }
+        return (
+            [
+                DownloadItem(
+                    f"{raw}/{names['match']}",
+                    target / names["match"],
+                    _validate_json,
+                ),
+                DownloadItem(
+                    f"{media}/{names['tracking']}",
+                    target / names["tracking"],
+                    _validate_jsonl,
+                ),
+                DownloadItem(
+                    f"{raw}/{names['dynamic']}",
+                    target / names["dynamic"],
+                    _validate_csv,
+                ),
+                DownloadItem(
+                    f"{raw}/{names['phases']}",
+                    target / names["phases"],
+                    _validate_csv,
+                ),
+            ],
+            "Source: SkillCorner Open Data (MIT); credit SkillCorner.",
+            "About 95 MB; broadcast tracking, roster, dynamic events, and phases.",
+        )
+    raise KeyError(f"Dataset is not allow-listed for download: {dataset_id}")
+
+
+def _stream_download(url: str, output: Path, force: bool) -> None:
+    """Stream one file with a resumable partial file and atomic completion."""
+    output.parent.mkdir(parents=True, exist_ok=True)
+    partial = output.with_suffix(output.suffix + ".part")
+    if force:
+        partial.unlink(missing_ok=True)
+        output.unlink(missing_ok=True)
+    resume_from = partial.stat().st_size if partial.exists() else 0
+    headers = {"Range": f"bytes={resume_from}-"} if resume_from else {}
+    try:
+        with requests.get(
+            url,
+            headers=headers,
+            stream=True,
+            timeout=(20, 120),
+        ) as response:
+            response.raise_for_status()
+            if resume_from and response.status_code != 206:
+                partial.unlink(missing_ok=True)
+                resume_from = 0
+            mode = "ab" if resume_from else "wb"
+            with partial.open(mode) as handle:
+                for chunk in response.iter_content(chunk_size=1024 * 1024):
+                    if chunk:
+                        handle.write(chunk)
+    except requests.RequestException as exc:
+        raise RuntimeError(f"Public dataset download failed: {url}: {exc}") from exc
+    partial.replace(output)
+
+
+def _validate_json(path: Path) -> None:
+    """Validate a complete JSON file."""
+    try:
+        json.loads(path.read_text(encoding="utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Downloaded JSON is invalid: {path}") from exc
+
+
+def _validate_jsonl(path: Path) -> None:
+    """Validate that a non-empty JSONL file begins with an object."""
+    if path.stat().st_size < 100:
+        raise ValueError(f"Downloaded JSONL is unexpectedly small: {path}")
+    with path.open("r", encoding="utf-8") as handle:
+        first = handle.readline()
+    try:
+        payload = json.loads(first)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Downloaded JSONL is invalid: {path}") from exc
+    if not isinstance(payload, dict):
+        raise ValueError(f"Downloaded JSONL must contain objects: {path}")
+
+
+def _validate_csv(path: Path) -> None:
+    """Validate a non-empty UTF-8-compatible CSV header."""
+    if path.stat().st_size < 20:
+        raise ValueError(f"Downloaded CSV is unexpectedly small: {path}")
+    with path.open("r", encoding="utf-8-sig") as handle:
+        header = handle.readline()
+    if "," not in header:
+        raise ValueError(f"Downloaded CSV has no comma-delimited header: {path}")

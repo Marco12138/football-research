@@ -48,6 +48,7 @@ def load_statsbomb_bundle(
     lineups_path: str | Path | None = None,
     three_sixty_path: str | Path | None = None,
     match_id: int | None = None,
+    provenance: dict[str, Any] | None = None,
 ) -> DatasetBundle:
     """Load one StatsBomb match and report which analyses are supported."""
     raw_events = _read_json_list(events_path, "events")
@@ -119,6 +120,24 @@ def load_statsbomb_bundle(
         three_sixty=three_sixty,
         capabilities=capabilities,
         quality_issues=quality_issues,
+        provenance=provenance or {
+            "provider": "StatsBomb",
+            "source_url": str(Path(events_path)),
+            "license_or_terms": (
+                "StatsBomb Open Data terms; cite StatsBomb when publishing."
+            ),
+            "competition": match.competition,
+            "season": match.season,
+            "downloaded_at": None,
+            "data_level": (
+                "events_and_freeze_frames"
+                if three_sixty
+                else "events"
+            ),
+            "historical_proxy": False,
+            "public_distribution_allowed": False,
+            "known_limitations": list(quality_issues),
+        },
     )
 
 

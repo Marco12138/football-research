@@ -49,16 +49,36 @@ def load_tracking_csv(
     if not source.exists():
         raise FileNotFoundError(f"Tracking CSV was not found: {source}")
     try:
-        rows = pd.read_csv(source, dtype={"frame_id": str, "player_id": str})
+        rows = pd.read_csv(
+            source,
+            dtype={"frame_id": str, "player_id": str},
+            low_memory=False,
+        )
     except (pd.errors.ParserError, UnicodeDecodeError) as exc:
         raise ValueError(f"Tracking CSV could not be parsed: {exc}") from exc
+    return load_tracking_dataframe(rows, config=settings, source_label=source.name)
+
+
+def load_tracking_dataframe(
+    rows: pd.DataFrame,
+    config: TrackingConfig | None = None,
+    source_label: str = "provider_dataframe",
+    metadata: dict[str, Any] | None = None,
+) -> TrackingSequence:
+    """Validate a provider-normalized long table and return tracking frames.
+
+    Provider adapters call this function after translating native coordinates
+    and identities into the documented 120 x 80 long-table schema.
+    """
+    settings = config or TrackingConfig()
+    settings.validate()
     missing = sorted(TRACKING_REQUIRED_COLUMNS - set(rows.columns))
     if missing:
         raise ValueError(
-            "Tracking CSV is missing required columns: " + ", ".join(missing)
+            "Tracking data is missing required columns: " + ", ".join(missing)
         )
     if rows.empty:
-        raise ValueError("Tracking CSV contains no rows.")
+        raise ValueError("Tracking data contains no rows.")
 
     rows = rows.copy()
     rows["_source_order"] = np.arange(len(rows))
@@ -141,7 +161,7 @@ def load_tracking_csv(
         frames=frames,
         quality=quality,
         metadata={
-            "source_file": source.name,
+            "source_file": source_label,
             "coordinate_system": (
                 f"metric pitch coordinates, 0-{settings.pitch_length:g} x "
                 f"0-{settings.pitch_width:g}"
@@ -155,6 +175,7 @@ def load_tracking_csv(
                 ),
                 "maximum_gap_seconds": settings.max_interpolation_gap_seconds,
             },
+            **(metadata or {}),
         },
     )
 
@@ -215,6 +236,7 @@ def _rows_to_frames(
                 is_interpolated=False,
                 ball=ball,
                 players=players,
+                event=_frame_event(group),
             )
         )
     return sorted(frames, key=lambda frame: (frame.period, frame.timestamp))
@@ -573,6 +595,33 @@ def _optional_number(value: Any) -> float | None:
     except (TypeError, ValueError):
         return None
     return number if np.isfinite(number) else None
+
+
+def _frame_event(group: pd.DataFrame) -> dict[str, Any] | None:
+    """Restore optional provider event context from a normalized long table."""
+    mappings = {
+        "event_id": "event_id",
+        "event_type": "event_type",
+        "event_team": "team",
+        "event_player": "player",
+        "event_subtype": "subtype",
+        "phase_type": "phase",
+    }
+    event: dict[str, Any] = {}
+    for column, target in mappings.items():
+        if column not in group.columns:
+            continue
+        value = next(
+            (
+                _optional_text(candidate)
+                for candidate in group[column]
+                if _optional_text(candidate) is not None
+            ),
+            None,
+        )
+        if value is not None:
+            event[target] = value
+    return event or None
 
 
 def _lerp(start: float, end: float, ratio: float) -> float:

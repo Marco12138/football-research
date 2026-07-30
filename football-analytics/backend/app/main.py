@@ -10,7 +10,9 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from .api import router as analyses_router
+from football_analytics.providers import DATASET_CATALOG
+
+from .api import datasets_router, router as analyses_router
 from .database import create_database
 from .repositories import AnalysisRepository
 from .services import AnalysisService
@@ -42,6 +44,7 @@ app.add_middleware(
 )
 app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=5)
 app.include_router(analyses_router)
+app.include_router(datasets_router)
 
 frontend_root = settings.project_root / "frontend"
 templates = Jinja2Templates(directory=str(frontend_root / "templates"))
@@ -66,6 +69,29 @@ def home_page(request: Request):
 def upload_page(request: Request):
     """Render the StatsBomb upload workflow."""
     return templates.TemplateResponse(request=request, name="upload.html")
+
+
+@app.get("/datasets", response_class=HTMLResponse)
+def datasets_page(request: Request):
+    """Render the capability-driven public dataset catalog."""
+    catalog = [
+        item.to_dict(settings.project_root)
+        for item in DATASET_CATALOG
+    ]
+    return templates.TemplateResponse(
+        request=request,
+        name="datasets.html",
+        context={"datasets": catalog},
+    )
+
+
+@app.get("/world-cup-2026", response_class=HTMLResponse)
+def world_cup_2026_page(request: Request):
+    """Render the evidence-layered World Cup 2026 reference page."""
+    return templates.TemplateResponse(
+        request=request,
+        name="world_cup_2026.html",
+    )
 
 
 @app.get("/analyses/{analysis_id}", response_class=HTMLResponse)

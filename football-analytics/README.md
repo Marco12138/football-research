@@ -25,6 +25,37 @@ Interaction Field（交互场）和结构化报告放进同一个可复现流程
 - 导出结构化 JSON、PNG 图表和 Markdown 报告。
 - 提供首页、上传页、分析详情页和模型实验页。
 - 提供标准 REST API、CORS 配置和无框架示例客户端。
+- 通过统一 provider registry 管理 StatsBomb、Metrica、SkillCorner、
+  OpenFootball 和 FIFA 汇总参考，不在前端按数据源名称猜功能。
+- 提供 Datasets 页面和 World Cup 2026 证据分层页面。
+- 所有新分析结果写入 `provenance`，记录原始 URL、条款、下载时间、赛事、
+  赛季、数据层级、历史代理状态和已知限制。
+
+## 多数据源架构
+
+统一接口位于 `analytics/football_analytics/providers/`：
+
+```text
+providers/
+├── base.py              # capabilities、provenance、provider contract
+├── registry.py          # 唯一 provider 注册表
+├── catalog.py           # 网站数据集目录
+├── statsbomb.py         # events、lineups、360
+├── metrica.py           # 匿名连续 tracking CSV
+├── skillcorner.py       # 广播 tracking JSONL、阵容姓名、动态事件、比赛阶段
+├── openfootball.py      # CC0 赛程和赛果
+└── fifa_aggregate.py    # 用户授权的官方汇总文件，不抓取 FIFA 页面
+```
+
+功能是否可用只由 capability 声明决定：
+
+- `events=true`：传球、射门、事件图和传球网络。
+- `freeze_frames=true`：事件时刻 Interaction Field 和快照播放。
+- `continuous_tracking=true`：连续动画、速度估计、标量场和向量场。
+- 只有 `results=true`：只显示比赛事实，不生成虚假的事件坐标或球员轨迹。
+
+完整能力矩阵、在线核实结果、许可和数据边界见
+[docs/data_source_matrix.md](docs/data_source_matrix.md)。
 
 ## 真实样例
 
@@ -48,6 +79,56 @@ Interaction Field（交互场）和结构化报告放进同一个可复现流程
 - 默认 Interaction Field 抽样：200 个事件时刻
 
 这些数字只描述本场及所选时间区间，不代表球队的长期能力。
+
+## 三个研究样例
+
+### World Cup 2022 — Historical Proxy
+
+StatsBomb 2022 世界杯决赛（Argentina vs France，match ID `3869685`）用于
+历史方法演示，包含 4,407 条事件和 3,683 个 360 freeze-frame。页面和报告
+会醒目标记：
+
+> 历史代理演示：使用2022世界杯数据测试分析方法，不代表2026世界杯比赛事实。
+
+### Metrica Sample Game 1
+
+连续 tracking 适配器已经用官方 Sample Game 1 验证：
+
+- 25 Hz，原始坐标为 0–1，左上角为原点；
+- 官方说明球场为 105 x 68 米，系统统一转换为 120 x 80；
+- 球员、球队、赛事和赛季均匿名；
+- 可计算速度、方向、标量 Interaction Field 和运动向量场；
+- 不猜测任何真实球队或球员姓名。
+
+### SkillCorner match 1886347
+
+Auckland FC vs Newcastle United Jets FC 的开放广播 tracking 已验证：
+
+- 10 Hz JSONL，59,061 个记录行；
+- 可读取球位置、5,079 条动态事件和 454 个比赛阶段区间；
+- 通过 `match.json` 的 roster 将 tracking `player_id` 映射为球员姓名；
+- 页面仍明确显示官方限制：广播画面外位置可能为推断，球员身份准确率约
+  97%，速度与加速度需要平滑和异常控制。
+
+球员姓名遵循证据边界：SkillCorner 使用供应商 roster，StatsBomb 360
+只标注事件记录能够确认的执行者；Metrica 保持匿名编号。
+
+## World Cup 2026 真实可用范围
+
+当前 StatsBomb 开放仓库未提供 2026 世界杯逐事件或 360 数据。FIFA 官方页面
+作为赛程、赛果和汇总统计参考，但本项目没有发现可合法批量使用的公开原始
+events、360 或 tracking 下载，因此不会抓取受限制动态页面。
+
+`/world-cup-2026` 页面分为四层：
+
+1. FIFA 官方事实链接；
+2. OpenFootball CC0 的赛程和赛果元数据；
+3. 醒目标记的 2022 历史代理演示；
+4. 用户自有或授权数据的私有上传入口。
+
+当前公开数据不支持 2026 世界杯传球网络、射门坐标、Interaction Field 或
+球员 tracking 动画。若用户上传合法文件，系统会记录供应商、数据类型、来源
+声明和公开分发权限；未知格式只提示映射建议，不强行猜字段。
 
 ## Interaction Field
 
@@ -208,6 +289,8 @@ python main.py
 
 - 应用：`http://127.0.0.1:8000`
 - API 文档：`http://127.0.0.1:8000/docs`
+- 数据集目录：`http://127.0.0.1:8000/datasets`
+- World Cup 2026：`http://127.0.0.1:8000/world-cup-2026`
 - 健康检查：`http://127.0.0.1:8000/health`
 
 `.env.example` 列出可配置环境变量。当前版本直接读取系统环境变量；如端口已
@@ -217,15 +300,48 @@ python main.py
 缓存四个 JSON，创建分析任务并跳转到详情页。之后可在模型实验页修改时间
 区间和模型参数，系统会创建新的 revision，旧结果不会被覆盖。
 
+## 下载公开样例
+
+下载必须由用户主动执行。大文件保存在 `data/downloads/`，该目录已被 Git
+忽略；脚本支持合法缓存复用、断点文件和下载后格式校验，不访问登录、付费或
+受限制 API。
+
+```bash
+python scripts/download_open_dataset.py \
+  --provider statsbomb \
+  --competition "FIFA World Cup" \
+  --season 2022
+
+python scripts/download_open_dataset.py \
+  --provider metrica \
+  --sample-game 1
+
+python scripts/download_open_dataset.py \
+  --provider skillcorner \
+  --match-id 1886347
+
+python scripts/download_open_dataset.py \
+  --dataset openfootball-world-cup-2026
+```
+
+也可以在 `/datasets` 页面点击 Download 或 Analyze sample。首次下载 Metrica
+和 SkillCorner 可能需要数分钟，分析任务状态会通过 `analysis_id` 保留。
+
 ## 示例界面
 
 ![Football Interaction Analytics 首页](docs/screenshots/home.png)
+
+![公开数据集能力目录](docs/screenshots/datasets.png)
+
+![World Cup 2026 证据分层页面](docs/screenshots/world-cup-2026.png)
 
 ![单场比赛分析详情](docs/screenshots/analysis-detail.png)
 
 ![基础图表展示](docs/screenshots/analysis-visuals.png)
 
 ![连续 tracking 的标量场、运动向量和球员姓名](docs/screenshots/tracking-animation.png)
+
+![SkillCorner roster 姓名映射](docs/screenshots/skillcorner-player-names.png)
 
 ![StatsBomb 360 仅标注可确认的事件执行者](docs/screenshots/event-snapshot-named-actor.png)
 
@@ -251,6 +367,10 @@ POST /api/football/analyses/{analysis_id}/model-feedback
 GET  /api/football/analyses/{analysis_id}/model-feedback
 GET  /api/football/analyses/{analysis_id}/report?format=markdown|json
 POST /api/football/analyses/{analysis_id}/recalculate
+GET  /api/football/datasets
+POST /api/football/datasets/{dataset_id}/download
+POST /api/football/datasets/{dataset_id}/analyses
+GET  /api/football/world-cup-2026
 ```
 
 创建样例任务：

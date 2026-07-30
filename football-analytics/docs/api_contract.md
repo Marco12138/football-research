@@ -14,6 +14,10 @@ Multipart fields:
 - `match_id`: required when matches metadata contains multiple matches
 - `preset`: `full_match`, `first_half`, `second_half`, or `custom`
 - `start_second`, `end_second`, `possession_id`: optional filters
+- `declared_provider`, `declared_data_type`: required provenance declaration
+  for user uploads; the current analyzer accepts StatsBomb events
+- `source_url`, `source_terms`: optional source and authorization evidence
+- `public_distribution_allowed`: defaults to `false`
 
 Returns HTTP 202 with `analysis_id`, status, revision, and stable links.
 
@@ -28,7 +32,46 @@ Statuses: `queued`, `running`, `completed`, `failed`.
 
 `GET /api/football/analyses/{analysis_id}/results`
 
-Returns match metadata, segment, data quality, capabilities, metrics, visualization descriptors, Interaction Field arrays, rule-based findings, and limitations.
+Returns match metadata, segment, data quality, capabilities, provenance, metrics,
+visualization descriptors, Interaction Field arrays, rule-based findings, and
+limitations. Every completed analysis has a `provenance` object:
+
+```json
+{
+  "provider": "StatsBomb",
+  "competition": "FIFA World Cup",
+  "season": "2022",
+  "source_url": "https://github.com/hudl/open-data",
+  "downloaded_at": "2026-07-30T...",
+  "license_or_terms": "StatsBomb Open Data terms...",
+  "data_level": "events_and_freeze_frames",
+  "historical_proxy": true,
+  "public_distribution_allowed": true,
+  "known_limitations": []
+}
+```
+
+## Dataset catalog
+
+- `GET /api/football/datasets`
+- `POST /api/football/datasets/{dataset_id}/download`
+- `POST /api/football/datasets/{dataset_id}/analyses`
+- `GET /api/football/world-cup-2026`
+
+The catalog returns provider capabilities and an `analysis_features` map. User
+interfaces must use those booleans instead of provider-name checks. Download
+and analysis endpoints accept only allow-listed public datasets. The FIFA
+official reference has no raw-download action and is never scraped.
+
+`POST .../analyses` currently supports:
+
+- `statsbomb-world-cup-2022`
+- `metrica-sample-game-1`
+- `skillcorner-match-1886347`
+
+The StatsBomb example is always labeled `World Cup 2022 — Historical Proxy`.
+Metrica is always anonymous. SkillCorner player names come from the provider's
+match roster and retain the provider's disclosed identity-accuracy limit.
 
 ## Legacy event-snapshot animation
 

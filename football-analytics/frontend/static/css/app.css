@@ -313,6 +313,79 @@ ul { padding-left: 20px; line-height: 1.55; }
   font-size: 12px;
 }
 
+.dataset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.dataset-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: white;
+}
+.dataset-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+.dataset-card h3 { margin: 4px 0 0; font-size: 19px; }
+.capability-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.capability {
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.capability.enabled { background: #e5f4ec; color: var(--green); }
+.capability.disabled {
+  background: #f3f5f6;
+  color: #89929c;
+  text-decoration: line-through;
+}
+.dataset-facts { margin: 14px 0; }
+.dataset-facts div {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+.dataset-facts dt { color: var(--muted); font-size: 12px; }
+.dataset-facts dd { margin: 0; font-size: 13px; }
+.limitation-list { color: var(--muted); font-size: 13px; }
+.dataset-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.warning-banner {
+  padding: 12px 14px;
+  margin: 14px 0;
+  border-left: 4px solid #c78a14;
+  background: #fff7df;
+  color: #5f4310;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.warning-banner.prominent { font-weight: 700; }
+.analysis-banner { max-width: 1320px; margin: 18px auto 0; }
+.evidence-layer { border-bottom: 1px solid var(--line); }
+.boundary-panel {
+  padding: 18px;
+  border: 1px solid #d4b15d;
+  background: #fffaf0;
+}
+.boundary-panel p:last-child { margin-bottom: 0; }
+.compact-table { margin-top: 18px; }
+.provenance-section { padding-top: 24px; padding-bottom: 24px; }
+
 .form-layout { padding-bottom: 42px; }
 .field-grid {
   display: grid;
@@ -345,6 +418,7 @@ select:disabled { background: #edf0f2; color: #7b8794; }
   .content-section, .split-section { padding: 28px 20px; }
   .metric-band { grid-template-columns: repeat(2, 1fr); padding: 20px; }
   .visual-grid, .split-section { grid-template-columns: 1fr; }
+  .dataset-grid { grid-template-columns: 1fr; }
   .animation-controls { grid-template-columns: repeat(3, 1fr); }
   .timeline-label { grid-column: 1 / -1; }
   .speed-label { grid-column: 1 / 2; }

@@ -27,9 +27,12 @@ heuristic model equivalent to FIFA's internal system.
 
 1. **Identity provenance**
    Player names are displayed only when the source contains a stable identity
-   mapping. Continuous tracking CSV provides `player_id` and `player_name`.
-   Public StatsBomb 360 does not identify ordinary freeze-frame players, so only
-   the event actor can be named from the linked event.
+   mapping. SkillCorner tracking `player_id` is joined to the provider's
+   `match.json` roster, while the interface retains SkillCorner's disclosed
+   approximately 97% identity-accuracy limitation. Metrica's sample remains
+   anonymous and is shown with player numbers only. Public StatsBomb 360 does
+   not identify ordinary freeze-frame players, so only the event actor can be
+   named from the linked event.
 
 2. **Multiple evidence layers**
    Events, positions, scalar spatial influence, and motion vectors remain
@@ -49,8 +52,20 @@ heuristic model equivalent to FIFA's internal system.
 
 5. **Performance architecture proportional to evidence**
    The platform uses a lightweight manifest and chunked position/field payloads.
-   It does not imitate a full 150-million-point match pipeline using a six-frame
-   sample.
+   It does not imitate FIFA's full 150-million-point match pipeline using an
+   open sample clip.
+
+## What this project cannot claim
+
+- The public FIFA articles do not expose the internal feature engineering,
+  formula weights, training data, or validation protocol needed to reproduce
+  Football AI Pro or Enhanced Football Intelligence.
+- The official FIFA statistics page is not treated as an open event or tracking
+  API and is not scraped.
+- SkillCorner and Metrica are useful public development datasets, but neither
+  is represented as FIFA World Cup 2026 optical tracking.
+- The current Gaussian Interaction Field remains an explainable experimental
+  scalar model. It is not FIFA's model and is not a validated player ranking.
 
 ## Public sources
 

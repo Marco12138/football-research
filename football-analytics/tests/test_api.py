@@ -47,6 +47,8 @@ def test_analysis_api_and_revision_flow(statsbomb_files) -> None:
     assert payload["match"]["home_team"] == "Home FC"
     assert payload["interaction_field"]["available"] is True
     assert len(payload["visualizations"]) == 5
+    assert payload["provenance"]["provider"] == "user_upload"
+    assert payload["provenance"]["public_distribution_allowed"] is False
 
     animation = client.get(
         f"/api/football/analyses/{analysis_id}/animation"

@@ -1,0 +1,195 @@
+"""Verified public dataset catalog used by the API and Datasets page."""
+
+from __future__ import annotations
+
+from .base import DatasetDescriptor, ProviderCapabilities
+
+
+DATASET_CATALOG: tuple[DatasetDescriptor, ...] = (
+    DatasetDescriptor(
+        dataset_id="statsbomb-world-cup-2022",
+        provider_id="statsbomb",
+        title="World Cup 2022 — Historical Proxy",
+        competition="FIFA World Cup",
+        season="2022",
+        match_count=64,
+        capabilities=ProviderCapabilities(
+            results=True,
+            aggregate_statistics=True,
+            events=True,
+            lineups=True,
+            freeze_frames=True,
+        ),
+        source_url="https://github.com/hudl/open-data",
+        license_or_terms="StatsBomb Open Data terms and required attribution",
+        terms_url="https://github.com/hudl/open-data/blob/master/README.md",
+        status="supported",
+        limitations=(
+            "StatsBomb 360 contains event-time freeze frames, not continuous tracking.",
+            "This 2022 sample is a historical method demo and is not 2026 match evidence.",
+        ),
+        historical_proxy=True,
+        sample_supported=True,
+        local_paths=(
+            "data/downloads/statsbomb/world-cup-2022/3869685/events.json",
+            "data/downloads/statsbomb/world-cup-2022/3869685/matches.json",
+            "data/downloads/statsbomb/world-cup-2022/3869685/lineups.json",
+            "data/downloads/statsbomb/world-cup-2022/3869685/three-sixty.json",
+        ),
+    ),
+    DatasetDescriptor(
+        dataset_id="statsbomb-world-cup-2018",
+        provider_id="statsbomb",
+        title="StatsBomb World Cup 2018",
+        competition="FIFA World Cup",
+        season="2018",
+        match_count=64,
+        capabilities=ProviderCapabilities(
+            results=True,
+            aggregate_statistics=True,
+            events=True,
+            lineups=True,
+        ),
+        source_url="https://github.com/hudl/open-data",
+        license_or_terms="StatsBomb Open Data terms and required attribution",
+        terms_url="https://github.com/hudl/open-data/blob/master/README.md",
+        status="adapter_ready",
+        limitations=("The open repository has no 360 files for this season.",),
+    ),
+    DatasetDescriptor(
+        dataset_id="statsbomb-euro-2024",
+        provider_id="statsbomb",
+        title="StatsBomb UEFA Euro 2024",
+        competition="UEFA Euro",
+        season="2024",
+        match_count=51,
+        capabilities=ProviderCapabilities(
+            results=True,
+            aggregate_statistics=True,
+            events=True,
+            lineups=True,
+            freeze_frames=True,
+        ),
+        source_url="https://github.com/hudl/open-data",
+        license_or_terms="StatsBomb Open Data terms and required attribution",
+        terms_url="https://github.com/hudl/open-data/blob/master/README.md",
+        status="adapter_ready",
+        limitations=(
+            "360 records are event-time freeze frames, not continuous tracking.",
+        ),
+    ),
+    DatasetDescriptor(
+        dataset_id="fifa-world-cup-2026-official",
+        provider_id="fifa_aggregate",
+        title="FIFA World Cup 2026 official reference",
+        competition="FIFA World Cup",
+        season="2026",
+        match_count=104,
+        capabilities=ProviderCapabilities(results=True),
+        source_url=(
+            "https://www.fifa.com/en/tournaments/mens/worldcup/"
+            "canadamexicousa2026/statistics"
+        ),
+        license_or_terms="FIFA.com Terms of Service; no open raw event API verified",
+        terms_url="https://www.fifa.com/terms-of-service",
+        status="reference_only",
+        limitations=(
+            "No legal open event, 360, or continuous tracking download was verified.",
+            "The application does not scrape or bulk-copy the restricted dynamic page.",
+        ),
+    ),
+    DatasetDescriptor(
+        dataset_id="openfootball-world-cup-2026",
+        provider_id="openfootball",
+        title="OpenFootball World Cup 2026 results",
+        competition="FIFA World Cup",
+        season="2026",
+        match_count=104,
+        capabilities=ProviderCapabilities(results=True),
+        source_url="https://github.com/openfootball/worldcup",
+        license_or_terms="CC0 1.0 public domain dedication",
+        terms_url="https://github.com/openfootball/worldcup/blob/master/LICENSE.md",
+        status="supported_metadata",
+        limitations=(
+            "Community-maintained schedule and results, not an official FIFA API.",
+            "No events, shot coordinates, freeze frames, or tracking are present.",
+        ),
+        local_paths=("data/downloads/openfootball/world-cup-2026/worldcup.json",),
+    ),
+    DatasetDescriptor(
+        dataset_id="metrica-sample-game-1",
+        provider_id="metrica",
+        title="Metrica Sample Game 1",
+        competition="Anonymous sample match",
+        season="Not disclosed",
+        match_count=1,
+        capabilities=ProviderCapabilities(
+            continuous_tracking=True,
+            ball_tracking=True,
+            dynamic_events=True,
+        ),
+        source_url="https://github.com/metrica-sports/sample-data",
+        license_or_terms="Repository usage statement; acknowledge Metrica Sports",
+        terms_url=(
+            "https://github.com/metrica-sports/sample-data/blob/master/README.md"
+        ),
+        status="supported",
+        limitations=(
+            "Teams, players, competition, and season are anonymized.",
+            "The repository asks users to act responsibly and acknowledge the source.",
+        ),
+        download_size_note="About 66 MB for two tracking CSV files plus events.",
+        sample_supported=True,
+        local_paths=(
+            "data/downloads/metrica/sample-game-1/"
+            "Sample_Game_1_RawTrackingData_Home_Team.csv",
+            "data/downloads/metrica/sample-game-1/"
+            "Sample_Game_1_RawTrackingData_Away_Team.csv",
+            "data/downloads/metrica/sample-game-1/"
+            "Sample_Game_1_RawEventsData.csv",
+        ),
+    ),
+    DatasetDescriptor(
+        dataset_id="skillcorner-match-1886347",
+        provider_id="skillcorner",
+        title="SkillCorner Auckland FC vs Newcastle",
+        competition="A-League",
+        season="2024/2025",
+        match_count=1,
+        capabilities=ProviderCapabilities(
+            results=True,
+            aggregate_statistics=True,
+            lineups=True,
+            continuous_tracking=True,
+            ball_tracking=True,
+            dynamic_events=True,
+            phases_of_play=True,
+        ),
+        source_url="https://github.com/SkillCorner/opendata",
+        license_or_terms="MIT License; credit SkillCorner requested",
+        terms_url="https://github.com/SkillCorner/opendata/blob/master/LICENSE",
+        status="supported",
+        limitations=(
+            "Broadcast tracking includes extrapolated positions outside the detected view.",
+            "SkillCorner reports about 97% player-identity accuracy.",
+            "Raw speed and acceleration require smoothing and anomaly control.",
+        ),
+        download_size_note="About 95 MB including tracking, match, events, and phases.",
+        sample_supported=True,
+        local_paths=(
+            "data/downloads/skillcorner/1886347/1886347_match.json",
+            "data/downloads/skillcorner/1886347/"
+            "1886347_tracking_extrapolated.jsonl",
+            "data/downloads/skillcorner/1886347/1886347_dynamic_events.csv",
+            "data/downloads/skillcorner/1886347/1886347_phases_of_play.csv",
+        ),
+    ),
+)
+
+
+def get_dataset(dataset_id: str) -> DatasetDescriptor:
+    """Return one catalog entry or raise a clear unknown-dataset error."""
+    for dataset in DATASET_CATALOG:
+        if dataset.dataset_id == dataset_id:
+            return dataset
+    raise KeyError(f"Unknown dataset_id: {dataset_id}")

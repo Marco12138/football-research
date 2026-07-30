@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 from fastapi import (
@@ -54,6 +55,11 @@ async def create_analysis(
     start_second: float | None = Form(default=None),
     end_second: float | None = Form(default=None),
     possession_id: int | None = Form(default=None),
+    declared_provider: str = Form(default="statsbomb"),
+    declared_data_type: str = Form(default="events"),
+    source_url: str | None = Form(default=None),
+    source_terms: str | None = Form(default=None),
+    public_distribution_allowed: bool = Form(default=False),
 ):
     """Upload a match or create an analysis from the pinned public sample."""
     service = _service(request)
@@ -74,6 +80,12 @@ async def create_analysis(
         inputs = prepare_sample_inputs(request.app.state.settings, input_dir)
         source = "sample"
     else:
+        if declared_provider != "statsbomb" or declared_data_type != "events":
+            raise ValueError(
+                "The current upload analyzer accepts StatsBomb events only. "
+                "Unknown or aggregate formats are not force-mapped; use the "
+                "dataset catalog or prepare a documented field mapping first."
+            )
         if events_file is None:
             raise ValueError("events_file is required when sample_id is not supplied.")
         inputs = {
@@ -93,6 +105,27 @@ async def create_analysis(
             if upload is not None:
                 inputs[key] = str(await _save_json_upload(upload, destination))
         source = "upload"
+        inputs["provenance"] = {
+            "provider": "user_upload",
+            "declared_provider": declared_provider,
+            "declared_data_type": declared_data_type,
+            "competition": None,
+            "season": None,
+            "source_url": source_url or "private user-supplied file",
+            "downloaded_at": datetime.now(timezone.utc).isoformat(),
+            "license_or_terms": source_terms or "User declaration not provided",
+            "data_level": (
+                "events_and_freeze_frames"
+                if "three_sixty" in inputs
+                else "events"
+            ),
+            "historical_proxy": False,
+            "public_distribution_allowed": public_distribution_allowed,
+            "known_limitations": [
+                "The application does not independently verify upload rights.",
+                "Uploaded files remain in private local analysis storage and are not committed to Git.",
+            ],
+        }
     if match_id is not None:
         inputs["match_id"] = match_id
 

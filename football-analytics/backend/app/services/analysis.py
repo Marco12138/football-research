@@ -8,6 +8,8 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
+import pandas as pd
+
 from football_analytics import (
     InteractionFieldConfig,
     SegmentFilter,
@@ -19,6 +21,8 @@ from football_analytics.filters import filter_events
 from football_analytics.ingestion import load_statsbomb_bundle
 from football_analytics.interaction_field import compute_interaction_animation
 from football_analytics.tracking import derive_kinematics, load_tracking_csv
+from football_analytics.providers import build_default_registry, get_dataset
+from football_analytics.providers.download import download_open_dataset
 from football_analytics.tracking.animation import (
     build_tracking_chunk,
     event_snapshot_chunk,
@@ -44,6 +48,7 @@ class AnalysisService:
         self.settings = settings
         self.repository = repository
         self.storage = AnalysisStorage(settings)
+        self.providers = build_default_registry()
 
     def new_analysis_id(self) -> str:
         """Return a stable UUID analysis identifier."""
@@ -101,6 +106,7 @@ class AnalysisService:
                 segment=segment,
                 field_config=field_config,
                 output_dir=output_dir,
+                provenance=inputs.get("provenance"),
             )
             result.update(
                 {
@@ -129,6 +135,198 @@ class AnalysisService:
             )
         except Exception as exc:
             self.repository.mark_failed(analysis_id, str(exc))
+
+    def run_catalog_dataset(
+        self,
+        analysis_id: str,
+        dataset_id: str,
+    ) -> None:
+        """Download and analyze one explicitly selected public catalog sample."""
+        try:
+            download_open_dataset(
+                dataset_id,
+                self.settings.project_root,
+            )
+            if dataset_id == "statsbomb-world-cup-2022":
+                self.run_revision(analysis_id)
+                return
+            self._run_tracking_catalog_revision(analysis_id, dataset_id)
+        except Exception as exc:
+            self.repository.mark_failed(analysis_id, str(exc))
+
+    def _run_tracking_catalog_revision(
+        self,
+        analysis_id: str,
+        dataset_id: str,
+    ) -> None:
+        """Create a tracking-only result and reuse the production animation path."""
+        record = self._get_or_raise(analysis_id)
+        self.repository.mark_running(analysis_id)
+        descriptor = get_dataset(dataset_id)
+        provider = self.providers.get(descriptor.provider_id)
+        source = Path(record.inputs_json["dataset_root"])
+        max_frames = 1500
+        sequence = provider.load_tracking(source, max_frames=max_frames)
+        sequence = derive_kinematics(sequence, TrackingConfig(smoothing_window=3))
+
+        if dataset_id == "metrica-sample-game-1":
+            match = {
+                "match_id": None,
+                "home_team": "Home",
+                "away_team": "Away",
+                "match_date": None,
+                "kick_off": None,
+                "home_score": None,
+                "away_score": None,
+                "competition": "Anonymous sample match",
+                "season": "Not disclosed",
+            }
+            auxiliary = {
+                "native_event_rows": int(len(provider.load_events(source))),
+                "dynamic_event_rows": None,
+                "phase_rows": None,
+            }
+        elif dataset_id == "skillcorner-match-1886347":
+            native_match = provider.load_matches(source)[0]
+            match = {
+                "match_id": native_match.get("id"),
+                "home_team": native_match["home_team"]["name"],
+                "away_team": native_match["away_team"]["name"],
+                "match_date": str(native_match.get("date_time") or "")[:10] or None,
+                "kick_off": native_match.get("date_time"),
+                "home_score": native_match.get("home_team_score"),
+                "away_score": native_match.get("away_team_score"),
+                "competition": (
+                    native_match.get("competition_edition", {})
+                    .get("competition", {})
+                    .get("name")
+                ),
+                "season": (
+                    native_match.get("competition_edition", {})
+                    .get("season", {})
+                    .get("name")
+                ),
+            }
+            auxiliary = {
+                "native_event_rows": None,
+                "dynamic_event_rows": int(len(provider.load_events(source))),
+                "phase_rows": int(len(provider.load_phases(source))),
+            }
+        else:
+            raise ValueError(
+                f"Dataset is not configured as a tracking sample: {dataset_id}"
+            )
+
+        revision = int(record.latest_revision) + 1
+        output_dir = self.storage.revision_dir(analysis_id, revision)
+        provenance = record.inputs_json["provenance"]
+        capabilities = {
+            **descriptor.capabilities.to_dict(),
+            "player_positions": True,
+            "interaction_field": True,
+            "speed": True,
+            "orientation": True,
+        }
+        result = {
+            "analysis_id": analysis_id,
+            "status": "completed",
+            "revision": revision,
+            "match": match,
+            "segment": {
+                "preset": "tracking_clip",
+                "start_second": sequence.frames[0].timestamp,
+                "end_second": sequence.frames[-1].timestamp,
+                "possession_id": None,
+                "label": (
+                    f"Downloaded tracking clip · {len(sequence.frames)} frames"
+                ),
+            },
+            "data_source": descriptor.title,
+            "provenance": provenance,
+            "data_quality": {
+                "event_rows": auxiliary["native_event_rows"] or 0,
+                "selected_event_rows": auxiliary["native_event_rows"] or 0,
+                "located_event_rows": 0,
+                "linked_360_rows": 0,
+                "tracking": sequence.quality,
+                **auxiliary,
+                "issues": list(descriptor.limitations),
+            },
+            "capabilities": capabilities,
+            "players": _sequence_players(sequence),
+            "metrics": {
+                "event_count": auxiliary["native_event_rows"] or 0,
+                "pass_count": 0,
+                "completed_pass_count": 0,
+                "shot_count": 0,
+                "touch_proxy_count": 0,
+                "teams": [
+                    _empty_team_metrics(match["home_team"]),
+                    _empty_team_metrics(match["away_team"]),
+                ],
+            },
+            "visualizations": [],
+            "interaction_field": {
+                "available": False,
+                "frame_by_frame_available": True,
+                "reason": (
+                    "The aggregate image is not precomputed for tracking-only "
+                    "samples; scalar fields are calculated frame by frame."
+                ),
+                "frame_count_used": len(sequence.frames),
+                "parameters": InteractionFieldConfig().to_dict(),
+                "data_support": {
+                    "speed_observations": sequence.quality.get(
+                        "kinematics", {}
+                    ).get("velocity_observation_count", 0),
+                    "direction_observations": sequence.quality.get(
+                        "kinematics", {}
+                    ).get("velocity_observation_count", 0),
+                },
+            },
+            "summary": [
+                (
+                    f"Loaded {len(sequence.frames)} continuous frames from "
+                    f"{descriptor.title}."
+                ),
+                (
+                    "Player names are shown only when the provider roster "
+                    "supplies a verified identity mapping."
+                ),
+            ],
+            "limitations": list(descriptor.limitations),
+            "links": self._links(analysis_id),
+        }
+        output_dir.mkdir(parents=True, exist_ok=True)
+        report = _tracking_report(result)
+        self.storage.report_path(analysis_id, revision).write_text(
+            report,
+            encoding="utf-8",
+        )
+        self.storage.result_path(analysis_id, revision).write_text(
+            json.dumps(result, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        self.repository.mark_completed(
+            analysis_id,
+            revision,
+            match=match,
+            capabilities=capabilities,
+            segment=result["segment"],
+            model_params=InteractionFieldConfig().to_dict(),
+        )
+        pending = self.storage.tracking_source_path(
+            analysis_id,
+            revision,
+        ).with_name("provider.pending.csv")
+        _sequence_to_csv(sequence, pending)
+        self.ingest_tracking(
+            analysis_id,
+            TrackingConfig(smoothing_window=3),
+            revision=revision,
+            chunk_duration_seconds=10.0,
+            source_path=pending,
+        )
 
     def queue_recalculation(
         self,
@@ -765,3 +963,114 @@ def _feedback_payload(record) -> dict[str, Any]:
             "scientific validation."
         ),
     }
+
+
+def _empty_team_metrics(team: str) -> dict[str, Any]:
+    """Return explicit unavailable event metrics for tracking-only data."""
+    return {
+        "team": team,
+        "passes": 0,
+        "completed_passes": 0,
+        "pass_completion_rate": None,
+        "shots": 0,
+        "goals": 0,
+        "touch_proxy_events": 0,
+    }
+
+
+def _sequence_players(sequence) -> list[dict[str, Any]]:
+    """Return unique provider-backed player identities from a sequence."""
+    players: dict[tuple[str | None, str], dict[str, Any]] = {}
+    for frame in sequence.frames:
+        for player in frame.players:
+            key = (player.team_name, player.player_id)
+            players[key] = {
+                "team": player.team_name,
+                "player_id": player.player_id,
+                "player_name": player.player_name,
+                "source": player.identity_source,
+            }
+    return list(players.values())
+
+
+def _sequence_to_csv(sequence, output: Path) -> None:
+    """Persist a provider sequence in the existing private long-table format."""
+    rows: list[dict[str, Any]] = []
+    for frame in sequence.frames:
+        event_columns = {
+            "event_id": (frame.event or {}).get("event_id"),
+            "event_type": (frame.event or {}).get("event_type"),
+            "event_team": (frame.event or {}).get("team"),
+            "event_player": (frame.event or {}).get("player"),
+            "event_subtype": (frame.event or {}).get("subtype"),
+            "phase_type": (frame.event or {}).get("phase"),
+        }
+        for player in frame.players:
+            rows.append(
+                {
+                    "frame_id": frame.frame_id,
+                    "timestamp": frame.timestamp,
+                    "period": frame.period,
+                    "entity_type": "player",
+                    "player_id": player.player_id,
+                    "player_name": player.player_name,
+                    "team_id": player.team_id,
+                    "team_name": player.team_name,
+                    "x": player.x,
+                    "y": player.y,
+                    "vx": player.vx,
+                    "vy": player.vy,
+                    "speed": player.speed,
+                    "orientation": player.orientation,
+                    **event_columns,
+                }
+            )
+        if frame.ball:
+            rows.append(
+                {
+                    "frame_id": frame.frame_id,
+                    "timestamp": frame.timestamp,
+                    "period": frame.period,
+                    "entity_type": "ball",
+                    "player_id": None,
+                    "player_name": None,
+                    "team_id": None,
+                    "team_name": None,
+                    "x": frame.ball.x,
+                    "y": frame.ball.y,
+                    **event_columns,
+                }
+            )
+    output.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(output, index=False)
+
+
+def _tracking_report(result: dict[str, Any]) -> str:
+    """Build a concise Markdown report for a tracking-only catalog sample."""
+    provenance = result["provenance"]
+    lines = [
+        "# Football Interaction Analytics Report",
+        "",
+        "## Dataset",
+        "",
+        f"- Match: {result['match']['home_team']} vs {result['match']['away_team']}",
+        f"- Source: {result['data_source']}",
+        f"- Provider: {provenance['provider']}",
+        f"- Source URL: {provenance['source_url']}",
+        f"- License / terms: {provenance['license_or_terms']}",
+        f"- Data level: {provenance['data_level']}",
+        "",
+        "## Result",
+        "",
+    ]
+    lines.extend(f"- {item}" for item in result["summary"])
+    lines.extend(["", "## Limitations", ""])
+    lines.extend(f"- {item}" for item in result["limitations"])
+    lines.extend(
+        [
+            "",
+            "The Interaction Field is an experimental scalar football model, "
+            "not a physical fluid field or a validated player-rating standard.",
+        ]
+    )
+    return "\n".join(lines)

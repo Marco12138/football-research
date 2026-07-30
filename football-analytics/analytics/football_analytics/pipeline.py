@@ -24,6 +24,7 @@ def run_analysis(
     match_id: int | None = None,
     segment: SegmentFilter | None = None,
     field_config: InteractionFieldConfig | None = None,
+    provenance: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Run ingestion, filtering, metrics, Interaction Field, charts, and report."""
     segment = segment or SegmentFilter()
@@ -40,6 +41,7 @@ def run_analysis(
         lineups_path=lineups_path,
         three_sixty_path=three_sixty_path,
         match_id=match_id,
+        provenance=provenance,
     )
     selected_events = filter_events(bundle.events, segment)
     if selected_events.empty:
@@ -77,6 +79,7 @@ def run_analysis(
         "match": bundle.match.to_dict(),
         "segment": {**segment.to_dict(), "label": label},
         "data_source": bundle.source_label,
+        "provenance": bundle.provenance,
         "data_quality": {
             "event_rows": int(len(bundle.events)),
             "selected_event_rows": int(len(selected_events)),

@@ -11,6 +11,32 @@
 
 <form id="upload-form" class="form-layout">
   <section class="content-section">
+    <h2>Source declaration</h2>
+    <p class="section-note">The declaration records provenance and prevents unknown formats from being guessed into a provider schema.</p>
+    <div class="field-grid">
+      <label>Data provider
+        <select name="declared_provider">
+          <option value="statsbomb">StatsBomb</option>
+          <option value="metrica">Metrica</option>
+          <option value="skillcorner">SkillCorner</option>
+          <option value="other">Other / unknown</option>
+        </select>
+      </label>
+      <label>Data type
+        <select name="declared_data_type">
+          <option value="events">Events</option>
+          <option value="aggregate_statistics">Aggregate statistics</option>
+          <option value="continuous_tracking">Continuous tracking</option>
+          <option value="unknown">Unknown format</option>
+        </select>
+      </label>
+      <label>Original source URL <span>optional</span><input type="url" name="source_url"></label>
+      <label>License or authorization note <span>optional</span><input type="text" name="source_terms"></label>
+      <label class="inline-check"><input type="checkbox" name="public_distribution_allowed">Public redistribution is allowed</label>
+    </div>
+    <div class="warning-banner">Files are private by default. Selecting a provider or data type is a declaration, not evidence that the format is compatible.</div>
+  </section>
+  <section class="content-section">
     <h2>Data files</h2>
     <div class="field-grid">
       <label>Events JSON <span>required</span><input type="file" name="events_file" accept=".json" required></label>

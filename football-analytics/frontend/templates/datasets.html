@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Datasets · Football Interaction Analytics{% endblock %}
+{% block content %}
+<section class="workspace-header">
+  <div>
+    <p class="eyebrow">Evidence catalog</p>
+    <h1>Public football datasets</h1>
+    <p class="lede">Capabilities, attribution, local availability, and model limits are declared before an analysis starts.</p>
+  </div>
+  <div class="header-actions">
+    <a class="button secondary" href="/upload">Import authorized data</a>
+  </div>
+</section>
+
+<section class="status-strip">
+  <span>Events enable pass and shot views</span>
+  <span>360 enables event snapshots</span>
+  <span>Tracking enables continuous animation</span>
+</section>
+
+<section class="content-section">
+  <div class="section-heading">
+    <div><p class="eyebrow">Verified sources</p><h2>Dataset capability matrix</h2></div>
+  </div>
+  <div class="dataset-grid">
+    {% for dataset in datasets %}
+    <article class="dataset-card" data-dataset-id="{{ dataset.dataset_id }}">
+      <div class="dataset-card-header">
+        <div>
+          <p class="eyebrow">{{ dataset.provider_id }}</p>
+          <h3>{{ dataset.title }}</h3>
+        </div>
+        <span class="status-pill {{ 'completed' if dataset.downloaded else '' }}">
+          {{ 'Downloaded' if dataset.downloaded else dataset.status }}
+        </span>
+      </div>
+      {% if dataset.historical_proxy %}
+      <div class="warning-banner">Historical proxy: method demonstration only, not 2026 match evidence.</div>
+      {% endif %}
+      <p>{{ dataset.competition }} · {{ dataset.season }} · {{ dataset.match_count or 'Unknown' }} match(es)</p>
+      <div class="capability-list" aria-label="Capabilities">
+        {% for name, enabled in dataset.capabilities.items() %}
+          <span class="capability {{ 'enabled' if enabled else 'disabled' }}">{{ name|replace('_', ' ') }}</span>
+        {% endfor %}
+      </div>
+      <dl class="dataset-facts">
+        <div><dt>Terms</dt><dd>{{ dataset.license_or_terms }}</dd></div>
+        <div><dt>Size</dt><dd>{{ dataset.download_size_note or 'Small metadata or source dependent' }}</dd></div>
+      </dl>
+      <ul class="limitation-list">
+        {% for limitation in dataset.limitations %}<li>{{ limitation }}</li>{% endfor %}
+      </ul>
+      <div class="dataset-actions">
+        <a class="button secondary" href="{{ dataset.source_url }}" target="_blank" rel="noreferrer">Source</a>
+        {% if dataset.local_paths %}
+        <button class="secondary download-dataset" data-dataset-id="{{ dataset.dataset_id }}">Download</button>
+        {% endif %}
+        {% if dataset.sample_supported %}
+        <button class="primary analyze-dataset" data-dataset-id="{{ dataset.dataset_id }}">Analyze sample</button>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <p id="datasets-message" class="message" role="status"></p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/datasets.js"></script>{% endblock %}

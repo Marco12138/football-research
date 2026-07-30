@@ -39,24 +39,50 @@ async function loadAnalysis() {
 function renderResult(result) {
   message.textContent = "";
   const match = result.match;
-  document.getElementById("match-title").textContent = `${match.home_team} vs ${match.away_team}`;
+  document.getElementById("match-title").textContent = result.provenance?.historical_proxy
+    ? `World Cup 2022 — Historical Proxy: ${match.home_team} vs ${match.away_team}`
+    : `${match.home_team} vs ${match.away_team}`;
   document.getElementById("match-meta").textContent =
     `${match.match_date || "Date unavailable"} · ${result.segment.label} · Revision ${result.revision}`;
+  const provenance = result.provenance || {};
+  document.getElementById("historical-proxy-banner").hidden =
+    !provenance.historical_proxy;
+  document.getElementById("provenance-grid").innerHTML = [
+    ["Provider", provenance.provider || result.data_source || "Unavailable"],
+    ["Competition", provenance.competition || match.competition || "Unavailable"],
+    ["Season", provenance.season || match.season || "Unavailable"],
+    ["Data level", provenance.data_level || "Unavailable"],
+    ["License / terms", provenance.license_or_terms || "Unavailable"],
+    ["Distribution", provenance.public_distribution_allowed ? "Allowed by declaration" : "Private / not declared"],
+  ].map(([label, value]) =>
+    `<div class="definition"><span>${label}</span><strong>${value}</strong></div>`,
+  ).join("");
+  document.getElementById("model-link").hidden = !result.capabilities?.events;
+  const providerEventCount = result.data_quality?.dynamic_event_rows;
+  const standardEventsAvailable = Boolean(result.capabilities?.events);
+  const continuousTracking = Boolean(result.capabilities?.continuous_tracking);
   const metricItems = [
-    ["Events", result.metrics.event_count],
-    ["Passes", result.metrics.pass_count],
-    ["Completed", result.metrics.completed_pass_count],
-    ["Shots", result.metrics.shot_count],
-    ["360 frames used", result.interaction_field.frame_count_used ?? "Unavailable"],
+    [
+      providerEventCount ? "Dynamic events" : "Events",
+      providerEventCount || result.metrics.event_count,
+    ],
+    ["Passes", standardEventsAvailable ? result.metrics.pass_count : "Unavailable"],
+    ["Completed", standardEventsAvailable ? result.metrics.completed_pass_count : "Unavailable"],
+    ["Shots", standardEventsAvailable ? result.metrics.shot_count : "Unavailable"],
+    [
+      continuousTracking ? "Tracking frames" : "360 frames used",
+      result.interaction_field.frame_count_used ?? "Unavailable",
+    ],
   ];
   document.getElementById("metric-band").innerHTML = metricItems
     .map(([label, value]) => `<div class="metric"><span>${label}</span><strong>${value}</strong></div>`)
     .join("");
 
   document.getElementById("team-metrics").innerHTML = result.metrics.teams
-    .map((team) => `<tr><td>${team.team}</td><td>${team.passes}</td><td>${team.completed_passes}</td><td>${formatRate(team.pass_completion_rate)}</td><td>${team.shots}</td><td>${team.goals}</td><td>${team.touch_proxy_events}</td></tr>`)
+    .map((team) => `<tr><td>${team.team}</td><td>${standardEventsAvailable ? team.passes : "Unavailable"}</td><td>${standardEventsAvailable ? team.completed_passes : "Unavailable"}</td><td>${standardEventsAvailable ? formatRate(team.pass_completion_rate) : "Unavailable"}</td><td>${standardEventsAvailable ? team.shots : "Unavailable"}</td><td>${standardEventsAvailable ? team.goals : "Unavailable"}</td><td>${standardEventsAvailable ? team.touch_proxy_events : "Unavailable"}</td></tr>`)
     .join("");
 
+  document.getElementById("visual-section").hidden = !result.visualizations.length;
   document.getElementById("visual-grid").innerHTML = result.visualizations
     .map((chart, index) => `<article class="visual-item ${index === result.visualizations.length - 1 ? "wide" : ""}">
       <h3>${chart.title}</h3>
@@ -70,7 +96,14 @@ function renderResult(result) {
   const field = result.interaction_field;
   const params = field.parameters || {};
   const definitions = [
-    ["Availability", field.available ? "Available" : "Unavailable"],
+    [
+      "Availability",
+      field.available
+        ? "Aggregate available"
+        : field.frame_by_frame_available
+          ? "Frame-by-frame available"
+          : "Unavailable",
+    ],
     ["Grid", params.grid_x ? `${params.grid_x} × ${params.grid_y}` : "Unavailable"],
     ["Influence radius", params.influence_radius ?? "Unavailable"],
     ["Frames", field.frame_count_used ?? "Unavailable"],
@@ -344,7 +377,12 @@ function renderAnimationFrame() {
   document.getElementById("frame-timeline").value = String(globalIndex);
   document.getElementById("frame-clock").textContent = formatMatchClock(frame.timestamp);
   document.getElementById("frame-event").textContent = frame.event
-    ? [frame.event.team, frame.event.player, frame.event.event_type].filter(Boolean).join(" · ")
+    ? [
+      frame.event.team,
+      frame.event.player,
+      frame.event.event_type,
+      frame.event.phase ? `Phase: ${frame.event.phase}` : null,
+    ].filter(Boolean).join(" · ")
     : "Tracking frame";
   document.getElementById("frame-counter").textContent =
     `Frame ${globalIndex + 1} / ${manifest.total_frames}`;
@@ -421,6 +459,7 @@ function drawPitchLines(context, width, height) {
 function drawPlayers(context, canvas, players, teams) {
   const teamView = document.getElementById("team-view").value;
   const showLabels = document.getElementById("layer-labels").checked;
+  const visiblePlayers = [];
   for (const player of players) {
     if (teamView === "home" && player.team_name !== teams.home) continue;
     if (teamView === "away" && player.team_name !== teams.away) continue;
@@ -433,17 +472,52 @@ function drawPlayers(context, canvas, players, teams) {
     context.lineWidth = player.actor ? 4 : 2;
     context.strokeStyle = player.actor ? "#ffd166" : "#ffffff";
     context.stroke();
+    visiblePlayers.push({ player, point });
+  }
+  if (!showLabels) return;
+
+  const occupied = [];
+  context.font = "11px sans-serif";
+  for (const { player, point } of visiblePlayers) {
     const rawPlayerId = String(player.player_id ?? "");
     const playerLabel = player.player_name
       || (!["", "None", "null", "undefined"].includes(rawPlayerId)
         ? rawPlayerId
         : null);
-    if (showLabels && playerLabel) {
-      context.font = "12px sans-serif";
-      context.fillStyle = "#ffffff";
-      context.fillText(playerLabel, point.x + 10, point.y - 8);
-    }
+    if (!playerLabel) continue;
+    const width = context.measureText(playerLabel).width + 8;
+    const height = 16;
+    const candidates = [
+      { x: point.x + 10, y: point.y - 18 },
+      { x: point.x + 10, y: point.y + 5 },
+      { x: point.x - width - 10, y: point.y - 18 },
+      { x: point.x - width - 10, y: point.y + 5 },
+      { x: point.x - width / 2, y: point.y - 28 },
+      { x: point.x - width / 2, y: point.y + 12 },
+    ];
+    const chosen = candidates.find((candidate) => {
+      const rect = { ...candidate, width, height };
+      const inside = rect.x >= 2 && rect.y >= 2
+        && rect.x + rect.width <= canvas.width - 2
+        && rect.y + rect.height <= canvas.height - 2;
+      return inside && !occupied.some((other) => rectanglesOverlap(rect, other));
+    }) || candidates[0];
+    const rect = { ...chosen, width, height };
+    occupied.push(rect);
+    context.fillStyle = "rgba(17, 27, 36, 0.78)";
+    context.fillRect(rect.x, rect.y, rect.width, rect.height);
+    context.fillStyle = "#ffffff";
+    context.fillText(playerLabel, rect.x + 4, rect.y + 12);
   }
+}
+
+function rectanglesOverlap(first, second) {
+  return !(
+    first.x + first.width < second.x
+    || second.x + second.width < first.x
+    || first.y + first.height < second.y
+    || second.y + second.height < first.y
+  );
 }
 
 function drawBall(context, canvas, ball) {
