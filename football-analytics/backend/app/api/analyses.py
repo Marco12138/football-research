@@ -11,6 +11,7 @@ from fastapi import (
     BackgroundTasks,
     File,
     Form,
+    Query,
     Request,
     UploadFile,
 )
@@ -220,6 +221,25 @@ def get_animation(
 ):
     """Return cached event-snapshot player positions and scalar fields."""
     return _service(request).load_animation(analysis_id, revision)
+
+
+@router.get("/{analysis_id}/dense-segment")
+def get_dense_segment(
+    analysis_id: str,
+    request: Request,
+    event_id: str = Query(min_length=1, max_length=120),
+    revision: int | None = Query(default=None, ge=1),
+    before_seconds: float = Query(default=10.0, ge=0, le=30),
+    after_seconds: float = Query(default=2.0, ge=0, le=30),
+):
+    """Return every observed freeze frame around one event anchor."""
+    return _service(request).load_dense_segment(
+        analysis_id,
+        event_id,
+        revision=revision,
+        before_seconds=before_seconds,
+        after_seconds=after_seconds,
+    )
 
 
 @router.post("/{analysis_id}/tracking")

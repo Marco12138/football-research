@@ -117,6 +117,64 @@ cost.
 This compatibility endpoint returns the complete legacy event-snapshot payload.
 New clients should use the manifest and chunk endpoints below.
 
+## Dense event segment
+
+`GET /api/football/analyses/{analysis_id}/dense-segment`
+
+Query parameters:
+
+- `revision`: optional completed revision; defaults to the latest revision
+- `event_id`: required anchor event UUID
+- `before_seconds`: defaults to `10`, range `0-30`
+- `after_seconds`: defaults to `2`, range `0-30`
+
+This endpoint reloads the revision's original events and StatsBomb 360 inputs.
+It does not use the 200-frame full-match sample and does not resample the
+selected interval. Identical snapshots at the same exact elapsed time and with
+the same position set are deterministically deduplicated. Their associated
+event IDs remain in `linked_event_ids`, and the complete unsuppressed sequence
+remains in `event_chain`.
+
+The response includes:
+
+```json
+{
+  "analysis_id": "...",
+  "revision": 1,
+  "anchor_event_id": "...",
+  "anchor_timestamp": "00:33:45.739",
+  "window_start": 4715.739,
+  "window_end": 4727.739,
+  "data_mode": "dense_event_snapshot",
+  "frame_count": 12,
+  "distinct_timestamp_count": 12,
+  "maximum_gap_seconds": 5.099,
+  "average_gap_seconds": 0.898909,
+  "frames": [],
+  "event_chain": [],
+  "coverage": {},
+  "limitations": []
+}
+```
+
+Each frame records its provider source, exact fractional match time, linked
+events, independent player points, ball/event coordinates, visible area,
+independently calculated scalar field, and the exact gap from the previous
+observation. Every default frame is `is_observed=true` and
+`is_interpolated=false`.
+
+`coverage` separates StatsBomb 360 frames from
+`embedded_shot_freeze_frame` fallbacks and reports visible-player ranges,
+actor-name coverage, anonymous-player observations, deduplication counts,
+gaps, and whether continuous tracking exists. A unique anonymous-player count
+is deliberately unavailable because anonymous points are never identity-matched
+between snapshots.
+
+When neither StatsBomb 360 nor an embedded shot freeze frame is available, the
+endpoint returns `status=insufficient_data`, the event chain, zero frames, and
+a readable reason. Unknown analyses, revisions, and event IDs use the standard
+error envelope.
+
 ## Continuous tracking upload
 
 `POST /api/football/analyses/{analysis_id}/tracking`

@@ -65,6 +65,23 @@
 - Added a small tracking interface fixture and expanded automated coverage to
   24 tests.
 
+### Research demo iteration: dense key-moment playback
+
+- Preserved the 200-frame full-match overview and added a separate dense
+  event-snapshot endpoint for one selected key moment.
+- Reloaded original events and 360 inputs for the requested fractional-second
+  window, with deterministic same-time/same-position deduplication.
+- Kept the complete event chain while displaying one primary label per
+  deduplicated snapshot.
+- Calculated each snapshot's scalar Interaction Field independently and
+  prohibited anonymous-player identity matching, trajectories, velocities, and
+  interpolation.
+- Added frame-source, observation-gap, visible-player, fallback, and identity
+  coverage reporting.
+- Added browser controls for dense/full playback modes, the event chain, exact
+  gap warnings, discrete event routes, and responsive data-quality panels.
+- Expanded the complete automated suite to 43 passing tests.
+
 ## Verified sample result
 
 - Match: Bayer Leverkusen 1-1 Borussia Dortmund, 2023-12-03
@@ -73,6 +90,8 @@
 - Shots: 30
 - Linked 360 events: 3,312
 - Interaction Field frames used by default: 200
+- Dense `78:45` goal segment: 17 events, 12 observed snapshots, 5.099-second
+  maximum observation gap, no interpolated frames
 
 ## Deliberately deferred
 

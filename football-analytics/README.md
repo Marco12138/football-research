@@ -19,9 +19,10 @@ Interaction Field（交互场）和结构化报告放进同一个可复现流程
   失误致对方射门、事件触球代理和进攻区域分布。
 - 生成事件图、触球热力图、成功传球网络、射门图和 Interaction Field。
 - 按比赛顺序播放 StatsBomb 360 事件快照，支持播放/暂停、时间轴、逐帧和速度控制。
-- 自动索引射门、进球、角球/任意球和失误致射门；点击后跳转并循环回放
-  事件前后 3、5 或 10 秒。外部 360 缺少射门帧时，只使用事件中真实提供的
-  `shot.freeze_frame` 补充，不插值球员轨迹。
+- 自动索引射门、进球、角球/任意球和失误致射门；点击研究卡后读取所选
+  时间窗内的全部真实事件快照，不受全场 200 帧抽样限制。外部 360 缺少
+  射门帧时，只使用事件中真实提供的 `shot.freeze_frame` 补充，不插值
+  球员轨迹。
 - 球员个人视图提供姓名选择、触球热区、向前/横向/向后传球分布，以及
   射门、失误和被过等事件索引。
 - 导入统一长表格式的连续 tracking CSV，输出数据质量报告并按短时间块加载。
@@ -124,6 +125,43 @@ GET /api/football/analyses/{analysis_id}/key-moments.csv
 
 文件名为 `key_moment_research_cards.csv`，包含分项得分、入选原因、控球
 回合及当前 revision 的人工复核状态。
+
+## v0.2.2 进球片段高密度回放
+
+全场回放继续保留最多 200 个等距抽样快照，适合快速浏览整场。点击关键片段
+研究卡后，页面切换到独立的“高密度事件快照模式”，直接从原始
+`events.json` 与 `three-sixty.json` 提取所选事件前后时间窗内的全部可用
+观测，不再对片段做等距抽样。
+
+高密度片段遵守以下证据规则：
+
+- 同一小数秒且球员位置集合相同的快照只播放一次，但完整事件链和全部关联
+  事件 ID 会保留。
+- 每个快照独立计算当前 revision 的 Interaction Field；快照之间不插值。
+- 匿名 360 球员不会跨快照匹配身份，也不会推断速度、方向或连续轨迹。
+- 传球、带球和射门球路只来自离散事件起终点，不代表逐帧真实飞行轨迹。
+- 相邻观测超过 `1.5` 秒时，页面标记“中间运动未知”。
+- 用户可在高密度片段与原有全场抽样回放之间随时切换。
+
+样例 `78:45` 进球（event ID
+`41215e06-a33a-448a-ae67-0526fd1c0848`）在默认“前 10 秒 / 后 2 秒”窗口的
+已验证结果为：
+
+| 项目 | 结果 |
+| --- | ---: |
+| 完整事件链 | 17 条 |
+| 位置快照候选 | 16 个 |
+| 去重后真实快照 | 12 个 |
+| 不同观测时间 | 12 个 |
+| 最大观测间隔 | 5.099 秒 |
+| 平均观测间隔 | 0.899 秒 |
+| 每帧可见球员 | 11–14 人 |
+| StatsBomb 360 帧 | 12 个 |
+| `shot.freeze_frame` 回退 | 0 个 |
+| 插值帧 | 0 个 |
+
+这里的“匿名球员数量”只能统计各快照中的匿名观测点，不能在不同快照之间
+去重为真实人数。
 
 ## 三个研究样例
 
@@ -428,6 +466,7 @@ POST /api/football/analyses
 GET  /api/football/analyses/{analysis_id}
 GET  /api/football/analyses/{analysis_id}/results
 GET  /api/football/analyses/{analysis_id}/animation
+GET  /api/football/analyses/{analysis_id}/dense-segment
 POST /api/football/analyses/{analysis_id}/tracking
 GET  /api/football/analyses/{analysis_id}/tracking/quality
 GET  /api/football/analyses/{analysis_id}/animation/manifest
@@ -440,6 +479,13 @@ GET  /api/football/datasets
 POST /api/football/datasets/{dataset_id}/download
 POST /api/football/datasets/{dataset_id}/analyses
 GET  /api/football/world-cup-2026
+```
+
+读取一个高密度事件片段：
+
+```bash
+curl \
+  "http://127.0.0.1:8000/api/football/analyses/ANALYSIS_ID/dense-segment?revision=1&event_id=EVENT_ID&before_seconds=10&after_seconds=2"
 ```
 
 创建样例任务：

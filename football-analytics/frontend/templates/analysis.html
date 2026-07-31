@@ -61,7 +61,11 @@
       <span class="status-pill" id="observation-badge">帧状态</span>
       <span id="fps-badge">帧率不可用</span>
       <span id="smoothing-badge">平滑信息不可用</span>
+      <button type="button" class="secondary compact-button" id="return-full-playback" hidden>返回全场抽样回放</button>
     </div>
+    <p class="dense-mode-note" id="dense-mode-note" hidden>
+      这是事件时刻的离散观测快照，不是连续tracking轨迹。
+    </p>
     <div class="research-toolbar">
       <div class="moment-filters" id="moment-filters">
         <button type="button" class="moment-filter active" data-category="all">全部</button>
@@ -72,9 +76,10 @@
       </div>
       <label>回看窗口
         <select id="moment-window">
-          <option value="3">前后各 3 秒</option>
-          <option value="5" selected>前后各 5 秒</option>
-          <option value="10">前后各 10 秒</option>
+          <option value="10:2" selected>前 10 秒 / 后 2 秒</option>
+          <option value="3:3">前后各 3 秒</option>
+          <option value="5:5">前后各 5 秒</option>
+          <option value="10:10">前后各 10 秒</option>
         </select>
       </label>
     </div>
@@ -84,18 +89,27 @@
     <p class="evidence-note research-boundary">重要性分数是透明规则评分，不是机器学习预测概率；人工评价属于复核记录，不能证明模型有效。</p>
     <div class="replay-workspace">
       <aside class="moment-panel" aria-label="关键时刻索引">
-        <p class="eyebrow">完整事件索引</p>
-        <h3>按比赛时间查看</h3>
-        <details class="moment-index-details">
-          <summary>展开当前分类的全部事件（<span id="moment-index-count">0</span>）</summary>
-          <div id="key-moments" class="moment-list">
-            <p class="muted">正在读取关键时刻…</p>
-          </div>
-        </details>
-        <p class="evidence-note">研究卡按分数排序；完整索引仍按比赛时间排序。</p>
+        <div id="full-event-index">
+          <p class="eyebrow">完整事件索引</p>
+          <h3>按比赛时间查看</h3>
+          <details class="moment-index-details">
+            <summary>展开当前分类的全部事件（<span id="moment-index-count">0</span>）</summary>
+            <div id="key-moments" class="moment-list">
+              <p class="muted">正在读取关键时刻…</p>
+            </div>
+          </details>
+          <p class="evidence-note">研究卡按分数排序；完整索引仍按比赛时间排序。</p>
+        </div>
+        <div id="dense-event-panel" hidden>
+          <p class="eyebrow">进球形成事件链</p>
+          <h3>离散事件顺序</h3>
+          <div id="dense-event-chain" class="dense-event-chain"></div>
+          <p class="evidence-note">球路来自离散事件坐标，不代表逐帧球的真实飞行轨迹。</p>
+        </div>
       </aside>
 
       <div class="animation-shell">
+        <div id="dense-quality" class="dense-quality" hidden></div>
         <canvas id="interaction-animation" width="960" height="640" aria-label="足球场场面控制力动画"></canvas>
         <div class="animation-controls playback-controls">
           <button type="button" class="secondary compact-button" id="previous-frame" aria-label="上一帧">上一帧</button>
@@ -162,6 +176,9 @@
           <strong id="frame-clock">正在加载回放…</strong>
           <span id="frame-event">暂无事件</span>
           <span id="frame-name-coverage">姓名覆盖：正在检查</span>
+          <span id="frame-source">帧来源：正在检查</span>
+          <span id="frame-gap">观测间隔：正在检查</span>
+          <span id="frame-quality">位置覆盖：正在检查</span>
           <span id="frame-counter">帧 0 / 0</span>
           <span id="clip-range">未选择片段</span>
         </div>

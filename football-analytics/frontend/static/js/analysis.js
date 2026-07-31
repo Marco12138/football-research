@@ -7,6 +7,10 @@ let activeMomentEventId = null;
 let feedbackRows = [];
 const animationState = {
   manifest: null,
+  fullManifest: null,
+  fullPosition: null,
+  playbackMode: "full",
+  denseSegment: null,
   chunkCache: new Map(),
   inFlight: new Map(),
   chunkIndex: 0,
@@ -348,22 +352,12 @@ function formatScore(value) {
 }
 
 async function playKeyMoment(moment, button) {
-  const manifest = animationState.manifest;
-  if (!manifest) {
+  if (!animationState.manifest) {
     document.getElementById("animation-message").textContent =
       "回放数据尚未加载完成，关键事件已保留在索引中。";
     return;
   }
   stopPlayback();
-  const margin = Number(document.getElementById("moment-window").value || 5);
-  const target = Number(moment.elapsed_seconds);
-  const minimum = Number(manifest.start_time ?? target);
-  const maximum = Number(manifest.end_time ?? target);
-  animationState.clipStart = Math.max(minimum, target - margin);
-  animationState.clipEnd = Math.min(maximum, target + margin);
-  document.getElementById("loop-segment").checked = true;
-  document.getElementById("clip-range").textContent =
-    `关键片段 ${formatMatchClock(animationState.clipStart)}–${formatMatchClock(animationState.clipEnd)}`;
   activeMomentEventId = moment.event_id || null;
   document.getElementById("feedback-target").textContent =
     `当前评价目标：${moment.clock} ${moment.category_label || eventTypeLabel(moment.event_type)} · ${moment.player || "球员未知"}。`;
@@ -375,15 +369,278 @@ async function playKeyMoment(moment, button) {
   });
   if (button) button.classList.add("active");
   try {
-    await jumpToTime(animationState.clipStart);
+    const enteredDenseMode = await enterDenseSegment(moment);
+    if (!enteredDenseMode) {
+      await playFullKeyMoment(moment);
+    }
     animationState.playing = true;
     document.getElementById("play-pause").textContent = "暂停";
-    document.getElementById("animation-message").textContent =
-      `正在回看 ${moment.clock} ${moment.category_label}：${moment.player || "球员未知"}`;
     scheduleNextFrame();
   } catch (error) {
     document.getElementById("animation-message").textContent = error.message;
   }
+}
+
+function selectedMomentWindow() {
+  const raw = String(document.getElementById("moment-window").value || "10:2");
+  const [beforeRaw, afterRaw] = raw.split(":");
+  const before = Number(beforeRaw);
+  const after = Number(afterRaw ?? beforeRaw);
+  return {
+    before: Number.isFinite(before) ? before : 10,
+    after: Number.isFinite(after) ? after : 2,
+  };
+}
+
+async function enterDenseSegment(moment) {
+  if (!moment.event_id || !analysisResult?.capabilities?.events) return false;
+  if (animationState.playbackMode === "full") {
+    animationState.fullPosition = {
+      globalIndex: globalFrameIndex(),
+      timestamp: Number(currentFrame()?.timestamp),
+    };
+  }
+  const {before, after} = selectedMomentWindow();
+  const query = new URLSearchParams({
+    revision: String(analysisResult.revision),
+    event_id: String(moment.event_id),
+    before_seconds: String(before),
+    after_seconds: String(after),
+  });
+  const animationMessage = document.getElementById("animation-message");
+  animationMessage.textContent = `正在读取 ${moment.clock} 前后的全部真实事件快照…`;
+  const payload = await apiFetch(
+    `/api/football/analyses/${analysisId}/dense-segment?${query.toString()}`,
+  );
+  if (!payload.available || !payload.frames?.length) {
+    animationMessage.textContent =
+      `高密度片段数据不足：${payload.reason || "当前时间窗没有可用位置快照"}，已返回全场抽样回放。`;
+    return false;
+  }
+
+  const denseManifest = denseManifestFromPayload(payload);
+  const denseChunk = {
+    analysis_id: analysisId,
+    revision: payload.revision,
+    chunk_id: denseManifest.chunks[0].chunk_id,
+    frames: payload.frames.map((frame) => ({
+      ...frame,
+      scalar_fields: frame.scalar_field,
+    })),
+  };
+  animationState.chunkCache.set(denseChunk.chunk_id, denseChunk);
+  animationState.manifest = denseManifest;
+  animationState.playbackMode = "dense";
+  animationState.denseSegment = payload;
+  animationState.chunkIndex = 0;
+  animationState.frameIndex = 0;
+  animationState.clipStart = Number(payload.window_start);
+  animationState.clipEnd = Number(payload.window_end);
+  document.getElementById("loop-segment").checked = true;
+  document.getElementById("clip-range").textContent =
+    `高密度片段 ${formatMatchClock(payload.window_start)}–${formatMatchClock(payload.window_end)}`;
+  configurePlaybackHeader(denseManifest);
+  configureCapabilities(denseManifest);
+  document.getElementById("frame-timeline").max =
+    String(denseManifest.total_frames - 1);
+  document.getElementById("frame-timeline").value = "0";
+  renderDensePanels(payload);
+  const anchorIndex = denseChunk.frames.findIndex((frame) =>
+    (frame.linked_event_ids || [frame.event_id]).includes(
+      String(payload.anchor_event_id),
+    ),
+  );
+  await selectChunk(0, Math.max(0, anchorIndex));
+  animationMessage.textContent =
+    `高密度事件快照模式：${payload.frame_count} 个真实快照，完整保留 ${payload.event_chain.length} 条事件。`;
+  return true;
+}
+
+function denseManifestFromPayload(payload) {
+  const chunkId = [
+    "dense",
+    payload.anchor_event_id,
+    payload.before_seconds,
+    payload.after_seconds,
+    payload.revision,
+  ].join("-");
+  return {
+    analysis_id: analysisId,
+    revision: payload.revision,
+    data_mode: "dense_event_snapshot",
+    total_frames: payload.frame_count,
+    start_time: payload.window_start,
+    end_time: payload.window_end,
+    estimated_fps: null,
+    teams: payload.teams,
+    grid: payload.grid,
+    model_parameters: payload.model_parameters,
+    capabilities: {
+      positions: true,
+      ball: true,
+      scalar_field: true,
+      team_fields: true,
+      labels: true,
+      events: true,
+      vector_field: false,
+      trails: false,
+    },
+    quality: {
+      ...payload.coverage,
+      unsupported: [
+        {feature: "vector_field", reason: "event_snapshot_no_velocity"},
+        {feature: "trails", reason: "anonymous_snapshot_players"},
+      ],
+    },
+    limitations: payload.limitations,
+    chunks: [{
+      chunk_id: chunkId,
+      frame_count: payload.frame_count,
+      start_time: payload.frames[0].elapsed_seconds,
+      end_time: payload.frames[payload.frames.length - 1].elapsed_seconds,
+      inline: true,
+    }],
+  };
+}
+
+function renderDensePanels(payload) {
+  document.getElementById("return-full-playback").hidden = false;
+  document.getElementById("dense-mode-note").hidden = false;
+  document.getElementById("full-event-index").hidden = true;
+  document.getElementById("dense-event-panel").hidden = false;
+  const coverage = payload.coverage || {};
+  const quality = [
+    ["真实快照", payload.frame_count],
+    ["不同观测时间", payload.distinct_timestamp_count],
+    ["最大观测间隔", formatSeconds(payload.maximum_gap_seconds)],
+    ["平均观测间隔", formatSeconds(payload.average_gap_seconds)],
+    [
+      "每帧可见球员",
+      coverage.visible_player_count_min === null
+        ? "数据不足"
+        : `${coverage.visible_player_count_min}–${coverage.visible_player_count_max}`,
+    ],
+    [
+      "执行者姓名覆盖",
+      coverage.actor_name_coverage_rate === null
+        ? "数据不足"
+        : `${(coverage.actor_name_coverage_rate * 100).toFixed(0)}%`,
+    ],
+    [
+      "匿名球员观测点",
+      coverage.anonymous_player_observation_count
+        ?? coverage.anonymous_player_count
+        ?? 0,
+    ],
+    ["shot.freeze_frame 回退", coverage.shot_freeze_frame_fallback_count ?? 0],
+    ["连续 tracking", coverage.continuous_tracking ? "是" : "否"],
+  ];
+  const container = document.getElementById("dense-quality");
+  container.hidden = false;
+  container.innerHTML = quality.map(([label, value]) => `
+    <div class="dense-quality-item">
+      <span>${escapeHtml(label)}</span>
+      <strong>${escapeHtml(value)}</strong>
+    </div>
+  `).join("");
+  renderDenseEventChain(payload.event_chain || []);
+}
+
+function renderDenseEventChain(events) {
+  const container = document.getElementById("dense-event-chain");
+  container.innerHTML = events.length
+    ? events.map((event) => {
+      const details = [
+        event.team,
+        event.player,
+        event.recipient ? `接球：${event.recipient}` : null,
+        event.shot_outcome ? `结果：${event.shot_outcome}` : null,
+        event.xg !== null ? `xG ${Number(event.xg).toFixed(3)}` : null,
+        event.possession_id !== null ? `控球 ${event.possession_id}` : null,
+      ].filter(Boolean).join(" · ");
+      return `
+        <button type="button" class="dense-event-item" data-dense-event-id="${escapeHtml(event.event_id)}">
+          <span class="dense-event-clock">${escapeHtml(formatPreciseClock(event.elapsed_seconds))}</span>
+          <span class="dense-event-copy">
+            <strong>${escapeHtml(event.stage_label || eventTypeLabel(event.event_type))}</strong>
+            <span>${escapeHtml(details || "事件信息有限")}</span>
+            ${event.has_replay_frame ? '<span class="snapshot-badge">有真实快照</span>' : ""}
+          </span>
+        </button>
+      `;
+    }).join("")
+    : '<p class="muted">当前时间窗没有事件记录。</p>';
+  container.querySelectorAll("[data-dense-event-id]").forEach((button) => {
+    button.addEventListener("click", () => {
+      jumpToDenseEvent(button.dataset.denseEventId).catch((error) => {
+        document.getElementById("animation-message").textContent = error.message;
+      });
+    });
+  });
+}
+
+async function jumpToDenseEvent(eventId) {
+  const payload = animationState.denseSegment;
+  if (!payload) return;
+  const frameIndex = payload.frames.findIndex((frame) =>
+    (frame.linked_event_ids || [frame.event_id]).includes(String(eventId)),
+  );
+  const chainEvent = payload.event_chain.find(
+    (event) => String(event.event_id) === String(eventId),
+  );
+  if (frameIndex >= 0) {
+    await selectChunk(0, frameIndex);
+  } else if (chainEvent) {
+    await jumpToTime(Number(chainEvent.elapsed_seconds));
+  }
+}
+
+async function returnToFullPlayback() {
+  if (!animationState.fullManifest) return;
+  stopPlayback();
+  animationState.manifest = animationState.fullManifest;
+  animationState.playbackMode = "full";
+  animationState.denseSegment = null;
+  animationState.clipStart = null;
+  animationState.clipEnd = null;
+  document.getElementById("loop-segment").checked = false;
+  document.getElementById("clip-range").textContent = "未选择片段";
+  document.getElementById("return-full-playback").hidden = true;
+  document.getElementById("dense-mode-note").hidden = true;
+  document.getElementById("dense-quality").hidden = true;
+  document.getElementById("dense-event-panel").hidden = true;
+  document.getElementById("full-event-index").hidden = false;
+  configurePlaybackHeader(animationState.manifest);
+  configureCapabilities(animationState.manifest);
+  document.getElementById("frame-timeline").max =
+    String(animationState.manifest.total_frames - 1);
+  const position = animationState.fullPosition;
+  await goToGlobalFrame(position?.globalIndex || 0);
+  document.getElementById("animation-message").textContent =
+    `已返回全场抽样回放，共 ${animationState.manifest.total_frames} 帧。`;
+}
+
+async function playFullKeyMoment(moment) {
+  if (animationState.playbackMode === "dense") {
+    await returnToFullPlayback();
+  }
+  const manifest = animationState.manifest;
+  const {before, after} = selectedMomentWindow();
+  const target = Number(moment.elapsed_seconds);
+  animationState.clipStart = Math.max(
+    Number(manifest.start_time ?? target),
+    target - before,
+  );
+  animationState.clipEnd = Math.min(
+    Number(manifest.end_time ?? target),
+    target + after,
+  );
+  document.getElementById("loop-segment").checked = true;
+  document.getElementById("clip-range").textContent =
+    `关键片段 ${formatMatchClock(animationState.clipStart)}–${formatMatchClock(animationState.clipEnd)}`;
+  await jumpToTime(animationState.clipStart);
+  document.getElementById("animation-message").textContent =
+    `当前事件缺少可用高密度快照，正在使用全场抽样回放。`;
 }
 
 function renderPlayerProfiles(profiles) {
@@ -534,6 +791,10 @@ function eventTypeLabel(value) {
 async function loadAnimationManifest() {
   stopPlayback();
   animationState.manifest = null;
+  animationState.fullManifest = null;
+  animationState.fullPosition = null;
+  animationState.playbackMode = "full";
+  animationState.denseSegment = null;
   animationState.chunkCache.clear();
   animationState.inFlight.clear();
   animationState.chunkIndex = 0;
@@ -553,22 +814,16 @@ async function loadAnimationManifest() {
       throw new Error("当前数据没有可用的回放帧。");
     }
     animationState.manifest = manifest;
+    animationState.fullManifest = manifest;
+    document.getElementById("return-full-playback").hidden = true;
+    document.getElementById("dense-mode-note").hidden = true;
+    document.getElementById("dense-quality").hidden = true;
+    document.getElementById("dense-event-panel").hidden = true;
+    document.getElementById("full-event-index").hidden = false;
     configureCapabilities(manifest);
     document.getElementById("frame-timeline").max = String(manifest.total_frames - 1);
     document.getElementById("frame-timeline").value = "0";
-    document.getElementById("home-team-label").textContent = manifest.teams.home;
-    document.getElementById("away-team-label").textContent = manifest.teams.away;
-    document.getElementById("data-mode-badge").textContent =
-      manifest.data_mode === "continuous_tracking"
-        ? "连续位置数据"
-        : "事件时刻定格位置";
-    document.getElementById("fps-badge").textContent =
-      manifest.estimated_fps
-        ? `估计 ${manifest.estimated_fps} 帧/秒`
-        : "不适用连续帧率";
-    const smoothing = manifest.model_parameters?.kinematics?.position_smoothing;
-    document.getElementById("smoothing-badge").textContent =
-      smoothing ? `位置平滑：${smoothing}` : "速度平滑数据不足";
+    configurePlaybackHeader(manifest);
     await selectChunk(0, 0);
     setAnimationControlsDisabled(false);
     animationMessage.textContent =
@@ -580,6 +835,27 @@ async function loadAnimationManifest() {
     retry.hidden = false;
     setAnimationControlsDisabled(true);
   }
+}
+
+function configurePlaybackHeader(manifest) {
+  document.getElementById("home-team-label").textContent = manifest.teams.home;
+  document.getElementById("away-team-label").textContent = manifest.teams.away;
+  document.getElementById("data-mode-badge").textContent = {
+    continuous_tracking: "连续位置数据",
+    dense_event_snapshot: "高密度事件快照模式",
+    event_snapshot: "全场抽样回放",
+  }[manifest.data_mode] || "事件时刻定格位置";
+  document.getElementById("fps-badge").textContent =
+    manifest.estimated_fps
+      ? `估计 ${manifest.estimated_fps} 帧/秒`
+      : "不适用连续帧率";
+  const smoothing = manifest.model_parameters?.kinematics?.position_smoothing;
+  document.getElementById("smoothing-badge").textContent =
+    manifest.data_mode === "dense_event_snapshot"
+      ? "快照之间不插值"
+      : smoothing
+        ? `位置平滑：${smoothing}`
+        : "速度平滑数据不足";
 }
 
 function configureCapabilities(manifest) {
@@ -598,6 +874,9 @@ function configureCapabilities(manifest) {
     ? ""
     : unsupportedReason(manifest, "vector_field");
   document.getElementById("layer-trails").disabled = !capabilities.trails;
+  if (!capabilities.trails) {
+    document.getElementById("layer-trails").checked = false;
+  }
   document.getElementById("layer-labels").disabled = !capabilities.labels;
   const teamView = document.getElementById("team-view");
   for (const option of teamView.options) {
@@ -612,7 +891,7 @@ function unsupportedReason(manifest, feature) {
   const row = manifest.quality?.unsupported?.find((item) => item.feature === feature);
   if (row) return limitationLabel(row.reason);
   if (feature === "vector_field") {
-    return manifest.data_mode === "event_snapshot"
+    return ["event_snapshot", "dense_event_snapshot"].includes(manifest.data_mode)
       ? "事件定格位置没有连续速度观测。"
       : "当前位置数据质量不足以稳定汇总速度。";
   }
@@ -770,11 +1049,20 @@ function renderAnimationFrame() {
   const showVector = ["vector", "scalar_vector"].includes(displayMode)
     && document.getElementById("layer-vector").checked;
   if (showScalar) drawScalarField(context, canvas, frame);
+  if (frame.visible_area) {
+    drawVisibleArea(context, canvas, frame.visible_area);
+  }
   if (document.getElementById("layer-pitch").checked) {
     drawPitchLines(context, canvas.width, canvas.height);
   }
   if (document.getElementById("layer-trails").checked) {
     drawTrails(context, canvas, frame);
+  }
+  if (
+    animationState.playbackMode === "dense"
+    && document.getElementById("layer-event").checked
+  ) {
+    drawDenseBallRoute(context, canvas, frame);
   }
   drawPlayers(context, canvas, frame.players, manifest.teams);
   if (document.getElementById("layer-ball").checked && frame.ball) {
@@ -806,11 +1094,109 @@ function renderAnimationFrame() {
   );
   document.getElementById("frame-name-coverage").textContent =
     `可确认姓名 ${namedPlayers.length} / ${visiblePlayers.length}`;
+  document.getElementById("frame-source").textContent =
+    `帧来源：${frameSourceLabel(frame.frame_source)}`;
+  const gapElement = document.getElementById("frame-gap");
+  const gap = Number(frame.gap_from_previous_seconds);
+  if (Number.isFinite(gap)) {
+    gapElement.textContent = gap > Number(animationState.denseSegment?.gap_warning_seconds || 1.5)
+      ? `观测间隔 ${gap.toFixed(3)} 秒，中间运动未知`
+      : `与上一观测帧间隔 ${gap.toFixed(3)} 秒`;
+    gapElement.classList.toggle(
+      "gap-warning",
+      gap > Number(animationState.denseSegment?.gap_warning_seconds || 1.5),
+    );
+  } else {
+    gapElement.textContent = animationState.playbackMode === "dense"
+      ? "片段首个真实快照"
+      : "观测间隔：按抽样索引";
+    gapElement.classList.remove("gap-warning");
+  }
+  const qualityElement = document.getElementById("frame-quality");
+  if (frame.quality_notes?.length) {
+    qualityElement.textContent =
+      `位置覆盖提示：当前仅 ${visiblePlayers.length} 名可见球员`;
+    qualityElement.classList.add("gap-warning");
+  } else {
+    qualityElement.textContent =
+      `位置覆盖：${visiblePlayers.length} 名可见球员`;
+    qualityElement.classList.remove("gap-warning");
+  }
   document.getElementById("frame-counter").textContent =
     `帧 ${globalIndex + 1} / ${manifest.total_frames}`;
   const observationBadge = document.getElementById("observation-badge");
   observationBadge.textContent = frame.is_interpolated ? "插值帧" : "观测帧";
   observationBadge.className = `status-pill ${frame.is_interpolated ? "interpolated" : "observed"}`;
+  highlightDenseEventChain(frame.linked_event_ids || [frame.event_id]);
+}
+
+function frameSourceLabel(value) {
+  return {
+    statsbomb_360: "StatsBomb 360",
+    embedded_shot_freeze_frame: "shot.freeze_frame 回退",
+    continuous_tracking: "连续 tracking",
+  }[value] || (value ? String(value) : "原回放数据");
+}
+
+function highlightDenseEventChain(eventIds) {
+  const activeIds = new Set((eventIds || []).map(String));
+  document.querySelectorAll("[data-dense-event-id]").forEach((button) => {
+    button.classList.toggle(
+      "active",
+      activeIds.has(String(button.dataset.denseEventId)),
+    );
+  });
+}
+
+function drawVisibleArea(context, canvas, visibleArea) {
+  if (!Array.isArray(visibleArea) || visibleArea.length < 3) return;
+  context.save();
+  context.fillStyle = "rgba(255,255,255,0.035)";
+  context.strokeStyle = "rgba(255,255,255,0.38)";
+  context.lineWidth = 1;
+  context.beginPath();
+  visibleArea.forEach((point, index) => {
+    const canvasPoint = toCanvasPoint(canvas, point);
+    if (index === 0) context.moveTo(canvasPoint.x, canvasPoint.y);
+    else context.lineTo(canvasPoint.x, canvasPoint.y);
+  });
+  context.closePath();
+  context.fill();
+  context.stroke();
+  context.restore();
+}
+
+function drawDenseBallRoute(context, canvas, frame) {
+  const events = animationState.denseSegment?.event_chain || [];
+  context.save();
+  for (const event of events) {
+    if (
+      Number(event.elapsed_seconds) > Number(frame.elapsed_seconds)
+      || !event.start_location
+      || !event.end_location
+    ) continue;
+    const start = toCanvasPoint(canvas, event.start_location);
+    const end = toCanvasPoint(canvas, event.end_location);
+    if (event.event_type === "Pass") {
+      context.strokeStyle = "rgba(255, 209, 102, 0.55)";
+      context.fillStyle = "rgba(255, 209, 102, 0.55)";
+      context.lineWidth = 2;
+      drawArrow(context, start.x, start.y, end.x, end.y);
+    } else if (event.event_type === "Carry") {
+      context.strokeStyle = "rgba(255, 255, 255, 0.46)";
+      context.lineWidth = 2;
+      context.beginPath();
+      context.moveTo(start.x, start.y);
+      context.lineTo(end.x, end.y);
+      context.stroke();
+    } else if (event.event_type === "Shot") {
+      context.strokeStyle = "rgba(255, 120, 89, 0.72)";
+      context.fillStyle = "rgba(255, 120, 89, 0.72)";
+      context.lineWidth = 2.5;
+      drawArrow(context, start.x, start.y, end.x, end.y);
+    }
+  }
+  context.restore();
 }
 
 function drawPitchBackground(context, width, height) {
@@ -1048,6 +1434,17 @@ function drawEventMarker(context, canvas, frame) {
     context.beginPath();
     context.arc(target.x, target.y, 6, 0, Math.PI * 2);
     context.stroke();
+  } else if (frame.event?.event_type === "Carry" && frame.event.end_location) {
+    const target = toCanvasPoint(canvas, frame.event.end_location);
+    context.beginPath();
+    context.moveTo(point.x, point.y);
+    context.lineTo(target.x, target.y);
+    context.stroke();
+  } else if (frame.event?.event_type === "Shot" && frame.event.end_location) {
+    const target = toCanvasPoint(canvas, frame.event.end_location);
+    context.strokeStyle = "#ff7859";
+    context.fillStyle = "#ff7859";
+    drawArrow(context, point.x, point.y, target.x, target.y);
   }
   context.beginPath();
   context.arc(point.x, point.y, 13, 0, Math.PI * 2);
@@ -1104,10 +1501,28 @@ function scheduleNextFrame() {
   const chunk = currentChunk();
   const speed = Number(document.getElementById("playback-speed").value);
   let delay = 500 / speed;
-  if (animationState.manifest.data_mode === "continuous_tracking" && frame && chunk) {
+  if (
+    ["continuous_tracking", "dense_event_snapshot"].includes(
+      animationState.manifest.data_mode,
+    )
+    && frame
+    && chunk
+  ) {
     const next = chunk.frames[animationState.frameIndex + 1];
     if (next) {
-      delay = Math.max(16, Math.min(500, (next.timestamp - frame.timestamp) * 1000 / speed));
+      const maximumDelay = animationState.manifest.data_mode === "dense_event_snapshot"
+        ? 6000
+        : 500;
+      const minimumDelay = animationState.manifest.data_mode === "dense_event_snapshot"
+        ? 120
+        : 16;
+      delay = Math.max(
+        minimumDelay,
+        Math.min(
+          maximumDelay,
+          (next.timestamp - frame.timestamp) * 1000 / speed,
+        ),
+      );
     } else {
       delay = Math.max(16, 1000 / (animationState.manifest.estimated_fps || 10) / speed);
     }
@@ -1170,6 +1585,18 @@ function formatMatchClock(seconds) {
   return `${String(minute).padStart(2, "0")}:${String(second).padStart(2, "0")}.${tenths}`;
 }
 
+function formatPreciseClock(seconds) {
+  const safeSeconds = Math.max(0, Number(seconds) || 0);
+  const minute = Math.floor(safeSeconds / 60);
+  const second = safeSeconds - minute * 60;
+  return `${String(minute).padStart(2, "0")}:${second.toFixed(3).padStart(6, "0")}`;
+}
+
+function formatSeconds(value) {
+  const number = Number(value);
+  return Number.isFinite(number) ? `${number.toFixed(3)} 秒` : "数据不足";
+}
+
 document.getElementById("play-pause").addEventListener("click", togglePlayback);
 document.getElementById("previous-frame").addEventListener("click", () => changeFrame(-1));
 document.getElementById("next-frame").addEventListener("click", () => changeFrame(1));
@@ -1184,6 +1611,12 @@ document.getElementById("jump-time-button").addEventListener("click", () => {
   });
 });
 document.getElementById("set-segment").addEventListener("click", setClipStart);
+document.getElementById("return-full-playback").addEventListener(
+  "click",
+  () => returnToFullPlayback().catch((error) => {
+    document.getElementById("animation-message").textContent = error.message;
+  }),
+);
 document.querySelectorAll(".moment-filter").forEach((button) => {
   button.addEventListener("click", () => {
     activeMomentCategory = button.dataset.category;

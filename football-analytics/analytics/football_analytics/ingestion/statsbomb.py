@@ -290,7 +290,10 @@ def _index_three_sixty(
             raise ValueError(f"three-sixty row {index} is missing freeze_frame.")
         if event_uuid in indexed:
             raise ValueError(f"Duplicate three-sixty event_uuid: {event_uuid}")
-        indexed[event_uuid] = row
+        indexed[event_uuid] = {
+            **row,
+            "source": "statsbomb_360",
+        }
     return indexed
 
 
@@ -376,7 +379,15 @@ def _elapsed_seconds(event: dict[str, Any]) -> float:
     """Convert StatsBomb match minute/second fields to elapsed seconds."""
     minute = float(event.get("minute") or 0)
     second = float(event.get("second") or 0)
-    return minute * 60 + second
+    timestamp = event.get("timestamp")
+    fraction = 0.0
+    if isinstance(timestamp, str):
+        try:
+            timestamp_seconds = float(timestamp.rsplit(":", 1)[-1])
+            fraction = timestamp_seconds - int(timestamp_seconds)
+        except (TypeError, ValueError):
+            fraction = 0.0
+    return minute * 60 + second + fraction
 
 
 def _nested_name(container: dict[str, Any], key: str) -> str | None:

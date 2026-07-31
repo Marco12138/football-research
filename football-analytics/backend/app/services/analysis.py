@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 from dataclasses import replace
@@ -13,6 +14,7 @@ from uuid import uuid4
 import pandas as pd
 
 from football_analytics import (
+    DenseSegmentConfig,
     InteractionFieldConfig,
     SegmentFilter,
     TrackingConfig,
@@ -21,7 +23,10 @@ from football_analytics import (
 )
 from football_analytics.filters import filter_events
 from football_analytics.ingestion import load_statsbomb_bundle
-from football_analytics.interaction_field import compute_interaction_animation
+from football_analytics.interaction_field import (
+    build_dense_event_segment,
+    compute_interaction_animation,
+)
 from football_analytics.tracking import derive_kinematics, load_tracking_csv
 from football_analytics.providers import build_default_registry, get_dataset
 from football_analytics.providers.download import download_open_dataset
@@ -37,6 +42,7 @@ from .storage import AnalysisStorage
 
 
 ANIMATION_SCHEMA_VERSION = 2
+DENSE_SEGMENT_SCHEMA_VERSION = 2
 
 
 class AnalysisService:
@@ -539,6 +545,118 @@ class AnalysisService:
         temporary.replace(path)
         return animation
 
+    def load_dense_segment(
+        self,
+        analysis_id: str,
+        event_id: str,
+        revision: int | None = None,
+        before_seconds: float = 10.0,
+        after_seconds: float = 2.0,
+    ) -> dict[str, Any]:
+        """Build or load all observed event snapshots around one anchor."""
+        record = self._get_or_raise(analysis_id)
+        selected_revision = revision or int(record.latest_revision)
+        result = self.load_result(analysis_id, selected_revision)
+        inputs = record.inputs_json
+        if "events" not in inputs:
+            return {
+                "schema_version": DENSE_SEGMENT_SCHEMA_VERSION,
+                "analysis_id": analysis_id,
+                "revision": selected_revision,
+                "available": False,
+                "status": "insufficient_data",
+                "reason": (
+                    "This analysis has no StatsBomb event input; dense "
+                    "event-snapshot playback is unavailable."
+                ),
+                "anchor_event_id": event_id,
+                "data_mode": "dense_event_snapshot",
+                "frame_count": 0,
+                "distinct_timestamp_count": 0,
+                "maximum_gap_seconds": None,
+                "frames": [],
+                "event_chain": [],
+                "coverage": {
+                    "continuous_tracking": bool(
+                        result.get("capabilities", {}).get(
+                            "continuous_tracking"
+                        )
+                    ),
+                    "interpolated_frame_count": 0,
+                    "anonymous_trajectories_created": False,
+                },
+                "limitations": [
+                    "Dense event playback requires provider event records."
+                ],
+            }
+
+        segment_config = DenseSegmentConfig()
+        segment_config.validate()
+        field_parameters = (
+            result.get("interaction_field", {}).get("parameters")
+            or record.model_params_json
+            or InteractionFieldConfig().to_dict()
+        )
+        field_config = InteractionFieldConfig(**field_parameters)
+        cache_material = json.dumps(
+            {
+                "schema_version": DENSE_SEGMENT_SCHEMA_VERSION,
+                "event_id": event_id,
+                "before_seconds": round(before_seconds, 6),
+                "after_seconds": round(after_seconds, 6),
+                "field_parameters": field_config.to_dict(),
+                "segment_parameters": segment_config.to_dict(),
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+        cache_key = hashlib.sha256(
+            cache_material.encode("utf-8")
+        ).hexdigest()[:24]
+        path = self.storage.dense_segment_path(
+            analysis_id,
+            selected_revision,
+            cache_key,
+        )
+        if path.exists():
+            return json.loads(path.read_text(encoding="utf-8"))
+
+        bundle = load_statsbomb_bundle(
+            events_path=inputs["events"],
+            matches_path=inputs.get("matches"),
+            lineups_path=inputs.get("lineups"),
+            three_sixty_path=inputs.get("three_sixty"),
+            match_id=(
+                int(inputs["match_id"])
+                if inputs.get("match_id") is not None
+                else (
+                    self.settings.sample_match_id
+                    if record.source == "sample"
+                    else None
+                )
+            ),
+        )
+        dense = build_dense_event_segment(
+            bundle.events,
+            bundle.raw_events,
+            bundle.three_sixty,
+            bundle.match,
+            field_config,
+            event_id,
+            before_seconds=before_seconds,
+            after_seconds=after_seconds,
+            segment_config=segment_config,
+        )
+        dense.update(
+            {
+                "schema_version": DENSE_SEGMENT_SCHEMA_VERSION,
+                "analysis_id": analysis_id,
+                "revision": selected_revision,
+            }
+        )
+        _write_json_atomic(path, dense)
+        return dense
+
     def ingest_tracking(
         self,
         analysis_id: str,
@@ -1024,6 +1142,9 @@ class AnalysisService:
             "animation": f"/api/football/analyses/{analysis_id}/animation",
             "animation_manifest": (
                 f"/api/football/analyses/{analysis_id}/animation/manifest"
+            ),
+            "dense_segment": (
+                f"/api/football/analyses/{analysis_id}/dense-segment"
             ),
             "tracking_quality": (
                 f"/api/football/analyses/{analysis_id}/tracking/quality"

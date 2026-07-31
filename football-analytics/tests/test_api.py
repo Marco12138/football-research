@@ -133,6 +133,57 @@ def test_analysis_api_and_revision_flow(statsbomb_files) -> None:
     )
     assert event_manifest.json()["capabilities"]["labels"] is True
 
+    dense = client.get(
+        f"/api/football/analyses/{analysis_id}/dense-segment",
+        params={
+            "revision": 1,
+            "event_id": "e4",
+            "before_seconds": 25,
+            "after_seconds": 0,
+        },
+    )
+    assert dense.status_code == 200, dense.text
+    dense_payload = dense.json()
+    assert dense_payload["data_mode"] == "dense_event_snapshot"
+    assert dense_payload["anchor_event_id"] == "e4"
+    assert dense_payload["frame_count"] == 2
+    assert dense_payload["frames"][-1]["event_type"] == "Shot"
+    assert dense_payload["frames"][-1]["players"]
+    assert dense_payload["frames"][-1]["is_interpolated"] is False
+    assert dense_payload["coverage"]["anonymous_trajectories_created"] is False
+    assert payload["links"]["dense_segment"].endswith("/dense-segment")
+    analysis_page = client.get(f"/analyses/{analysis_id}")
+    assert analysis_page.status_code == 200
+    assert 'id="return-full-playback"' in analysis_page.text
+    assert 'id="dense-event-chain"' in analysis_page.text
+    frontend_script = client.get("/static/js/analysis.js")
+    assert frontend_script.status_code == 200
+    assert "await enterDenseSegment(moment)" in frontend_script.text
+    assert 'animationState.playbackMode = "dense"' in frontend_script.text
+    assert "returnToFullPlayback" in frontend_script.text
+
+    missing_dense_event = client.get(
+        f"/api/football/analyses/{analysis_id}/dense-segment",
+        params={"event_id": "missing-event"},
+    )
+    assert missing_dense_event.status_code == 404
+    assert missing_dense_event.json()["error"]["code"] == (
+        "artifact_not_found"
+    )
+    missing_dense_revision = client.get(
+        f"/api/football/analyses/{analysis_id}/dense-segment",
+        params={"revision": 99, "event_id": "e4"},
+    )
+    assert missing_dense_revision.status_code == 404
+    unknown_dense_analysis = client.get(
+        "/api/football/analyses/unknown/dense-segment",
+        params={"event_id": "e4"},
+    )
+    assert unknown_dense_analysis.status_code == 404
+    assert unknown_dense_analysis.json()["error"]["code"] == (
+        "analysis_not_found"
+    )
+
     tracking_csv = "\n".join(
         [
             "frame_id,timestamp,period,entity_type,player_id,player_name,team_id,team_name,x,y",

@@ -104,6 +104,34 @@ class KeyMomentScoreConfig:
 
 
 @dataclass(frozen=True)
+class DenseSegmentConfig:
+    """Evidence and playback thresholds for dense event-snapshot segments."""
+
+    default_before_seconds: float = 10.0
+    default_after_seconds: float = 2.0
+    maximum_window_seconds: float = 30.0
+    gap_warning_seconds: float = 1.5
+    minimum_visible_players: int = 8
+
+    def validate(self) -> None:
+        """Reject unsafe windows or non-positive quality thresholds."""
+        if self.default_before_seconds < 0 or self.default_after_seconds < 0:
+            raise ValueError("Dense-segment context cannot be negative.")
+        if self.maximum_window_seconds <= 0:
+            raise ValueError("Dense-segment maximum window must be positive.")
+        if self.gap_warning_seconds <= 0:
+            raise ValueError("Dense-segment gap warning must be positive.")
+        if self.minimum_visible_players < 1:
+            raise ValueError(
+                "Dense-segment minimum visible players must be positive."
+            )
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return dense-segment thresholds as JSON-compatible values."""
+        return asdict(self)
+
+
+@dataclass(frozen=True)
 class TrackingConfig:
     """Validation, interpolation, and kinematics settings for tracking data."""
 

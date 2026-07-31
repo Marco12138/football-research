@@ -42,6 +42,23 @@ class AnalysisStorage:
         """Return the cached event-snapshot animation payload path."""
         return self.revision_dir(analysis_id, revision) / "animation.json"
 
+    def dense_segment_path(
+        self,
+        analysis_id: str,
+        revision: int,
+        cache_key: str,
+    ) -> Path:
+        """Return one revision-scoped dense event-segment cache path."""
+        if not cache_key.isalnum():
+            raise ValueError("Invalid dense-segment cache key.")
+        path = (
+            self.revision_dir(analysis_id, revision)
+            / "dense_segments"
+            / f"{cache_key}.json"
+        )
+        path.parent.mkdir(parents=True, exist_ok=True)
+        return path
+
     def tracking_dir(self, analysis_id: str, revision: int) -> Path:
         """Return revision-scoped continuous-tracking storage."""
         path = self.revision_dir(analysis_id, revision) / "tracking"

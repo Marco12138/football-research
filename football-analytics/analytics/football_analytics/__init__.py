@@ -1,6 +1,7 @@
 """Reusable analytics engine for the Football Interaction Analytics Platform."""
 
 from .config import (
+    DenseSegmentConfig,
     InteractionFieldConfig,
     KeyMomentScoreConfig,
     SegmentFilter,
@@ -10,6 +11,7 @@ from .config import (
 from .pipeline import run_analysis
 
 __all__ = [
+    "DenseSegmentConfig",
     "InteractionFieldConfig",
     "KeyMomentScoreConfig",
     "SegmentFilter",
