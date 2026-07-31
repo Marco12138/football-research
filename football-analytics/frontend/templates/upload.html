@@ -1,63 +1,63 @@
 {% extends "base.html" %}
-{% block title %}Upload · Football Interaction Analytics{% endblock %}
+{% block title %}导入比赛 · 足球交互分析平台{% endblock %}
 {% block content %}
 <section class="workspace-header compact">
   <div>
-    <p class="eyebrow">New analysis</p>
-    <h1>Upload StatsBomb match data</h1>
-    <p class="lede">Events are required. Match metadata, lineups, and 360 freeze-frames extend the supported views.</p>
+    <p class="eyebrow">新建复盘</p>
+    <h1>导入 StatsBomb 比赛数据</h1>
+    <p class="lede">事件文件为必需项；比赛信息、阵容与 360 定格位置可补充球员名单和场面控制力回放。</p>
   </div>
 </section>
 
 <form id="upload-form" class="form-layout">
   <section class="content-section">
-    <h2>Source declaration</h2>
-    <p class="section-note">The declaration records provenance and prevents unknown formats from being guessed into a provider schema.</p>
+    <h2>数据来源声明</h2>
+    <p class="section-note">来源声明用于记录数据授权边界，避免把未知格式强行解释为某个供应商的数据。</p>
     <div class="field-grid">
-      <label>Data provider
+      <label>数据提供方
         <select name="declared_provider">
           <option value="statsbomb">StatsBomb</option>
           <option value="metrica">Metrica</option>
           <option value="skillcorner">SkillCorner</option>
-          <option value="other">Other / unknown</option>
+          <option value="other">其他 / 未知</option>
         </select>
       </label>
-      <label>Data type
+      <label>数据类型
         <select name="declared_data_type">
-          <option value="events">Events</option>
-          <option value="aggregate_statistics">Aggregate statistics</option>
-          <option value="continuous_tracking">Continuous tracking</option>
-          <option value="unknown">Unknown format</option>
+          <option value="events">事件数据</option>
+          <option value="aggregate_statistics">汇总统计</option>
+          <option value="continuous_tracking">连续位置数据</option>
+          <option value="unknown">未知格式</option>
         </select>
       </label>
-      <label>Original source URL <span>optional</span><input type="url" name="source_url"></label>
-      <label>License or authorization note <span>optional</span><input type="text" name="source_terms"></label>
-      <label class="inline-check"><input type="checkbox" name="public_distribution_allowed">Public redistribution is allowed</label>
+      <label>原始来源网址 <span>可选</span><input type="url" name="source_url"></label>
+      <label>许可或授权说明 <span>可选</span><input type="text" name="source_terms"></label>
+      <label class="inline-check"><input type="checkbox" name="public_distribution_allowed">允许公开再分发</label>
     </div>
-    <div class="warning-banner">Files are private by default. Selecting a provider or data type is a declaration, not evidence that the format is compatible.</div>
+    <div class="warning-banner">文件默认仅保存在本地私有目录。选择提供方和数据类型只代表用户声明，不代表系统已证明格式兼容。</div>
   </section>
   <section class="content-section">
-    <h2>Data files</h2>
+    <h2>比赛文件</h2>
     <div class="field-grid">
-      <label>Events JSON <span>required</span><input type="file" name="events_file" accept=".json" required></label>
-      <label>Matches JSON <span>optional</span><input type="file" name="matches_file" accept=".json"></label>
-      <label>Lineups JSON <span>optional</span><input type="file" name="lineups_file" accept=".json"></label>
-      <label>StatsBomb 360 JSON <span>optional</span><input type="file" name="three_sixty_file" accept=".json"></label>
-      <label>Match ID <span>needed when matches contains multiple rows</span><input type="number" name="match_id" min="1"></label>
+      <label>事件 JSON <span>必需</span><input type="file" name="events_file" accept=".json" required></label>
+      <label>比赛信息 JSON <span>可选</span><input type="file" name="matches_file" accept=".json"></label>
+      <label>阵容 JSON <span>可选</span><input type="file" name="lineups_file" accept=".json"></label>
+      <label>StatsBomb 360 JSON <span>可选</span><input type="file" name="three_sixty_file" accept=".json"></label>
+      <label>比赛 ID <span>比赛信息含多场时需要</span><input type="number" name="match_id" min="1"></label>
     </div>
   </section>
   <section class="content-section">
-    <h2>Time segment</h2>
+    <h2>分析时段</h2>
     <div class="field-grid">
-      <label>Preset<select name="preset"><option value="full_match">Full match</option><option value="first_half">First half</option><option value="second_half">Second half</option><option value="custom">Custom interval</option></select></label>
-      <label>Start second<input type="number" name="start_second" min="0" step="1"></label>
-      <label>End second<input type="number" name="end_second" min="0" step="1"></label>
-      <label>Possession ID<input type="number" name="possession_id" min="1"></label>
+      <label>预设<select name="preset"><option value="full_match">全场</option><option value="first_half">上半场</option><option value="second_half">下半场</option><option value="custom">自定义时段</option></select></label>
+      <label>开始秒数<input type="number" name="start_second" min="0" step="1"></label>
+      <label>结束秒数<input type="number" name="end_second" min="0" step="1"></label>
+      <label>控球回合 ID<input type="number" name="possession_id" min="1"></label>
     </div>
   </section>
   <div class="form-actions">
-    <button class="primary" type="submit">Start analysis</button>
-    <a class="button secondary" href="/">Cancel</a>
+    <button class="primary" type="submit">开始复盘</button>
+    <a class="button secondary" href="/">取消</a>
   </div>
   <p id="upload-message" class="message" role="status"></p>
 </form>

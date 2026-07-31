@@ -238,7 +238,7 @@ class AnalysisService:
                 "end_second": sequence.frames[-1].timestamp,
                 "possession_id": None,
                 "label": (
-                    f"Downloaded tracking clip · {len(sequence.frames)} frames"
+                    f"连续位置片段 · {len(sequence.frames)} 帧"
                 ),
             },
             "data_source": descriptor.title,
@@ -264,6 +264,10 @@ class AnalysisService:
                     _empty_team_metrics(match["home_team"]),
                     _empty_team_metrics(match["away_team"]),
                 ],
+                "halves": [],
+                "player_profiles": [],
+                "key_moments": [],
+                "turnovers_leading_to_shots": [],
             },
             "visualizations": [],
             "interaction_field": {
@@ -286,8 +290,8 @@ class AnalysisService:
             },
             "summary": [
                 (
-                    f"Loaded {len(sequence.frames)} continuous frames from "
-                    f"{descriptor.title}."
+                    f"已从{descriptor.title}载入{len(sequence.frames)}个连续位置帧；"
+                    "当前片段可用于观察站位和空间变化，不包含标准事件指标。"
                 ),
                 (
                     "Player names are shown only when the provider roster "
@@ -928,6 +932,7 @@ class AnalysisService:
             ),
             "detail_page": f"/analyses/{analysis_id}",
             "model_page": f"/analyses/{analysis_id}/model",
+            "brief_page": f"/analyses/{analysis_id}/brief",
         }
 
 
@@ -974,6 +979,10 @@ def _empty_team_metrics(team: str) -> dict[str, Any]:
         "pass_completion_rate": None,
         "shots": 0,
         "goals": 0,
+        "xg": None,
+        "progressive_passes": None,
+        "final_third_entries": None,
+        "turnovers_leading_to_shot": None,
         "touch_proxy_events": 0,
     }
 

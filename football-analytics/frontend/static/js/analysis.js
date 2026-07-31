@@ -1,6 +1,8 @@
 const root = document.getElementById("analysis-root");
 const analysisId = root.dataset.analysisId;
 const message = document.getElementById("analysis-message");
+let analysisResult = null;
+let activeMomentCategory = "all";
 const animationState = {
   manifest: null,
   chunkCache: new Map(),
@@ -18,13 +20,13 @@ async function loadAnalysis() {
   try {
     const status = await apiFetch(`/api/football/analyses/${analysisId}`);
     document.getElementById("task-status").innerHTML =
-      `<span>Status: ${statusPill(status.status)}</span><span>Revision: ${status.revision}</span>`;
+      `<span>状态：${statusPill(status.status)}</span><span>版本：${status.revision}</span>`;
     if (status.status === "failed") {
-      message.textContent = status.error || "Analysis failed.";
+      message.textContent = status.error || "分析失败。";
       return;
     }
     if (status.status !== "completed") {
-      message.textContent = "Analysis is running. This page will refresh automatically.";
+      message.textContent = "分析正在运行，页面会自动刷新。";
       window.setTimeout(loadAnalysis, 1200);
       return;
     }
@@ -37,23 +39,24 @@ async function loadAnalysis() {
 }
 
 function renderResult(result) {
+  analysisResult = result;
   message.textContent = "";
   const match = result.match;
   document.getElementById("match-title").textContent = result.provenance?.historical_proxy
-    ? `World Cup 2022 — Historical Proxy: ${match.home_team} vs ${match.away_team}`
+    ? `2022 世界杯历史演示：${match.home_team} vs ${match.away_team}`
     : `${match.home_team} vs ${match.away_team}`;
   document.getElementById("match-meta").textContent =
-    `${match.match_date || "Date unavailable"} · ${result.segment.label} · Revision ${result.revision}`;
+    `${match.match_date || "日期数据不足"} · ${result.segment.label} · 版本 ${result.revision}`;
   const provenance = result.provenance || {};
   document.getElementById("historical-proxy-banner").hidden =
     !provenance.historical_proxy;
   document.getElementById("provenance-grid").innerHTML = [
-    ["Provider", provenance.provider || result.data_source || "Unavailable"],
-    ["Competition", provenance.competition || match.competition || "Unavailable"],
-    ["Season", provenance.season || match.season || "Unavailable"],
-    ["Data level", provenance.data_level || "Unavailable"],
-    ["License / terms", provenance.license_or_terms || "Unavailable"],
-    ["Distribution", provenance.public_distribution_allowed ? "Allowed by declaration" : "Private / not declared"],
+    ["提供方", provenance.provider || result.data_source || "数据不足"],
+    ["赛事", provenance.competition || match.competition || "数据不足"],
+    ["赛季", provenance.season || match.season || "数据不足"],
+    ["数据层级", dataLevelLabel(provenance.data_level)],
+    ["许可 / 条款", provenance.license_or_terms || "数据不足"],
+    ["分发状态", provenance.public_distribution_allowed ? "声明允许公开分发" : "私有 / 未声明"],
   ].map(([label, value]) =>
     `<div class="definition"><span>${label}</span><strong>${value}</strong></div>`,
   ).join("");
@@ -63,21 +66,21 @@ function renderResult(result) {
       ? result.data_quality?.native_event_rows
       : null);
   const providerEventLabel = result.data_quality?.dynamic_event_rows
-    ? "Dynamic events"
-    : "Native event rows";
+    ? "动态事件"
+    : "原生事件记录";
   const standardEventsAvailable = Boolean(result.capabilities?.events);
   const continuousTracking = Boolean(result.capabilities?.continuous_tracking);
   const metricItems = [
     [
-      providerEventCount ? providerEventLabel : "Events",
+      providerEventCount ? providerEventLabel : "事件",
       providerEventCount || result.metrics.event_count,
     ],
-    ["Passes", standardEventsAvailable ? result.metrics.pass_count : "Unavailable"],
-    ["Completed", standardEventsAvailable ? result.metrics.completed_pass_count : "Unavailable"],
-    ["Shots", standardEventsAvailable ? result.metrics.shot_count : "Unavailable"],
+    ["传球", standardEventsAvailable ? result.metrics.pass_count : "数据不足"],
+    ["成功传球", standardEventsAvailable ? result.metrics.completed_pass_count : "数据不足"],
+    ["射门", standardEventsAvailable ? result.metrics.shot_count : "数据不足"],
     [
-      continuousTracking ? "Tracking frames" : "360 frames used",
-      result.interaction_field.frame_count_used ?? "Unavailable",
+      continuousTracking ? "位置数据帧" : "已用 360 帧",
+      result.interaction_field.frame_count_used ?? "数据不足",
     ],
   ];
   document.getElementById("metric-band").innerHTML = metricItems
@@ -85,42 +88,329 @@ function renderResult(result) {
     .join("");
 
   document.getElementById("team-metrics").innerHTML = result.metrics.teams
-    .map((team) => `<tr><td>${team.team}</td><td>${standardEventsAvailable ? team.passes : "Unavailable"}</td><td>${standardEventsAvailable ? team.completed_passes : "Unavailable"}</td><td>${standardEventsAvailable ? formatRate(team.pass_completion_rate) : "Unavailable"}</td><td>${standardEventsAvailable ? team.shots : "Unavailable"}</td><td>${standardEventsAvailable ? team.goals : "Unavailable"}</td><td>${standardEventsAvailable ? team.touch_proxy_events : "Unavailable"}</td></tr>`)
+    .map((team) => `<tr>
+      <td>${escapeHtml(team.team)}</td>
+      <td>${metricValue(team.passes, standardEventsAvailable)}</td>
+      <td>${standardEventsAvailable ? formatRate(team.pass_completion_rate) : "数据不足"}</td>
+      <td>${metricValue(team.shots, standardEventsAvailable)}</td>
+      <td>${metricValue(team.goals, standardEventsAvailable)}</td>
+      <td>${standardEventsAvailable ? formatNumber(team.xg, 2) : "数据不足"}</td>
+      <td>${metricValue(team.progressive_passes, standardEventsAvailable)}</td>
+      <td>${metricValue(team.final_third_entries, standardEventsAvailable)}</td>
+      <td>${metricValue(team.turnovers_leading_to_shot, standardEventsAvailable)}</td>
+    </tr>`)
     .join("");
+  document.getElementById("metric-definitions").innerHTML = [
+    ["xG", "直接汇总事件自带的 StatsBomb xG；缺失时显示数据不足。"],
+    ["渐进传球", "成功传球使距球门缩短至少 10 米，或首次进入进攻三区。"],
+    ["进入进攻三区", "成功传球从 x＜80 越过 x=80，球场统一为 120×80。"],
+    ["失误致射门", "一次失误后 15 秒内对手完成射门，归因给最近一次失误。"],
+  ].map(([label, value]) =>
+    `<div class="metric-definition"><strong>${label}</strong>${value}</div>`,
+  ).join("");
+  renderKeyMoments(result.metrics.key_moments || []);
+  renderPlayerProfiles(result.metrics.player_profiles || []);
 
   document.getElementById("visual-section").hidden = !result.visualizations.length;
   document.getElementById("visual-grid").innerHTML = result.visualizations
     .map((chart, index) => `<article class="visual-item ${index === result.visualizations.length - 1 ? "wide" : ""}">
-      <h3>${chart.title}</h3>
-      <p>${chart.description}</p>
-      <img src="${chart.url}" alt="${chart.title}">
+      <h3>${escapeHtml(chartTitleLabel(chart.title))}</h3>
+      <p>${escapeHtml(chartDescriptionLabel(chart.title, chart.description))}</p>
+      <img src="${chart.url}" alt="${escapeHtml(chartTitleLabel(chart.title))}">
     </article>`)
     .join("");
-  document.getElementById("summary-list").innerHTML = result.summary.map((item) => `<li>${item}</li>`).join("");
-  document.getElementById("limitations-list").innerHTML = result.limitations.map((item) => `<li>${item}</li>`).join("");
+  document.getElementById("summary-list").innerHTML = result.summary
+    .slice(0, 5)
+    .map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+  document.getElementById("limitations-list").innerHTML = result.limitations
+    .map((item) => `<li>${escapeHtml(limitationLabel(item))}</li>`).join("");
 
   const field = result.interaction_field;
   const params = field.parameters || {};
   const definitions = [
     [
-      "Availability",
+      "可用状态",
       field.available
-        ? "Aggregate available"
+        ? "可生成汇总分布"
         : field.frame_by_frame_available
-          ? "Frame-by-frame available"
-          : "Unavailable",
+          ? "可逐帧查看"
+          : "数据不足",
     ],
-    ["Grid", params.grid_x ? `${params.grid_x} × ${params.grid_y}` : "Unavailable"],
-    ["Influence radius", params.influence_radius ?? "Unavailable"],
-    ["Frames", field.frame_count_used ?? "Unavailable"],
-    ["Home advantage area", field.summary ? formatRate(field.summary.home_advantage_area_rate) : "Unavailable"],
-    ["Away advantage area", field.summary ? formatRate(field.summary.away_advantage_area_rate) : "Unavailable"],
-    ["Speed observations", field.data_support?.speed_observations ?? 0],
-    ["Direction observations", field.data_support?.direction_observations ?? 0],
+    ["网格", params.grid_x ? `${params.grid_x} × ${params.grid_y}` : "数据不足"],
+    ["影响半径", params.influence_radius ?? "数据不足"],
+    ["使用帧数", field.frame_count_used ?? "数据不足"],
+    ["主队优势区域", field.summary ? formatRate(field.summary.home_advantage_area_rate) : "数据不足"],
+    ["客队优势区域", field.summary ? formatRate(field.summary.away_advantage_area_rate) : "数据不足"],
+    ["速度观测", field.data_support?.speed_observations ?? 0],
+    ["方向观测", field.data_support?.direction_observations ?? 0],
   ];
   document.getElementById("field-summary").innerHTML = definitions
     .map(([label, value]) => `<div class="definition"><span>${label}</span><strong>${value}</strong></div>`)
     .join("");
+}
+
+function metricValue(value, available = true) {
+  return available && value !== null && value !== undefined ? value : "数据不足";
+}
+
+function formatNumber(value, digits = 2) {
+  return value === null || value === undefined || Number.isNaN(Number(value))
+    ? "数据不足"
+    : Number(value).toFixed(digits);
+}
+
+function dataLevelLabel(value) {
+  return {
+    events: "事件数据",
+    events_and_freeze_frames: "事件 + 360 定格位置",
+    continuous_tracking: "连续位置数据",
+    aggregate_statistics: "汇总统计",
+  }[value] || value || "数据不足";
+}
+
+function chartTitleLabel(value) {
+  return {
+    "Event map": "足球场事件图",
+    "Football event map": "足球场事件图",
+    "足球场事件图": "足球场事件图",
+    "Touch heatmap": "触球热力图",
+    "Touch proxy heatmap": "触球热力图",
+    "触球热力图": "触球热力图",
+    "Pass network": "传球网络",
+    "Completed-pass network": "成功传球网络",
+    "成功传球网络": "成功传球网络",
+    "Shot map": "射门图",
+    "射门图": "射门图",
+    "Interaction Field v1": "场面控制力分布",
+    "场面控制力分布": "场面控制力分布",
+  }[value] || value;
+}
+
+function chartDescriptionLabel(title, fallback) {
+  return {
+    "Event map": "展示所选时段内双方有坐标的事件位置，用于快速识别比赛活动区域。",
+    "Football event map": "展示所选时段内主队有坐标的持球事件位置。",
+    "足球场事件图": "展示所选时段内主队有坐标的持球事件位置。",
+    "Touch heatmap": "以事件中的持球动作作为触球代理，展示球队主要活动区域。",
+    "Touch proxy heatmap": "以事件中的持球动作作为触球代理，展示球队主要活动区域。",
+    "触球热力图": "以事件中的持球动作作为触球代理，展示球队主要活动区域。",
+    "Pass network": "节点为球员平均触球位置，连线为至少两次成功传球的组合。",
+    "Completed-pass network": "节点为球员平均触球位置，连线为至少两次成功传球的组合。",
+    "成功传球网络": "节点为球员平均触球位置，连线为至少两次成功传球的组合。",
+    "Shot map": "展示双方射门位置、结果与数据源自带 xG。",
+    "射门图": "展示双方射门位置、结果与数据源自带 xG。",
+    "Interaction Field v1": "基于可见球员位置的实验性场面控制力分布，不等同真实控球率。",
+    "场面控制力分布": "基于可见球员位置的实验性场面控制力分布，不等同真实控球率。",
+  }[title] || fallback;
+}
+
+function limitationLabel(value) {
+  const known = {
+    "Touch counts are event-based proxies rather than optical tracking touches.":
+      "触球数来自事件动作代理，不等同于光学追踪记录的全部触球。",
+    "This revision describes one selected interval and does not establish long-term player ability.":
+      "本结果只描述所选比赛时段，不能据此判断球员长期能力。",
+    "The rule-based summary does not use a generative AI model.":
+      "当前小结由确定性规则生成，不使用生成式人工智能。",
+    "This is a scalar influence model, not a physical fluid-flow field.":
+      "场面控制力分布是标量影响模型，不是真实的物理流体场。",
+    "StatsBomb 360 is an event-time visible-area snapshot, not continuous tracking.":
+      "StatsBomb 360 是事件时刻的可见区域定格位置，不是连续追踪。",
+    "The model has not been calibrated as a professional player-evaluation standard.":
+      "该模型尚未校准为职业球员评价标准。",
+    "StatsBomb 360 was not supplied; position and Interaction Field views are unavailable.":
+      "未提供 StatsBomb 360，因此球员站位和场面控制力分布不可用。",
+    "Lineups were not supplied; the player list is inferred from event actors.":
+      "未提供完整阵容，球员名单仅从事件参与者推断。",
+  };
+  if (known[value]) return known[value];
+  if (value.includes("event-time freeze")) {
+    return "位置数据是事件时刻的定格画面，不是连续追踪，不能还原完整跑动过程。";
+  }
+  if (value.includes("velocity") || value.includes("speed")) {
+    return "当前数据缺少可靠速度信息，速度相关图层不可用或仅供实验观察。";
+  }
+  if (value.includes("orientation") || value.includes("direction")) {
+    return "当前数据缺少球员朝向信息，方向权重不能被真实观测验证。";
+  }
+  return value;
+}
+
+function renderKeyMoments(moments) {
+  const container = document.getElementById("key-moments");
+  const selected = activeMomentCategory === "all"
+    ? moments
+    : moments.filter((moment) => moment.category === activeMomentCategory);
+  if (!selected.length) {
+    container.innerHTML = '<p class="muted">当前分类没有可回看的事件。</p>';
+    return;
+  }
+  container.innerHTML = selected.map((moment) => `
+    <button type="button" class="moment-item" data-moment-id="${escapeHtml(moment.moment_id)}">
+      <span class="moment-time">${escapeHtml(moment.clock)}</span>
+      <span class="moment-copy">
+        <strong>${escapeHtml(moment.category_label)} · ${escapeHtml(moment.player || "球员未知")}</strong>
+        <span>${escapeHtml(moment.team || "球队未知")} · ${escapeHtml(eventDetailLabel(moment.detail || ""))}</span>
+      </span>
+    </button>
+  `).join("");
+  container.querySelectorAll(".moment-item").forEach((button) => {
+    button.addEventListener("click", () => {
+      const moment = moments.find(
+        (item) => item.moment_id === button.dataset.momentId,
+      );
+      if (moment) playKeyMoment(moment, button);
+    });
+  });
+}
+
+async function playKeyMoment(moment, button) {
+  const manifest = animationState.manifest;
+  if (!manifest) {
+    document.getElementById("animation-message").textContent =
+      "回放数据尚未加载完成，关键事件已保留在索引中。";
+    return;
+  }
+  stopPlayback();
+  const margin = Number(document.getElementById("moment-window").value || 5);
+  const target = Number(moment.elapsed_seconds);
+  const minimum = Number(manifest.start_time ?? target);
+  const maximum = Number(manifest.end_time ?? target);
+  animationState.clipStart = Math.max(minimum, target - margin);
+  animationState.clipEnd = Math.min(maximum, target + margin);
+  document.getElementById("loop-segment").checked = true;
+  document.getElementById("clip-range").textContent =
+    `关键片段 ${formatMatchClock(animationState.clipStart)}–${formatMatchClock(animationState.clipEnd)}`;
+  document.querySelectorAll(".moment-item").forEach(
+    (item) => item.classList.remove("active"),
+  );
+  button.classList.add("active");
+  try {
+    await jumpToTime(animationState.clipStart);
+    animationState.playing = true;
+    document.getElementById("play-pause").textContent = "暂停";
+    document.getElementById("animation-message").textContent =
+      `正在回看 ${moment.clock} ${moment.category_label}：${moment.player || "球员未知"}`;
+    scheduleNextFrame();
+  } catch (error) {
+    document.getElementById("animation-message").textContent = error.message;
+  }
+}
+
+function renderPlayerProfiles(profiles) {
+  const select = document.getElementById("player-select");
+  if (!profiles.length) {
+    select.innerHTML = '<option value="">当前数据不支持球员视图</option>';
+    select.disabled = true;
+    renderPlayerProfile(null);
+    return;
+  }
+  const teams = [...new Set(profiles.map((profile) => profile.team))];
+  select.innerHTML = teams.map((team) => {
+    const options = profiles
+      .map((profile, index) => ({profile, index}))
+      .filter(({profile}) => profile.team === team)
+      .map(({profile, index}) =>
+        `<option value="${index}">${escapeHtml(profile.player_name)}</option>`,
+      ).join("");
+    return `<optgroup label="${escapeHtml(team)}">${options}</optgroup>`;
+  }).join("");
+  select.disabled = false;
+  select.onchange = () => renderPlayerProfile(profiles[Number(select.value)]);
+  renderPlayerProfile(profiles[Number(select.value) || 0]);
+}
+
+function renderPlayerProfile(profile) {
+  const canvas = document.getElementById("player-heatmap");
+  const context = canvas.getContext("2d");
+  drawPitchBackground(context, canvas.width, canvas.height);
+  if (!profile) {
+    drawPitchLines(context, canvas.width, canvas.height);
+    document.getElementById("player-pass-directions").innerHTML =
+      '<p class="muted">数据不足</p>';
+    document.getElementById("player-key-events").innerHTML =
+      '<p class="muted">数据不足</p>';
+    return;
+  }
+  drawPlayerHeatmap(context, canvas, profile.touch_points || []);
+  drawPitchLines(context, canvas.width, canvas.height);
+  const directions = profile.pass_directions || [];
+  const maximum = Math.max(1, ...directions.map((row) => row.attempted));
+  document.getElementById("player-pass-directions").innerHTML = directions
+    .map((row) => `
+      <div class="direction-row">
+        <span>${escapeHtml(row.label)}</span>
+        <div class="direction-track"><div class="direction-fill" style="width:${row.attempted / maximum * 100}%"></div></div>
+        <span class="direction-value">${row.completed}/${row.attempted}</span>
+      </div>
+    `).join("");
+  const keyEvents = profile.key_events || [];
+  document.getElementById("player-key-events").innerHTML = keyEvents.length
+    ? keyEvents.map((event) => `
+      <div class="player-event">
+        <span class="event-clock">${escapeHtml(event.clock)}</span>
+        <span class="event-kind">${escapeHtml(event.label)}</span>
+        <span>${escapeHtml(eventDetailLabel(event.detail || ""))}</span>
+      </div>
+    `).join("")
+    : '<p class="muted">该球员在所选时段没有射门、失误或被过记录。</p>';
+}
+
+function drawPlayerHeatmap(context, canvas, points) {
+  const columns = 18;
+  const rows = 12;
+  const bins = Array.from({length: rows}, () => Array(columns).fill(0));
+  points.forEach((point) => {
+    const x = Math.min(columns - 1, Math.max(0, Math.floor(point.x / 120 * columns)));
+    const y = Math.min(rows - 1, Math.max(0, Math.floor(point.y / 80 * rows)));
+    bins[y][x] += 1;
+  });
+  const maximum = Math.max(1, ...bins.flat());
+  const cellWidth = canvas.width / columns;
+  const cellHeight = canvas.height / rows;
+  bins.forEach((row, y) => row.forEach((value, x) => {
+    if (!value) return;
+    const intensity = value / maximum;
+    context.fillStyle = `rgba(239, 68, 68, ${0.16 + intensity * 0.72})`;
+    context.fillRect(x * cellWidth, y * cellHeight, cellWidth, cellHeight);
+  }));
+  context.save();
+  context.fillStyle = "rgba(255,255,255,0.82)";
+  points.forEach((point) => {
+    context.beginPath();
+    context.arc(point.x / 120 * canvas.width, point.y / 80 * canvas.height, 2.2, 0, Math.PI * 2);
+    context.fill();
+  });
+  context.restore();
+}
+
+function eventDetailLabel(value) {
+  return {
+    Goal: "进球",
+    Saved: "被扑出",
+    "Off T": "射偏",
+    Blocked: "被封堵",
+    Wayward: "偏离目标",
+    Post: "击中门框",
+    Pass: "传球未成功",
+    Miscontrol: "停球失误",
+    Dispossessed: "被断球",
+    Error: "明确失误",
+  }[value] || value;
+}
+
+function eventTypeLabel(value) {
+  return {
+    Pass: "传球",
+    Shot: "射门",
+    Carry: "带球",
+    Dribble: "过人",
+    Pressure: "施压",
+    Miscontrol: "停球失误",
+    Dispossessed: "被断球",
+    "Ball Receipt*": "接球",
+    "Goal Keeper": "门将动作",
+  }[value] || value;
 }
 
 async function loadAnimationManifest() {
@@ -137,12 +427,12 @@ async function loadAnimationManifest() {
   retry.hidden = true;
   setAnimationControlsDisabled(true);
   try {
-    animationMessage.textContent = "Loading animation manifest…";
+    animationMessage.textContent = "正在加载回放索引…";
     const manifest = await apiFetch(
       `/api/football/analyses/${analysisId}/animation/manifest`,
     );
     if (!manifest.total_frames || !manifest.chunks?.length) {
-      throw new Error("Animation has no usable frames.");
+      throw new Error("当前数据没有可用的回放帧。");
     }
     animationState.manifest = manifest;
     configureCapabilities(manifest);
@@ -152,19 +442,19 @@ async function loadAnimationManifest() {
     document.getElementById("away-team-label").textContent = manifest.teams.away;
     document.getElementById("data-mode-badge").textContent =
       manifest.data_mode === "continuous_tracking"
-        ? "Continuous tracking"
-        : "Event snapshots";
+        ? "连续位置数据"
+        : "事件时刻定格位置";
     document.getElementById("fps-badge").textContent =
       manifest.estimated_fps
-        ? `${manifest.estimated_fps} fps estimated`
-        : "Frame rate not applicable";
+        ? `估计 ${manifest.estimated_fps} 帧/秒`
+        : "不适用连续帧率";
     const smoothing = manifest.model_parameters?.kinematics?.position_smoothing;
     document.getElementById("smoothing-badge").textContent =
-      smoothing ? `Smoothing: ${smoothing}` : "Speed smoothing unavailable";
+      smoothing ? `位置平滑：${smoothing}` : "速度平滑数据不足";
     await selectChunk(0, 0);
     setAnimationControlsDisabled(false);
     animationMessage.textContent =
-      `${manifest.total_frames} frames available in ${manifest.chunks.length} chunks.`;
+      `共 ${manifest.total_frames} 帧，分为 ${manifest.chunks.length} 个片段。`;
     prefetchChunk(1);
     await loadFeedback();
   } catch (error) {
@@ -202,19 +492,19 @@ function configureCapabilities(manifest) {
 
 function unsupportedReason(manifest, feature) {
   const row = manifest.quality?.unsupported?.find((item) => item.feature === feature);
-  if (row) return row.reason;
+  if (row) return limitationLabel(row.reason);
   if (feature === "vector_field") {
     return manifest.data_mode === "event_snapshot"
-      ? "Event snapshots have no continuous velocity observations."
-      : "Tracking quality does not support reliable velocity aggregation.";
+      ? "事件定格位置没有连续速度观测。"
+      : "当前位置数据质量不足以稳定汇总速度。";
   }
-  return "Current data does not support this layer.";
+  return "当前数据不支持这一图层。";
 }
 
 async function fetchChunk(index, force = false, silent = false) {
   const manifest = animationState.manifest;
   if (!manifest || index < 0 || index >= manifest.chunks.length) {
-    throw new Error("Animation chunk index is outside the manifest.");
+    throw new Error("回放片段编号超出可用范围。");
   }
   const descriptor = manifest.chunks[index];
   if (!force && animationState.chunkCache.has(descriptor.chunk_id)) {
@@ -224,7 +514,7 @@ async function fetchChunk(index, force = false, silent = false) {
     return animationState.inFlight.get(descriptor.chunk_id);
   }
   const animationMessage = document.getElementById("animation-message");
-  if (!silent) animationMessage.textContent = `Loading chunk ${index + 1} / ${manifest.chunks.length}…`;
+  if (!silent) animationMessage.textContent = `正在加载片段 ${index + 1} / ${manifest.chunks.length}…`;
   const request = apiFetch(descriptor.url)
     .then((payload) => {
       animationState.chunkCache.set(descriptor.chunk_id, payload);
@@ -236,7 +526,7 @@ async function fetchChunk(index, force = false, silent = false) {
     .catch((error) => {
       animationState.lastFailedChunk = index;
       if (!silent) {
-        animationMessage.textContent = `Chunk failed: ${error.message}`;
+        animationMessage.textContent = `片段加载失败：${error.message}`;
         document.getElementById("retry-animation").hidden = false;
       }
       throw error;
@@ -385,15 +675,23 @@ function renderAnimationFrame() {
   document.getElementById("frame-event").textContent = frame.event
     ? [
       frame.event.team,
-      frame.event.player,
-      frame.event.event_type,
-      frame.event.phase ? `Phase: ${frame.event.phase}` : null,
+      eventPlayerLabel(frame.event),
+      eventTypeLabel(frame.event.event_type),
+      frame.event.phase ? `阶段：${frame.event.phase}` : null,
     ].filter(Boolean).join(" · ")
-    : "Tracking frame";
+    : "位置数据帧";
+  const visiblePlayers = frame.players.filter(
+    (player) => player.position_valid !== false,
+  );
+  const namedPlayers = visiblePlayers.filter(
+    (player) => Boolean(player.player_name),
+  );
+  document.getElementById("frame-name-coverage").textContent =
+    `可确认姓名 ${namedPlayers.length} / ${visiblePlayers.length}`;
   document.getElementById("frame-counter").textContent =
-    `Frame ${globalIndex + 1} / ${manifest.total_frames}`;
+    `帧 ${globalIndex + 1} / ${manifest.total_frames}`;
   const observationBadge = document.getElementById("observation-badge");
-  observationBadge.textContent = frame.is_interpolated ? "Interpolated frame" : "Observed frame";
+  observationBadge.textContent = frame.is_interpolated ? "插值帧" : "观测帧";
   observationBadge.className = `status-pill ${frame.is_interpolated ? "interpolated" : "observed"}`;
 }
 
@@ -624,11 +922,26 @@ function drawEventMarker(context, canvas, frame) {
   const point = toCanvasPoint(canvas, frame.ball);
   context.save();
   context.strokeStyle = "#ffd166";
+  context.fillStyle = "#ffd166";
   context.lineWidth = 3;
+  if (frame.event?.event_type === "Pass" && frame.event.end_location) {
+    const target = toCanvasPoint(canvas, frame.event.end_location);
+    drawArrow(context, point.x, point.y, target.x, target.y);
+    context.beginPath();
+    context.arc(target.x, target.y, 6, 0, Math.PI * 2);
+    context.stroke();
+  }
   context.beginPath();
   context.arc(point.x, point.y, 13, 0, Math.PI * 2);
   context.stroke();
   context.restore();
+}
+
+function eventPlayerLabel(event) {
+  if (!event?.player) return null;
+  return event.recipient
+    ? `${event.player} → ${event.recipient}`
+    : event.player;
 }
 
 function toCanvasPoint(canvas, point) {
@@ -655,14 +968,14 @@ function stopPlayback() {
   if (animationState.timer) window.clearTimeout(animationState.timer);
   animationState.timer = null;
   const button = document.getElementById("play-pause");
-  if (button) button.textContent = "Play";
+  if (button) button.textContent = "播放";
 }
 
 function togglePlayback() {
   if (!animationState.manifest) return;
   animationState.playing = !animationState.playing;
   document.getElementById("play-pause").textContent =
-    animationState.playing ? "Pause" : "Play";
+    animationState.playing ? "暂停" : "播放";
   if (animationState.playing) scheduleNextFrame();
   else if (animationState.timer) window.clearTimeout(animationState.timer);
 }
@@ -694,6 +1007,15 @@ function scheduleNextFrame() {
       } else {
         const before = globalFrameIndex();
         await changeFrame(1);
+        const advanced = currentFrame();
+        if (
+          document.getElementById("loop-segment").checked
+          && animationState.clipEnd !== null
+          && advanced
+          && advanced.timestamp > animationState.clipEnd
+        ) {
+          await jumpToTime(animationState.clipStart);
+        }
         if (before === globalFrameIndex()) {
           if (animationState.clipStart !== null && document.getElementById("loop-segment").checked) {
             await jumpToTime(animationState.clipStart);
@@ -719,7 +1041,7 @@ function setClipStart() {
   animationState.clipEnd = animationState.clipStart
     + Number(document.getElementById("segment-length").value);
   document.getElementById("clip-range").textContent =
-    `Clip ${formatMatchClock(animationState.clipStart)}–${formatMatchClock(animationState.clipEnd)}`;
+    `片段 ${formatMatchClock(animationState.clipStart)}–${formatMatchClock(animationState.clipEnd)}`;
 }
 
 function formatMatchClock(seconds) {
@@ -744,6 +1066,15 @@ document.getElementById("jump-time-button").addEventListener("click", () => {
   });
 });
 document.getElementById("set-segment").addEventListener("click", setClipStart);
+document.querySelectorAll(".moment-filter").forEach((button) => {
+  button.addEventListener("click", () => {
+    activeMomentCategory = button.dataset.category;
+    document.querySelectorAll(".moment-filter").forEach(
+      (item) => item.classList.toggle("active", item === button),
+    );
+    renderKeyMoments(analysisResult?.metrics?.key_moments || []);
+  });
+});
 [
   "display-mode", "team-view", "layer-labels", "layer-ball", "layer-trails",
   "layer-scalar", "layer-vector", "layer-pitch", "layer-event", "trail-length",
@@ -772,14 +1103,14 @@ document.getElementById("tracking-upload-form").addEventListener("submit", async
     "interpolate_short_gaps",
     form.elements.interpolate_short_gaps.checked ? "true" : "false",
   );
-  uploadMessage.textContent = "Validating tracking and building chunks…";
+  uploadMessage.textContent = "正在校验位置数据并建立回放片段…";
   try {
     const response = await apiFetch(
       `/api/football/analyses/${analysisId}/tracking`,
       {method: "POST", body: data},
     );
     uploadMessage.textContent =
-      `${response.quality.total_frame_count} frames imported; ${response.quality.estimated_fps || "unknown"} fps.`;
+      `已导入 ${response.quality.total_frame_count} 帧；估计帧率 ${response.quality.estimated_fps || "未知"}。`;
     await loadAnimationManifest();
   } catch (error) {
     uploadMessage.textContent = error.message;
@@ -795,7 +1126,7 @@ async function loadFeedback() {
     );
     const rows = payload.feedback || [];
     document.getElementById("feedback-count").textContent =
-      `${rows.length} review${rows.length === 1 ? "" : "s"}`;
+      `${rows.length} 条评价`;
     document.getElementById("feedback-body").innerHTML = rows.length
       ? rows.map((row) => `<tr>
           <td>${escapeHtml(feedbackTargetLabel(row))}</td>
@@ -803,7 +1134,7 @@ async function loadFeedback() {
           <td>${escapeHtml(row.notes || "—")}</td>
           <td>${escapeHtml(new Date(row.created_at).toLocaleString())}</td>
         </tr>`).join("")
-      : '<tr><td colspan="4" class="muted">No reviews saved.</td></tr>';
+      : '<tr><td colspan="4" class="muted">暂无人工评价。</td></tr>';
   } catch (error) {
     document.getElementById("feedback-message").textContent = error.message;
   }
@@ -813,15 +1144,15 @@ function feedbackTargetLabel(row) {
   if (row.start_time !== null && row.end_time !== null) {
     return `${formatMatchClock(row.start_time)}–${formatMatchClock(row.end_time)}`;
   }
-  return row.frame_id ? `Frame ${row.frame_id}` : formatMatchClock(row.start_time);
+  return row.frame_id ? `帧 ${row.frame_id}` : formatMatchClock(row.start_time);
 }
 
 function feedbackRatingLabel(value) {
   return {
-    matches_tactical_intuition: "Matches tactical intuition",
-    partially_matches: "Partially matches",
-    does_not_match: "Does not match",
-    insufficient_data: "Insufficient data",
+    matches_tactical_intuition: "符合战术直觉",
+    partially_matches: "部分符合",
+    does_not_match: "不符合",
+    insufficient_data: "数据不足",
   }[value] || value;
 }
 
@@ -840,7 +1171,7 @@ document.getElementById("feedback-form").addEventListener("submit", async (event
   const manifest = animationState.manifest;
   const feedbackMessage = document.getElementById("feedback-message");
   if (!frame || !manifest) {
-    feedbackMessage.textContent = "Load an animation frame before saving feedback.";
+    feedbackMessage.textContent = "请先加载一个回放帧，再保存评价。";
     return;
   }
   const form = event.currentTarget;
@@ -854,7 +1185,7 @@ document.getElementById("feedback-form").addEventListener("submit", async (event
     rating: form.elements.rating.value,
     notes: form.elements.notes.value || null,
   };
-  feedbackMessage.textContent = "Saving review…";
+  feedbackMessage.textContent = "正在保存评价…";
   try {
     await apiFetch(`/api/football/analyses/${analysisId}/model-feedback`, {
       method: "POST",
@@ -863,7 +1194,7 @@ document.getElementById("feedback-form").addEventListener("submit", async (event
     });
     form.elements.notes.value = "";
     feedbackMessage.textContent =
-      "Review saved as qualitative evidence, not automatic validation.";
+      "评价已保存为定性复核证据，不代表模型已自动验证。";
     await loadFeedback();
   } catch (error) {
     feedbackMessage.textContent = error.message;

@@ -1,0 +1,86 @@
+.brief-page {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 32px 36px;
+}
+.brief-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid #17212b;
+}
+.brief-header h1 { margin-bottom: 7px; font-size: 34px; }
+.brief-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.brief-scoreboard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 18px;
+  background: #17212b;
+  color: white;
+}
+.brief-scoreboard div { display: flex; align-items: center; gap: 14px; }
+.brief-scoreboard strong { font-size: 34px; }
+.brief-scoreboard span { font-weight: 700; }
+.brief-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+.brief-metrics th, .brief-metrics td { padding: 8px 9px; font-size: 11px; }
+.brief-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.brief-figures figure { margin: 0; min-width: 0; }
+.brief-figures img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  display: block;
+  border: 1px solid #dce2e8;
+  background: white;
+}
+.brief-figures figcaption { padding-top: 5px; font-size: 11px; font-weight: 700; text-align: center; }
+.brief-bottom {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr 0.85fr;
+  gap: 20px;
+  margin-top: 16px;
+}
+.brief-bottom h2 { margin-bottom: 7px; font-size: 15px; }
+.brief-bottom ol, .brief-bottom ul { margin: 0; padding-left: 18px; font-size: 11px; line-height: 1.4; }
+.brief-source {
+  margin-top: 14px;
+  padding: 8px 0 0;
+  border-top: 1px solid #dce2e8;
+  color: #637083;
+  font-size: 10px;
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 8mm; }
+  .topbar, body > footer, .brief-actions { display: none !important; }
+  body { background: white; }
+  main { min-height: 0; }
+  .brief-page { max-width: none; padding: 0; }
+  .brief-header { padding-bottom: 7px; }
+  .brief-header h1 { font-size: 24px; }
+  .brief-header .lede { font-size: 10px; }
+  .brief-scoreboard { padding: 7px; }
+  .brief-scoreboard strong { font-size: 22px; }
+  .brief-metrics { gap: 7px; margin-top: 7px; }
+  .brief-metrics th, .brief-metrics td { padding: 4px 5px; font-size: 8px; }
+  .brief-figures { gap: 7px; margin-top: 7px; }
+  .brief-figures figcaption { font-size: 8px; }
+  .brief-bottom { gap: 10px; margin-top: 7px; }
+  .brief-bottom h2 { font-size: 11px; }
+  .brief-bottom ol, .brief-bottom ul { font-size: 8px; line-height: 1.25; }
+  .brief-source { margin-top: 6px; font-size: 7px; }
+}

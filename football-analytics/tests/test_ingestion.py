@@ -52,6 +52,31 @@ def test_uuid_mismatch_disables_interaction_field(statsbomb_files, tmp_path) -> 
     assert any("do not overlap" in issue for issue in bundle.quality_issues)
 
 
+def test_embedded_shot_freeze_frame_supports_exact_shot_replay(
+    statsbomb_files,
+    tmp_path,
+) -> None:
+    """Use provider-supplied shot positions without inventing interpolation."""
+    events = json.loads(statsbomb_files["events"].read_text(encoding="utf-8"))
+    shot = next(event for event in events if event["id"] == "e4")
+    shot["shot"]["freeze_frame"] = [
+        {
+            "location": [109, 38],
+            "teammate": False,
+            "position": {"id": 1, "name": "Goalkeeper"},
+        }
+    ]
+    events_path = tmp_path / "events-with-shot-frame.json"
+    events_path.write_text(json.dumps(events), encoding="utf-8")
+
+    bundle = load_statsbomb_bundle(events_path)
+
+    assert bundle.capabilities["interaction_field"] is True
+    frame = bundle.three_sixty["e4"]["freeze_frame"]
+    assert frame[0]["actor"] is True
+    assert frame[1]["keeper"] is True
+
+
 def test_invalid_json_has_clear_error(tmp_path) -> None:
     """Return a readable validation error for malformed JSON."""
     broken = tmp_path / "events.json"

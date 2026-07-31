@@ -251,8 +251,8 @@ def test_historical_proxy_report_has_title_and_provenance(tmp_path: Path) -> Non
     path = write_markdown_report(result, tmp_path / "report.md")
     text = path.read_text(encoding="utf-8")
 
-    assert text.startswith("# World Cup 2022 — Historical Proxy Report")
-    assert "- Provider: StatsBomb" in text
+    assert text.startswith("# 2022 世界杯历史演示复盘报告")
+    assert "- 提供方：StatsBomb" in text
 
 
 def test_metrica_provenance_does_not_assert_redistribution(

@@ -1,6 +1,6 @@
 # Football Interaction Analytics Platform
 
-一个面向足球比赛分析、科研展示和教练复盘的独立 Web 应用。项目把
+一个面向教练赛后复盘、对手侦察、球员表现分析和科研验证的独立 Web 应用。项目把
 StatsBomb 事件数据读取、基础比赛指标、足球场图表、实验性
 Interaction Field（交互场）和结构化报告放进同一个可复现流程，并通过
 稳定的 `analysis_id` REST API 为其他数据分析网站预留互通接口。
@@ -11,18 +11,25 @@ Interaction Field（交互场）和结构化报告放进同一个可复现流程
 
 ## 已完成能力
 
+- 首页提供“赛后复盘 / 对手侦察 / 球员表现”三个教练工作流入口。
 - 上传 StatsBomb `events.json`，可选加入比赛信息、阵容和 360 数据。
 - 打开内置真实比赛样例，无需提交大型原始 JSON。
 - 校验 JSON、统一事件字段、按全场/半场/自定义时间/控球回合筛选。
-- 计算传球、传球成功率、射门、进球、事件触球代理和进攻区域分布。
+- 计算传球、传球成功率、射门、进球、xG、渐进传球、进入进攻三区、
+  失误致对方射门、事件触球代理和进攻区域分布。
 - 生成事件图、触球热力图、成功传球网络、射门图和 Interaction Field。
 - 按比赛顺序播放 StatsBomb 360 事件快照，支持播放/暂停、时间轴、逐帧和速度控制。
+- 自动索引射门、进球、角球/任意球和失误致射门；点击后跳转并循环回放
+  事件前后 3、5 或 10 秒。外部 360 缺少射门帧时，只使用事件中真实提供的
+  `shot.freeze_frame` 补充，不插值球员轨迹。
+- 球员个人视图提供姓名选择、触球热区、向前/横向/向后传球分布，以及
+  射门、失误和被过等事件索引。
 - 导入统一长表格式的连续 tracking CSV，输出数据质量报告并按短时间块加载。
 - 在连续位置证据足够时估计速度、方向及独立的球员运动向量场。
 - 支持位置、标量场、运动向量场和叠加模式，以及球队视图、图层、轨迹和片段循环。
 - 保存逐帧或区间人工战术评价，作为模型审查记录而非科学有效性证明。
 - 通过 SQLite 保存任务元数据，通过不可变 revision 保留每次重算结果。
-- 导出结构化 JSON、PNG 图表和 Markdown 报告。
+- 导出结构化 JSON、PNG 图表、中文 Markdown 报告和可打印的一页复盘简报。
 - 提供首页、上传页、分析详情页和模型实验页。
 - 提供标准 REST API、CORS 配置和无框架示例客户端。
 - 通过统一 provider registry 管理 StatsBomb、Metrica、SkillCorner、
@@ -76,7 +83,12 @@ providers/
 - 勒沃库森：727 次传球，608 次成功，成功率 83.63%，24 次射门
 - 多特蒙德：339 次传球，251 次成功，成功率 74.04%，6 次射门
 - 可关联的 360 freeze-frame：3,312 个
+- 合并事件自带射门定格位置后可回放事件：3,314 个
 - 默认 Interaction Field 抽样：200 个事件时刻
+- 勒沃库森：xG 2.145，157 次渐进传球，59 次传球进入进攻三区，
+  1 次失误后 15 秒内被对手射门
+- 多特蒙德：xG 0.808，87 次渐进传球，17 次传球进入进攻三区，
+  4 次失误后 15 秒内被对手射门
 
 这些数字只描述本场及所选时间区间，不代表球队的长期能力。
 
@@ -112,6 +124,11 @@ Auckland FC vs Newcastle United Jets FC 的开放广播 tracking 已验证：
 
 球员姓名遵循证据边界：SkillCorner 使用供应商 roster，StatsBomb 360
 只标注事件记录能够确认的执行者；Metrica 保持匿名编号。
+
+在 StatsBomb 360 回放中，传球事件会显示“传球者 → 接球者”并绘制目标
+方向，但接球者姓名只属于事件记录，不会未经证据绑定到某个匿名站位点。
+每帧同时显示“可确认姓名 / 可见球员”数量。连续 tracking 若包含稳定
+`player_id` 与 roster 映射，则可在球场上显示全部已确认姓名。
 
 ## World Cup 2026 真实可用范围
 
@@ -256,6 +273,13 @@ elapsed seconds、球队、球员、事件类型、起终点、传球接收者�
 关键指标定义：
 
 - 成功传球：StatsBomb `pass.outcome` 为空。
+- xG：直接汇总提供方事件中的 `shot.statsbomb_xg`；有射门但字段全部缺失时
+  显示“数据不足”，不把缺失值写成 0。
+- 渐进传球：成功传球使起点到对方球门中心的直线距离至少缩短 10 米，
+  或从进攻三区外进入 `x >= 80`。
+- 进入进攻三区：成功传球从 `x < 80` 跨越至 `x >= 80`。
+- 失误致射门：对手射门前 15 秒内最近一次可解释失误，每次射门最多归因一次；
+  失误候选包括未成功传球、停球失误、被断球、明确 Error 和失败过人。
 - 触球代理：事件数据中的 on-ball action 计数，不等同于官方光学触球。
 - 传球网络：成功传球的 passer-recipient 边，图中只显示至少 2 次的连接。
 - 进攻区域：标准化坐标的防守三区、中三区和进攻三区。
@@ -296,7 +320,7 @@ python main.py
 `.env.example` 列出可配置环境变量。当前版本直接读取系统环境变量；如端口已
 占用，可在启动前执行 `export FOOTBALL_ANALYTICS_PORT=8010`。
 
-首页点击 **Open sample match** 会从 StatsBomb Open Data 的固定提交下载并
+首页点击 **打开示例比赛** 会从 StatsBomb Open Data 的固定提交下载并
 缓存四个 JSON，创建分析任务并跳转到详情页。之后可在模型实验页修改时间
 区间和模型参数，系统会创建新的 revision，旧结果不会被覆盖。
 
@@ -328,6 +352,16 @@ python scripts/download_open_dataset.py \
 和 SkillCorner 可能需要数分钟，分析任务状态会通过 `analysis_id` 保留。
 
 ## 示例界面
+
+![教练工作流首页](docs/screenshots/coach-home.png)
+
+![教练核心指标](docs/screenshots/coach-analysis-overview.png)
+
+![关键时刻与场面控制力回放](docs/screenshots/coach-key-moments.png)
+
+![回放中的已确认球员姓名、传球方向与姓名覆盖](docs/screenshots/coach-player-names.jpg)
+
+![一页复盘简报](docs/screenshots/coach-brief.png)
 
 ![Football Interaction Analytics 首页](docs/screenshots/home.png)
 
@@ -496,4 +530,5 @@ python -m pytest
 测试覆盖合法/损坏数据、缺失可选文件、时间边界、控球回合、高斯对称性、
 半径变化、方向退化、多球员叠加、优势范围、tracking 排序/缺帧/插值/速度、
 标量和向量场、分块边界、球队映射、API 创建/查询/结果/报告/重算、人工反馈
-和未知 `analysis_id`。当前版本通过 24 项测试。
+教练指标、关键时刻、球员视图数据、嵌入式射门定格位置和未知
+`analysis_id`。当前版本通过 35 项测试。

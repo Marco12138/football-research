@@ -1,36 +1,58 @@
 {% extends "base.html" %}
-{% block title %}Analyses · Football Interaction Analytics{% endblock %}
+{% block title %}复盘中心 · 足球交互分析平台{% endblock %}
 {% block content %}
 <section class="workspace-header">
   <div>
-    <p class="eyebrow">Research workspace</p>
-    <h1>Football Interaction Analytics Platform</h1>
-    <p class="lede">Single-match event analysis, spatial visualizations, and an explainable scalar Interaction Field.</p>
-  </div>
-  <div class="header-actions">
-    <button id="open-sample" class="primary" data-sample-id="{{ sample_id }}">Open sample match</button>
-    <a class="button secondary" href="/upload">Upload StatsBomb data</a>
+    <p class="eyebrow">教练复盘工作台</p>
+    <h1>从比赛数据到下一堂训练课</h1>
+    <p class="lede">快速定位比赛中的关键时刻、推进质量和空间控制变化，把“输在哪里”转化为可回看、可讨论、可训练的问题。</p>
   </div>
 </section>
 
-<section class="status-strip" aria-label="Model boundary">
-  <span>Model: Gaussian scalar Interaction Field v1</span>
-  <span>Coordinates: 120 × 80</span>
-  <span>Tracking claim: none</span>
+<section class="coach-entry-grid" aria-label="教练工作流">
+  <article class="coach-entry">
+    <span class="entry-index">01</span>
+    <h2>赛后复盘</h2>
+    <p>上传单场比赛，查看双方核心指标、关键时刻、传球与射门分布。</p>
+    <div class="entry-actions">
+      <a class="button primary" href="/upload">导入比赛</a>
+      <button id="open-sample" class="secondary" data-sample-id="{{ sample_id }}">打开示例比赛</button>
+    </div>
+  </article>
+  <article class="coach-entry">
+    <span class="entry-index">02</span>
+    <h2>对手侦察</h2>
+    <p>从公开数据目录选择比赛，比较对手推进方式、进攻区域和关键球员。</p>
+    <div class="entry-actions"><a class="button primary" href="/datasets">选择比赛数据</a></div>
+  </article>
+  <article class="coach-entry">
+    <span class="entry-index">03</span>
+    <h2>球员表现</h2>
+    <p>查看个人触球热区、传球方向和射门、失误、被过等关键事件。</p>
+    <div class="entry-actions">
+      <button id="open-player-sample" class="primary" data-sample-id="{{ sample_id }}">查看示例球员</button>
+    </div>
+  </article>
 </section>
 
-<section class="content-section">
+<section class="status-strip subdued" aria-label="数据说明">
+  <span>所有数字来自已导入的真实事件字段</span>
+  <span>字段缺失时显示“数据不足”</span>
+  <span>场面控制力分布是实验模型，不是球员评级</span>
+</section>
+
+<section class="content-section" id="history">
   <div class="section-heading">
     <div>
-      <p class="eyebrow">Recent work</p>
-      <h2>Analysis history</h2>
+      <p class="eyebrow">最近工作</p>
+      <h2>复盘记录</h2>
     </div>
-    <button id="refresh-history" class="text-button">Refresh</button>
+    <button id="refresh-history" class="text-button">刷新</button>
   </div>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Match</th><th>Status</th><th>Revision</th><th>Source</th><th>Updated</th><th></th></tr></thead>
-      <tbody id="history-body"><tr><td colspan="6" class="muted">Loading analyses…</td></tr></tbody>
+      <thead><tr><th>比赛</th><th>状态</th><th>版本</th><th>来源</th><th>更新时间</th><th></th></tr></thead>
+      <tbody id="history-body"><tr><td colspan="6" class="muted">正在加载复盘记录…</td></tr></tbody>
     </table>
   </div>
   <p id="home-message" class="message" role="status"></p>

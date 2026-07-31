@@ -1,26 +1,26 @@
 {% extends "base.html" %}
-{% block title %}Datasets · Football Interaction Analytics{% endblock %}
+{% block title %}比赛数据 · 足球交互分析平台{% endblock %}
 {% block content %}
 <section class="workspace-header">
   <div>
-    <p class="eyebrow">Evidence catalog</p>
-    <h1>Public football datasets</h1>
-    <p class="lede">Capabilities, attribution, local availability, and model limits are declared before an analysis starts.</p>
+    <p class="eyebrow">对手侦察数据</p>
+    <h1>选择公开比赛数据</h1>
+    <p class="lede">先确认每套数据能支持哪些复盘内容，再进入比赛分析；不具备的字段会明确标为不可用。</p>
   </div>
   <div class="header-actions">
-    <a class="button secondary" href="/upload">Import authorized data</a>
+    <a class="button secondary" href="/upload">导入已获授权的数据</a>
   </div>
 </section>
 
 <section class="status-strip">
-  <span>Events enable pass and shot views</span>
-  <span>360 enables event snapshots</span>
-  <span>Tracking enables continuous animation</span>
+  <span>事件数据支持传球与射门复盘</span>
+  <span>360 支持事件时刻站位</span>
+  <span>连续位置数据支持完整动画</span>
 </section>
 
 <section class="content-section">
   <div class="section-heading">
-    <div><p class="eyebrow">Verified sources</p><h2>Dataset capability matrix</h2></div>
+    <div><p class="eyebrow">已核验来源</p><h2>数据能力对照</h2></div>
   </div>
   <div class="dataset-grid">
     {% for dataset in datasets %}
@@ -31,32 +31,32 @@
           <h3>{{ dataset.title }}</h3>
         </div>
         <span class="status-pill {{ 'completed' if dataset.downloaded else '' }}">
-          {{ 'Downloaded' if dataset.downloaded else dataset.status }}
+          {{ '已下载' if dataset.downloaded else status_labels.get(dataset.status, dataset.status) }}
         </span>
       </div>
       {% if dataset.historical_proxy %}
-      <div class="warning-banner">Historical proxy: method demonstration only, not 2026 match evidence.</div>
+      <div class="warning-banner">历史演示数据：仅用于方法展示，不代表 2026 世界杯比赛事实。</div>
       {% endif %}
-      <p>{{ dataset.competition }} · {{ dataset.season }} · {{ dataset.match_count or 'Unknown' }} match(es)</p>
-      <div class="capability-list" aria-label="Capabilities">
+      <p>{{ dataset.competition }} · {{ dataset.season }} · {{ dataset.match_count or '未知' }} 场比赛</p>
+      <div class="capability-list" aria-label="数据能力">
         {% for name, enabled in dataset.capabilities.items() %}
-          <span class="capability {{ 'enabled' if enabled else 'disabled' }}">{{ name|replace('_', ' ') }}</span>
+          <span class="capability {{ 'enabled' if enabled else 'disabled' }}">{{ capability_labels.get(name, name|replace('_', ' ')) }}</span>
         {% endfor %}
       </div>
       <dl class="dataset-facts">
-        <div><dt>Terms</dt><dd>{{ dataset.license_or_terms }}</dd></div>
-        <div><dt>Size</dt><dd>{{ dataset.download_size_note or 'Small metadata or source dependent' }}</dd></div>
+        <div><dt>许可</dt><dd>{{ dataset.license_or_terms }}</dd></div>
+        <div><dt>体量</dt><dd>{{ dataset.download_size_note or '小型元数据或取决于数据源' }}</dd></div>
       </dl>
       <ul class="limitation-list">
-        {% for limitation in dataset.limitations %}<li>{{ limitation }}</li>{% endfor %}
+        {% for limitation in dataset.limitations %}<li>{{ limitation_labels.get(limitation, limitation) }}</li>{% endfor %}
       </ul>
       <div class="dataset-actions">
-        <a class="button secondary" href="{{ dataset.source_url }}" target="_blank" rel="noreferrer">Source</a>
+        <a class="button secondary" href="{{ dataset.source_url }}" target="_blank" rel="noreferrer">查看来源</a>
         {% if dataset.local_paths %}
-        <button class="secondary download-dataset" data-dataset-id="{{ dataset.dataset_id }}">Download</button>
+        <button class="secondary download-dataset" data-dataset-id="{{ dataset.dataset_id }}">下载</button>
         {% endif %}
         {% if dataset.sample_supported %}
-        <button class="primary analyze-dataset" data-dataset-id="{{ dataset.dataset_id }}">Analyze sample</button>
+        <button class="primary analyze-dataset" data-dataset-id="{{ dataset.dataset_id }}">开始复盘</button>
         {% endif %}
       </div>
     </article>

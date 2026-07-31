@@ -49,11 +49,20 @@ def test_analysis_api_and_revision_flow(statsbomb_files) -> None:
     assert len(payload["visualizations"]) == 5
     assert payload["provenance"]["provider"] == "user_upload"
     assert payload["provenance"]["public_distribution_allowed"] is False
+    assert payload["metrics"]["teams"][0]["xg"] == 0.35
+    assert payload["metrics"]["teams"][1]["xg"] == 0.12
+    assert "progressive_passes" in payload["metrics"]["teams"][0]
+    assert payload["metrics"]["key_moments"]
+    assert payload["metrics"]["player_profiles"]
+    assert payload["links"]["brief_page"].endswith("/brief")
+    brief = client.get(payload["links"]["brief_page"])
+    assert brief.status_code == 200
+    assert "一页复盘简报" in brief.text
 
     animation = client.get(
         f"/api/football/analyses/{analysis_id}/animation"
     )
-    assert animation.status_code == 200
+    assert animation.status_code == 200, animation.text
     animation_payload = animation.json()
     assert animation_payload["available"] is True
     assert animation_payload["frame_count_used"] == 4
@@ -75,7 +84,10 @@ def test_analysis_api_and_revision_flow(statsbomb_files) -> None:
         for player in event_chunk.json()["frames"][0]["players"]
         if player["actor"]
     )
+    pass_event = event_chunk.json()["frames"][0]["event"]
     assert actor["player_name"] == "Home One"
+    assert pass_event["recipient"] == "Home Two"
+    assert pass_event["end_location"] == {"x": 48.0, "y": 34.0}
     assert all(
         player["player_id"] is None
         for player in event_chunk.json()["frames"][0]["players"]

@@ -20,8 +20,8 @@ async function initializeModel() {
     document.getElementById("direction-weight").disabled = !hasDirection;
     document.getElementById("position-note").textContent =
       hasSpeed || hasDirection
-        ? "Available position attributes will modify directional influence."
-        : "This dataset has no speed or orientation observations; those weights remain inactive.";
+        ? "可用的位置属性会参与方向性影响计算。"
+        : "当前数据没有速度或朝向观测，相应权重不会生效。";
   } catch (error) {
     modelMessage.textContent = error.message;
   }
@@ -29,7 +29,7 @@ async function initializeModel() {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  modelMessage.textContent = "Creating a new analysis revision…";
+  modelMessage.textContent = "正在生成新的复盘版本…";
   const value = (name) => form.elements[name]?.value;
   const numberOrNull = (name) => value(name) === "" || form.elements[name]?.disabled ? null : Number(value(name));
   const payload = {

@@ -153,6 +153,8 @@ def event_snapshot_chunk(
                     "event_type": frame.get("event_type"),
                     "team": frame.get("event_team"),
                     "player": frame.get("event_player"),
+                    "recipient": frame.get("event_recipient"),
+                    "end_location": frame.get("event_end"),
                 },
                 "scalar_fields": {
                     "home": None,

@@ -3,7 +3,7 @@ const uploadMessage = document.getElementById("upload-message");
 
 uploadForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  uploadMessage.textContent = "Uploading and validating data…";
+  uploadMessage.textContent = "正在上传并校验比赛数据…";
   const form = new FormData(uploadForm);
   for (const key of ["match_id", "start_second", "end_second", "possession_id"]) {
     if (!form.get(key)) form.delete(key);

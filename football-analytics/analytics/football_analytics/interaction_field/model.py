@@ -68,7 +68,15 @@ def compute_interaction_field(
             "parameters": config.to_dict(),
         }
 
-    selected = _sample_frames(linked, config.max_frames)
+    priority = linked["event_type"].eq("Shot") | (
+        linked["event_type"].eq("Pass")
+        & linked["pass_type"].isin(["Corner", "Free Kick"])
+    )
+    selected = _sample_frames(
+        linked,
+        config.max_frames,
+        priority_mask=priority,
+    )
     x_values = np.linspace(0, config.pitch_length, config.grid_x)
     y_values = np.linspace(0, config.pitch_width, config.grid_y)
     x_grid, y_grid = np.meshgrid(x_values, y_values)
@@ -209,7 +217,15 @@ def compute_interaction_animation(
             "frames": [],
         }
 
-    selected = _sample_frames(linked, config.max_frames)
+    priority = linked["event_type"].eq("Shot") | (
+        linked["event_type"].eq("Pass")
+        & linked["pass_type"].isin(["Corner", "Free Kick"])
+    )
+    selected = _sample_frames(
+        linked,
+        config.max_frames,
+        priority_mask=priority,
+    )
     animation_grid_x = min(config.grid_x, 60)
     animation_grid_y = min(config.grid_y, 40)
     x_values = np.linspace(0, config.pitch_length, animation_grid_x)
@@ -283,9 +299,14 @@ def compute_interaction_animation(
         )
         ball_x = _optional_float(event.get("location_x"))
         ball_y = _optional_float(event.get("location_y"))
+        end_x = _optional_float(event.get("end_location_x"))
+        end_y = _optional_float(event.get("end_location_y"))
         if mirror and ball_x is not None and ball_y is not None:
             ball_x = config.pitch_length - ball_x
             ball_y = config.pitch_width - ball_y
+        if mirror and end_x is not None and end_y is not None:
+            end_x = config.pitch_length - end_x
+            end_y = config.pitch_width - end_y
         frames.append(
             {
                 "event_id": event_id,
@@ -294,9 +315,17 @@ def compute_interaction_animation(
                     float(event.get("elapsed_seconds") or 0), 3
                 ),
                 "period": _optional_int(event.get("period")),
-                "event_type": event.get("event_type"),
+                "event_type": _optional_text(event.get("event_type")),
                 "event_team": event_team,
-                "event_player": event.get("player"),
+                "event_player": _optional_text(event.get("player")),
+                "event_recipient": _optional_text(
+                    event.get("pass_recipient")
+                ),
+                "event_end": (
+                    {"x": round(end_x, 3), "y": round(end_y, 3)}
+                    if end_x is not None and end_y is not None
+                    else None
+                ),
                 "ball": (
                     {"x": round(ball_x, 3), "y": round(ball_y, 3)}
                     if ball_x is not None and ball_y is not None
@@ -343,12 +372,45 @@ def compute_interaction_animation(
     }
 
 
-def _sample_frames(events: pd.DataFrame, max_frames: int) -> pd.DataFrame:
-    """Select at most max_frames deterministically across the requested interval."""
+def _sample_frames(
+    events: pd.DataFrame,
+    max_frames: int,
+    priority_mask: pd.Series | None = None,
+) -> pd.DataFrame:
+    """Sample deterministically while retaining coach-facing key events."""
     if len(events) <= max_frames:
         return events
-    positions = np.linspace(0, len(events) - 1, max_frames, dtype=int)
-    return events.iloc[np.unique(positions)].copy()
+    if priority_mask is None:
+        positions = np.linspace(0, len(events) - 1, max_frames, dtype=int)
+        return events.iloc[np.unique(positions)].copy()
+
+    aligned_priority = priority_mask.reindex(events.index, fill_value=False)
+    priority_positions = np.flatnonzero(aligned_priority.to_numpy())
+    if len(priority_positions) >= max_frames:
+        keep = np.linspace(
+            0,
+            len(priority_positions) - 1,
+            max_frames,
+            dtype=int,
+        )
+        return events.iloc[priority_positions[np.unique(keep)]].copy()
+
+    remaining = max_frames - len(priority_positions)
+    ordinary_positions = np.flatnonzero(~aligned_priority.to_numpy())
+    sampled_ordinary = ordinary_positions[
+        np.unique(
+            np.linspace(
+                0,
+                len(ordinary_positions) - 1,
+                remaining,
+                dtype=int,
+            )
+        )
+    ]
+    selected_positions = np.sort(
+        np.unique(np.concatenate([priority_positions, sampled_ordinary]))
+    )
+    return events.iloc[selected_positions].copy()
 
 
 def _unit_heading(
@@ -386,7 +448,11 @@ def _has_xy(value: Any) -> bool:
 def _optional_float(value: Any) -> float | None:
     """Convert optional provider values to floats."""
     try:
-        return float(value) if value is not None else None
+        return (
+            float(value)
+            if value is not None and not pd.isna(value)
+            else None
+        )
     except (TypeError, ValueError):
         return None
 
@@ -397,3 +463,11 @@ def _optional_int(value: Any) -> int | None:
         return int(value) if value is not None and not pd.isna(value) else None
     except (TypeError, ValueError):
         return None
+
+
+def _optional_text(value: Any) -> str | None:
+    """Convert optional provider values to non-empty strings."""
+    if value is None or pd.isna(value):
+        return None
+    text = str(value).strip()
+    return text or None

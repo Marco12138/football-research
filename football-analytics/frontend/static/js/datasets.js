@@ -3,14 +3,14 @@ const datasetsMessage = document.getElementById("datasets-message");
 document.querySelectorAll(".download-dataset").forEach((button) => {
   button.addEventListener("click", async () => {
     button.disabled = true;
-    datasetsMessage.textContent = "Downloading and validating the selected public files…";
+    datasetsMessage.textContent = "正在下载并校验所选公开文件…";
     try {
       const result = await apiFetch(
         `/api/football/datasets/${button.dataset.datasetId}/download`,
         { method: "POST" },
       );
       datasetsMessage.textContent =
-        `Ready: ${result.downloaded.length} downloaded, ${result.reused.length} valid cached file(s).`;
+        `数据已就绪：新下载 ${result.downloaded.length} 个文件，复用 ${result.reused.length} 个有效缓存。`;
       window.setTimeout(() => window.location.reload(), 700);
     } catch (error) {
       datasetsMessage.textContent = error.message;
@@ -23,7 +23,7 @@ document.querySelectorAll(".analyze-dataset").forEach((button) => {
   button.addEventListener("click", async () => {
     button.disabled = true;
     datasetsMessage.textContent =
-      "Creating analysis. A first-time public dataset download may take several minutes…";
+      "正在创建复盘。首次下载公开数据可能需要几分钟…";
     try {
       const result = await apiFetch(
         `/api/football/datasets/${button.dataset.datasetId}/analyses`,

@@ -31,17 +31,17 @@ def filter_events(
 def segment_label(segment: SegmentFilter) -> str:
     """Return a concise display label for an analysis segment."""
     labels = {
-        "full_match": "Full match",
-        "first_half": "First half",
-        "second_half": "Second half",
-        "custom": "Custom interval",
+        "full_match": "全场",
+        "first_half": "上半场",
+        "second_half": "下半场",
+        "custom": "自定义时段",
     }
     label = labels[segment.preset]
     details: list[str] = []
     if segment.start_second is not None or segment.end_second is not None:
         start = 0.0 if segment.start_second is None else segment.start_second
-        end = "end" if segment.end_second is None else f"{segment.end_second:.0f}s"
-        details.append(f"{start:.0f}s-{end}")
+        end = "结束" if segment.end_second is None else f"{segment.end_second:.0f}秒"
+        details.append(f"{start:.0f}秒-{end}")
     if segment.possession_id is not None:
-        details.append(f"possession {segment.possession_id}")
+        details.append(f"控球回合 {segment.possession_id}")
     return f"{label} | {', '.join(details)}" if details else label

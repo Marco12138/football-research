@@ -32,7 +32,9 @@ heuristic model equivalent to FIFA's internal system.
    approximately 97% identity-accuracy limitation. Metrica's sample remains
    anonymous and is shown with player numbers only. Public StatsBomb 360 does
    not identify ordinary freeze-frame players, so only the event actor can be
-   named from the linked event.
+   named on the corresponding position point. A pass recipient may be named in
+   the event caption and target arrow, but is not assigned to an anonymous
+   freeze-frame point. The replay reports per-frame identity coverage.
 
 2. **Multiple evidence layers**
    Events, positions, scalar spatial influence, and motion vectors remain
@@ -73,4 +75,4 @@ heuristic model equivalent to FIFA's internal system.
 - [FIFA: Power Rankings launch](https://inside.fifa.com/innovation/media-releases/power-rankings-aramco-world-cup-2026)
 - [FIFA: 2026 Technical Study Group](https://football-technology.fifa.com/talent-development/technical-study-group/media-releases/technical-study-group-fifa-world-cup-2026)
 
-Last reviewed: 2026-07-30.
+Last reviewed: 2026-07-31.

@@ -9,6 +9,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from matplotlib.lines import Line2D
 from matplotlib.patches import Arc, Circle, Rectangle
 import numpy as np
@@ -16,6 +17,25 @@ import pandas as pd
 
 from ..domain import MatchInfo
 from ..metrics.basic import TOUCH_PROXY_TYPES
+
+
+def _configure_cjk_font() -> None:
+    """Use a local CJK font when available and retain a portable fallback."""
+    candidates = (
+        Path("/System/Library/Fonts/Supplemental/Arial Unicode.ttf"),
+        Path("/System/Library/Fonts/STHeiti Medium.ttc"),
+    )
+    for candidate in candidates:
+        if not candidate.exists():
+            continue
+        font_manager.fontManager.addfont(str(candidate))
+        name = font_manager.FontProperties(fname=str(candidate)).get_name()
+        matplotlib.rcParams["font.family"] = [name, "DejaVu Sans"]
+        matplotlib.rcParams["axes.unicode_minus"] = False
+        return
+
+
+_configure_cjk_font()
 
 
 def create_visualizations(
@@ -65,6 +85,12 @@ def _plot_event_map(
         "Dribble": "#f59e0b",
         "Shot": "#dc2626",
     }
+    labels = {
+        "Pass": "传球",
+        "Carry": "带球",
+        "Dribble": "过人",
+        "Shot": "射门",
+    }
     data = events.loc[
         events["team"].eq(match.home_team)
         & events["event_type"].isin(selected_types)
@@ -82,13 +108,13 @@ def _plot_event_map(
             alpha=0.58,
             edgecolors="white",
             linewidths=0.35,
-            label=event_type,
+            label=labels[event_type],
             zorder=4,
         )
     _finish_pitch_chart(
         fig,
         ax,
-        f"{match.home_team} Event Map",
+        f"{match.home_team} 事件分布",
         match,
         segment,
     )
@@ -96,9 +122,9 @@ def _plot_event_map(
     _save(fig, output)
     return _chart_metadata(
         "event_map",
-        "Football event map",
+        "足球场事件图",
         output,
-        "Located passes, carries, dribbles, and shots for the home team.",
+        "展示主队在所选时段的传球、带球、过人和射门位置。",
     )
 
 
@@ -117,7 +143,7 @@ def _plot_touch_heatmap(
     ]
     fig, ax = _pitch_figure()
     if data.empty:
-        ax.text(60, 40, "Current data does not support this view.", ha="center")
+        ax.text(60, 40, "当前数据不支持该图表。", ha="center")
     else:
         heatmap, _, _ = np.histogram2d(
             data["location_x"],
@@ -133,20 +159,20 @@ def _plot_touch_heatmap(
             alpha=0.78,
             zorder=2,
         )
-        fig.colorbar(image, ax=ax, fraction=0.034, pad=0.025, label="Touch proxy events")
+        fig.colorbar(image, ax=ax, fraction=0.034, pad=0.025, label="触球代理事件")
     _finish_pitch_chart(
         fig,
         ax,
-        f"{match.home_team} Touch Proxy Heatmap",
+        f"{match.home_team} 触球热力图",
         match,
         segment,
     )
     _save(fig, output)
     return _chart_metadata(
         "touch_heatmap",
-        "Touch proxy heatmap",
+        "触球热力图",
         output,
-        "Event-based on-ball actions; not an official tracking touch count.",
+        "基于事件持球动作的触球代理，不是官方连续位置触球统计。",
     )
 
 
@@ -217,16 +243,16 @@ def _plot_pass_network(
     _finish_pitch_chart(
         fig,
         ax,
-        f"{network.get('team', match.home_team)} Completed-Pass Network",
+        f"{network.get('team', match.home_team)} 成功传球网络",
         match,
         segment,
     )
     _save(fig, output)
     return _chart_metadata(
         "pass_network",
-        "Completed-pass network",
+        "成功传球网络",
         output,
-        "Edges show passer-recipient pairs with at least two completed passes.",
+        "连线表示至少完成两次成功传球的传球人与接球人组合。",
     )
 
 
@@ -268,14 +294,14 @@ def _plot_shot_map(
             linewidths=0.8,
             zorder=6,
         )
-    _finish_pitch_chart(fig, ax, "Shot Map", match, segment)
+    _finish_pitch_chart(fig, ax, "射门图", match, segment)
     ax.legend(loc="upper left", framealpha=0.94, fontsize=8)
     _save(fig, output)
     return _chart_metadata(
         "shot_map",
-        "Shot map",
+        "射门图",
         output,
-        "Marker area follows StatsBomb xG when available; stars indicate goals.",
+        "圆点大小按 StatsBomb xG 绘制，星形表示进球。",
     )
 
 
@@ -292,7 +318,7 @@ def _plot_interaction_field(
         ax.text(
             60,
             40,
-            str(field.get("reason", "Current data does not support this analysis.")),
+            "当前数据不支持场面控制力分布。",
             ha="center",
             va="center",
             wrap=True,
@@ -327,18 +353,17 @@ def _plot_interaction_field(
             pad=0.025,
         )
         colorbar.set_label(
-            f"{match.away_team} advantage ← 0 → {match.home_team} advantage",
+            f"{match.away_team}优势 ← 0 → {match.home_team}优势",
             fontsize=8,
         )
-    _finish_pitch_chart(fig, ax, "Interaction Field v1", match, segment)
+    _finish_pitch_chart(fig, ax, "场面控制力分布", match, segment)
     _save(fig, output)
     return _chart_metadata(
         "interaction_field",
-        "Interaction Field v1",
+        "场面控制力分布",
         output,
         (
-            "Normalized scalar spatial influence difference. "
-            "Experimental model, not a physical flow field."
+            "归一化的双方空间影响差值；属于实验模型，不是真实流体场。"
         ),
         available=available,
     )

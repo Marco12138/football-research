@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}一页复盘简报 · 足球交互分析平台{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/brief.css">{% endblock %}
+{% block content %}
+<div id="brief-root" class="brief-page" data-analysis-id="{{ analysis_id }}">
+  <header class="brief-header">
+    <div>
+      <p class="eyebrow">一页复盘简报</p>
+      <h1 id="brief-title">正在加载比赛…</h1>
+      <p id="brief-meta" class="lede"></p>
+    </div>
+    <div class="brief-actions">
+      <button class="primary" id="print-brief" type="button">打印 / 保存 PDF</button>
+      <a class="button secondary" href="/analyses/{{ analysis_id }}">返回完整复盘</a>
+    </div>
+  </header>
+
+  <section class="brief-scoreboard">
+    <div><span id="brief-home-team">主队</span><strong id="brief-home-score">–</strong></div>
+    <span>:</span>
+    <div><strong id="brief-away-score">–</strong><span id="brief-away-team">客队</span></div>
+  </section>
+
+  <section class="brief-metrics">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>球队</th><th>传球成功率</th><th>射门</th><th>xG</th><th>渐进传球</th><th>进入进攻三区</th><th>失误致射门</th></tr></thead>
+        <tbody id="brief-core-metrics"></tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>半场</th><th>球队</th><th>射门</th><th>xG</th><th>渐进传球</th><th>进入进攻三区</th></tr></thead>
+        <tbody id="brief-half-metrics"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="brief-figures" class="brief-figures"></section>
+
+  <section class="brief-bottom">
+    <div>
+      <h2>本场观察</h2>
+      <ol id="brief-findings"></ol>
+    </div>
+    <div>
+      <h2>三个关键时刻</h2>
+      <ol id="brief-moments"></ol>
+    </div>
+    <div>
+      <h2>这份分析不能说明什么</h2>
+      <ul id="brief-limitations"></ul>
+    </div>
+  </section>
+  <p id="brief-message" class="message" role="status"></p>
+  <footer class="brief-source" id="brief-source"></footer>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/brief.js"></script>{% endblock %}

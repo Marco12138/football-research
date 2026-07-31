@@ -34,7 +34,9 @@ EVENT_COLUMNS = [
     "pass_outcome",
     "pass_type",
     "pass_height",
+    "dribble_outcome",
     "shot_outcome",
+    "shot_type",
     "shot_xg",
     "possession_id",
     "play_pattern",
@@ -79,7 +81,11 @@ def load_statsbomb_bundle(
         quality_issues.append(metadata_issue)
     quality_issues.extend(_validate_lineups(lineups))
 
-    three_sixty = _index_three_sixty(three_sixty_rows)
+    embedded_shot_frames = _index_embedded_shot_frames(raw_events)
+    three_sixty = {
+        **embedded_shot_frames,
+        **_index_three_sixty(three_sixty_rows),
+    }
     event_ids = set(events["event_id"].dropna().astype(str))
     frame_ids = set(three_sixty)
     matched_frames = event_ids & frame_ids
@@ -151,6 +157,11 @@ def _flatten_events(
         location = _list_value(event.get("location"))
         pass_data = event.get("pass") if isinstance(event.get("pass"), dict) else {}
         shot_data = event.get("shot") if isinstance(event.get("shot"), dict) else {}
+        dribble_data = (
+            event.get("dribble")
+            if isinstance(event.get("dribble"), dict)
+            else {}
+        )
         end_location = _list_value(pass_data.get("end_location"))
         rows.append(
             {
@@ -176,7 +187,9 @@ def _flatten_events(
                 "pass_outcome": _nested_name(pass_data, "outcome"),
                 "pass_type": _nested_name(pass_data, "type"),
                 "pass_height": _nested_name(pass_data, "height"),
+                "dribble_outcome": _nested_name(dribble_data, "outcome"),
                 "shot_outcome": _nested_name(shot_data, "outcome"),
+                "shot_type": _nested_name(shot_data, "type"),
                 "shot_xg": shot_data.get("statsbomb_xg"),
                 "possession_id": event.get("possession"),
                 "play_pattern": _nested_name(event, "play_pattern"),
@@ -278,6 +291,59 @@ def _index_three_sixty(
         if event_uuid in indexed:
             raise ValueError(f"Duplicate three-sixty event_uuid: {event_uuid}")
         indexed[event_uuid] = row
+    return indexed
+
+
+def _index_embedded_shot_frames(
+    events: list[dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    """Convert provider-supplied shot freeze frames into replay snapshots."""
+    indexed: dict[str, dict[str, Any]] = {}
+    for event in events:
+        if _nested_name(event, "type") != "Shot":
+            continue
+        event_id = event.get("id")
+        shot = event.get("shot")
+        event_location = _list_value(event.get("location"))
+        if (
+            not isinstance(event_id, str)
+            or not isinstance(shot, dict)
+            or not isinstance(shot.get("freeze_frame"), list)
+            or len(event_location) < 2
+        ):
+            continue
+        players = [
+            {
+                "teammate": True,
+                "actor": True,
+                "keeper": False,
+                "location": event_location[:2],
+            }
+        ]
+        for player in shot["freeze_frame"]:
+            if not isinstance(player, dict):
+                continue
+            location = _list_value(player.get("location"))
+            if len(location) < 2:
+                continue
+            position = player.get("position")
+            position_name = (
+                position.get("name") if isinstance(position, dict) else None
+            )
+            players.append(
+                {
+                    "teammate": bool(player.get("teammate")),
+                    "actor": False,
+                    "keeper": position_name == "Goalkeeper",
+                    "location": location[:2],
+                }
+            )
+        indexed[event_id] = {
+            "event_uuid": event_id,
+            "freeze_frame": players,
+            "visible_area": None,
+            "source": "embedded_shot_freeze_frame",
+        }
     return indexed
 
 

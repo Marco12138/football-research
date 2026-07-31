@@ -51,6 +51,21 @@ limitations. Every completed analysis has a `provenance` object:
 }
 ```
 
+Coach-facing metric additions are backward-compatible keys under `metrics`:
+
+- `teams[].xg`
+- `teams[].progressive_passes`
+- `teams[].final_third_entries`
+- `teams[].turnovers_leading_to_shot`
+- `halves[]`
+- `key_moments[]`
+- `player_profiles[]`
+
+Provider xG remains `null` when shots exist but the source supplies no xG.
+Progressive passes and final-third entries count completed passes only.
+Turnover-to-shot attribution uses the nearest qualifying opposition turnover
+within 15 seconds and counts each shot once.
+
 ## Dataset catalog
 
 - `GET /api/football/datasets`
@@ -81,6 +96,9 @@ Returns chronologically ordered StatsBomb 360 event snapshots for browser
 playback. Each frame includes the observed player positions, event and match
 clock metadata, ball position, and a low-resolution scalar advantage field.
 The response does not interpolate positions between observed events.
+When an external 360 row is absent, a provider-supplied
+`shot.freeze_frame` may supply the exact shot snapshot. It is not used to
+interpolate adjacent moments.
 
 Animation artifacts are built lazily, cached with the immutable analysis
 revision, and capped at a 60 × 40 grid to control browser payload and rendering
@@ -185,6 +203,8 @@ scientific-validation result and does not alter the analysis output.
 - `GET /api/football/analyses/{analysis_id}/figures/{filename}?revision=1`
 
 Uploaded JSON is private and is never served through a static-files mount.
+The printable coach brief is a frontend route:
+`GET /analyses/{analysis_id}/brief`.
 
 ## Recalculate
 

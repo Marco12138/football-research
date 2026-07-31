@@ -1,200 +1,266 @@
 {% extends "base.html" %}
-{% block title %}Analysis · Football Interaction Analytics{% endblock %}
+{% block title %}比赛复盘 · 足球交互分析平台{% endblock %}
 {% block content %}
 <div id="analysis-root" data-analysis-id="{{ analysis_id }}">
   <section class="workspace-header compact">
     <div>
-      <p class="eyebrow">Analysis <span id="analysis-id">{{ analysis_id }}</span></p>
-      <h1 id="match-title">Loading analysis…</h1>
+      <p class="eyebrow">比赛复盘 <span id="analysis-id">{{ analysis_id }}</span></p>
+      <h1 id="match-title">正在加载比赛…</h1>
       <p id="match-meta" class="lede"></p>
     </div>
     <div class="header-actions">
-      <a class="button secondary" id="model-link" href="/analyses/{{ analysis_id }}/model">Model experiment</a>
-      <a class="button secondary" id="report-link" href="/api/football/analyses/{{ analysis_id }}/report">Markdown report</a>
+      <a class="button primary" id="brief-link" href="/analyses/{{ analysis_id }}/brief">打开一页复盘简报</a>
+      <a class="button secondary" id="model-link" href="/analyses/{{ analysis_id }}/model">调整模型</a>
+      <a class="button secondary" id="report-link" href="/api/football/analyses/{{ analysis_id }}/report">Markdown 报告</a>
     </div>
   </section>
-  <section id="task-status" class="status-strip"><span>Status: loading</span></section>
+  <section id="task-status" class="status-strip"><span>状态：正在加载</span></section>
   <p id="analysis-message" class="message" role="status"></p>
 
   <section id="historical-proxy-banner" class="warning-banner prominent analysis-banner" hidden>
-    Historical proxy: this analysis uses World Cup 2022 data to test the method. It is not World Cup 2026 match evidence.
-  </section>
-
-  <section class="content-section provenance-section">
-    <div class="section-heading"><div><p class="eyebrow">Data provenance</p><h2>Source and evidence level</h2></div></div>
-    <div id="provenance-grid" class="definition-grid"></div>
+    历史演示数据：本分析使用 2022 世界杯数据验证方法，不代表 2026 世界杯比赛事实。
   </section>
 
   <section class="metric-band" id="metric-band"></section>
 
   <section class="content-section" id="event-metrics-section">
-    <div class="section-heading"><div><p class="eyebrow">Team comparison</p><h2>Core match metrics</h2></div></div>
-    <div class="table-wrap"><table><thead><tr><th>Team</th><th>Passes</th><th>Completed</th><th>Completion</th><th>Shots</th><th>Goals</th><th>Touch proxy</th></tr></thead><tbody id="team-metrics"></tbody></table></div>
+    <div class="section-heading">
+      <div><p class="eyebrow">双方对比</p><h2>核心比赛指标</h2></div>
+      <p class="section-note">xG 仅汇总数据源自带值；其余指标口径见表格下方。</p>
+    </div>
+    <div class="table-wrap coach-metrics-table">
+      <table>
+        <thead>
+          <tr>
+            <th>球队</th><th>传球</th><th>成功率</th><th>射门</th><th>进球</th>
+            <th>xG</th><th>渐进传球</th><th>进入进攻三区</th><th>失误致射门</th>
+          </tr>
+        </thead>
+        <tbody id="team-metrics"></tbody>
+      </table>
+    </div>
+    <div id="metric-definitions" class="metric-definition-row"></div>
   </section>
 
   <section class="content-section" id="animation-section">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">Temporal spatial analysis</p>
-        <h2>Interaction Field playback</h2>
+        <p class="eyebrow">关键片段复盘</p>
+        <h2>场面控制力分布回放</h2>
       </div>
-      <div class="animation-legend" aria-label="Team color legend">
-        <span><i class="legend-dot home"></i><span id="home-team-label">Home</span></span>
-        <span><i class="legend-dot away"></i><span id="away-team-label">Away</span></span>
+      <div class="animation-legend" aria-label="球队颜色图例">
+        <span><i class="legend-dot home"></i><span id="home-team-label">主队</span></span>
+        <span><i class="legend-dot away"></i><span id="away-team-label">客队</span></span>
       </div>
     </div>
     <div class="animation-status-row">
-      <span class="status-pill" id="data-mode-badge">Loading mode</span>
-      <span class="status-pill" id="observation-badge">Frame status</span>
-      <span id="fps-badge">Frame rate unavailable</span>
-      <span id="smoothing-badge">Smoothing unavailable</span>
+      <span class="status-pill" id="data-mode-badge">正在加载数据模式</span>
+      <span class="status-pill" id="observation-badge">帧状态</span>
+      <span id="fps-badge">帧率不可用</span>
+      <span id="smoothing-badge">平滑信息不可用</span>
     </div>
-    <div class="animation-shell">
-      <canvas id="interaction-animation" width="960" height="640" aria-label="Animated football Interaction Field"></canvas>
-      <div class="animation-controls playback-controls">
-        <button type="button" class="secondary compact-button" id="previous-frame" aria-label="Previous frame">Previous</button>
-        <button type="button" class="primary compact-button" id="play-pause">Play</button>
-        <button type="button" class="secondary compact-button" id="next-frame" aria-label="Next frame">Next</button>
-        <label class="timeline-label">Timeline
-          <input id="frame-timeline" type="range" min="0" max="0" value="0" step="1">
-        </label>
-        <label class="speed-label">Speed
-          <select id="playback-speed">
-            <option value="0.5">0.5×</option>
-            <option value="1" selected>1×</option>
-            <option value="2">2×</option>
-            <option value="4">4×</option>
-          </select>
-        </label>
-      </div>
-      <div class="animation-controls experiment-controls">
-        <label>Display
-          <select id="display-mode">
-            <option value="positions">Player positions</option>
-            <option value="scalar" selected>Scalar field</option>
-            <option value="vector">Vector field</option>
-            <option value="scalar_vector">Scalar + vector</option>
-          </select>
-        </label>
-        <label>Team view
-          <select id="team-view">
-            <option value="difference" selected>Home-away difference</option>
-            <option value="home">Home only</option>
-            <option value="away">Away only</option>
-          </select>
-        </label>
-        <label>Jump to second
-          <input id="jump-time" type="number" min="0" step="0.1">
-        </label>
-        <button type="button" class="secondary compact-button" id="jump-time-button">Jump</button>
-        <label>Clip
-          <select id="segment-length">
-            <option value="5">5 seconds</option>
-            <option value="10" selected>10 seconds</option>
-            <option value="30">30 seconds</option>
-          </select>
-        </label>
-        <button type="button" class="secondary compact-button" id="set-segment">Set clip start</button>
-        <label class="inline-check"><input id="loop-segment" type="checkbox">Loop clip</label>
-      </div>
-      <div class="layer-controls" aria-label="Animation layers">
-        <label class="inline-check"><input id="layer-labels" type="checkbox" checked>Names</label>
-        <label class="inline-check"><input id="layer-ball" type="checkbox" checked>Ball</label>
-        <label class="inline-check"><input id="layer-trails" type="checkbox">Trails</label>
-        <label class="inline-check"><input id="layer-scalar" type="checkbox" checked>Scalar</label>
-        <label class="inline-check"><input id="layer-vector" type="checkbox" checked>Vectors</label>
-        <label class="inline-check"><input id="layer-pitch" type="checkbox" checked>Pitch</label>
-        <label class="inline-check"><input id="layer-event" type="checkbox" checked>Event</label>
-        <label>Trail length
-          <select id="trail-length">
-            <option value="1">1 second</option>
-            <option value="2" selected>2 seconds</option>
-            <option value="3">3 seconds</option>
-          </select>
-        </label>
-      </div>
-      <div class="animation-meta">
-        <strong id="frame-clock">Loading animation…</strong>
-        <span id="frame-event"></span>
-        <span id="frame-counter"></span>
-        <span id="clip-range">No clip selected</span>
-      </div>
-      <div class="loading-row">
-        <p id="animation-message" class="note" role="status"></p>
-        <button type="button" class="secondary compact-button" id="retry-animation" hidden>Retry chunk</button>
+    <div class="replay-workspace">
+      <aside class="moment-panel" aria-label="关键时刻索引">
+        <div class="moment-panel-head">
+          <div><p class="eyebrow">事件索引</p><h3>一键回看片段</h3></div>
+          <label>前后时长
+            <select id="moment-window">
+              <option value="3">各 3 秒</option>
+              <option value="5" selected>各 5 秒</option>
+              <option value="10">各 10 秒</option>
+            </select>
+          </label>
+        </div>
+        <div class="moment-filters" id="moment-filters">
+          <button type="button" class="moment-filter active" data-category="all">全部</button>
+          <button type="button" class="moment-filter" data-category="goal">进球</button>
+          <button type="button" class="moment-filter" data-category="shot">射门</button>
+          <button type="button" class="moment-filter" data-category="set_piece">定位球</button>
+          <button type="button" class="moment-filter" data-category="turnover_shot">失误致射门</button>
+        </div>
+        <div id="key-moments" class="moment-list">
+          <p class="muted">正在读取关键时刻…</p>
+        </div>
+        <p class="evidence-note">点击事件后，回放会跳到最接近的可见位置帧，并循环播放所选时间窗。</p>
+      </aside>
+
+      <div class="animation-shell">
+        <canvas id="interaction-animation" width="960" height="640" aria-label="足球场场面控制力动画"></canvas>
+        <div class="animation-controls playback-controls">
+          <button type="button" class="secondary compact-button" id="previous-frame" aria-label="上一帧">上一帧</button>
+          <button type="button" class="primary compact-button" id="play-pause">播放</button>
+          <button type="button" class="secondary compact-button" id="next-frame" aria-label="下一帧">下一帧</button>
+          <label class="timeline-label">时间轴
+            <input id="frame-timeline" type="range" min="0" max="0" value="0" step="1">
+          </label>
+          <label class="speed-label">速度
+            <select id="playback-speed">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select>
+          </label>
+        </div>
+        <details class="advanced-controls">
+          <summary>高级回放与模型图层</summary>
+          <div class="animation-controls experiment-controls">
+            <label>显示方式
+              <select id="display-mode">
+                <option value="positions">球员站位</option>
+                <option value="scalar" selected>控制力分布</option>
+                <option value="vector">速度向量</option>
+                <option value="scalar_vector">控制力 + 向量</option>
+              </select>
+            </label>
+            <label>球队视角
+              <select id="team-view">
+                <option value="difference" selected>主客队差值</option>
+                <option value="home">仅主队</option>
+                <option value="away">仅客队</option>
+              </select>
+            </label>
+            <label>跳转到秒数
+              <input id="jump-time" type="number" min="0" step="0.1">
+            </label>
+            <button type="button" class="secondary compact-button" id="jump-time-button">跳转</button>
+            <label>片段长度
+              <select id="segment-length">
+                <option value="5">5 秒</option>
+                <option value="10" selected>10 秒</option>
+                <option value="30">30 秒</option>
+              </select>
+            </label>
+            <button type="button" class="secondary compact-button" id="set-segment">设为片段起点</button>
+            <label class="inline-check"><input id="loop-segment" type="checkbox">循环片段</label>
+          </div>
+          <div class="layer-controls">
+            <label class="inline-check"><input id="layer-pitch" type="checkbox" checked>球场线</label>
+            <label class="inline-check"><input id="layer-scalar" type="checkbox" checked>控制力</label>
+            <label class="inline-check"><input id="layer-vector" type="checkbox">速度向量</label>
+            <label class="inline-check"><input id="layer-trails" type="checkbox">跑动轨迹</label>
+            <label class="inline-check"><input id="layer-labels" type="checkbox" checked>球员姓名</label>
+            <label class="inline-check"><input id="layer-ball" type="checkbox" checked>足球</label>
+            <label class="inline-check"><input id="layer-event" type="checkbox" checked>事件点</label>
+            <label>轨迹长度
+              <select id="trail-length"><option value="1">1 秒</option><option value="3" selected>3 秒</option><option value="5">5 秒</option></select>
+            </label>
+          </div>
+        </details>
+        <div class="animation-meta">
+          <strong id="frame-clock">正在加载回放…</strong>
+          <span id="frame-event">暂无事件</span>
+          <span id="frame-name-coverage">姓名覆盖：正在检查</span>
+          <span id="frame-counter">帧 0 / 0</span>
+          <span id="clip-range">未选择片段</span>
+        </div>
+        <div class="loading-row">
+          <p id="animation-message" class="note" role="status"></p>
+          <button type="button" class="secondary compact-button" id="retry-animation" hidden>重试载入</button>
+        </div>
       </div>
     </div>
-    <form id="tracking-upload-form" class="tracking-upload-form">
-      <label>Continuous tracking CSV
-        <input type="file" name="tracking_file" accept=".csv" required>
-      </label>
-      <label>Smoothing window
-        <select name="smoothing_window">
-          <option value="1">Off</option>
-          <option value="3" selected>3 frames</option>
-          <option value="5">5 frames</option>
-        </select>
-      </label>
-      <label class="inline-check"><input type="checkbox" name="interpolate_short_gaps">Interpolate short gaps</label>
-      <button type="submit" class="secondary">Import tracking</button>
-      <span id="tracking-upload-message" class="note" role="status"></span>
-    </form>
+
+    <details class="secondary-panel">
+      <summary>导入连续位置数据</summary>
+      <form id="tracking-upload-form" class="tracking-upload-form">
+        <label>连续位置 CSV
+          <input type="file" name="tracking_file" accept=".csv" required>
+        </label>
+        <label>平滑窗口
+          <select name="smoothing_window">
+            <option value="1">关闭</option>
+            <option value="3" selected>3 帧</option>
+            <option value="5">5 帧</option>
+          </select>
+        </label>
+        <label class="inline-check"><input type="checkbox" name="interpolate_short_gaps">插值短缺口</label>
+        <button type="submit" class="secondary">导入位置数据</button>
+        <span id="tracking-upload-message" class="note" role="status"></span>
+      </form>
+    </details>
   </section>
 
-  <section class="content-section" id="model-validation-section">
+  <section class="content-section" id="player-view">
     <div class="section-heading">
-      <div>
-        <p class="eyebrow">Human model review</p>
-        <h2>Tactical validation log</h2>
-      </div>
-      <span id="feedback-count" class="status-pill">0 reviews</span>
-    </div>
-    <form id="feedback-form" class="feedback-form">
-      <label>Assessment
-        <select name="rating" required>
-          <option value="matches_tactical_intuition">Matches tactical intuition</option>
-          <option value="partially_matches">Partially matches</option>
-          <option value="does_not_match">Does not match</option>
-          <option value="insufficient_data">Insufficient data</option>
-        </select>
+      <div><p class="eyebrow">球员表现</p><h2>个人触球与决策视图</h2></div>
+      <label class="player-selector">选择球员
+        <select id="player-select"><option value="">正在加载球员…</option></select>
       </label>
-      <label>Notes
-        <textarea name="notes" maxlength="1000" rows="3" placeholder="Brief tactical evidence"></textarea>
-      </label>
-      <button type="submit" class="primary">Save current frame review</button>
-      <p id="feedback-message" class="note" role="status"></p>
-    </form>
-    <div class="table-wrap feedback-table">
-      <table>
-        <thead><tr><th>Frame / interval</th><th>Assessment</th><th>Notes</th><th>Created</th></tr></thead>
-        <tbody id="feedback-body"><tr><td colspan="4" class="muted">No reviews saved.</td></tr></tbody>
-      </table>
     </div>
-    <p class="evidence-note">Human ratings are review evidence and do not by themselves establish scientific model validity.</p>
+    <div class="player-workspace">
+      <article class="player-panel">
+        <h3>触球热区</h3>
+        <canvas id="player-heatmap" width="720" height="480" aria-label="球员触球热力图"></canvas>
+        <p class="section-note">触球为事件中的持球动作代理，不等同于光学追踪的全部触球。</p>
+      </article>
+      <article class="player-panel">
+        <h3>传球方向</h3>
+        <div id="player-pass-directions" class="direction-bars"></div>
+        <h3 class="subheading">个人关键事件</h3>
+        <div id="player-key-events" class="player-event-list"></div>
+      </article>
+    </div>
   </section>
 
   <section class="content-section" id="visual-section">
-    <div class="section-heading"><div><p class="eyebrow">Spatial outputs</p><h2>Visual analysis</h2></div></div>
+    <div class="section-heading"><div><p class="eyebrow">比赛图表</p><h2>传球、射门与空间分布</h2></div></div>
     <div id="visual-grid" class="visual-grid"></div>
   </section>
 
   <section class="split-section">
     <div>
-      <p class="eyebrow">Rule-based summary</p>
-      <h2>Main findings</h2>
+      <p class="eyebrow">规则化复盘</p>
+      <h2>本场观察</h2>
       <ul id="summary-list"></ul>
     </div>
     <div>
-      <p class="eyebrow">Evidence boundary</p>
-      <h2>Limitations</h2>
+      <p class="eyebrow">证据边界</p>
+      <h2>这份分析不能说明什么</h2>
       <ul id="limitations-list"></ul>
     </div>
   </section>
 
-  <section class="content-section">
-    <p class="eyebrow">Model state</p>
-    <h2>Interaction Field parameters</h2>
-    <div id="field-summary" class="definition-grid"></div>
+  <section class="content-section" id="model-validation-section">
+    <details class="secondary-panel">
+      <summary>人工战术评价日志</summary>
+      <div class="section-heading nested-heading">
+        <div><p class="eyebrow">人工复核</p><h2>模型与实际比赛是否一致</h2></div>
+        <span id="feedback-count" class="status-pill">0 条评价</span>
+      </div>
+      <form id="feedback-form" class="feedback-form">
+        <label>判断
+          <select name="rating" required>
+            <option value="matches_tactical_intuition">符合战术直觉</option>
+            <option value="partially_matches">部分符合</option>
+            <option value="does_not_match">不符合</option>
+            <option value="insufficient_data">数据不足</option>
+          </select>
+        </label>
+        <label>依据
+          <textarea name="notes" maxlength="1000" rows="3" placeholder="简要记录可观察到的战术证据"></textarea>
+        </label>
+        <button type="submit" class="primary">保存当前帧评价</button>
+        <p id="feedback-message" class="note" role="status"></p>
+      </form>
+      <div class="table-wrap feedback-table">
+        <table>
+          <thead><tr><th>帧 / 时段</th><th>判断</th><th>依据</th><th>创建时间</th></tr></thead>
+          <tbody id="feedback-body"><tr><td colspan="4" class="muted">暂无人工评价。</td></tr></tbody>
+        </table>
+      </div>
+      <p class="evidence-note">人工判断属于模型复核证据，本身不能证明模型已经通过科学验证。</p>
+    </details>
+  </section>
+
+  <section class="content-section provenance-section">
+    <details class="secondary-panel">
+      <summary>数据来源与模型参数</summary>
+      <div class="section-heading nested-heading"><div><p class="eyebrow">数据来源</p><h2>来源与证据等级</h2></div></div>
+      <div id="provenance-grid" class="definition-grid"></div>
+      <div class="section-heading nested-heading"><div><p class="eyebrow">模型状态</p><h2>场面控制力分布参数</h2></div></div>
+      <div id="field-summary" class="definition-grid"></div>
+    </details>
   </section>
 </div>
 {% endblock %}
