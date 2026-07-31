@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: football-interaction-analytics
+    runtime: python
+    plan: free
+    rootDir: football-analytics
+    buildCommand: pip install .
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: FOOTBALL_ANALYTICS_VAR_DIR
+        value: /tmp/football-analytics
+      - key: FOOTBALL_ANALYTICS_DATABASE_URL
+        value: sqlite:////tmp/football-analytics/football_analytics.db
+      - key: FOOTBALL_ANALYTICS_CORS_ORIGINS
+        value: "*"
