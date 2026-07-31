@@ -75,14 +75,19 @@ function renderBrief(result) {
   document.getElementById("brief-findings").innerHTML = result.summary
     .slice(0, 5)
     .map((item) => `<li>${escapeBrief(item)}</li>`).join("");
-  const moments = (result.metrics.key_moments || [])
-    .filter((moment) => ["goal", "turnover_shot", "shot"].includes(moment.category))
-    .slice(0, 3);
+  const moments = (
+    result.metrics.brief_key_moments
+    || result.metrics.key_moment_research_cards
+    || []
+  ).slice(0, 3);
   document.getElementById("brief-moments").innerHTML = moments.length
     ? moments.map((moment) =>
-      `<li><strong>${escapeBrief(moment.clock)} ${escapeBrief(moment.category_label)}</strong> · ${escapeBrief(moment.player || "球员未知")} · ${escapeBrief(briefEventDetail(moment.detail || ""))}</li>`,
+      `<li>
+        <strong>${escapeBrief(moment.clock)} ${escapeBrief(moment.category_label)} · ${briefScore(moment.importance_score)}分（规则评分）</strong>
+        <span>${escapeBrief(moment.player || "球员未知")} · ${escapeBrief((moment.reason_labels || []).slice(0, 3).join("、") || briefEventDetail(moment.detail || ""))}</span>
+      </li>`,
     ).join("")
-    : "<li>当前数据没有可提取的射门或失误致射门时刻。</li>";
+    : "<li>当前数据没有可评分的关键时刻。</li>";
   document.getElementById("brief-limitations").innerHTML = result.limitations
     .slice(0, 3)
     .map((item) => `<li>${escapeBrief(briefLimitation(item))}</li>`).join("");
@@ -98,6 +103,11 @@ function briefValue(value) {
 
 function briefNumber(value) {
   return value === null || value === undefined ? "数据不足" : Number(value).toFixed(2);
+}
+
+function briefScore(value) {
+  const score = Number(value);
+  return Number.isFinite(score) ? score.toFixed(1) : "0.0";
 }
 
 function briefChartTitle(title) {

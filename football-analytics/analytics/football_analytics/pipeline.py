@@ -9,8 +9,14 @@ from typing import Any
 from .config import InteractionFieldConfig, SegmentFilter
 from .filters import filter_events, segment_label
 from .ingestion.statsbomb import load_statsbomb_bundle
-from .interaction_field import compute_interaction_field
-from .metrics import calculate_basic_metrics
+from .interaction_field import (
+    compute_interaction_animation,
+    compute_interaction_field,
+)
+from .metrics import (
+    calculate_basic_metrics,
+    interaction_changes_from_animation,
+)
 from .reporting import build_rule_summary, write_markdown_report
 from .visualization import create_visualizations
 
@@ -47,7 +53,20 @@ def run_analysis(
     if selected_events.empty:
         raise ValueError("No events remain after applying the requested segment filter.")
 
-    metrics = calculate_basic_metrics(selected_events, bundle.match)
+    interaction_preview = compute_interaction_animation(
+        selected_events,
+        bundle.three_sixty,
+        bundle.match,
+        field_config,
+    )
+    interaction_changes = interaction_changes_from_animation(
+        interaction_preview
+    )
+    metrics = calculate_basic_metrics(
+        selected_events,
+        bundle.match,
+        interaction_changes=interaction_changes,
+    )
     interaction_field = compute_interaction_field(
         selected_events,
         bundle.three_sixty,

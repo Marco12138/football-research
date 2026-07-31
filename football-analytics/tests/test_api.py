@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import csv
+import io
+
 from fastapi.testclient import TestClient
 
 from backend.app.main import app
@@ -53,11 +56,47 @@ def test_analysis_api_and_revision_flow(statsbomb_files) -> None:
     assert payload["metrics"]["teams"][1]["xg"] == 0.12
     assert "progressive_passes" in payload["metrics"]["teams"][0]
     assert payload["metrics"]["key_moments"]
+    cards = payload["metrics"]["key_moment_research_cards"]
+    assert cards
+    assert payload["metrics"]["brief_key_moments"] == cards[:3]
+    assert all(
+        card["importance_score"]
+        == round(sum(card["score_breakdown"].values()), 2)
+        for card in cards
+    )
     assert payload["metrics"]["player_profiles"]
     assert payload["links"]["brief_page"].endswith("/brief")
+    assert payload["links"]["key_moments_csv"].endswith(
+        "/key-moments.csv"
+    )
     brief = client.get(payload["links"]["brief_page"])
     assert brief.status_code == 200
     assert "一页复盘简报" in brief.text
+    csv_response = client.get(payload["links"]["key_moments_csv"])
+    assert csv_response.status_code == 200
+    assert "key_moment_research_cards.csv" in csv_response.headers[
+        "content-disposition"
+    ]
+    csv_rows = list(
+        csv.DictReader(
+            io.StringIO(csv_response.content.decode("utf-8-sig"))
+        )
+    )
+    assert csv_rows
+    assert {
+        "analysis_id",
+        "revision",
+        "event_id",
+        "timestamp",
+        "team",
+        "player",
+        "event_type",
+        "importance_score",
+        "score_breakdown",
+        "reason_codes",
+        "possession_id",
+        "review_status",
+    }.issubset(csv_rows[0])
 
     animation = client.get(
         f"/api/football/analyses/{analysis_id}/animation"
@@ -171,6 +210,35 @@ def test_analysis_api_and_revision_flow(statsbomb_files) -> None:
     assert feedback_list.status_code == 200
     assert len(feedback_list.json()["feedback"]) == 1
     assert feedback_list.json()["feedback"][0]["frame_id"] == "2"
+
+    event_feedback = client.post(
+        f"/api/football/analyses/{analysis_id}/model-feedback",
+        json={
+            "revision": 1,
+            "frame_id": "e2",
+            "start_time": 5.0,
+            "end_time": 15.0,
+            "rating": "matches_tactical_intuition",
+            "notes": "Progressive pass selection matches the review intent.",
+        },
+    )
+    assert event_feedback.status_code == 201
+    reviewed_csv = client.get(
+        f"/api/football/analyses/{analysis_id}/key-moments.csv?revision=1"
+    )
+    reviewed_rows = list(
+        csv.DictReader(
+            io.StringIO(reviewed_csv.content.decode("utf-8-sig"))
+        )
+    )
+    reviewed_pass = next(
+        row for row in reviewed_rows if row["event_id"] == "e2"
+    )
+    assert (
+        reviewed_pass["review_status"]
+        == "matches_tactical_intuition"
+    )
+    assert reviewed_pass["review_count"] == "1"
 
     invalid_feedback = client.post(
         f"/api/football/analyses/{analysis_id}/model-feedback",

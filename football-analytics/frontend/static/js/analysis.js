@@ -3,6 +3,8 @@ const analysisId = root.dataset.analysisId;
 const message = document.getElementById("analysis-message");
 let analysisResult = null;
 let activeMomentCategory = "all";
+let activeMomentEventId = null;
+let feedbackRows = [];
 const animationState = {
   manifest: null,
   chunkCache: new Map(),
@@ -108,7 +110,10 @@ function renderResult(result) {
   ].map(([label, value]) =>
     `<div class="metric-definition"><strong>${label}</strong>${value}</div>`,
   ).join("");
-  renderKeyMoments(result.metrics.key_moments || []);
+  renderKeyMoments(
+    result.metrics.key_moments || [],
+    result.metrics.key_moment_research_cards || [],
+  );
   renderPlayerProfiles(result.metrics.player_profiles || []);
 
   document.getElementById("visual-section").hidden = !result.visualizations.length;
@@ -236,17 +241,71 @@ function limitationLabel(value) {
   return value;
 }
 
-function renderKeyMoments(moments) {
+function renderKeyMoments(moments, researchCards = []) {
+  renderMomentResearchCards(researchCards.length ? researchCards : moments);
+  renderFullMomentIndex(moments);
+}
+
+function renderMomentResearchCards(moments) {
+  const container = document.getElementById("research-cards");
+  const selected = moments
+    .filter((moment) => momentMatchesCategory(moment, activeMomentCategory))
+    .slice(0, 5);
+  if (!selected.length) {
+    container.innerHTML = '<p class="muted">当前分类没有可评分的研究片段。</p>';
+    return;
+  }
+  container.innerHTML = selected.map((moment) => {
+    const reviews = reviewsForMoment(moment);
+    const reasonLabels = (moment.reason_labels || []).slice(0, 4);
+    const reviewLabel = reviews.length
+      ? `${feedbackRatingLabel(reviews[0].rating)} · ${reviews.length}条`
+      : "尚未复核";
+    return `
+      <button type="button" class="research-card ${activeMomentEventId === moment.event_id ? "active" : ""}"
+        data-event-id="${escapeHtml(moment.event_id)}">
+        <span class="research-card-head">
+          <span class="research-time">${escapeHtml(moment.clock)}</span>
+          <span class="research-score"><strong>${formatScore(moment.importance_score)}</strong><small>规则评分</small></span>
+        </span>
+        <span class="research-card-title">${escapeHtml(moment.category_label || eventTypeLabel(moment.event_type))}</span>
+        <span class="research-card-player">${escapeHtml(moment.team || "球队未知")} · ${escapeHtml(moment.player || "球员未知")}</span>
+        <span class="research-reasons">
+          ${reasonLabels.map((reason) => `<i>${escapeHtml(reason)}</i>`).join("")}
+        </span>
+        <span class="research-summary">${escapeHtml(moment.summary || "建议结合比赛画面复核。")}</span>
+        <span class="research-review ${reviews.length ? "reviewed" : ""}">${escapeHtml(reviewLabel)}</span>
+      </button>
+    `;
+  }).join("");
+  container.querySelectorAll(".research-card").forEach((button) => {
+    button.addEventListener("click", () => {
+      const moment = moments.find(
+        (item) => item.event_id === button.dataset.eventId,
+      );
+      if (moment) playKeyMoment(moment, button);
+    });
+  });
+}
+
+function renderFullMomentIndex(moments) {
   const container = document.getElementById("key-moments");
-  const selected = activeMomentCategory === "all"
-    ? moments
-    : moments.filter((moment) => moment.category === activeMomentCategory);
+  const selected = moments
+    .filter((moment) => momentMatchesCategory(moment, activeMomentCategory))
+    .slice()
+    .sort((first, second) =>
+      Number(first.elapsed_seconds) - Number(second.elapsed_seconds)
+      || String(first.moment_id).localeCompare(String(second.moment_id)),
+    );
+  document.getElementById("moment-index-count").textContent =
+    String(selected.length);
   if (!selected.length) {
     container.innerHTML = '<p class="muted">当前分类没有可回看的事件。</p>';
     return;
   }
   container.innerHTML = selected.map((moment) => `
-    <button type="button" class="moment-item" data-moment-id="${escapeHtml(moment.moment_id)}">
+    <button type="button" class="moment-item ${activeMomentEventId === moment.event_id ? "active" : ""}"
+      data-moment-id="${escapeHtml(moment.moment_id)}" data-event-id="${escapeHtml(moment.event_id)}">
       <span class="moment-time">${escapeHtml(moment.clock)}</span>
       <span class="moment-copy">
         <strong>${escapeHtml(moment.category_label)} · ${escapeHtml(moment.player || "球员未知")}</strong>
@@ -262,6 +321,30 @@ function renderKeyMoments(moments) {
       if (moment) playKeyMoment(moment, button);
     });
   });
+}
+
+function momentMatchesCategory(moment, category) {
+  if (category === "all") return true;
+  const categories = moment.categories || [moment.category];
+  return categories.includes(category);
+}
+
+function reviewsForMoment(moment) {
+  const elapsed = Number(moment.elapsed_seconds);
+  return feedbackRows.filter((row) => {
+    if (row.frame_id && String(row.frame_id) === String(moment.event_id)) {
+      return true;
+    }
+    return !row.frame_id
+      && row.start_time !== null
+      && elapsed >= Number(row.start_time)
+      && elapsed <= Number(row.end_time ?? row.start_time);
+  });
+}
+
+function formatScore(value) {
+  const score = Number(value);
+  return Number.isFinite(score) ? score.toFixed(1) : "0.0";
 }
 
 async function playKeyMoment(moment, button) {
@@ -281,10 +364,16 @@ async function playKeyMoment(moment, button) {
   document.getElementById("loop-segment").checked = true;
   document.getElementById("clip-range").textContent =
     `关键片段 ${formatMatchClock(animationState.clipStart)}–${formatMatchClock(animationState.clipEnd)}`;
-  document.querySelectorAll(".moment-item").forEach(
-    (item) => item.classList.remove("active"),
-  );
-  button.classList.add("active");
+  activeMomentEventId = moment.event_id || null;
+  document.getElementById("feedback-target").textContent =
+    `当前评价目标：${moment.clock} ${moment.category_label || eventTypeLabel(moment.event_type)} · ${moment.player || "球员未知"}。`;
+  document.querySelectorAll("[data-event-id]").forEach((item) => {
+    item.classList.toggle(
+      "active",
+      item.dataset.eventId === String(activeMomentEventId),
+    );
+  });
+  if (button) button.classList.add("active");
   try {
     await jumpToTime(animationState.clipStart);
     animationState.playing = true;
@@ -347,13 +436,42 @@ function renderPlayerProfile(profile) {
   const keyEvents = profile.key_events || [];
   document.getElementById("player-key-events").innerHTML = keyEvents.length
     ? keyEvents.map((event) => `
-      <div class="player-event">
+      <button type="button" class="player-event" data-event-id="${escapeHtml(event.event_id || "")}">
         <span class="event-clock">${escapeHtml(event.clock)}</span>
         <span class="event-kind">${escapeHtml(event.label)}</span>
         <span>${escapeHtml(eventDetailLabel(event.detail || ""))}</span>
-      </div>
+      </button>
     `).join("")
     : '<p class="muted">该球员在所选时段没有射门、失误或被过记录。</p>';
+  document.querySelectorAll("#player-key-events .player-event").forEach(
+    (button) => {
+      button.addEventListener("click", () => {
+        const event = keyEvents.find(
+          (item) => String(item.event_id) === button.dataset.eventId,
+        );
+        if (event) playLinkedPlayerEvent(event, profile, button);
+      });
+    },
+  );
+}
+
+function playLinkedPlayerEvent(event, profile, button) {
+  const research = analysisResult?.metrics?.key_moment_research_cards || [];
+  const index = analysisResult?.metrics?.key_moments || [];
+  const linked = research.find((item) => item.event_id === event.event_id)
+    || index.find((item) => item.event_id === event.event_id)
+    || {
+      event_id: event.event_id,
+      elapsed_seconds: event.elapsed_seconds,
+      clock: event.clock,
+      category_label: event.label,
+      category: event.category,
+      categories: [event.category],
+      team: event.team || profile.team,
+      player: event.player || profile.player_name,
+      event_type: event.event_type,
+    };
+  playKeyMoment(linked, button);
 }
 
 function drawPlayerHeatmap(context, canvas, points) {
@@ -1072,7 +1190,10 @@ document.querySelectorAll(".moment-filter").forEach((button) => {
     document.querySelectorAll(".moment-filter").forEach(
       (item) => item.classList.toggle("active", item === button),
     );
-    renderKeyMoments(analysisResult?.metrics?.key_moments || []);
+    renderKeyMoments(
+      analysisResult?.metrics?.key_moments || [],
+      analysisResult?.metrics?.key_moment_research_cards || [],
+    );
   });
 });
 [
@@ -1125,19 +1246,59 @@ async function loadFeedback() {
       `/api/football/analyses/${analysisId}/model-feedback?revision=${manifest.revision}`,
     );
     const rows = payload.feedback || [];
+    feedbackRows = rows;
     document.getElementById("feedback-count").textContent =
       `${rows.length} 条评价`;
     document.getElementById("feedback-body").innerHTML = rows.length
-      ? rows.map((row) => `<tr>
+      ? rows.map((row) => `<tr class="feedback-row" data-feedback-id="${escapeHtml(row.feedback_id)}">
           <td>${escapeHtml(feedbackTargetLabel(row))}</td>
           <td>${escapeHtml(feedbackRatingLabel(row.rating))}</td>
           <td>${escapeHtml(row.notes || "—")}</td>
           <td>${escapeHtml(new Date(row.created_at).toLocaleString())}</td>
         </tr>`).join("")
       : '<tr><td colspan="4" class="muted">暂无人工评价。</td></tr>';
+    document.querySelectorAll(".feedback-row").forEach((tableRow) => {
+      tableRow.addEventListener("click", () => {
+        const row = rows.find(
+          (item) => item.feedback_id === tableRow.dataset.feedbackId,
+        );
+        if (row) playFeedbackRecord(row, tableRow);
+      });
+    });
+    renderMomentResearchCards(
+      analysisResult?.metrics?.key_moment_research_cards || [],
+    );
   } catch (error) {
     document.getElementById("feedback-message").textContent = error.message;
   }
+}
+
+async function playFeedbackRecord(row, tableRow) {
+  const research = analysisResult?.metrics?.key_moment_research_cards || [];
+  const index = analysisResult?.metrics?.key_moments || [];
+  const linked = [...research, ...index].find(
+    (moment) => String(moment.event_id) === String(row.frame_id),
+  );
+  if (linked) {
+    await playKeyMoment(linked, tableRow);
+    return;
+  }
+  const start = Number(row.start_time);
+  if (!Number.isFinite(start)) {
+    document.getElementById("feedback-message").textContent =
+      "这条旧评价缺少可跳转的时间信息。";
+    return;
+  }
+  stopPlayback();
+  animationState.clipStart = start;
+  animationState.clipEnd = Number.isFinite(Number(row.end_time))
+    ? Number(row.end_time)
+    : start;
+  document.getElementById("loop-segment").checked =
+    animationState.clipEnd > animationState.clipStart;
+  document.getElementById("clip-range").textContent =
+    `评价片段 ${formatMatchClock(animationState.clipStart)}–${formatMatchClock(animationState.clipEnd)}`;
+  await jumpToTime(start);
 }
 
 function feedbackTargetLabel(row) {
@@ -1178,9 +1339,14 @@ document.getElementById("feedback-form").addEventListener("submit", async (event
   const hasClip = animationState.clipStart !== null && animationState.clipEnd !== null;
   const payload = {
     revision: manifest.revision,
-    frame_id: frame.frame_id ? String(frame.frame_id) : null,
-    start_time: hasClip ? animationState.clipStart : null,
-    end_time: hasClip ? animationState.clipEnd : null,
+    frame_id: activeMomentEventId
+      || (frame.frame_id ? String(frame.frame_id) : null),
+    start_time: hasClip
+      ? animationState.clipStart
+      : Number(frame.timestamp),
+    end_time: hasClip
+      ? animationState.clipEnd
+      : Number(frame.timestamp),
     model_parameters: manifest.model_parameters || {},
     rating: form.elements.rating.value,
     notes: form.elements.notes.value || null,

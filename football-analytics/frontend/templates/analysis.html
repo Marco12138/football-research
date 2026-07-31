@@ -46,11 +46,14 @@
     <div class="section-heading">
       <div>
         <p class="eyebrow">关键片段复盘</p>
-        <h2>场面控制力分布回放</h2>
+        <h2>关键片段研究工作台</h2>
       </div>
-      <div class="animation-legend" aria-label="球队颜色图例">
-        <span><i class="legend-dot home"></i><span id="home-team-label">主队</span></span>
-        <span><i class="legend-dot away"></i><span id="away-team-label">客队</span></span>
+      <div class="section-actions">
+        <div class="animation-legend" aria-label="球队颜色图例">
+          <span><i class="legend-dot home"></i><span id="home-team-label">主队</span></span>
+          <span><i class="legend-dot away"></i><span id="away-team-label">客队</span></span>
+        </div>
+        <a class="button secondary compact-button" id="key-moments-csv" href="/api/football/analyses/{{ analysis_id }}/key-moments.csv">下载关键片段 CSV</a>
       </div>
     </div>
     <div class="animation-status-row">
@@ -59,29 +62,37 @@
       <span id="fps-badge">帧率不可用</span>
       <span id="smoothing-badge">平滑信息不可用</span>
     </div>
+    <div class="research-toolbar">
+      <div class="moment-filters" id="moment-filters">
+        <button type="button" class="moment-filter active" data-category="all">全部</button>
+        <button type="button" class="moment-filter" data-category="goal">进球</button>
+        <button type="button" class="moment-filter" data-category="shot">射门</button>
+        <button type="button" class="moment-filter" data-category="set_piece">定位球</button>
+        <button type="button" class="moment-filter" data-category="turnover_shot">失误致射门</button>
+      </div>
+      <label>回看窗口
+        <select id="moment-window">
+          <option value="3">前后各 3 秒</option>
+          <option value="5" selected>前后各 5 秒</option>
+          <option value="10">前后各 10 秒</option>
+        </select>
+      </label>
+    </div>
+    <div id="research-cards" class="research-card-grid">
+      <p class="muted">正在计算关键片段规则评分…</p>
+    </div>
+    <p class="evidence-note research-boundary">重要性分数是透明规则评分，不是机器学习预测概率；人工评价属于复核记录，不能证明模型有效。</p>
     <div class="replay-workspace">
       <aside class="moment-panel" aria-label="关键时刻索引">
-        <div class="moment-panel-head">
-          <div><p class="eyebrow">事件索引</p><h3>一键回看片段</h3></div>
-          <label>前后时长
-            <select id="moment-window">
-              <option value="3">各 3 秒</option>
-              <option value="5" selected>各 5 秒</option>
-              <option value="10">各 10 秒</option>
-            </select>
-          </label>
-        </div>
-        <div class="moment-filters" id="moment-filters">
-          <button type="button" class="moment-filter active" data-category="all">全部</button>
-          <button type="button" class="moment-filter" data-category="goal">进球</button>
-          <button type="button" class="moment-filter" data-category="shot">射门</button>
-          <button type="button" class="moment-filter" data-category="set_piece">定位球</button>
-          <button type="button" class="moment-filter" data-category="turnover_shot">失误致射门</button>
-        </div>
-        <div id="key-moments" class="moment-list">
-          <p class="muted">正在读取关键时刻…</p>
-        </div>
-        <p class="evidence-note">点击事件后，回放会跳到最接近的可见位置帧，并循环播放所选时间窗。</p>
+        <p class="eyebrow">完整事件索引</p>
+        <h3>按比赛时间查看</h3>
+        <details class="moment-index-details">
+          <summary>展开当前分类的全部事件（<span id="moment-index-count">0</span>）</summary>
+          <div id="key-moments" class="moment-list">
+            <p class="muted">正在读取关键时刻…</p>
+          </div>
+        </details>
+        <p class="evidence-note">研究卡按分数排序；完整索引仍按比赛时间排序。</p>
       </aside>
 
       <div class="animation-shell">
@@ -228,6 +239,7 @@
         <div><p class="eyebrow">人工复核</p><h2>模型与实际比赛是否一致</h2></div>
         <span id="feedback-count" class="status-pill">0 条评价</span>
       </div>
+      <p id="feedback-target" class="evidence-note">当前评价目标：当前回放帧。</p>
       <form id="feedback-form" class="feedback-form">
         <label>判断
           <select name="rating" required>

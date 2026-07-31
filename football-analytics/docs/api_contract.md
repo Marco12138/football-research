@@ -59,12 +59,22 @@ Coach-facing metric additions are backward-compatible keys under `metrics`:
 - `teams[].turnovers_leading_to_shot`
 - `halves[]`
 - `key_moments[]`
+- `key_moment_research_cards[]`
+- `brief_key_moments[]`
+- `key_moment_score_config`
 - `player_profiles[]`
 
 Provider xG remains `null` when shots exist but the source supplies no xG.
 Progressive passes and final-third entries count completed passes only.
 Turnover-to-shot attribution uses the nearest qualifying opposition turnover
 within 15 seconds and counts each shot once.
+
+Each research card adds `importance_score`, `score_breakdown`, `reason_codes`,
+`reason_labels`, `context_before_seconds`, `context_after_seconds`,
+`possession_id`, `summary`, and `data_notes`. The total score must equal the
+sum of `score_breakdown`. Cards are ordered by descending score, then elapsed
+match time and event ID for deterministic ties. The score is a transparent
+review heuristic, not a learned probability.
 
 ## Dataset catalog
 
@@ -200,9 +210,12 @@ scientific-validation result and does not alter the analysis output.
 
 - `GET /api/football/analyses/{analysis_id}/report?format=markdown`
 - `GET /api/football/analyses/{analysis_id}/report?format=json`
+- `GET /api/football/analyses/{analysis_id}/key-moments.csv?revision=1`
 - `GET /api/football/analyses/{analysis_id}/figures/{filename}?revision=1`
 
 Uploaded JSON is private and is never served through a static-files mount.
+The key-moment CSV is generated from the selected immutable revision and joins
+current human-review status by event-backed `frame_id`.
 The printable coach brief is a frontend route:
 `GET /analyses/{analysis_id}/brief`.
 

@@ -92,6 +92,39 @@ providers/
 
 这些数字只描述本场及所选时间区间，不代表球队的长期能力。
 
+## v0.2 关键片段研究工作台
+
+比赛页默认展示当前筛选下规则评分最高的 5 个片段，完整事件索引按时间
+保留在折叠区域。点击研究卡、个人关键事件或人工评价记录，都会复用同一
+回放时间轴并按前后 3、5 或 10 秒循环。
+
+默认评分权重集中在 `KeyMomentScoreConfig`：
+
+| 分项 | 默认分值 |
+| --- | ---: |
+| 进球 | 50 |
+| 射门 | 10 |
+| 数据源 xG | `xG × 20` |
+| 失误后 15 秒内形成射门 | 25 |
+| 渐进传球 | 12 |
+| 进入进攻三区 | 10 |
+| 同一控球链最终形成射门 | 8 |
+| 定位球 | 4 |
+| 明显场面控制力变化 | `变化量 × 40`，最高 10 |
+
+场面控制力变化仅在事件前后存在可比较的真实定格位置时计分；缺少 xG、
+360 或可比较帧时，相应分项跳过并写入 `data_notes`。分数是确定性的复盘
+排序工具，不是预测概率，也不是球员能力评分。
+
+关键片段 CSV：
+
+```text
+GET /api/football/analyses/{analysis_id}/key-moments.csv
+```
+
+文件名为 `key_moment_research_cards.csv`，包含分项得分、入选原因、控球
+回合及当前 revision 的人工复核状态。
+
 ## 三个研究样例
 
 ### World Cup 2022 — Historical Proxy
@@ -357,7 +390,9 @@ python scripts/download_open_dataset.py \
 
 ![教练核心指标](docs/screenshots/coach-analysis-overview.png)
 
-![关键时刻与场面控制力回放](docs/screenshots/coach-key-moments.png)
+![关键片段研究卡与场面控制力回放](docs/screenshots/coach-key-moments.png)
+
+![关键片段研究卡移动端单列布局](docs/screenshots/key-moment-research-mobile.png)
 
 ![回放中的已确认球员姓名、传球方向与姓名覆盖](docs/screenshots/coach-player-names.jpg)
 

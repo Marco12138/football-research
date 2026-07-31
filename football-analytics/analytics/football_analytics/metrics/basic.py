@@ -7,7 +7,12 @@ from typing import Any
 
 import pandas as pd
 
+from ..config import KeyMomentScoreConfig
 from ..domain import MatchInfo
+from .key_moments import (
+    attach_scores_to_index,
+    build_key_moment_research_cards,
+)
 
 
 TOUCH_PROXY_TYPES = {
@@ -29,6 +34,8 @@ TURNOVER_EVENT_TYPES = {"Dispossessed", "Miscontrol", "Error"}
 def calculate_basic_metrics(
     events: pd.DataFrame,
     match: MatchInfo,
+    interaction_changes: dict[str, float] | None = None,
+    key_moment_config: KeyMomentScoreConfig | None = None,
 ) -> dict[str, Any]:
     """Calculate event-based metrics and chart-ready supporting data."""
     passes = events.loc[events["event_type"].eq("Pass")].copy()
@@ -87,7 +94,20 @@ def calculate_basic_metrics(
     attack_zones = _attack_zone_distribution(events)
     pass_network = _pass_network(completed, touches, match.home_team)
     player_profiles = _player_profiles(events, touches, passes)
-    key_moments = _key_moments(events, turnover_shots)
+    progressive_ids = set(progressive["event_id"].dropna().astype(str))
+    entry_ids = set(final_third_entries["event_id"].dropna().astype(str))
+    research_cards = build_key_moment_research_cards(
+        events,
+        turnover_shots,
+        progressive_ids,
+        entry_ids,
+        interaction_changes=interaction_changes,
+        config=key_moment_config,
+    )
+    key_moments = attach_scores_to_index(
+        _key_moments(events, turnover_shots),
+        research_cards,
+    )
     half_metrics = _half_metrics(events, match)
     return {
         "event_count": int(len(events)),
@@ -101,6 +121,11 @@ def calculate_basic_metrics(
         "top_player_touches": player_touch_rows,
         "player_profiles": player_profiles,
         "key_moments": key_moments,
+        "key_moment_research_cards": research_cards,
+        "brief_key_moments": research_cards[:3],
+        "key_moment_score_config": (
+            key_moment_config or KeyMomentScoreConfig()
+        ).to_dict(),
         "turnovers_leading_to_shots": turnover_shots,
         "attack_zones": attack_zones,
         "pass_network": pass_network,
@@ -484,6 +509,9 @@ def _player_key_events(events: pd.DataFrame) -> list[dict[str, Any]]:
                 "event_id": event.get("event_id"),
                 "category": category,
                 "label": label,
+                "team": event.get("team"),
+                "player": event.get("player"),
+                "event_type": event_type,
                 "clock": f"{minute:02d}:{second:02d}",
                 "elapsed_seconds": _number_or_none(
                     event.get("elapsed_seconds")

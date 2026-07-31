@@ -137,6 +137,26 @@ def write_markdown_report(
 
     lines.extend(["", "## 本场观察", ""])
     lines.extend(f"- {finding}" for finding in result["summary"])
+    lines.extend(
+        [
+            "",
+            "## 关键片段研究卡",
+            "",
+            "以下分数来自透明规则，不是机器学习预测概率。",
+            "",
+            "| 时间 | 球队 / 球员 | 事件 | 规则评分 | 主要原因 |",
+            "|---|---|---|---:|---|",
+        ]
+    )
+    for moment in metrics.get("brief_key_moments", []):
+        reasons = "、".join(moment.get("reason_labels", [])[:3])
+        lines.append(
+            f"| {moment['clock']} | {moment.get('team') or '数据不足'} / "
+            f"{moment.get('player') or '数据不足'} | "
+            f"{moment.get('category_label') or moment.get('event_type')} | "
+            f"{moment.get('importance_score', 0):.1f} | "
+            f"{reasons or '数据不足'} |"
+        )
     lines.extend(["", "## 比赛图表", ""])
     for chart in result["visualizations"]:
         lines.extend(

@@ -70,6 +70,40 @@ class InteractionFieldConfig:
 
 
 @dataclass(frozen=True)
+class KeyMomentScoreConfig:
+    """Transparent weights for deterministic key-moment importance scores."""
+
+    goal: float = 50.0
+    shot: float = 10.0
+    shot_xg_multiplier: float = 20.0
+    turnover_leading_to_shot: float = 25.0
+    progressive_pass: float = 12.0
+    final_third_entry: float = 10.0
+    possession_ends_in_shot: float = 8.0
+    set_piece: float = 4.0
+    interaction_change_multiplier: float = 40.0
+    interaction_change_threshold: float = 0.08
+    interaction_change_max_score: float = 10.0
+    context_before_seconds: float = 5.0
+    context_after_seconds: float = 5.0
+
+    def validate(self) -> None:
+        """Reject negative weights or invalid playback context."""
+        numeric = asdict(self)
+        if any(float(value) < 0 for value in numeric.values()):
+            raise ValueError("Key-moment score weights cannot be negative.")
+        if (
+            self.context_before_seconds <= 0
+            or self.context_after_seconds <= 0
+        ):
+            raise ValueError("Key-moment playback context must be positive.")
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return scoring weights in a JSON-compatible representation."""
+        return asdict(self)
+
+
+@dataclass(frozen=True)
 class TrackingConfig:
     """Validation, interpolation, and kinematics settings for tracking data."""
 

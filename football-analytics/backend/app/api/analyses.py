@@ -14,7 +14,12 @@ from fastapi import (
     Request,
     UploadFile,
 )
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
+from fastapi.responses import (
+    FileResponse,
+    JSONResponse,
+    PlainTextResponse,
+    Response,
+)
 
 from football_analytics import (
     InteractionFieldConfig,
@@ -186,6 +191,25 @@ def get_report(
             "markdown": text,
         }
     raise ValueError("format must be markdown or json.")
+
+
+@router.get("/{analysis_id}/key-moments.csv")
+def export_key_moments_csv(
+    analysis_id: str,
+    request: Request,
+    revision: int | None = None,
+):
+    """Download scored research cards with current human-review status."""
+    content = _service(request).key_moments_csv(analysis_id, revision)
+    return Response(
+        content=content.encode("utf-8"),
+        media_type="text/csv; charset=utf-8",
+        headers={
+            "Content-Disposition": (
+                'attachment; filename="key_moment_research_cards.csv"'
+            )
+        },
+    )
 
 
 @router.get("/{analysis_id}/animation")

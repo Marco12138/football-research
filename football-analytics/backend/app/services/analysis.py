@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 from dataclasses import replace
 from pathlib import Path
@@ -267,6 +269,9 @@ class AnalysisService:
                 "halves": [],
                 "player_profiles": [],
                 "key_moments": [],
+                "key_moment_research_cards": [],
+                "brief_key_moments": [],
+                "key_moment_score_config": {},
                 "turnovers_leading_to_shots": [],
             },
             "visualizations": [],
@@ -376,6 +381,102 @@ class AnalysisService:
         if selected_revision <= 0 or not path.exists():
             raise FileNotFoundError("Markdown report is unavailable.")
         return path
+
+    def key_moments_csv(
+        self,
+        analysis_id: str,
+        revision: int | None = None,
+    ) -> str:
+        """Build a UTF-8 CSV export of scored key-moment research cards."""
+        result = self.load_result(analysis_id, revision)
+        selected_revision = int(result["revision"])
+        feedback = self.list_model_feedback(
+            analysis_id,
+            selected_revision,
+        )
+        feedback_by_frame: dict[str, list[dict[str, Any]]] = {}
+        for row in feedback:
+            frame_id = row.get("frame_id")
+            if frame_id:
+                feedback_by_frame.setdefault(str(frame_id), []).append(row)
+
+        fieldnames = [
+            "analysis_id",
+            "revision",
+            "match_id",
+            "home_team",
+            "away_team",
+            "event_id",
+            "timestamp",
+            "clock",
+            "elapsed_seconds",
+            "team",
+            "player",
+            "event_type",
+            "importance_score",
+            "score_breakdown",
+            "reason_codes",
+            "reason_labels",
+            "context_before_seconds",
+            "context_after_seconds",
+            "possession_id",
+            "summary",
+            "review_status",
+            "review_count",
+        ]
+        output = io.StringIO()
+        writer = csv.DictWriter(output, fieldnames=fieldnames)
+        writer.writeheader()
+        match = result["match"]
+        cards = result.get("metrics", {}).get(
+            "key_moment_research_cards",
+            [],
+        )
+        for card in cards:
+            reviews = feedback_by_frame.get(str(card["event_id"]), [])
+            writer.writerow(
+                {
+                    "analysis_id": analysis_id,
+                    "revision": selected_revision,
+                    "match_id": match.get("match_id"),
+                    "home_team": match.get("home_team"),
+                    "away_team": match.get("away_team"),
+                    "event_id": card.get("event_id"),
+                    "timestamp": card.get("timestamp"),
+                    "clock": card.get("clock"),
+                    "elapsed_seconds": card.get("elapsed_seconds"),
+                    "team": card.get("team"),
+                    "player": card.get("player"),
+                    "event_type": card.get("event_type"),
+                    "importance_score": card.get("importance_score"),
+                    "score_breakdown": json.dumps(
+                        card.get("score_breakdown", {}),
+                        ensure_ascii=False,
+                        sort_keys=True,
+                    ),
+                    "reason_codes": "|".join(
+                        card.get("reason_codes", [])
+                    ),
+                    "reason_labels": "|".join(
+                        card.get("reason_labels", [])
+                    ),
+                    "context_before_seconds": card.get(
+                        "context_before_seconds"
+                    ),
+                    "context_after_seconds": card.get(
+                        "context_after_seconds"
+                    ),
+                    "possession_id": card.get("possession_id"),
+                    "summary": card.get("summary"),
+                    "review_status": (
+                        reviews[0]["rating"]
+                        if reviews
+                        else "not_reviewed"
+                    ),
+                    "review_count": len(reviews),
+                }
+            )
+        return "\ufeff" + output.getvalue()
 
     def load_animation(
         self,
@@ -929,6 +1030,9 @@ class AnalysisService:
             ),
             "model_feedback": (
                 f"/api/football/analyses/{analysis_id}/model-feedback"
+            ),
+            "key_moments_csv": (
+                f"/api/football/analyses/{analysis_id}/key-moments.csv"
             ),
             "detail_page": f"/analyses/{analysis_id}",
             "model_page": f"/analyses/{analysis_id}/model",

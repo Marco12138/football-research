@@ -2,6 +2,7 @@
 
 from .config import (
     InteractionFieldConfig,
+    KeyMomentScoreConfig,
     SegmentFilter,
     TrackingConfig,
     VectorFieldConfig,
@@ -10,6 +11,7 @@ from .pipeline import run_analysis
 
 __all__ = [
     "InteractionFieldConfig",
+    "KeyMomentScoreConfig",
     "SegmentFilter",
     "TrackingConfig",
     "VectorFieldConfig",
