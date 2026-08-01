@@ -1,7 +1,8 @@
-"""Explainable Gaussian player-interaction field for event-time positions."""
+"""Versioned player-interaction fields for event-time positions."""
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Any
 
 import numpy as np
@@ -85,6 +86,8 @@ def compute_interaction_field(
     valid_frames = 0
     speed_observations = 0
     direction_observations = 0
+    position_prior_observations = 0
+    global_default_observations = 0
 
     for _, event in selected.iterrows():
         frame = three_sixty[str(event["event_id"])]
@@ -93,6 +96,7 @@ def compute_interaction_field(
         home_frame = np.zeros_like(x_grid, dtype=float)
         away_frame = np.zeros_like(x_grid, dtype=float)
         located_players = 0
+        frame_players: list[dict[str, Any]] = []
 
         for player in frame.get("freeze_frame", []):
             location = player.get("location")
@@ -120,24 +124,58 @@ def compute_interaction_field(
                 if bool(player.get("teammate"))
                 else _opponent_team(event_team, match)
             )
-            influence = gaussian_player_influence(
-                x_grid,
-                y_grid,
-                px,
-                py,
-                config,
-                vx=vx,
-                vy=vy,
-                direction_x=direction_x,
-                direction_y=direction_y,
-            )
-            if player_team == match.home_team:
-                home_frame += influence
-            elif player_team == match.away_team:
-                away_frame += influence
+            if config.model_version == "v1":
+                influence = gaussian_player_influence(
+                    x_grid,
+                    y_grid,
+                    px,
+                    py,
+                    config,
+                    vx=vx,
+                    vy=vy,
+                    direction_x=direction_x,
+                    direction_y=direction_y,
+                )
+                if player_team == match.home_team:
+                    home_frame += influence
+                elif player_team == match.away_team:
+                    away_frame += influence
+            else:
+                calibration_source = (
+                    "position_prior" if bool(player.get("keeper")) else "global_default"
+                )
+                position_prior_observations += int(
+                    calibration_source == "position_prior"
+                )
+                global_default_observations += int(
+                    calibration_source == "global_default"
+                )
+                frame_players.append(
+                    {
+                        "id": len(frame_players),
+                        "team": player_team,
+                        "x": px,
+                        "y": py,
+                        "reaction_time": (
+                            0.5 if calibration_source == "position_prior"
+                            else config.reaction_time
+                        ),
+                        "effective_speed": (
+                            5.0 if calibration_source == "position_prior"
+                            else config.effective_speed
+                        ),
+                        "calibration": {"source": calibration_source},
+                    }
+                )
             located_players += 1
 
         if located_players:
+            if config.model_version == "v2":
+                control = _arrival_time_fields(
+                    frame_players, match, config
+                )
+                home_frame = control["home_field"]
+                away_frame = control["away_field"]
             home_total += home_frame
             away_total += away_frame
             valid_frames += 1
@@ -151,12 +189,19 @@ def compute_interaction_field(
 
     home_field = home_total / valid_frames
     away_field = away_total / valid_frames
-    advantage = (home_field - away_field) / (
-        home_field + away_field + config.epsilon
+    advantage = (
+        home_field - away_field
+        if config.model_version == "v2"
+        else (home_field - away_field)
+        / (home_field + away_field + config.epsilon)
     )
     return {
         "available": True,
-        "model_name": "Gaussian scalar interaction field v1",
+        "model_name": (
+            "Arrival-time pitch control v2"
+            if config.model_version == "v2"
+            else "Gaussian scalar interaction field v1"
+        ),
         "frame_count_available": int(len(linked)),
         "frame_count_used": int(valid_frames),
         "aggregation": (
@@ -175,6 +220,13 @@ def compute_interaction_field(
             "direction_effect_active": bool(
                 direction_observations and config.direction_weight
             ),
+            "calibration_source": (
+                "position_prior_and_global_default"
+                if config.model_version == "v2"
+                else None
+            ),
+            "position_prior_observations": position_prior_observations,
+            "global_default_observations": global_default_observations,
         },
         "x": np.round(x_values, 4).tolist(),
         "y": np.round(y_values, 4).tolist(),
@@ -190,7 +242,11 @@ def compute_interaction_field(
         "limitations": [
             "This is a scalar influence model, not a physical fluid-flow field.",
             "StatsBomb 360 is an event-time visible-area snapshot, not continuous tracking.",
-            "Speed and orientation weights have no effect when those observations are absent.",
+            (
+                "Anonymous 360 players use global arrival-time defaults; observed goalkeepers use the goalkeeper position prior."
+                if config.model_version == "v2"
+                else "Speed and orientation weights have no effect when those observations are absent."
+            ),
             "The model has not been calibrated as a professional player-evaluation standard.",
         ],
     }
@@ -264,21 +320,6 @@ def compute_interaction_animation(
                 if bool(player.get("teammate"))
                 else _opponent_team(event_team, match)
             )
-            influence = gaussian_player_influence(
-                x_grid,
-                y_grid,
-                px,
-                py,
-                config,
-                vx=vx,
-                vy=vy,
-                direction_x=direction_x,
-                direction_y=direction_y,
-            )
-            if player_team == match.home_team:
-                home_field += influence
-            elif player_team == match.away_team:
-                away_field += influence
             players.append(
                 {
                     "id": player_index,
@@ -289,14 +330,44 @@ def compute_interaction_animation(
                     "keeper": bool(player.get("keeper")),
                 }
             )
+            if config.model_version == "v1":
+                influence = gaussian_player_influence(
+                    x_grid,
+                    y_grid,
+                    px,
+                    py,
+                    config,
+                    vx=vx,
+                    vy=vy,
+                    direction_x=direction_x,
+                    direction_y=direction_y,
+                )
+                if player_team == match.home_team:
+                    home_field += influence
+                elif player_team == match.away_team:
+                    away_field += influence
 
         if not players:
             dropped_frames += 1
             continue
 
-        advantage = (home_field - away_field) / (
-            home_field + away_field + config.epsilon
-        )
+        if config.model_version == "v2":
+            control = _arrival_time_fields(
+                players,
+                match,
+                replace(
+                    config,
+                    grid_x=animation_grid_x,
+                    grid_y=animation_grid_y,
+                ),
+            )
+            home_field = control["home_field"]
+            away_field = control["away_field"]
+            advantage = control["advantage_field"]
+        else:
+            advantage = (home_field - away_field) / (
+                home_field + away_field + config.epsilon
+            )
         ball_x = _optional_float(event.get("location_x"))
         ball_y = _optional_float(event.get("location_y"))
         end_x = _optional_float(event.get("end_location_x"))
@@ -346,7 +417,11 @@ def compute_interaction_animation(
         }
     return {
         "available": True,
-        "model_name": "Gaussian scalar interaction field v1",
+        "model_name": (
+            "Arrival-time pitch control v2"
+            if config.model_version == "v2"
+            else "Gaussian scalar interaction field v1"
+        ),
         "playback_mode": "Observed event-time snapshots; no trajectory interpolation.",
         "frame_count_available": int(len(linked)),
         "frame_count_used": len(frames),
@@ -367,9 +442,47 @@ def compute_interaction_animation(
             "Playback advances through observed StatsBomb 360 event snapshots.",
             "Player motion between snapshots is unknown and is not interpolated.",
             "Only players inside the provider's visible area appear in each frame.",
+            (
+                "Anonymous 360 players use global arrival-time defaults; observed goalkeepers use the goalkeeper position prior."
+                if config.model_version == "v2"
+                else "v1 uses Gaussian influence with the configured radius and decay."
+            ),
             "The color layer is a scalar influence difference, not a velocity vector field.",
         ],
     }
+
+
+def _arrival_time_fields(
+    players: list[dict[str, Any]],
+    match: MatchInfo,
+    config: InteractionFieldConfig,
+) -> dict[str, Any]:
+    """Compute v2 fields with explicit defaults for anonymous 360 players."""
+    from .pitch_control import compute_arrival_time_pitch_control
+
+    calibrated = []
+    for player in players:
+        keeper = bool(player.get("keeper"))
+        calibrated.append(
+            {
+                **player,
+                "reaction_time": player.get(
+                    "reaction_time", 0.5 if keeper else config.reaction_time
+                ),
+                "effective_speed": player.get(
+                    "effective_speed", 5.0 if keeper else config.effective_speed
+                ),
+                "calibration": player.get(
+                    "calibration",
+                    {
+                        "source": "position_prior" if keeper else "global_default"
+                    },
+                ),
+            }
+        )
+    return compute_arrival_time_pitch_control(
+        calibrated, match.home_team, match.away_team, config
+    )
 
 
 def _sample_frames(

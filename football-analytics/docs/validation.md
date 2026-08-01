@@ -1,62 +1,77 @@
-# Calibration Library + v2 Evaluation Validation
+# Calibration Library, Dataset Expansion, and v2 Validation
 
 Validation date: 2026-08-01
 
 ## Calibration Library
 
-- Path: `var/calibration_library.json`
-- Completed local tracking revisions: 14
-- Source analyses: 8
+- Path: `var/calibration_library.json` (local runtime artifact)
+- Completed tracking revisions: 18
+- Source analyses: 12
 - Position groups: goalkeeper, center_back, fullback, midfielder, winger, forward
-- Goalkeeper player-revision samples: 22
-- Center-back samples: 44
-- Fullback samples: 44
-- Midfielder samples: 55
-- Winger samples: 44
-- Forward samples: 33
+- Player-revision samples: 30 / 61 / 60 / 63 / 70 / 46 respectively
 - Build limitations: none
 
-The source revision count equals the currently discoverable completed tracking
-revisions with a retained `tracking/source.csv`. Metrica anonymous samples are
-registered as source revisions but are not assigned a fabricated position group.
+The library is provenance-labelled and does not copy raw tracking frames. Metrica
+anonymous samples remain unassigned when a position group cannot be evidenced.
 
-## SkillCorner Key Frame
+## Expanded Evidence
 
-- Analysis: `73204384-9a08-4b73-8873-76f400e5c097`
-- Revision: 7
-- Event: `8_32`
-- Visible players: 22/22
-- Calibration source: tracking
-- Library used: true
-- Prior strength: 20 equivalent samples
-- Every player calibration contains a `blend` record
-- Example goalkeeper speed: match 1.813305, library median 1.788560,
-  blended 1.812979
-- Example goalkeeper reaction time: match 2.000000, library median 2.250000,
-  blended 2.142857
+- SkillCorner tracking matches: `1886347`, `2017461`, `2015213`, `2013725`
+- StatsBomb tuning matches: Euro 2024 `3930166`, `3930159`
+- Fixed independent matches: World Cup 2022 `3869685`, Bundesliga `3895158`
+- Unique matches in the deduplicated evaluation: 8
 
-The blended values fall between the match estimate and the library median.
+The four SkillCorner windows contain 291 scored Shot/Pass research cards. The
+repeatable audit in `outputs/evaluation/tracking-keyframe-audit.json` confirms
+291/291 available v2 key frames, 20–22 visible players per frame, and tracking
+calibration provenance for every card.
 
-## Evaluation
+## Deduplicated Latest-Revision Evaluation
 
-- Output: `outputs/evaluation/latest.json` and `latest.md`
-- Included analysis revisions: 12
-- Providers: SkillCorner and StatsBomb
-- Distinct match IDs: 1886347, 3869685, 3895158
-- Eligible samples per model: 1013
-- v1: 578/1013, 57.1%, Wilson 95% 54.0%-60.1%
-- v2: 639/1013, 63.1%, Wilson 95% 60.1%-66.0%
-- Descriptive difference: +6.0 percentage points
+- Raw event/model rows: 2,170
+- Unique events after match/event/model deduplication: 1,151
+- Duplicate rows excluded: 1,019
+- v1: 647/1,151, 56.21%
+- v2 using each match's latest immutable revision: 732/1,151, 63.60%
+- Descriptive difference: +7.39 percentage points
 - Skipped revision errors: 0
 
-SkillCorner contributes eligible pass-recipient observations; StatsBomb samples
-include the Leverkusen-Dortmund match and Argentina-France match. Repeated local
-revisions may represent the same underlying match and are therefore correlated.
-The result is comparative model evidence, not proof of scientific validity.
+Split results:
+
+| Split | Matches | Events | v1 | latest-revision v2 |
+|---|---:|---:|---:|---:|
+| Tuning | 5 | 574 | 54.53% | 61.67% |
+| Independent evaluation | 2 | 500 | 59.20% | 66.00% |
+| Diagnostic | 1 | 77 | 49.35% | 62.34% |
+
+## Parameter Sensitivity and Gate
+
+Nine deterministic candidates were evaluated on the tuning split only. The
+best candidate was `lambda_1_8`:
+
+- controlled baseline v2 (`lambda=1.5`) on the independent set: 64.80%
+- tuning v2: 369/574, 64.29%
+- independent baseline v2: 64.80%
+- independent candidate v2: 67.20%
+- independent same-rule v1: 59.20%
+
+The candidate passed both acceptance rules: it did not reduce independent v2
+performance and remained no worse than v1. New analyses therefore default to
+v2 with `lambda=1.8`. Explicit v1 remains available, and immutable historical
+revisions retain their recorded parameters.
+
+## Interpretation Boundary
+
+The evaluation predicts which team has greater model control at the evidenced
+next-touch location. It is a descriptive consistency check, not a causal test,
+player rating, or probability forecast. Tracking provider limitations,
+incomplete 360 visibility, event proxies, and correlated match situations still
+apply.
 
 ## Regression
 
-- The StatsBomb sample key-moment counts remain unchanged.
-- v1 retains the pre-v2 numerical hash regression test.
-- Existing API fields retain their original meaning; library evidence appears
-  only in new `calibration.blend` and provenance fields.
+- Explicit `model_version="v1"` retains the pre-v2 real-sample hash regression.
+- Per-cell v2 player probabilities sum to one within `1e-6`.
+- Expanded tracking key frames do not interpolate positions or anonymous IDs.
+- Existing API fields retain their meanings; split and tuning evidence use new
+  additive fields and artifacts.

@@ -91,8 +91,14 @@ official reference has no raw-download action and is never scraped.
 `POST .../analyses` currently supports:
 
 - `statsbomb-world-cup-2022`
+- `statsbomb-euro-2024-3930166`
+- `statsbomb-euro-2024-3930159`
 - `metrica-sample-game-1`
+- `metrica-sample-game-2`
 - `skillcorner-match-1886347`
+- `skillcorner-match-2017461`
+- `skillcorner-match-2015213`
+- `skillcorner-match-2013725`
 
 The StatsBomb example is always labeled `World Cup 2022 — Historical Proxy`.
 Metrica is always anonymous. SkillCorner player names come from the provider's
@@ -252,7 +258,9 @@ GET /api/football/evaluation/latest
 ```
 
 Returns the latest v1/v2 sample count, hit rate, Wilson 95% interval,
-descriptive difference, artifact paths, and evidence limitations. A missing
+descriptive difference, artifact paths, evidence limitations, and deduplicated
+`tuning` / `independent_evaluation` / `diagnostic` summaries. It also reports
+raw rows, unique events, unique matches, and excluded duplicate rows. A missing
 evaluation artifact returns the standard 404 error envelope.
 
 StatsBomb 360 anonymous points are not matched across events. Missing-player

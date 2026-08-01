@@ -14,8 +14,10 @@ from football_analytics.providers import (
     get_dataset,
 )
 from football_analytics.providers.download import (
+    SKILLCORNER_COMMIT,
+    SKILLCORNER_MATCH_DATASETS,
     STATSBOMB_COMMIT,
-    STATSBOMB_WC2022_MATCH_ID,
+    STATSBOMB_MATCH_DATASETS,
     download_open_dataset,
 )
 
@@ -153,18 +155,23 @@ def _catalog_inputs(dataset_id: str, project_root: Path) -> dict[str, object]:
         "known_limitations": list(descriptor.limitations),
         "source_version": (
             STATSBOMB_COMMIT
-            if dataset_id == "statsbomb-world-cup-2022"
+            if dataset_id in STATSBOMB_MATCH_DATASETS
+            else SKILLCORNER_COMMIT
+            if dataset_id in SKILLCORNER_MATCH_DATASETS
+            else "e706dd506b360d69d9d123d5b8026e7294b13996"
+            if dataset_id.startswith("metrica-sample-game-")
             else "provider repository master"
         ),
     }
-    if dataset_id == "statsbomb-world-cup-2022":
+    if dataset_id in STATSBOMB_MATCH_DATASETS:
+        spec = STATSBOMB_MATCH_DATASETS[dataset_id]
         root = (
             project_root
             / "data"
             / "downloads"
             / "statsbomb"
-            / "world-cup-2022"
-            / str(STATSBOMB_WC2022_MATCH_ID)
+            / str(spec["slug"])
+            / str(spec["match_id"])
         )
         return {
             "dataset_id": dataset_id,
@@ -173,21 +180,29 @@ def _catalog_inputs(dataset_id: str, project_root: Path) -> dict[str, object]:
             "matches": str(root / "matches.json"),
             "lineups": str(root / "lineups.json"),
             "three_sixty": str(root / "three-sixty.json"),
-            "match_id": STATSBOMB_WC2022_MATCH_ID,
+            "match_id": int(spec["match_id"]),
             "provenance": provenance,
         }
-    roots = {
-        "metrica-sample-game-1": (
-            project_root / "data" / "downloads" / "metrica" / "sample-game-1"
-        ),
-        "skillcorner-match-1886347": (
-            project_root / "data" / "downloads" / "skillcorner" / "1886347"
-        ),
-    }
-    if dataset_id not in roots:
+    if dataset_id in SKILLCORNER_MATCH_DATASETS:
+        root = (
+            project_root
+            / "data"
+            / "downloads"
+            / "skillcorner"
+            / str(SKILLCORNER_MATCH_DATASETS[dataset_id])
+        )
+    elif dataset_id in {"metrica-sample-game-1", "metrica-sample-game-2"}:
+        root = (
+            project_root
+            / "data"
+            / "downloads"
+            / "metrica"
+            / dataset_id.removeprefix("metrica-")
+        )
+    else:
         raise ValueError(f"Dataset has no analysis workflow: {dataset_id}")
     return {
         "dataset_id": dataset_id,
-        "dataset_root": str(roots[dataset_id]),
+        "dataset_root": str(root),
         "provenance": provenance,
     }

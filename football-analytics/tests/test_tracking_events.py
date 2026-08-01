@@ -72,6 +72,8 @@ def test_skillcorner_clip_events_include_explicit_shot_and_position_source() -> 
                 "team_shortname": "Home",
                 "attacking_side": "left_to_right",
                 "pass_outcome": "successful",
+                "player_targeted_x_pass": 5,
+                "player_targeted_y_pass": 3,
                 "phase_index": 1,
             },
             {
@@ -117,6 +119,7 @@ def test_skillcorner_clip_events_include_explicit_shot_and_position_source() -> 
     assert mapped.events.iloc[0]["position_source"] == "tracking_frame"
     assert mapped.events.iloc[0]["location_x"] == 49.0
     assert mapped.events.iloc[0]["tracking_location_x"] == 49.0
+    assert mapped.events.iloc[0]["end_location_x"] > mapped.events.iloc[0]["location_x"]
     assert mapped.events["provider_frame_id"].tolist() == ["100", "110"]
     assert mapped.events["elapsed_seconds"].tolist() == [9.0, 10.0]
     assert mapped.events["timestamp"].tolist() == ["00:00:09.000", "00:00:10.000"]

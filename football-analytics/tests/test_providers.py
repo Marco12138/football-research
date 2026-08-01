@@ -52,6 +52,36 @@ def test_registry_and_catalog_capabilities() -> None:
     assert proxy.historical_proxy is True
     assert "Historical Proxy" in proxy.title
 
+    expanded = {
+        "skillcorner-match-2017461",
+        "skillcorner-match-2015213",
+        "skillcorner-match-2013725",
+        "metrica-sample-game-2",
+        "metrica-sample-game-3",
+        "statsbomb-euro-2024-3930166",
+        "statsbomb-euro-2024-3930159",
+    }
+    assert expanded <= {item.dataset_id for item in DATASET_CATALOG}
+    assert get_dataset("metrica-sample-game-3").status == "adapter_ready"
+    assert all(
+        get_dataset(dataset_id).sample_supported
+        for dataset_id in expanded - {"metrica-sample-game-3"}
+    )
+
+
+def test_new_catalog_inputs_keep_pinned_provenance(tmp_path: Path) -> None:
+    """Route new open matches through deterministic local roots and versions."""
+    skillcorner = _catalog_inputs("skillcorner-match-2017461", tmp_path)
+    statsbomb = _catalog_inputs("statsbomb-euro-2024-3930166", tmp_path)
+    metrica = _catalog_inputs("metrica-sample-game-2", tmp_path)
+
+    assert skillcorner["dataset_root"].endswith("skillcorner/2017461")
+    assert len(skillcorner["provenance"]["source_version"]) == 40
+    assert statsbomb["match_id"] == 3930166
+    assert statsbomb["events"].endswith("euro-2024/3930166/events.json")
+    assert metrica["dataset_root"].endswith("metrica/sample-game-2")
+    assert metrica["provenance"]["public_distribution_allowed"] is False
+
 
 def test_coordinate_and_direction_normalization() -> None:
     """Normalize both native coordinate families to the common pitch."""

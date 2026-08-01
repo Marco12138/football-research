@@ -26,6 +26,12 @@ ON_BALL_EVENT_TYPES = {
     "Shot",
 }
 
+INDEPENDENT_EVALUATION_MATCH_IDS = {"3869685", "3895158"}
+BASELINE_DIAGNOSTIC_DATASET_IDS = {
+    "metrica-sample-game-1",
+    "skillcorner-match-1886347",
+}
+
 
 def select_evaluation_events(
     events: pd.DataFrame,
@@ -145,11 +151,17 @@ def evaluate_revision(
     key_moments: list[dict[str, Any]],
     tracking_mode: bool,
     payload_builder: Callable[[str, str], dict[str, Any]],
+    dataset_id: str | None = None,
+    analysis_updated_at: str | None = None,
 ) -> dict[str, Any]:
     """Evaluate all eligible key moments in one immutable revision."""
     anchors = select_evaluation_events(events, key_moments)
     rows: list[dict[str, Any]] = []
     excluded = Counter()
+    evaluation_split = classify_evaluation_split(
+        match.match_id,
+        dataset_id,
+    )
     for _, anchor in anchors.iterrows():
         touch = next_touch_observation(
             events, anchor, tracking_mode=tracking_mode
@@ -183,7 +195,16 @@ def evaluate_revision(
             rows.append(
                 {
                     "analysis_id": analysis_id,
+                    "analysis_updated_at": analysis_updated_at,
                     "revision": int(revision),
+                    "match_id": match.match_id,
+                    "match_key": evaluation_match_key(
+                        match.match_id,
+                        dataset_id,
+                        source,
+                    ),
+                    "dataset_id": dataset_id,
+                    "evaluation_split": evaluation_split,
                     "event_id": event_id,
                     "event_type": str(anchor.get("event_type")),
                     "model_version": model_version,
@@ -205,6 +226,8 @@ def evaluate_revision(
         "revision": int(revision),
         "source": source,
         "provider": provider,
+        "dataset_id": dataset_id,
+        "evaluation_split": evaluation_split,
         "match": match.to_dict(),
         "selected_key_moment_count": int(len(anchors)),
         "eligible_moment_count": len({row["event_id"] for row in rows}),
@@ -219,10 +242,34 @@ def build_evaluation_result(
 ) -> dict[str, Any]:
     """Build aggregate v1/v2 comparison and explicit evidence limitations."""
     rows = [row for analysis in analyses for row in analysis.get("rows", [])]
+    deduplicated_rows, duplicate_rows_excluded = deduplicate_evaluation_rows(
+        rows
+    )
     providers = sorted(
         {str(item["provider"]) for item in analyses if item.get("provider")}
     )
-    models = summarize_models(rows)
+    models = summarize_models(deduplicated_rows)
+    event_keys = {
+        (str(row.get("match_key")), str(row.get("event_id")))
+        for row in deduplicated_rows
+    }
+    match_keys = {
+        str(row.get("match_key")) for row in deduplicated_rows
+    }
+    split_summaries = {
+        split: summarize_evaluation_rows(
+            [
+                row
+                for row in deduplicated_rows
+                if row.get("evaluation_split") == split
+            ]
+        )
+        for split in (
+            "tuning",
+            "independent_evaluation",
+            "diagnostic",
+        )
+    }
     return {
         "schema_version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -230,8 +277,13 @@ def build_evaluation_result(
         "summary": {
             "analysis_revision_count": len(analyses),
             "providers": providers,
+            "raw_event_evaluation_count": _event_observation_count(rows),
+            "unique_event_count": len(event_keys),
+            "unique_match_count": len(match_keys),
+            "duplicate_rows_excluded": duplicate_rows_excluded,
             "models": models,
             "comparison": _comparison(models),
+            "sets": split_summaries,
         },
         "analyses": analyses,
         "limitations": [
@@ -241,7 +293,74 @@ def build_evaluation_result(
             "StatsBomb 360 is event-time freeze-frame evidence, not continuous tracking.",
             "Tracking broadcast extrapolation and provider identity uncertainty remain in the source evidence.",
             "Repeated local revisions are reported separately and may represent the same underlying match clip.",
+            "Aggregate hit rates deduplicate by match and event, retaining the latest analysis update deterministically; per-analysis details remain unchanged.",
+            "Only newly registered datasets are eligible for parameter tuning; the two named original StatsBomb matches remain the independent evaluation set.",
         ],
+    }
+
+
+def classify_evaluation_split(
+    match_id: Any,
+    dataset_id: str | None,
+) -> str:
+    """Separate new tuning data from fixed independent and legacy diagnostics."""
+    if match_id is not None and str(match_id) in INDEPENDENT_EVALUATION_MATCH_IDS:
+        return "independent_evaluation"
+    if dataset_id in BASELINE_DIAGNOSTIC_DATASET_IDS or not dataset_id:
+        return "diagnostic"
+    return "tuning"
+
+
+def evaluation_match_key(
+    match_id: Any,
+    dataset_id: str | None,
+    source: str,
+) -> str:
+    """Return a match identity without merging unrelated anonymous samples."""
+    if match_id is not None and str(match_id).strip():
+        return str(match_id)
+    if dataset_id:
+        return f"dataset:{dataset_id}"
+    return f"source:{source}"
+
+
+def deduplicate_evaluation_rows(
+    rows: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], int]:
+    """Keep one latest deterministic row per match, event, and model."""
+    selected: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for row in rows:
+        key = (
+            str(row.get("match_key") or row.get("match_id") or row.get("analysis_id")),
+            str(row.get("event_id")),
+            str(row.get("model_version")),
+        )
+        incumbent = selected.get(key)
+        if incumbent is None or _revision_rank(row) > _revision_rank(incumbent):
+            selected[key] = row
+    output = sorted(
+        selected.values(),
+        key=lambda row: (
+            str(row.get("match_key")),
+            str(row.get("event_id")),
+            str(row.get("model_version")),
+        ),
+    )
+    return output, _event_observation_count(rows) - _event_observation_count(output)
+
+
+def summarize_evaluation_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Summarize one declared evaluation partition."""
+    models = summarize_models(rows)
+    events = {
+        (str(row.get("match_key")), str(row.get("event_id"))) for row in rows
+    }
+    matches = {str(row.get("match_key")) for row in rows}
+    return {
+        "unique_event_count": len(events),
+        "unique_match_count": len(matches),
+        "models": models,
+        "comparison": _comparison(models),
     }
 
 
@@ -294,6 +413,29 @@ def _comparison(models: dict[str, Any]) -> dict[str, Any]:
             else "insufficient_eligible_samples"
         ),
     }
+
+
+def _revision_rank(row: dict[str, Any]) -> tuple[str, int, str]:
+    """Rank duplicate evidence by analysis update time and local revision."""
+    return (
+        str(row.get("analysis_updated_at") or ""),
+        int(row.get("revision") or 0),
+        str(row.get("analysis_id") or ""),
+    )
+
+
+def _event_observation_count(rows: list[dict[str, Any]]) -> int:
+    """Count event observations once rather than once per model version."""
+    return len(
+        {
+            (
+                str(row.get("analysis_id")),
+                int(row.get("revision") or 0),
+                str(row.get("event_id")),
+            )
+            for row in rows
+        }
+    )
 
 
 def _model_point(

@@ -5,6 +5,89 @@ from __future__ import annotations
 from .base import DatasetDescriptor, ProviderCapabilities
 
 
+def _statsbomb_match_descriptor(
+    dataset_id: str,
+    match_id: int,
+    title: str,
+) -> DatasetDescriptor:
+    """Return one pinned StatsBomb match with event-time 360 evidence."""
+    root = f"data/downloads/statsbomb/euro-2024/{match_id}"
+    return DatasetDescriptor(
+        dataset_id=dataset_id,
+        provider_id="statsbomb",
+        title=title,
+        competition="UEFA Euro",
+        season="2024",
+        match_count=1,
+        capabilities=ProviderCapabilities(
+            results=True,
+            aggregate_statistics=True,
+            events=True,
+            lineups=True,
+            freeze_frames=True,
+        ),
+        source_url="https://github.com/hudl/open-data",
+        license_or_terms="StatsBomb Open Data terms and required attribution",
+        terms_url="https://github.com/hudl/open-data/blob/master/README.md",
+        status="supported",
+        limitations=(
+            "360 records are event-time freeze frames, not continuous tracking.",
+        ),
+        sample_supported=True,
+        local_paths=tuple(
+            f"{root}/{name}"
+            for name in (
+                "events.json",
+                "matches.json",
+                "lineups.json",
+                "three-sixty.json",
+            )
+        ),
+    )
+
+
+def _skillcorner_match_descriptor(
+    match_id: int,
+    title: str,
+) -> DatasetDescriptor:
+    """Return one pinned MIT-licensed SkillCorner open match."""
+    root = f"data/downloads/skillcorner/{match_id}"
+    return DatasetDescriptor(
+        dataset_id=f"skillcorner-match-{match_id}",
+        provider_id="skillcorner",
+        title=title,
+        competition="A-League",
+        season="2024/2025",
+        match_count=1,
+        capabilities=ProviderCapabilities(
+            results=True,
+            aggregate_statistics=True,
+            lineups=True,
+            continuous_tracking=True,
+            ball_tracking=True,
+            dynamic_events=True,
+            phases_of_play=True,
+        ),
+        source_url="https://github.com/SkillCorner/opendata",
+        license_or_terms="MIT License; credit SkillCorner requested",
+        terms_url="https://github.com/SkillCorner/opendata/blob/master/LICENSE",
+        status="supported",
+        limitations=(
+            "Broadcast tracking includes extrapolated positions outside the detected view.",
+            "SkillCorner reports about 97% player-identity accuracy.",
+            "Raw speed and acceleration require smoothing and anomaly control.",
+        ),
+        download_size_note="About 95 MB including tracking, match, events, and phases.",
+        sample_supported=True,
+        local_paths=(
+            f"{root}/{match_id}_match.json",
+            f"{root}/{match_id}_tracking_extrapolated.jsonl",
+            f"{root}/{match_id}_dynamic_events.csv",
+            f"{root}/{match_id}_phases_of_play.csv",
+        ),
+    )
+
+
 DATASET_CATALOG: tuple[DatasetDescriptor, ...] = (
     DatasetDescriptor(
         dataset_id="statsbomb-world-cup-2022",
@@ -78,6 +161,16 @@ DATASET_CATALOG: tuple[DatasetDescriptor, ...] = (
             "360 records are event-time freeze frames, not continuous tracking.",
         ),
     ),
+    _statsbomb_match_descriptor(
+        "statsbomb-euro-2024-3930166",
+        3930166,
+        "Euro 2024 Portugal vs Czech Republic",
+    ),
+    _statsbomb_match_descriptor(
+        "statsbomb-euro-2024-3930159",
+        3930159,
+        "Euro 2024 Hungary vs Switzerland",
+    ),
     DatasetDescriptor(
         dataset_id="fifa-world-cup-2026-official",
         provider_id="fifa_aggregate",
@@ -150,6 +243,55 @@ DATASET_CATALOG: tuple[DatasetDescriptor, ...] = (
         ),
     ),
     DatasetDescriptor(
+        dataset_id="metrica-sample-game-2",
+        provider_id="metrica",
+        title="Metrica Sample Game 2",
+        competition="Anonymous sample match",
+        season="Not disclosed",
+        match_count=1,
+        capabilities=ProviderCapabilities(
+            continuous_tracking=True,
+            ball_tracking=True,
+            dynamic_events=True,
+        ),
+        source_url="https://github.com/metrica-sports/sample-data",
+        license_or_terms="Repository usage statement; acknowledge Metrica Sports",
+        terms_url="https://github.com/metrica-sports/sample-data/blob/master/README.md",
+        status="supported",
+        limitations=(
+            "Teams, players, competition, and season are anonymized.",
+            "The repository asks users to act responsibly and acknowledge the source.",
+        ),
+        download_size_note="About 62 MB for two tracking CSV files plus events.",
+        sample_supported=True,
+        local_paths=(
+            "data/downloads/metrica/sample-game-2/Sample_Game_2_RawTrackingData_Home_Team.csv",
+            "data/downloads/metrica/sample-game-2/Sample_Game_2_RawTrackingData_Away_Team.csv",
+            "data/downloads/metrica/sample-game-2/Sample_Game_2_RawEventsData.csv",
+        ),
+    ),
+    DatasetDescriptor(
+        dataset_id="metrica-sample-game-3",
+        provider_id="metrica",
+        title="Metrica Sample Game 3 (EPTS FIFA format)",
+        competition="Anonymous sample match",
+        season="Not disclosed",
+        match_count=1,
+        capabilities=ProviderCapabilities(
+            continuous_tracking=True,
+            ball_tracking=True,
+            dynamic_events=True,
+        ),
+        source_url="https://github.com/metrica-sports/sample-data",
+        license_or_terms="Repository usage statement; acknowledge Metrica Sports",
+        terms_url="https://github.com/metrica-sports/sample-data/blob/master/README.md",
+        status="adapter_ready",
+        limitations=(
+            "Sample Game 3 uses EPTS FIFA tracking, XML metadata, and JSON events rather than the CSV adapter.",
+            "It is catalogued but not silently parsed by the Sample Game 1/2 CSV adapter.",
+        ),
+    ),
+    DatasetDescriptor(
         dataset_id="skillcorner-match-1886347",
         provider_id="skillcorner",
         title="SkillCorner Auckland FC vs Newcastle",
@@ -183,6 +325,18 @@ DATASET_CATALOG: tuple[DatasetDescriptor, ...] = (
             "data/downloads/skillcorner/1886347/1886347_dynamic_events.csv",
             "data/downloads/skillcorner/1886347/1886347_phases_of_play.csv",
         ),
+    ),
+    _skillcorner_match_descriptor(
+        2017461,
+        "SkillCorner Melbourne Victory vs Auckland",
+    ),
+    _skillcorner_match_descriptor(
+        2015213,
+        "SkillCorner Western United vs Auckland",
+    ),
+    _skillcorner_match_descriptor(
+        2013725,
+        "SkillCorner Western United vs Sydney FC",
     ),
 )
 

@@ -11,6 +11,8 @@ from backend.app.main import analysis_service, app
 from football_analytics.domain import MatchInfo
 from football_analytics.interaction_field import (
     build_evaluation_result,
+    classify_evaluation_split,
+    deduplicate_evaluation_rows,
     evaluate_control_at_point,
     evaluate_revision,
     next_touch_observation,
@@ -103,8 +105,99 @@ def test_revision_evaluation_and_wilson_summary_are_deterministic() -> None:
     assert analysis["models"]["v1"]["hits"] == 1
     assert analysis["models"]["v2"]["hits"] == 1
     assert result["summary"]["models"]["v2"]["sample_count"] == 1
+    assert result["summary"]["unique_event_count"] == 1
     low, high = wilson_interval(1, 1)
     assert 0 < low < high == 1.0
+
+
+def test_evaluation_deduplicates_revisions_by_match_and_event() -> None:
+    """Keep the latest revision in totals while preserving input analyses."""
+    rows = [
+        {
+            "analysis_id": "older", "revision": 1, "match_id": 10,
+            "match_key": "10", "event_id": "pass-1",
+            "model_version": version, "correct": False,
+            "evaluation_split": "tuning",
+        }
+        for version in ("v1", "v2")
+    ] + [
+        {
+            "analysis_id": "newer", "revision": 2, "match_id": 10,
+            "match_key": "10", "event_id": "pass-1",
+            "model_version": version, "correct": True,
+            "evaluation_split": "tuning",
+        }
+        for version in ("v1", "v2")
+    ]
+    deduplicated, excluded = deduplicate_evaluation_rows(rows)
+    analyses = [
+        {
+            "analysis_id": "older", "revision": 1, "provider": "test",
+            "rows": rows[:2],
+        },
+        {
+            "analysis_id": "newer", "revision": 2, "provider": "test",
+            "rows": rows[2:],
+        },
+    ]
+
+    result = build_evaluation_result(analyses)
+
+    assert len(deduplicated) == 2
+    assert excluded == 1
+    assert {row["revision"] for row in deduplicated} == {2}
+    assert len(result["analyses"]) == 2
+    assert result["summary"]["raw_event_evaluation_count"] == 2
+    assert result["summary"]["unique_event_count"] == 1
+    assert result["summary"]["duplicate_rows_excluded"] == 1
+    assert result["summary"]["models"]["v2"]["hits"] == 1
+
+
+def test_dedup_prefers_newer_analysis_timestamp_across_analysis_ids() -> None:
+    """Do not compare revision numbers as though they were globally ordered."""
+    rows = [
+        {
+            "analysis_id": "old-analysis",
+            "analysis_updated_at": "2026-07-01T00:00:00+00:00",
+            "revision": 9,
+            "match_key": "10",
+            "event_id": "pass-1",
+            "model_version": "v2",
+            "correct": False,
+            "evaluation_split": "tuning",
+        },
+        {
+            "analysis_id": "new-analysis",
+            "analysis_updated_at": "2026-08-01T00:00:00+00:00",
+            "revision": 1,
+            "match_key": "10",
+            "event_id": "pass-1",
+            "model_version": "v2",
+            "correct": True,
+            "evaluation_split": "tuning",
+        },
+    ]
+
+    deduplicated, excluded = deduplicate_evaluation_rows(rows)
+
+    assert excluded == 1
+    assert len(deduplicated) == 1
+    assert deduplicated[0]["analysis_id"] == "new-analysis"
+    assert deduplicated[0]["correct"] is True
+
+
+def test_evaluation_split_keeps_original_matches_independent() -> None:
+    """Never use the two fixed StatsBomb matches for tuning."""
+    assert classify_evaluation_split(3869685, "statsbomb-world-cup-2022") == (
+        "independent_evaluation"
+    )
+    assert classify_evaluation_split(3895158, None) == "independent_evaluation"
+    assert classify_evaluation_split(1886347, "skillcorner-match-1886347") == (
+        "diagnostic"
+    )
+    assert classify_evaluation_split(3930166, "statsbomb-euro-2024-3930166") == (
+        "tuning"
+    )
 
 
 def test_latest_evaluation_api_404_then_returns_summary(tmp_path) -> None:

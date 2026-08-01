@@ -178,6 +178,13 @@ def test_analysis_api_and_revision_flow(statsbomb_files) -> None:
         "/keyframes/{event_id}/pitch-control"
     )
 
+    default_pitch_control = client.get(
+        f"/api/football/analyses/{analysis_id}/keyframes/e4/pitch-control",
+        params={"revision": 1},
+    )
+    assert default_pitch_control.status_code == 200
+    assert default_pitch_control.json()["model_version"] == "v2"
+
     v1_pitch_control = client.get(
         f"/api/football/analyses/{analysis_id}/keyframes/e4/pitch-control",
         params={"model_version": "v1"},

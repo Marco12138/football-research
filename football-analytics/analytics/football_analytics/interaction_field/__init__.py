@@ -3,6 +3,8 @@
 from .dense_segment import build_dense_event_segment
 from .evaluation import (
     build_evaluation_result,
+    classify_evaluation_split,
+    deduplicate_evaluation_rows,
     evaluate_control_at_point,
     evaluate_revision,
     next_touch_observation,
@@ -32,10 +34,17 @@ from .pitch_control import (
 )
 from .tracking_scalar import compute_tracking_scalar_fields
 from .vector import compute_motion_vector_field
+from .tuning import (
+    DEFAULT_PARAMETER_CANDIDATES,
+    independent_gate,
+    select_tuning_candidate,
+)
 
 __all__ = [
     "build_dense_event_segment",
     "build_evaluation_result",
+    "classify_evaluation_split",
+    "deduplicate_evaluation_rows",
     "aggregate_calibration_samples",
     "blend_calibration_values",
     "build_library",
@@ -45,17 +54,20 @@ __all__ = [
     "compute_arrival_time_pitch_control",
     "compute_motion_vector_field",
     "compute_tracking_scalar_fields",
+    "DEFAULT_PARAMETER_CANDIDATES",
     "build_keyframe_pitch_control",
     "blend_player_calibration",
     "calibrate_tracking_players",
     "calibration_for_position",
     "gaussian_player_influence",
     "impute_missing_tracking_players",
+    "independent_gate",
     "evaluate_control_at_point",
     "evaluate_revision",
     "load_library",
     "update_library",
     "next_touch_observation",
     "select_evaluation_events",
+    "select_tuning_candidate",
     "wilson_interval",
 ]

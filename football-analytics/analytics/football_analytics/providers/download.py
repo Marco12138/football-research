@@ -13,6 +13,33 @@ import requests
 STATSBOMB_COMMIT = "b0bc9f22dd77c206ddedc1d742893b3bbe64baec"
 STATSBOMB_WC2022_MATCH_ID = 3869685
 SKILLCORNER_MATCH_ID = 1886347
+SKILLCORNER_COMMIT = "6f44036298f3eb15cb619ae44e8656a1f463fade"
+
+STATSBOMB_MATCH_DATASETS = {
+    "statsbomb-world-cup-2022": {
+        "match_id": 3869685,
+        "competition_id": 43,
+        "season_id": 106,
+        "slug": "world-cup-2022",
+    },
+    "statsbomb-euro-2024-3930166": {
+        "match_id": 3930166,
+        "competition_id": 55,
+        "season_id": 282,
+        "slug": "euro-2024",
+    },
+    "statsbomb-euro-2024-3930159": {
+        "match_id": 3930159,
+        "competition_id": 55,
+        "season_id": 282,
+        "slug": "euro-2024",
+    },
+}
+
+SKILLCORNER_MATCH_DATASETS = {
+    f"skillcorner-match-{match_id}": match_id
+    for match_id in (1886347, 2017461, 2015213, 2013725)
+}
 
 
 @dataclass(frozen=True)
@@ -57,10 +84,10 @@ def _download_plan(
 ) -> tuple[list[DownloadItem], str, str]:
     """Build a fixed allow-list of public-source download URLs."""
     base = project_root / "data" / "downloads"
-    if dataset_id == "statsbomb-world-cup-2022":
-        target = base / "statsbomb" / "world-cup-2022" / str(
-            STATSBOMB_WC2022_MATCH_ID
-        )
+    if dataset_id in STATSBOMB_MATCH_DATASETS:
+        spec = STATSBOMB_MATCH_DATASETS[dataset_id]
+        match_id = int(spec["match_id"])
+        target = base / "statsbomb" / str(spec["slug"]) / str(match_id)
         raw = (
             "https://raw.githubusercontent.com/hudl/open-data/"
             f"{STATSBOMB_COMMIT}/data"
@@ -68,28 +95,28 @@ def _download_plan(
         return (
             [
                 DownloadItem(
-                    f"{raw}/events/{STATSBOMB_WC2022_MATCH_ID}.json",
+                    f"{raw}/events/{match_id}.json",
                     target / "events.json",
                     _validate_json,
                 ),
                 DownloadItem(
-                    f"{raw}/matches/43/106.json",
+                    f"{raw}/matches/{spec['competition_id']}/{spec['season_id']}.json",
                     target / "matches.json",
                     _validate_json,
                 ),
                 DownloadItem(
-                    f"{raw}/lineups/{STATSBOMB_WC2022_MATCH_ID}.json",
+                    f"{raw}/lineups/{match_id}.json",
                     target / "lineups.json",
                     _validate_json,
                 ),
                 DownloadItem(
-                    f"{raw}/three-sixty/{STATSBOMB_WC2022_MATCH_ID}.json",
+                    f"{raw}/three-sixty/{match_id}.json",
                     target / "three-sixty.json",
                     _validate_json,
                 ),
             ],
             "Data: StatsBomb Open Data; cite StatsBomb when publishing.",
-            "One match: events, match list, lineups, and 360 freeze frames.",
+            f"One match ({match_id}): events, match list, lineups, and 360 freeze frames.",
         )
     if dataset_id == "openfootball-world-cup-2026":
         target = base / "openfootball" / "world-cup-2026"
@@ -130,21 +157,41 @@ def _download_plan(
             "Source: Metrica Sports Sample Data; acknowledgement requested.",
             "About 66 MB; anonymized home/away tracking plus events.",
         )
-    if dataset_id == "skillcorner-match-1886347":
-        target = base / "skillcorner" / str(SKILLCORNER_MATCH_ID)
+    if dataset_id == "metrica-sample-game-2":
+        target = base / "metrica" / "sample-game-2"
         raw = (
-            "https://raw.githubusercontent.com/SkillCorner/opendata/master/"
-            f"data/matches/{SKILLCORNER_MATCH_ID}"
+            "https://raw.githubusercontent.com/metrica-sports/sample-data/"
+            "e706dd506b360d69d9d123d5b8026e7294b13996/data/Sample_Game_2"
+        )
+        names = (
+            "Sample_Game_2_RawTrackingData_Home_Team.csv",
+            "Sample_Game_2_RawTrackingData_Away_Team.csv",
+            "Sample_Game_2_RawEventsData.csv",
+        )
+        return (
+            [
+                DownloadItem(f"{raw}/{name}", target / name, _validate_csv)
+                for name in names
+            ],
+            "Source: Metrica Sports Sample Data; acknowledgement requested.",
+            "About 62 MB; anonymized home/away tracking plus synchronized events.",
+        )
+    if dataset_id in SKILLCORNER_MATCH_DATASETS:
+        match_id = SKILLCORNER_MATCH_DATASETS[dataset_id]
+        target = base / "skillcorner" / str(match_id)
+        raw = (
+            "https://raw.githubusercontent.com/SkillCorner/opendata/"
+            f"{SKILLCORNER_COMMIT}/data/matches/{match_id}"
         )
         media = (
             "https://media.githubusercontent.com/media/SkillCorner/opendata/"
-            f"master/data/matches/{SKILLCORNER_MATCH_ID}"
+            f"{SKILLCORNER_COMMIT}/data/matches/{match_id}"
         )
         names = {
-            "match": f"{SKILLCORNER_MATCH_ID}_match.json",
-            "tracking": f"{SKILLCORNER_MATCH_ID}_tracking_extrapolated.jsonl",
-            "dynamic": f"{SKILLCORNER_MATCH_ID}_dynamic_events.csv",
-            "phases": f"{SKILLCORNER_MATCH_ID}_phases_of_play.csv",
+            "match": f"{match_id}_match.json",
+            "tracking": f"{match_id}_tracking_extrapolated.jsonl",
+            "dynamic": f"{match_id}_dynamic_events.csv",
+            "phases": f"{match_id}_phases_of_play.csv",
         }
         return (
             [

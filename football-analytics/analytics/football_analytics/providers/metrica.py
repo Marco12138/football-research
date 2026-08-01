@@ -111,10 +111,12 @@ class MetricaProvider(FootballDataProvider):
 
 def _resolve_files(root: Path) -> dict[str, Path]:
     """Resolve expected files after the downloader's stable renaming."""
+    game_number = "2" if root.name == "sample-game-2" else "1"
+    prefix = f"Sample_Game_{game_number}"
     return {
-        "home": root / "Sample_Game_1_RawTrackingData_Home_Team.csv",
-        "away": root / "Sample_Game_1_RawTrackingData_Away_Team.csv",
-        "events": root / "Sample_Game_1_RawEventsData.csv",
+        "home": root / f"{prefix}_RawTrackingData_Home_Team.csv",
+        "away": root / f"{prefix}_RawTrackingData_Away_Team.csv",
+        "events": root / f"{prefix}_RawEventsData.csv",
     }
 
 

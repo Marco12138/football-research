@@ -71,6 +71,41 @@ def test_v2_softmax_normalizes_and_local_player_dominates() -> None:
     assert result["player_layers"][0][0, 0] > result["player_layers"][1][0, 0]
 
 
+def test_v2_is_the_validated_default_configuration() -> None:
+    """Use the independently gated v2 candidate for newly created analyses."""
+    config = InteractionFieldConfig()
+
+    assert config.model_version == "v2"
+    assert config.lambda_ == 1.8
+
+
+def test_v2_aggregate_uses_team_probability_partition(statsbomb_files) -> None:
+    """Dispatch aggregate event snapshots to v2 when explicitly configured."""
+    bundle = load_statsbomb_bundle(
+        statsbomb_files["events"],
+        statsbomb_files["matches"],
+        statsbomb_files["lineups"],
+        statsbomb_files["three_sixty"],
+        match_id=1,
+    )
+    result = compute_interaction_field(
+        bundle.events,
+        bundle.three_sixty,
+        bundle.match,
+        InteractionFieldConfig(grid_x=20, grid_y=12),
+    )
+
+    assert result["available"] is True
+    assert result["model_name"] == "Arrival-time pitch control v2"
+    team_total = np.asarray(result["home_field"]) + np.asarray(
+        result["away_field"]
+    )
+    assert np.max(np.abs(team_total - 1.0)) < 1e-5
+    assert result["data_support"]["calibration_source"] == (
+        "position_prior_and_global_default"
+    )
+
+
 def test_faster_player_controls_a_larger_area() -> None:
     """Expand the probability-winning region when one player's speed rises."""
     config = InteractionFieldConfig(
@@ -308,7 +343,10 @@ def test_v1_real_sample_regression_is_unchanged() -> None:
         sample / "three-sixty.json", match_id=3895158,
     )
     result = compute_interaction_field(
-        bundle.events, bundle.three_sixty, bundle.match, InteractionFieldConfig()
+        bundle.events,
+        bundle.three_sixty,
+        bundle.match,
+        InteractionFieldConfig(model_version="v1"),
     )
     assert result["summary"] == {
         "home_advantage_area_rate": 0.4892,

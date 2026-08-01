@@ -29,22 +29,30 @@ from football_analytics.ingestion import (
     standardize_tracking_events,
 )
 from football_analytics.interaction_field import (
+    DEFAULT_PARAMETER_CANDIDATES,
     build_dense_event_segment,
     build_evaluation_result,
     build_keyframe_pitch_control,
     build_library,
     calibrate_tracking_players,
     calibration_samples,
+    classify_evaluation_split,
     compute_interaction_animation,
     evaluate_revision,
+    independent_gate,
     load_library,
+    select_tuning_candidate,
     update_library,
 )
 from football_analytics.interaction_field.calibration_library import write_library
 from football_analytics.metrics import calculate_basic_metrics
 from football_analytics.tracking import derive_kinematics, load_tracking_csv
 from football_analytics.tracking.models import TrackingSequence
-from football_analytics.providers import build_default_registry, get_dataset
+from football_analytics.providers import (
+    build_default_registry,
+    get_dataset,
+    select_skillcorner_tracking_window,
+)
 from football_analytics.providers.download import download_open_dataset
 from football_analytics.tracking.animation import (
     build_tracking_chunk,
@@ -181,7 +189,7 @@ class AnalysisService:
                 dataset_id,
                 self.settings.project_root,
             )
-            if dataset_id == "statsbomb-world-cup-2022":
+            if get_dataset(dataset_id).provider_id == "statsbomb":
                 self.run_revision(analysis_id)
                 return
             self._run_tracking_catalog_revision(analysis_id, dataset_id)
@@ -210,13 +218,22 @@ class AnalysisService:
         descriptor = get_dataset(dataset_id)
         provider = self.providers.get(descriptor.provider_id)
         source = Path(record.inputs_json["dataset_root"])
-        max_frames = 1500
-        sequence = provider.load_tracking(source, max_frames=max_frames)
+        native_events = provider.load_events(source)
+        window_selection = None
+        if descriptor.provider_id == "skillcorner":
+            window_selection = select_skillcorner_tracking_window(native_events)
+            sequence = provider.load_tracking(
+                source,
+                max_frames=window_selection.max_frames,
+                start_frame=window_selection.start_frame,
+            )
+        else:
+            sequence = provider.load_tracking(source, max_frames=12_000)
         sequence = derive_kinematics(sequence, TrackingConfig(smoothing_window=3))
 
-        if dataset_id == "metrica-sample-game-1":
+        if descriptor.provider_id == "metrica":
             match = {
-                "match_id": None,
+                "match_id": dataset_id,
                 "home_team": "Home",
                 "away_team": "Away",
                 "match_date": None,
@@ -226,15 +243,16 @@ class AnalysisService:
                 "competition": "Anonymous sample match",
                 "season": "Not disclosed",
             }
-            native_events = provider.load_events(source)
             auxiliary = {"native_event_rows": int(len(native_events)), "dynamic_event_rows": None, "phase_rows": None}
             match_info = MatchInfo(**match)
-        elif dataset_id == "skillcorner-match-1886347":
+        elif descriptor.provider_id == "skillcorner":
             native_match = provider.load_matches(source)[0]
+            home_team = native_match["home_team"]
+            away_team = native_match["away_team"]
             match = {
                 "match_id": native_match.get("id"),
-                "home_team": native_match["home_team"]["name"],
-                "away_team": native_match["away_team"]["name"],
+                "home_team": _provider_team_name(home_team),
+                "away_team": _provider_team_name(away_team),
                 "match_date": str(native_match.get("date_time") or "")[:10] or None,
                 "kick_off": native_match.get("date_time"),
                 "home_score": native_match.get("home_team_score"),
@@ -250,7 +268,6 @@ class AnalysisService:
                     .get("name")
                 ),
             }
-            native_events = provider.load_events(source)
             auxiliary = {
                 "native_event_rows": None,
                 "dynamic_event_rows": int(len(native_events)),
@@ -272,12 +289,12 @@ class AnalysisService:
             match_info,
             pitch_length_metres=(
                 float(native_match.get("pitch_length") or 105)
-                if dataset_id == "skillcorner-match-1886347"
+                if descriptor.provider_id == "skillcorner"
                 else 105.0
             ),
             pitch_width_metres=(
                 float(native_match.get("pitch_width") or 68)
-                if dataset_id == "skillcorner-match-1886347"
+                if descriptor.provider_id == "skillcorner"
                 else 68.0
             ),
         )
@@ -310,6 +327,8 @@ class AnalysisService:
             "possession_id": segment.possession_id,
             "label": f"连续位置片段 · {len(sequence.frames)} 帧",
         }
+        if window_selection is not None:
+            segment_payload["window_selection"] = window_selection.to_dict()
         limitations = list(
             dict.fromkeys(
                 list(descriptor.limitations)
@@ -322,6 +341,13 @@ class AnalysisService:
                 ]
             )
         )
+        if (
+            descriptor.provider_id == "skillcorner"
+            and len(metrics["key_moment_research_cards"]) < 20
+        ):
+            limitations.append(
+                "The selected open-data window contains fewer than 20 scored research-card moments after exact normalization."
+            )
         event_records = _json_records(events)
         result = {
             "analysis_id": analysis_id,
@@ -1050,6 +1076,187 @@ class AnalysisService:
         )
         return payload
 
+    def run_pitch_control_tuning(self) -> dict[str, Any]:
+        """Tune only on newly registered data and apply an independent gate."""
+        latest_path = self.storage.evaluation_latest_path()
+        if not latest_path.exists():
+            raise FileNotFoundError(
+                "Run the baseline pitch-control evaluation before tuning."
+            )
+        baseline = json.loads(latest_path.read_text(encoding="utf-8"))
+        baseline_sets = baseline.get("summary", {}).get("sets", {})
+        baseline_tuning = baseline_sets.get("tuning") or {}
+        baseline_independent = baseline_sets.get("independent_evaluation") or {}
+        if not baseline_tuning.get("unique_event_count"):
+            raise ValueError("The tuning split has no eligible unique events.")
+        if not baseline_independent.get("unique_event_count"):
+            raise ValueError(
+                "The independent evaluation split has no eligible unique events."
+            )
+
+        calibration_library, library_warnings = load_library(
+            self.storage.calibration_library_path()
+        )
+        tuning_revisions = self._latest_evaluation_revisions("tuning")
+        independent_revisions = self._latest_evaluation_revisions(
+            "independent_evaluation"
+        )
+        candidates: list[dict[str, Any]] = []
+        for candidate in DEFAULT_PARAMETER_CANDIDATES:
+            if candidate["candidate_id"] == "default":
+                tuning_summary = baseline_tuning
+            else:
+                tuning_summary = self._evaluate_partition(
+                    tuning_revisions,
+                    calibration_library,
+                    library_warnings,
+                    candidate["overrides"],
+                    "tuning",
+                )
+            candidates.append(
+                {
+                    "candidate_id": candidate["candidate_id"],
+                    "overrides": candidate["overrides"],
+                    "tuning": tuning_summary,
+                }
+            )
+
+        best = select_tuning_candidate(candidates)
+        if best["candidate_id"] == "default":
+            candidate_independent = baseline_independent
+        else:
+            candidate_independent = self._evaluate_partition(
+                independent_revisions,
+                calibration_library,
+                library_warnings,
+                best["overrides"],
+                "independent_evaluation",
+            )
+        gate = independent_gate(
+            baseline_independent,
+            candidate_independent,
+        )
+        selected = (
+            best
+            if gate["accepted"]
+            else next(
+                row for row in candidates if row["candidate_id"] == "default"
+            )
+        )
+        selected_parameters = InteractionFieldConfig(
+            **{
+                **InteractionFieldConfig(model_version="v2").to_dict(),
+                **selected["overrides"],
+                "model_version": "v2",
+            }
+        ).to_dict()
+        payload = {
+            "schema_version": 1,
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "status": "completed",
+            "tuning_dataset_rule": (
+                "Only newly registered dataset IDs; fixed original StatsBomb "
+                "matches and legacy tracking samples are excluded."
+            ),
+            "candidate_count": len(candidates),
+            "candidates": candidates,
+            "best_tuning_candidate": best["candidate_id"],
+            "best_candidate_independent_evaluation": candidate_independent,
+            "independent_gate": gate,
+            "selected_candidate": selected["candidate_id"],
+            "selected_parameters": selected_parameters,
+            "baseline_independent_evaluation": baseline_independent,
+            "limitations": list(
+                dict.fromkeys(
+                    [
+                        "Parameter search is a small deterministic sensitivity grid, not automated scientific optimization.",
+                        "Hit rates are descriptive model comparisons and do not prove scientific validity.",
+                        "The fixed independent set contains Argentina vs France and Bayer Leverkusen vs Borussia Dortmund.",
+                    ]
+                    + library_warnings
+                )
+            ),
+        }
+        _write_json_atomic(self.storage.tuning_latest_path(), payload)
+        self.storage.tuning_latest_report_path().write_text(
+            _tuning_markdown(payload), encoding="utf-8"
+        )
+        return payload
+
+    def _latest_evaluation_revisions(
+        self,
+        split: str,
+    ) -> list[tuple[Any, int, dict[str, Any], list[dict[str, Any]]]]:
+        """Select the latest completed evidence revision for each match."""
+        selected: dict[
+            str,
+            tuple[tuple[str, int, str], Any, int, dict[str, Any], list[dict[str, Any]]],
+        ] = {}
+        for record in self.repository.list_recent(limit=10000):
+            dataset_id = str(record.inputs_json.get("dataset_id") or "") or None
+            for revision in range(1, int(record.latest_revision) + 1):
+                path = self.storage.result_path(record.analysis_id, revision)
+                if not path.exists():
+                    continue
+                try:
+                    result = json.loads(path.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
+                    continue
+                if result.get("status") != "completed":
+                    continue
+                cards = result.get("metrics", {}).get(
+                    "key_moment_research_cards", []
+                )
+                if not cards:
+                    continue
+                match_id = (result.get("match") or {}).get("match_id")
+                if classify_evaluation_split(match_id, dataset_id) != split:
+                    continue
+                match_key = str(match_id) if match_id is not None else f"dataset:{dataset_id}"
+                rank = (
+                    str(record.updated_at),
+                    int(revision),
+                    str(record.analysis_id),
+                )
+                incumbent = selected.get(match_key)
+                if incumbent is None or rank > incumbent[0]:
+                    selected[match_key] = (
+                        rank,
+                        record,
+                        revision,
+                        result,
+                        cards,
+                    )
+        return [
+            (record, revision, result, cards)
+            for _, record, revision, result, cards in (
+                selected[key] for key in sorted(selected)
+            )
+        ]
+
+    def _evaluate_partition(
+        self,
+        revisions: list[tuple[Any, int, dict[str, Any], list[dict[str, Any]]]],
+        calibration_library: dict[str, Any] | None,
+        library_warnings: list[str],
+        parameter_overrides: dict[str, Any],
+        split: str,
+    ) -> dict[str, Any]:
+        """Evaluate one immutable split under one candidate configuration."""
+        analyses = [
+            self._evaluate_revision(
+                record,
+                revision,
+                result,
+                cards,
+                calibration_library,
+                library_warnings,
+                parameter_overrides=parameter_overrides,
+            )
+            for record, revision, result, cards in revisions
+        ]
+        return build_evaluation_result(analyses)["summary"]["sets"][split]
+
     def load_latest_evaluation(self) -> dict[str, Any]:
         """Return the latest compact evaluation summary."""
         path = self.storage.evaluation_latest_path()
@@ -1073,6 +1280,7 @@ class AnalysisService:
         cards: list[dict[str, Any]],
         calibration_library: dict[str, Any] | None,
         library_warnings: list[str],
+        parameter_overrides: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Load one provider context and run the pure evaluation rules."""
         inputs = record.inputs_json
@@ -1128,6 +1336,17 @@ class AnalysisService:
             or record.model_params_json
             or InteractionFieldConfig().to_dict()
         )
+        parameters.update(parameter_overrides or {})
+        revision_calibrations = None
+        if tracking is not None:
+            position_by_player = _position_names_by_player(lineups)
+            revision_calibrations = calibrate_tracking_players(
+                tracking,
+                InteractionFieldConfig(
+                    **{**parameters, "model_version": "v2"}
+                ),
+                position_by_player,
+            )
 
         def payload_builder(event_id: str, model_version: str) -> dict[str, Any]:
             config = InteractionFieldConfig(
@@ -1141,6 +1360,7 @@ class AnalysisService:
                 event_id,
                 config,
                 tracking=tracking,
+                tracking_calibrations=revision_calibrations,
                 calibration_library=calibration_library,
                 calibration_library_limitations=library_warnings,
             )
@@ -1155,6 +1375,8 @@ class AnalysisService:
             key_moments=cards,
             tracking_mode=tracking_mode,
             payload_builder=payload_builder,
+            dataset_id=str(inputs.get("dataset_id") or "") or None,
+            analysis_updated_at=str(record.updated_at),
         )
 
     def ingest_tracking(
@@ -1231,6 +1453,17 @@ class AnalysisService:
             influence_radius=scalar_config.influence_radius,
             decay_exponent=scalar_config.decay_exponent,
         )
+        dataset_id = str(record.inputs_json.get("dataset_id") or "")
+        lineups = _tracking_provider_lineups(
+            dataset_id,
+            Path(record.inputs_json.get("dataset_root") or "."),
+            self.providers,
+        )
+        tracking_calibrations = calibrate_tracking_players(
+            sequence,
+            scalar_config,
+            _position_names_by_player(lineups),
+        )
         frame_groups = split_tracking_frames(
             sequence.frames,
             chunk_duration_seconds,
@@ -1249,6 +1482,7 @@ class AnalysisService:
                 scalar_config,
                 vector_config,
                 vector_enabled,
+                tracking_calibrations,
             )
             payload.update(
                 {
@@ -1808,12 +2042,12 @@ def _tracking_provider_lineups(
     registry,
 ) -> list[dict[str, Any]]:
     """Build lineup-like rows only from verified provider roster metadata."""
-    if dataset_id != "skillcorner-match-1886347":
+    if not dataset_id.startswith("skillcorner-match-"):
         return []
     match = registry.get("skillcorner").load_matches(source)[0]
     team_names = {
-        str(match["home_team"]["id"]): match["home_team"]["name"],
-        str(match["away_team"]["id"]): match["away_team"]["name"],
+        str(match["home_team"]["id"]): _provider_team_name(match["home_team"]),
+        str(match["away_team"]["id"]): _provider_team_name(match["away_team"]),
     }
     grouped: dict[str, list[dict[str, Any]]] = {
         name: [] for name in team_names.values()
@@ -1837,6 +2071,14 @@ def _tracking_provider_lineups(
         {"team_name": team_name, "lineup": players}
         for team_name, players in grouped.items()
     ]
+
+
+def _provider_team_name(team: dict[str, Any]) -> str:
+    """Return one provider-backed team name without inventing a label."""
+    value = team.get("name") or team.get("short_name")
+    if not value:
+        raise ValueError("Provider match metadata has no team name.")
+    return str(value)
 
 
 def _position_names_by_player(
@@ -1957,6 +2199,9 @@ def _evaluation_markdown(payload: dict[str, Any]) -> str:
         f"- 状态：`{payload['status']}`",
         f"- 纳入 analysis revision：`{summary['analysis_revision_count']}`",
         f"- 数据来源：`{', '.join(summary['providers']) or '数据不足'}`",
+        f"- 去重后独立事件：`{summary['unique_event_count']}`",
+        f"- 独立比赛：`{summary['unique_match_count']}`",
+        f"- 排除重复事件观测：`{summary['duplicate_rows_excluded']}`",
         "",
         "## 汇总",
         "",
@@ -1977,6 +2222,29 @@ def _evaluation_markdown(payload: dict[str, Any]) -> str:
             "v2 与 v1 的命中率差为 "
             f"`{_difference_text(summary['comparison']['v2_minus_v1'])}`。"
             "该结果是同一证据口径下的描述性模型比较，不是模型科学有效性证明。",
+            "",
+            "## 数据集分层",
+            "",
+            "| 分层 | 比赛 | 独立事件 | v1 | v2 | 差值 |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+    )
+    split_labels = {
+        "tuning": "调参集",
+        "independent_evaluation": "独立评测集",
+        "diagnostic": "历史诊断集",
+    }
+    for split, label in split_labels.items():
+        row = summary["sets"][split]
+        lines.append(
+            f"| {label} | {row['unique_match_count']} | "
+            f"{row['unique_event_count']} | "
+            f"{_rate_text(row['models']['v1']['hit_rate'])} | "
+            f"{_rate_text(row['models']['v2']['hit_rate'])} | "
+            f"{_difference_text(row['comparison']['v2_minus_v1'])} |"
+        )
+    lines.extend(
+        [
             "",
             "## 分析明细",
             "",
@@ -2001,6 +2269,53 @@ def _evaluation_markdown(payload: dict[str, Any]) -> str:
             f"- `{item['analysis_id']}:{item['revision']}`：{item['reason']}"
             for item in payload["skipped_revisions"]
         )
+    return "\n".join(lines) + "\n"
+
+
+def _tuning_markdown(payload: dict[str, Any]) -> str:
+    """Render tuning candidates and the independent-set acceptance gate."""
+    lines = [
+        "# Pitch Control v2 参数敏感性与独立评测门槛",
+        "",
+        f"- 生成时间：`{payload['generated_at']}`",
+        f"- 候选数：`{payload['candidate_count']}`",
+        f"- 调参集最优：`{payload['best_tuning_candidate']}`",
+        f"- 最终采用：`{payload['selected_candidate']}`",
+        f"- 独立评测门槛：`{payload['independent_gate']['reason']}`",
+        "",
+        "## 调参集",
+        "",
+        "| 候选 | 参数覆盖 | 独立事件 | v1 | v2 | 差值 |",
+        "|---|---|---:|---:|---:|---:|",
+    ]
+    for candidate in payload["candidates"]:
+        summary = candidate["tuning"]
+        lines.append(
+            f"| `{candidate['candidate_id']}` | "
+            f"`{json.dumps(candidate['overrides'], sort_keys=True)}` | "
+            f"{summary['unique_event_count']} | "
+            f"{_rate_text(summary['models']['v1']['hit_rate'])} | "
+            f"{_rate_text(summary['models']['v2']['hit_rate'])} | "
+            f"{_difference_text(summary['comparison']['v2_minus_v1'])} |"
+        )
+    gate = payload["independent_gate"]
+    lines.extend(
+        [
+            "",
+            "## 独立评测门槛",
+            "",
+            f"- 原参数 v2：`{_rate_text(gate['baseline_v2'])}`",
+            f"- 候选参数 v2：`{_rate_text(gate['candidate_v2'])}`",
+            f"- 同口径 v1：`{_rate_text(gate['candidate_v1'])}`",
+            "",
+            "若候选参数使固定独立评测集 v2 命中率下降，系统保留原参数。"
+            "这些命中率仅是描述性模型比较，不构成科学有效性证明。",
+            "",
+            "## 局限",
+            "",
+        ]
+    )
+    lines.extend(f"- {item}" for item in payload["limitations"])
     return "\n".join(lines) + "\n"
 
 

@@ -48,6 +48,7 @@ def build_tracking_chunk(
     scalar_config: InteractionFieldConfig,
     vector_config: VectorFieldConfig,
     vector_enabled: bool,
+    player_calibrations: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build one compact chunk with positions, scalar fields, and motion vectors."""
     payload_frames: list[dict[str, Any]] = []
@@ -57,6 +58,7 @@ def build_tracking_chunk(
             home_team,
             away_team,
             scalar_config,
+            player_calibrations,
         )
         vector = (
             compute_motion_vector_field(frame, vector_config)

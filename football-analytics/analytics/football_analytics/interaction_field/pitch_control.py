@@ -135,6 +135,7 @@ def build_keyframe_pitch_control(
     *,
     impute_missing: bool = False,
     tracking: TrackingSequence | None = None,
+    tracking_calibrations: dict[str, PlayerCalibration] | None = None,
     calibration_library: dict[str, Any] | None = None,
     calibration_library_limitations: list[str] | None = None,
 ) -> dict[str, Any]:
@@ -147,7 +148,7 @@ def build_keyframe_pitch_control(
 
     lineup_index = _build_lineup_index(lineups)
     tracking_frame = _nearest_tracking_frame(tracking, event) if tracking else None
-    tracking_calibrations: dict[str, PlayerCalibration] = {}
+    revision_calibrations = dict(tracking_calibrations or {})
     if tracking_frame is not None:
         players, frame_source, ball = _players_from_tracking(
             tracking_frame, match, lineup_index, event, config
@@ -156,18 +157,19 @@ def build_keyframe_pitch_control(
             player_id: _lineup_position(lineup, event)
             for player_id, lineup in lineup_index.items()
         }
-        tracking_calibrations = calibrate_tracking_players(
-            tracking, config, position_by_player
-        )
+        if tracking_calibrations is None:
+            revision_calibrations = calibrate_tracking_players(
+                tracking, config, position_by_player
+            )
         for player in players:
             calibration = (
-                tracking_calibrations.get(str(player["id"]))
+                revision_calibrations.get(str(player["id"]))
                 or _calibration_from_player(player)
             )
             calibration = blend_player_calibration(
                 calibration, calibration_library, config.prior_strength
             )
-            tracking_calibrations[str(player["id"])] = calibration
+            revision_calibrations[str(player["id"])] = calibration
             player["calibration"] = calibration.to_dict()
             player["reaction_time"] = calibration.reaction_time
             player["effective_speed"] = calibration.effective_speed
@@ -221,7 +223,7 @@ def build_keyframe_pitch_control(
                 match,
                 lineup_index,
                 config,
-                tracking_calibrations,
+                revision_calibrations,
             )
         elif not imputation_supported:
             limitations.append(
@@ -325,7 +327,7 @@ def build_keyframe_pitch_control(
         "calibration_provenance": {
             "source_counts": dict(sorted(source_counts.items())),
             "tracking_method": (
-                "player speed p85 after position smoothing; median 0.5-to-2.0 m/s acceleration time"
+                f"player speed p{config.speed_percentile:g} after position smoothing; median 0.5-to-2.0 m/s acceleration time"
             ),
             "position_prior_mapping": "POSITION_GROUP_BY_NAME and POSITION_GROUP_PRIORS in config.py",
             "anonymous_player_policy": "global defaults unless an observed goalkeeper flag supplies a position prior",
@@ -358,7 +360,7 @@ def calibrate_tracking_players(
     config: InteractionFieldConfig,
     position_by_player: dict[str, str] | None = None,
 ) -> dict[str, PlayerCalibration]:
-    """Estimate player speed p85 and acceleration reaction time from tracking."""
+    """Estimate player speed percentile and reaction time from tracking."""
     config.validate()
     observations: dict[str, list[tuple[float, float]]] = defaultdict(list)
     for frame in sequence.frames:
@@ -372,7 +374,11 @@ def calibrate_tracking_players(
     for player_id, values in observations.items():
         values.sort(key=lambda item: item[0])
         speeds = np.asarray([value[1] for value in values], dtype=float)
-        speed_value = float(np.percentile(speeds, 85)) if len(speeds) >= 5 else None
+        speed_value = (
+            float(np.percentile(speeds, config.speed_percentile))
+            if len(speeds) >= 5
+            else None
+        )
         reactions = _reaction_samples(values)
         reaction_value = float(np.median(reactions)) if len(reactions) >= 2 else None
         fallback = calibration_for_position(

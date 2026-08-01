@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-08-01T07:56:54.791389+00:00",
+  "model_version": "v2",
+  "parameters": {
+    "pitch_length": 120.0,
+    "pitch_width": 80.0,
+    "grid_x": 60,
+    "grid_y": 40,
+    "influence_radius": 7.0,
+    "speed_weight": 0.0,
+    "direction_weight": 0.0,
+    "decay_exponent": 2.0,
+    "max_speed": 8.0,
+    "max_frames": 200,
+    "epsilon": 1e-09,
+    "model_version": "v2",
+    "reaction_time": 0.4,
+    "effective_speed": 6.0,
+    "lambda_": 1.8,
+    "max_reach": 25.0,
+    "key_frame_full_render": true,
+    "prior_strength": 20.0,
+    "speed_percentile": 85.0
+  },
+  "analyses": [
+    {
+      "dataset_id": "skillcorner-match-1886347",
+      "analysis_id": "457b1dad-6397-48eb-bcf6-efe867f19759",
+      "revision": 1,
+      "status": "completed",
+      "research_card_count": 85,
+      "available_count": 85,
+      "all_available": true,
+      "visible_player_count_min": 20,
+      "visible_player_count_max": 22,
+      "calibration_sources": {
+        "tracking": 85
+      }
+    },
+    {
+      "dataset_id": "skillcorner-match-2013725",
+      "analysis_id": "1113800e-7eab-40bf-a16d-3a710b489303",
+      "revision": 1,
+      "status": "completed",
+      "research_card_count": 73,
+      "available_count": 73,
+      "all_available": true,
+      "visible_player_count_min": 21,
+      "visible_player_count_max": 22,
+      "calibration_sources": {
+        "tracking": 73
+      }
+    },
+    {
+      "dataset_id": "skillcorner-match-2015213",
+      "analysis_id": "a5e2a54b-e29e-4f80-a904-80ac25746b2d",
+      "revision": 1,
+      "status": "completed",
+      "research_card_count": 72,
+      "available_count": 72,
+      "all_available": true,
+      "visible_player_count_min": 21,
+      "visible_player_count_max": 22,
+      "calibration_sources": {
+        "tracking": 72
+      }
+    },
+    {
+      "dataset_id": "skillcorner-match-2017461",
+      "analysis_id": "1aeeb9ea-2c1a-41c2-a3c1-8492dbfa4662",
+      "revision": 1,
+      "status": "completed",
+      "research_card_count": 61,
+      "available_count": 61,
+      "all_available": true,
+      "visible_player_count_min": 21,
+      "visible_player_count_max": 22,
+      "calibration_sources": {
+        "tracking": 61
+      }
+    }
+  ],
+  "all_required_datasets_present": true,
+  "all_cards_available": true,
+  "limitations": [
+    "This audit checks model availability and visible-player coverage, not scientific validity.",
+    "No anonymous identity linkage or position interpolation is performed."
+  ]
+}

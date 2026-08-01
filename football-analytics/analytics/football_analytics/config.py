@@ -95,13 +95,14 @@ class InteractionFieldConfig:
     max_speed: float = 8.0
     max_frames: int = 200
     epsilon: float = 1e-9
-    model_version: str = "v1"
+    model_version: str = "v2"
     reaction_time: float = 0.4
     effective_speed: float = 6.0
-    lambda_: float = 1.5
+    lambda_: float = 1.8
     max_reach: float = 25.0
     key_frame_full_render: bool = True
     prior_strength: float = 20.0
+    speed_percentile: float = 85.0
 
     def validate(self) -> None:
         """Validate model parameters before allocating grids."""
@@ -125,6 +126,8 @@ class InteractionFieldConfig:
             raise ValueError("max_reach must be greater than zero.")
         if self.prior_strength < 0:
             raise ValueError("prior_strength cannot be negative.")
+        if not 50 <= self.speed_percentile <= 99:
+            raise ValueError("speed_percentile must stay between 50 and 99.")
 
     def to_dict(self) -> dict[str, Any]:
         """Return a JSON-compatible model parameter representation."""

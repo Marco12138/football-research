@@ -19,7 +19,13 @@ from football_analytics.providers.download import download_open_dataset
 ALIASES = {
     ("statsbomb", "2022"): "statsbomb-world-cup-2022",
     ("metrica", "1"): "metrica-sample-game-1",
+    ("metrica", "2"): "metrica-sample-game-2",
     ("skillcorner", "1886347"): "skillcorner-match-1886347",
+    ("skillcorner", "2017461"): "skillcorner-match-2017461",
+    ("skillcorner", "2015213"): "skillcorner-match-2015213",
+    ("skillcorner", "2013725"): "skillcorner-match-2013725",
+    ("statsbomb", "3930166"): "statsbomb-euro-2024-3930166",
+    ("statsbomb", "3930159"): "statsbomb-euro-2024-3930159",
     ("openfootball", "2026"): "openfootball-world-cup-2026",
 }
 

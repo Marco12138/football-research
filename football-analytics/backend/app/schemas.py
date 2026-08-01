@@ -38,6 +38,7 @@ class InteractionFieldRequest(BaseModel):
     decay_exponent: float | None = Field(default=None, gt=0, le=6)
     max_frames: int | None = Field(default=None, ge=1, le=1000)
     prior_strength: float | None = Field(default=None, ge=0, le=10000)
+    speed_percentile: float | None = Field(default=None, ge=50, le=99)
 
 
 class RecalculateRequest(BaseModel):

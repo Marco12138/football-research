@@ -58,5 +58,28 @@ PYTHONPATH=analytics:. .venv/bin/python scripts/evaluate_pitch_control.py
 与 v2 使用同一判定口径，并输出 Wilson 95% 区间。
 
 这项命中率是模型间的描述性比较证据，不是职业足球评价标准，也不能证明模型
-具有因果解释力或科学有效性。重复 revision 可能来自同一比赛，不能视为相互独立
-的新比赛样本。
+具有因果解释力或科学有效性。
+
+相同比赛、事件和模型的重复 revision 在汇总前确定性去重，优先保留更新时间
+最新的分析记录；完整 revision 明细仍保留在 JSON 中。`summary` 同时公开
+`raw_event_evaluation_count`、`unique_event_count`、`unique_match_count` 和
+`duplicate_rows_excluded`，避免把重复运行当成新增比赛证据。
+
+## 调参集与独立评估集
+
+运行小范围、确定性的参数敏感性分析：
+
+```bash
+PYTHONPATH=analytics:. .venv/bin/python scripts/tune_pitch_control.py
+```
+
+划分规则固定如下：
+
+- `tuning`：本轮新增的公开数据集，只用于九组候选参数选择；
+- `independent_evaluation`：固定的 `3869685` 与 `3895158`，不参与调参；
+- `diagnostic`：原有 SkillCorner/Metrica 样例，只作运行诊断。
+
+候选只按调参集 v2 命中率排序，同分使用稳定规则。最优候选必须在固定独立集
+上同时满足“不低于原 v2”和“不低于同口径 v1”，否则保留原参数。输出为
+`outputs/evaluation/tuning-latest.json` 与 `.md`。这是受控敏感性分析，不是
+自动科学标定，也不把命中率解释为预测概率。

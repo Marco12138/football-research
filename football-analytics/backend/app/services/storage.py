@@ -43,6 +43,14 @@ class AnalysisStorage:
             raise ValueError("Invalid evaluation timestamp slug.")
         return self.settings.evaluation_dir / f"evaluation-{timestamp_slug}.md"
 
+    def tuning_latest_path(self) -> Path:
+        """Return the latest parameter-tuning JSON artifact."""
+        return self.settings.evaluation_dir / "tuning-latest.json"
+
+    def tuning_latest_report_path(self) -> Path:
+        """Return the latest parameter-tuning Markdown artifact."""
+        return self.settings.evaluation_dir / "tuning-latest.md"
+
     def revision_dir(self, analysis_id: str, revision: int) -> Path:
         """Return and create an immutable revision directory."""
         path = (

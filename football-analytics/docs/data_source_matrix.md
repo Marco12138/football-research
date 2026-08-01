@@ -1,6 +1,6 @@
 # Football Data Source Capability Matrix
 
-Last verified online: 2026-07-30
+Last verified online: 2026-08-01
 
 This matrix separates match facts, aggregate statistics, event records,
 event-time freeze frames, and continuous tracking. A check mark describes the
@@ -11,11 +11,11 @@ contains the same layers.
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | StatsBomb Open Data | FIFA World Cup | 2022 | Yes | Derived from events | Yes | Yes | No | Event ball location only | Snapshot sequence only | Open Data terms; cite StatsBomb | Supported historical proxy |
 | StatsBomb Open Data | FIFA World Cup | 2018 | Yes | Derived from events | Yes | No | No | Event ball location only | No | Open Data terms; cite StatsBomb | Adapter ready |
-| StatsBomb Open Data | UEFA Euro | 2024 | Yes | Derived from events | Yes | Yes | No | Event ball location only | Snapshot sequence only | Open Data terms; cite StatsBomb | Adapter ready |
+| StatsBomb Open Data | UEFA Euro | 2024 | Yes | Derived from events | Yes | Yes | No | Event ball location only | Snapshot sequence only | Open Data terms; cite StatsBomb | Supported; two pinned tuning matches analyzed |
 | FIFA official site | FIFA World Cup | 2026 | Yes | Web reference only | No verified open file | No | No | No | No | FIFA.com Terms of Service | Reference only; no scraper |
 | OpenFootball | FIFA World Cup | 2026 | Yes | No | No | No | No | No | No | CC0 | Supported metadata/results |
-| Metrica Sports | Anonymous sample | Not disclosed | No verified identity | No | Synchronized native events | No | Yes, 25 Hz sample | Yes | Yes | Repository usage statement; acknowledge source | Supported |
-| SkillCorner | A-League | 2024/2025 | Yes | Yes | Dynamic events | No | Yes, 10 Hz broadcast tracking | Yes | Yes | MIT; credit requested | Supported |
+| Metrica Sports | Anonymous sample | Not disclosed | No verified identity | No | Synchronized native events | No | Yes, 25 Hz sample | Yes | Yes | Repository usage statement; acknowledge source | Games 1–2 supported; Game 3 EPTS adapter-ready |
+| SkillCorner | A-League | 2024/2025 | Yes | Yes | Dynamic events | No | Yes, 10 Hz broadcast tracking | Yes | Yes | MIT; credit requested | Supported; four matches analyzed |
 
 ## Capability Rules
 
@@ -40,6 +40,11 @@ trajectories.
 ### StatsBomb Open Data
 
 Official repository: <https://github.com/hudl/open-data>
+
+Pinned evaluation source commit: `b0bc9f22dd77c206ddedc1d742893b3bbe64baec`.
+The expanded catalog includes Euro 2024 matches `3930166` and `3930159` as
+tuning data. Fixed independent evaluation remains match `3869685`
+(Argentina vs France) and match `3895158` (Leverkusen vs Dortmund).
 
 The current `data/competitions.json` was checked together with the repository
 tree. World Cup 2022 contains 64 match files, 64 event files, 64 lineup files,
@@ -86,8 +91,10 @@ Interaction Field, or tracking animation.
 
 Repository: <https://github.com/metrica-sports/sample-data>
 
-The repository provides two anonymized matches in wide tracking CSV plus
-synchronized events, and one additional EPTS FIFA-format sample. Standard CSV
+The repository was pinned at commit
+`e706dd506b360d69d9d123d5b8026e7294b13996`. It provides two anonymized matches
+in wide tracking CSV plus synchronized events, and one additional EPTS
+FIFA-format sample. Standard CSV
 coordinates range from 0 to 1 with a top-left origin; the documented pitch is
 105 x 68 metres. Sample Game 1 was verified at 25 Hz from its 0.04-second frame
 interval. The adapter converts coordinates to 120 x 80.
@@ -97,9 +104,15 @@ seasons. The platform displays anonymous player numbers and never guesses
 identities. The repository asks users to act responsibly and acknowledge
 Metrica Sports in public work.
 
+Sample Games 1 and 2 use the supported CSV adapter. Sample Game 3 remains
+`adapter_ready`: its EPTS FIFA structure is declared explicitly and is never
+silently parsed as the standard CSV format.
+
 ### SkillCorner Open Data
 
 Repository: <https://github.com/SkillCorner/opendata>
+
+Pinned source commit: `6f44036298f3eb15cb619ae44e8656a1f463fade`.
 
 The current release contains 10 A-League 2024/2025 matches. Each match includes
 roster metadata, 10 Hz broadcast tracking JSONL, dynamic events, and phases of
@@ -111,6 +124,13 @@ SkillCorner states that broadcast tracking can include extrapolated positions,
 player identity is approximately 97% accurate, and raw speed/acceleration need
 smoothing and anomaly control. Those limitations remain visible in the dataset
 page and analysis report.
+
+The current reproducible study set uses matches `1886347`, `2017461`,
+`2015213`, and `2013725`. A deterministic event-dense selector first requests
+12,000 tracking frames and expands in 3,000-frame steps to at most 18,000 when
+the dynamic-event proxy is sparse. It does not equidistantly resample the
+selected tracking window. Across these four revisions, all 291 scored Shot/Pass
+research cards produced a v2 key frame; observed player coverage was 20–22.
 
 ## Evidence Boundary
 

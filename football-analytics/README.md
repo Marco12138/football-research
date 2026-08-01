@@ -18,7 +18,8 @@ Interaction Field（交互场）和结构化报告放进同一个可复现流程
 - 计算传球、传球成功率、射门、进球、xG、渐进传球、进入进攻三区、
   失误致对方射门、事件触球代理和进攻区域分布。
 - 生成事件图、触球热力图、成功传球网络、射门图和 Interaction Field。
-- 在射门研究卡中按单个真实快照渲染 v2 到达时间场面控制力，支持与 v1
+- 新分析默认使用经过调参集选择和固定独立集闸门验证的 v2 到达时间场面控制力；
+  在射门研究卡中按单个真实快照渲染，支持与 v1
   高斯模型无刷新切换，并展示队级合成场和每名可见球员的独立层。
 - 按比赛顺序播放 StatsBomb 360 事件快照，支持播放/暂停、时间轴、逐帧和速度控制。
 - 自动索引射门、进球、角球/任意球和失误致射门；点击研究卡后读取所选
@@ -185,15 +186,19 @@ StatsBomb 2022 世界杯决赛（Argentina vs France，match ID `3869685`）用�
 - 可计算速度、方向、标量 Interaction Field 和运动向量场；
 - 不猜测任何真实球队或球员姓名。
 
-### SkillCorner match 1886347
+### SkillCorner 四场跟踪样例
 
-Auckland FC vs Newcastle United Jets FC 的开放广播 tracking 已验证：
+比赛 `1886347`、`2017461`、`2015213`、`2013725` 的开放广播 tracking
+已验证，其中首场为 Auckland FC vs Newcastle United Jets FC：
 
 - 10 Hz JSONL，59,061 个记录行；
 - 可读取球位置、5,079 条动态事件和 454 个比赛阶段区间；
 - 通过 `match.json` 的 roster 将 tracking `player_id` 映射为球员姓名；
 - 页面仍明确显示官方限制：广播画面外位置可能为推断，球员身份准确率约
   97%，速度与加速度需要平滑和异常控制。
+- 事件密集窗口按 12,000 → 15,000 → 18,000 帧确定性扩展，不受全场
+  `max_frames=200` 限制；四场共 291 张 Shot/Pass 研究卡均可生成 v2 关键帧，
+  每帧可见 20–22 人。
 
 球员姓名遵循证据边界：SkillCorner 使用供应商 roster，StatsBomb 360
 只标注事件记录能够确认的执行者；Metrica 保持匿名编号。
@@ -255,7 +260,9 @@ StatsBomb 360 没有连续速度和朝向观测，因此样例会自动退化为
 
 ### v2 到达时间 Pitch Control
 
-v2 只通过关键帧新接口按需运行，v1 全场分析和既有 API 保持不变。每名球员
+新建分析默认使用 v2；全场汇总、事件快照动画、报告和关键帧均按
+`model_version` 分派。显式选择 `v1` 仍调用原高斯公式并受数值回归测试保护，
+历史 revision 的参数不会被覆盖。每名球员
 到网格的估计时间及控制概率为：
 
 ```text
@@ -275,6 +282,10 @@ advantage = sum(P_home) - sum(P_away)
 95% 区间。运行方式、判定口径和证据边界见
 [docs/calibration_evaluation.md](docs/calibration_evaluation.md)，端到端结果见
 [docs/validation.md](docs/validation.md)。
+
+当前默认参数为 `lambda=1.8`。它在 574 个调参事件上由九组候选中选出，并在
+未参与调参的 500 个独立事件上通过“不低于原 v2 且不低于 v1”的闸门。
+评测结果是描述性模型比较，不是职业足球预测概率或有效性证明。
 
 ## 连续 Tracking 与运动向量场
 
@@ -386,7 +397,7 @@ elapsed seconds、球队、球员、事件类型、起终点、传球接收者�
 需要 Python 3.11 或更高版本。
 
 ```bash
-cd /Users/hamiltonyoung/Documents/足球科研/football-analytics
+# 在项目根目录执行
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[test]"
@@ -401,7 +412,7 @@ python -m pip install -r requirements.txt
 ## 本地运行
 
 ```bash
-cd /Users/hamiltonyoung/Documents/足球科研/football-analytics
+# 在项目根目录执行
 FOOTBALL_ANALYTICS_PORT=8012 .venv/bin/python main.py
 ```
 
@@ -449,6 +460,13 @@ python scripts/download_open_dataset.py \
 python scripts/download_open_dataset.py \
   --provider skillcorner \
   --match-id 1886347
+
+python scripts/download_open_dataset.py \
+  --provider skillcorner \
+  --match-id 2017461
+
+python scripts/download_open_dataset.py \
+  --dataset statsbomb-euro-2024-3930166
 
 python scripts/download_open_dataset.py \
   --dataset openfootball-world-cup-2026
@@ -607,7 +625,6 @@ var/analyses/{analysis_id}/
 ```
 
 上传文件、SQLite、下载缓存和运行结果均被 `.gitignore` 排除，不会作为大型
-原始数据提交到仓库。结构化结果中的图表 URL 由后端按白名单提供。
 
 动画先返回轻量 manifest，再按需读取 5–15 秒或至多 20 个事件快照的 JSON
 分块。浏览器只缓存当前附近最多 3 个分块并预取下一块；服务端启用 gzip。
@@ -661,4 +678,5 @@ python -m pytest
 半径变化、方向退化、多球员叠加、优势范围、tracking 排序/缺帧/插值/速度、
 标量和向量场、分块边界、球队映射、API 创建/查询/结果/报告/重算、人工反馈
 教练指标、关键时刻、球员视图数据、嵌入式射门定格位置和未知
-`analysis_id`。当前版本通过 65 项测试。
+`analysis_id`，以及 v2 概率归一、速度单调性、参数调优集/独立集隔离、
+重复 revision 去重和扩展 tracking 窗口。当前版本通过 76 项测试。

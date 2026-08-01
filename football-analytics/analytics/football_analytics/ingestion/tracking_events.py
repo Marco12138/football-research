@@ -162,12 +162,29 @@ def _standardize_skillcorner(
             if start_global
             else None
         )
+        pass_end_x = (
+            row.get("player_targeted_x_pass")
+            if event_type == "Pass"
+            else row.get("x_end")
+        )
+        pass_end_y = (
+            row.get("player_targeted_y_pass")
+            if event_type == "Pass"
+            else row.get("y_end")
+        )
         end_global = _skillcorner_global_point(
-            row.get("x_end"),
-            row.get("y_end"),
+            pass_end_x,
+            pass_end_y,
             pitch_length,
             pitch_width,
         )
+        if end_global is None and event_type == "Pass":
+            end_global = _skillcorner_global_point(
+                row.get("x_end"),
+                row.get("y_end"),
+                pitch_length,
+                pitch_width,
+            )
         end = (
             orient_left_to_right(*end_global, attacks_left_to_right)
             if end_global
