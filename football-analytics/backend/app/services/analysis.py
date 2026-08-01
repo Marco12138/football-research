@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+from datetime import datetime, timezone
 import hashlib
 import io
 import json
@@ -29,9 +30,17 @@ from football_analytics.ingestion import (
 )
 from football_analytics.interaction_field import (
     build_dense_event_segment,
+    build_evaluation_result,
     build_keyframe_pitch_control,
+    build_library,
+    calibrate_tracking_players,
+    calibration_samples,
     compute_interaction_animation,
+    evaluate_revision,
+    load_library,
+    update_library,
 )
+from football_analytics.interaction_field.calibration_library import write_library
 from football_analytics.metrics import calculate_basic_metrics
 from football_analytics.tracking import derive_kinematics, load_tracking_csv
 from football_analytics.tracking.models import TrackingSequence
@@ -390,6 +399,14 @@ class AnalysisService:
             revision=revision,
             chunk_duration_seconds=10.0,
             source_path=pending,
+        )
+        self._update_calibration_library_revision(
+            analysis_id,
+            revision,
+            dataset_id,
+            source,
+            sequence,
+            provenance,
         )
         self.repository.mark_completed(
             analysis_id,
@@ -753,6 +770,14 @@ class AnalysisService:
         if tracking_events_path.exists():
             stat = tracking_events_path.stat()
             tracking_events_fingerprint = f"{stat.st_size}:{stat.st_mtime_ns}"
+        library_path = self.storage.calibration_library_path()
+        calibration_library, calibration_library_limitations = load_library(
+            library_path
+        )
+        library_fingerprint = None
+        if library_path.exists():
+            stat = library_path.stat()
+            library_fingerprint = f"{stat.st_size}:{stat.st_mtime_ns}"
         cache_material = json.dumps(
             {
                 "schema_version": KEYFRAME_PITCH_CONTROL_SCHEMA_VERSION,
@@ -761,6 +786,7 @@ class AnalysisService:
                 "impute_missing": bool(impute_missing),
                 "tracking_fingerprint": tracking_fingerprint,
                 "tracking_events_fingerprint": tracking_events_fingerprint,
+                "calibration_library_fingerprint": library_fingerprint,
             },
             sort_keys=True,
             separators=(",", ":"),
@@ -832,6 +858,8 @@ class AnalysisService:
             field_config,
             impute_missing=impute_missing,
             tracking=tracking,
+            calibration_library=calibration_library,
+            calibration_library_limitations=calibration_library_limitations,
         )
         payload.update(
             {
@@ -842,6 +870,292 @@ class AnalysisService:
         )
         _write_json_atomic(path, payload)
         return payload
+
+    def rebuild_calibration_library(self) -> dict[str, Any]:
+        """Rebuild local priors from every completed tracking revision."""
+        source_revisions: list[dict[str, Any]] = []
+        limitations: list[str] = []
+        for record in self.repository.list_recent(limit=10000):
+            if not (
+                record.source.startswith("catalog:skillcorner-")
+                or record.source.startswith("catalog:metrica-")
+            ):
+                continue
+            dataset_id = str(record.inputs_json.get("dataset_id") or "")
+            source = Path(record.inputs_json.get("dataset_root") or ".")
+            for revision in range(1, int(record.latest_revision) + 1):
+                result_path = self.storage.result_path(
+                    record.analysis_id, revision
+                )
+                tracking_path = self.storage.tracking_source_path(
+                    record.analysis_id, revision
+                )
+                if not result_path.exists() or not tracking_path.exists():
+                    continue
+                try:
+                    result = json.loads(result_path.read_text(encoding="utf-8"))
+                    if result.get("status") != "completed":
+                        continue
+                    sequence = derive_kinematics(
+                        load_tracking_csv(tracking_path),
+                        TrackingConfig(smoothing_window=3),
+                    )
+                    source_revisions.append(
+                        self._calibration_revision_payload(
+                            record.analysis_id,
+                            revision,
+                            dataset_id,
+                            source,
+                            sequence,
+                            result.get("provenance") or {},
+                        )
+                    )
+                except (OSError, ValueError, json.JSONDecodeError) as exc:
+                    limitations.append(
+                        f"Skipped {record.analysis_id}:{revision}: {exc}"
+                    )
+        payload = build_library(source_revisions, limitations=limitations)
+        write_library(self.storage.calibration_library_path(), payload)
+        return payload
+
+    def _update_calibration_library_revision(
+        self,
+        analysis_id: str,
+        revision: int,
+        dataset_id: str,
+        source: Path,
+        sequence: TrackingSequence,
+        provenance: dict[str, Any],
+    ) -> dict[str, Any]:
+        """Increment the library once for one immutable tracking revision."""
+        source_revision = self._calibration_revision_payload(
+            analysis_id,
+            revision,
+            dataset_id,
+            source,
+            sequence,
+            provenance,
+        )
+        return update_library(
+            self.storage.calibration_library_path(), source_revision
+        )
+
+    def _calibration_revision_payload(
+        self,
+        analysis_id: str,
+        revision: int,
+        dataset_id: str,
+        source: Path,
+        sequence: TrackingSequence,
+        provenance: dict[str, Any],
+    ) -> dict[str, Any]:
+        """Extract provenance-labelled player samples for one revision."""
+        lineups = _tracking_provider_lineups(
+            dataset_id, source, self.providers
+        )
+        positions = _position_names_by_player(lineups)
+        calibrations = calibrate_tracking_players(
+            sequence,
+            InteractionFieldConfig(model_version="v2"),
+            positions,
+        )
+        samples = calibration_samples(
+            analysis_id, revision, calibrations
+        )
+        return {
+            "analysis_id": analysis_id,
+            "revision": int(revision),
+            "dataset_id": dataset_id,
+            "provider": provenance.get("provider"),
+            "source_url": provenance.get("source_url"),
+            "license_or_terms": provenance.get("license_or_terms"),
+            "sample_count": len(samples),
+            "samples": samples,
+        }
+
+    def run_pitch_control_evaluation(self) -> dict[str, Any]:
+        """Evaluate all locally completed event-capable revisions."""
+        calibration_library, library_warnings = load_library(
+            self.storage.calibration_library_path()
+        )
+        analyses: list[dict[str, Any]] = []
+        skipped: list[dict[str, Any]] = []
+        for record in self.repository.list_recent(limit=10000):
+            for revision in range(1, int(record.latest_revision) + 1):
+                result_path = self.storage.result_path(
+                    record.analysis_id, revision
+                )
+                if not result_path.exists():
+                    continue
+                try:
+                    result = json.loads(result_path.read_text(encoding="utf-8"))
+                    if result.get("status") != "completed":
+                        continue
+                    cards = result.get("metrics", {}).get(
+                        "key_moment_research_cards", []
+                    )
+                    if not cards:
+                        continue
+                    evaluation = self._evaluate_revision(
+                        record,
+                        revision,
+                        result,
+                        cards,
+                        calibration_library,
+                        library_warnings,
+                    )
+                    if evaluation["selected_key_moment_count"]:
+                        analyses.append(evaluation)
+                except (
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    json.JSONDecodeError,
+                ) as exc:
+                    skipped.append(
+                        {
+                            "analysis_id": record.analysis_id,
+                            "revision": revision,
+                            "reason": str(exc),
+                        }
+                    )
+        payload = build_evaluation_result(analyses)
+        payload["skipped_revisions"] = skipped
+        payload["limitations"] = list(
+            dict.fromkeys(payload["limitations"] + library_warnings)
+        )
+        timestamp_slug = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        json_path = self.storage.evaluation_result_path(timestamp_slug)
+        report_path = self.storage.evaluation_report_path(timestamp_slug)
+        payload["artifacts"] = {
+            "json": _artifact_reference(json_path, self.settings.project_root),
+            "markdown": _artifact_reference(
+                report_path, self.settings.project_root
+            ),
+            "latest_json": _artifact_reference(
+                self.storage.evaluation_latest_path(),
+                self.settings.project_root,
+            ),
+            "latest_markdown": _artifact_reference(
+                self.storage.evaluation_latest_report_path(),
+                self.settings.project_root,
+            ),
+        }
+        _write_json_atomic(json_path, payload)
+        _write_json_atomic(self.storage.evaluation_latest_path(), payload)
+        markdown = _evaluation_markdown(payload)
+        report_path.write_text(markdown, encoding="utf-8")
+        self.storage.evaluation_latest_report_path().write_text(
+            markdown, encoding="utf-8"
+        )
+        return payload
+
+    def load_latest_evaluation(self) -> dict[str, Any]:
+        """Return the latest compact evaluation summary."""
+        path = self.storage.evaluation_latest_path()
+        if not path.exists():
+            raise FileNotFoundError("No pitch-control evaluation is available.")
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        return {
+            "schema_version": payload.get("schema_version"),
+            "generated_at": payload.get("generated_at"),
+            "status": payload.get("status"),
+            "summary": payload.get("summary"),
+            "limitations": payload.get("limitations", []),
+            "artifacts": payload.get("artifacts", {}),
+        }
+
+    def _evaluate_revision(
+        self,
+        record,
+        revision: int,
+        result: dict[str, Any],
+        cards: list[dict[str, Any]],
+        calibration_library: dict[str, Any] | None,
+        library_warnings: list[str],
+    ) -> dict[str, Any]:
+        """Load one provider context and run the pure evaluation rules."""
+        inputs = record.inputs_json
+        match_info = MatchInfo(**result["match"])
+        tracking = None
+        tracking_mode = False
+        if "events" in inputs:
+            bundle = load_statsbomb_bundle(
+                events_path=inputs["events"],
+                matches_path=inputs.get("matches"),
+                lineups_path=inputs.get("lineups"),
+                three_sixty_path=inputs.get("three_sixty"),
+                match_id=(
+                    int(inputs["match_id"])
+                    if inputs.get("match_id") is not None
+                    else (
+                        self.settings.sample_match_id
+                        if record.source == "sample"
+                        else None
+                    )
+                ),
+            )
+            events = bundle.events
+            three_sixty = bundle.three_sixty
+            lineups = bundle.lineups
+            match_info = bundle.match
+        else:
+            events_path = self.storage.tracking_events_path(
+                record.analysis_id, revision
+            )
+            tracking_path = self.storage.tracking_source_path(
+                record.analysis_id, revision
+            )
+            if not events_path.exists() or not tracking_path.exists():
+                raise FileNotFoundError(
+                    "Synchronized tracking events or positions are unavailable."
+                )
+            events = pd.read_csv(events_path)
+            tracking = derive_kinematics(
+                load_tracking_csv(tracking_path),
+                TrackingConfig(smoothing_window=3),
+            )
+            three_sixty = {}
+            lineups = _tracking_provider_lineups(
+                str(inputs.get("dataset_id") or ""),
+                Path(inputs.get("dataset_root") or "."),
+                self.providers,
+            )
+            tracking_mode = True
+
+        parameters = dict(
+            result.get("interaction_field", {}).get("parameters")
+            or record.model_params_json
+            or InteractionFieldConfig().to_dict()
+        )
+
+        def payload_builder(event_id: str, model_version: str) -> dict[str, Any]:
+            config = InteractionFieldConfig(
+                **{**parameters, "model_version": model_version}
+            )
+            return build_keyframe_pitch_control(
+                events,
+                three_sixty,
+                lineups,
+                match_info,
+                event_id,
+                config,
+                tracking=tracking,
+                calibration_library=calibration_library,
+                calibration_library_limitations=library_warnings,
+            )
+
+        return evaluate_revision(
+            analysis_id=record.analysis_id,
+            revision=revision,
+            source=record.source,
+            provider=(result.get("provenance") or {}).get("provider"),
+            match=match_info,
+            events=events,
+            key_moments=cards,
+            tracking_mode=tracking_mode,
+            payload_builder=payload_builder,
+        )
 
     def ingest_tracking(
         self,
@@ -1525,6 +1839,23 @@ def _tracking_provider_lineups(
     ]
 
 
+def _position_names_by_player(
+    lineups: list[dict[str, Any]],
+) -> dict[str, str]:
+    """Map stable provider player IDs to their first documented position."""
+    output: dict[str, str] = {}
+    for team in lineups:
+        for player in team.get("lineup", []):
+            player_id = player.get("player_id")
+            positions = player.get("positions") or []
+            if player_id is None or not positions:
+                continue
+            position = positions[0].get("position")
+            if position:
+                output[str(player_id)] = str(position)
+    return output
+
+
 def _json_records(dataframe: pd.DataFrame) -> list[dict[str, Any]]:
     """Return records with pandas and NumPy missing values converted to None."""
     if dataframe.empty:
@@ -1614,3 +1945,85 @@ def _tracking_report(result: dict[str, Any]) -> str:
         ]
     )
     return "\n".join(lines)
+
+
+def _evaluation_markdown(payload: dict[str, Any]) -> str:
+    """Render a cautious, reproducible v1/v2 comparison report."""
+    summary = payload["summary"]
+    lines = [
+        "# Pitch Control v1/v2 评测结果",
+        "",
+        f"- 生成时间：`{payload['generated_at']}`",
+        f"- 状态：`{payload['status']}`",
+        f"- 纳入 analysis revision：`{summary['analysis_revision_count']}`",
+        f"- 数据来源：`{', '.join(summary['providers']) or '数据不足'}`",
+        "",
+        "## 汇总",
+        "",
+        "| 模型 | 命中 | 样本数 | 命中率 | Wilson 95% 区间 |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for version in ("v1", "v2"):
+        row = summary["models"][version]
+        interval = row["wilson_95"]
+        lines.append(
+            f"| {version} | {row['hits']} | {row['sample_count']} | "
+            f"{_rate_text(row['hit_rate'])} | "
+            f"{_interval_text(interval['low'], interval['high'])} |"
+        )
+    lines.extend(
+        [
+            "",
+            "v2 与 v1 的命中率差为 "
+            f"`{_difference_text(summary['comparison']['v2_minus_v1'])}`。"
+            "该结果是同一证据口径下的描述性模型比较，不是模型科学有效性证明。",
+            "",
+            "## 分析明细",
+            "",
+            "| Analysis | Revision | 来源 | 关键时刻 | 可评价 | v1 | v2 |",
+            "|---|---:|---|---:|---:|---:|---:|",
+        ]
+    )
+    for analysis in payload["analyses"]:
+        lines.append(
+            f"| `{analysis['analysis_id']}` | {analysis['revision']} | "
+            f"{analysis.get('provider') or analysis['source']} | "
+            f"{analysis['selected_key_moment_count']} | "
+            f"{analysis['eligible_moment_count']} | "
+            f"{_rate_text(analysis['models']['v1']['hit_rate'])} | "
+            f"{_rate_text(analysis['models']['v2']['hit_rate'])} |"
+        )
+    lines.extend(["", "## 局限", ""])
+    lines.extend(f"- {item}" for item in payload["limitations"])
+    if payload.get("skipped_revisions"):
+        lines.extend(["", "## 跳过的 Revision", ""])
+        lines.extend(
+            f"- `{item['analysis_id']}:{item['revision']}`：{item['reason']}"
+            for item in payload["skipped_revisions"]
+        )
+    return "\n".join(lines) + "\n"
+
+
+def _rate_text(value: float | None) -> str:
+    """Format a nullable hit rate for Markdown."""
+    return "数据不足" if value is None else f"{value:.1%}"
+
+
+def _interval_text(low: float | None, high: float | None) -> str:
+    """Format a nullable confidence interval."""
+    if low is None or high is None:
+        return "数据不足"
+    return f"{low:.1%}–{high:.1%}"
+
+
+def _difference_text(value: float | None) -> str:
+    """Format a nullable percentage-point difference."""
+    return "数据不足" if value is None else f"{value * 100:+.1f} 个百分点"
+
+
+def _artifact_reference(path: Path, project_root: Path) -> str:
+    """Return a portable project-relative artifact reference when possible."""
+    try:
+        return str(path.relative_to(project_root))
+    except ValueError:
+        return str(path)

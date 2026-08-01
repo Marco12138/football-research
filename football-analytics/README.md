@@ -270,6 +270,12 @@ advantage = sum(P_home) - sum(P_away)
 参数边界见 [docs/pitch_control_v2.md](docs/pitch_control_v2.md)，样例一致性检验
 见 [docs/pitch_control_v2_validation.md](docs/pitch_control_v2_validation.md)。
 
+本机 tracking revision 可聚合为持久化标定库，并通过等效样本权重与单场标定
+融合。跨 revision 的 v1/v2 下一触球点评测会输出 JSON、Markdown 和 Wilson
+95% 区间。运行方式、判定口径和证据边界见
+[docs/calibration_evaluation.md](docs/calibration_evaluation.md)，端到端结果见
+[docs/validation.md](docs/validation.md)。
+
 ## 连续 Tracking 与运动向量场
 
 网站同时支持一套独立的长表 CSV 适配器。最小必需字段为：
@@ -509,6 +515,7 @@ GET  /api/football/datasets
 POST /api/football/datasets/{dataset_id}/download
 POST /api/football/datasets/{dataset_id}/analyses
 GET  /api/football/world-cup-2026
+GET  /api/football/evaluation/latest
 ```
 
 读取一个高密度事件片段：
@@ -654,4 +661,4 @@ python -m pytest
 半径变化、方向退化、多球员叠加、优势范围、tracking 排序/缺帧/插值/速度、
 标量和向量场、分块边界、球队映射、API 创建/查询/结果/报告/重算、人工反馈
 教练指标、关键时刻、球员视图数据、嵌入式射门定格位置和未知
-`analysis_id`。当前版本通过 56 项测试。
+`analysis_id`。当前版本通过 65 项测试。

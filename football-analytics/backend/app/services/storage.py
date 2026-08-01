@@ -19,6 +19,30 @@ class AnalysisStorage:
         path.mkdir(parents=True, exist_ok=True)
         return path
 
+    def calibration_library_path(self) -> Path:
+        """Return the machine-local calibration library path."""
+        return self.settings.var_dir / "calibration_library.json"
+
+    def evaluation_latest_path(self) -> Path:
+        """Return the latest model-evaluation JSON alias."""
+        return self.settings.evaluation_dir / "latest.json"
+
+    def evaluation_latest_report_path(self) -> Path:
+        """Return the latest model-evaluation Markdown alias."""
+        return self.settings.evaluation_dir / "latest.md"
+
+    def evaluation_result_path(self, timestamp_slug: str) -> Path:
+        """Return one timestamped evaluation JSON path."""
+        if not timestamp_slug.replace("-", "").replace("T", "").isalnum():
+            raise ValueError("Invalid evaluation timestamp slug.")
+        return self.settings.evaluation_dir / f"evaluation-{timestamp_slug}.json"
+
+    def evaluation_report_path(self, timestamp_slug: str) -> Path:
+        """Return one timestamped evaluation Markdown path."""
+        if not timestamp_slug.replace("-", "").replace("T", "").isalnum():
+            raise ValueError("Invalid evaluation timestamp slug.")
+        return self.settings.evaluation_dir / f"evaluation-{timestamp_slug}.md"
+
     def revision_dir(self, analysis_id: str, revision: int) -> Path:
         """Return and create an immutable revision directory."""
         path = (

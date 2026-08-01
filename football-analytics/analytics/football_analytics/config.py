@@ -24,12 +24,16 @@ POSITION_GROUP_BY_NAME: dict[str, str] = {
     "Left Center Midfield": "midfielder",
     "Right Center Midfield": "midfielder",
     "Center Attacking Midfield": "midfielder",
+    "Attacking Midfield": "midfielder",
+    "Defensive Midfield": "midfielder",
     "Left Attacking Midfield": "midfielder",
     "Right Attacking Midfield": "midfielder",
     "Left Midfield": "winger",
     "Right Midfield": "winger",
     "Left Wing": "winger",
     "Right Wing": "winger",
+    "Left Winger": "winger",
+    "Right Winger": "winger",
     "Center Forward": "forward",
     "Left Center Forward": "forward",
     "Right Center Forward": "forward",
@@ -97,6 +101,7 @@ class InteractionFieldConfig:
     lambda_: float = 1.5
     max_reach: float = 25.0
     key_frame_full_render: bool = True
+    prior_strength: float = 20.0
 
     def validate(self) -> None:
         """Validate model parameters before allocating grids."""
@@ -118,6 +123,8 @@ class InteractionFieldConfig:
             raise ValueError("effective_speed and lambda_ must be positive.")
         if self.max_reach <= 0:
             raise ValueError("max_reach must be greater than zero.")
+        if self.prior_strength < 0:
+            raise ValueError("prior_strength cannot be negative.")
 
     def to_dict(self) -> dict[str, Any]:
         """Return a JSON-compatible model parameter representation."""

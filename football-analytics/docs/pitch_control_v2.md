@@ -37,6 +37,7 @@ advantage(cell) = P_home(cell) - P_away(cell)
 | `lambda_` | 1.5 | softmax 温度，越大则控制归属越尖锐 |
 | `max_reach` | 25 m | 单名球员影响拖尾的截断距离 |
 | `key_frame_full_render` | true | 关键帧不使用全场 `max_frames` 抽样 |
+| `prior_strength` | 20 | 标定库中位数的等效样本权重 |
 
 ## 三档参数来源
 
@@ -66,6 +67,15 @@ StatsBomb 360 没有连续速度。只有事件执行者能由事件记录绑定
 没有 tracking、阵容位置或门将标记时，使用 0.4 s 和 6.0 m/s。响应中的
 `calibration_source`、`calibration_provenance.source_counts` 及每名球员的
 `calibration.source` 均会标明证据层级。
+
+## 本机标定库融合
+
+完成的本机 tracking revision 可按位置组聚合为
+`var/calibration_library.json`。球员本 revision 参数与库中位数按
+`(n * match + k * library) / (n + k)` 融合，其中 `n` 是对应参数的本场
+观测样本数，`k=prior_strength`。库缺失、损坏、位置组不存在或 `k=0` 时保持
+原逻辑。每名球员通过新增的 `calibration.blend` 字段公开样本数、中位数和
+是否使用标定库，原有 `calibration_source` 三档含义不变。
 
 ## 缺位与身份边界
 

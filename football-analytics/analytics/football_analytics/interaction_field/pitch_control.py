@@ -22,6 +22,7 @@ from ..config import (
 from ..domain import MatchInfo
 from ..tracking.models import TrackingFrame, TrackingSequence
 from .model import gaussian_player_influence
+from .calibration_library import blend_calibration_values
 
 
 @dataclass(frozen=True)
@@ -35,6 +36,7 @@ class PlayerCalibration:
     position_group: str | None = None
     speed_sample_count: int = 0
     reaction_sample_count: int = 0
+    blend: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         """Return a JSON-compatible calibration record."""
@@ -133,6 +135,8 @@ def build_keyframe_pitch_control(
     *,
     impute_missing: bool = False,
     tracking: TrackingSequence | None = None,
+    calibration_library: dict[str, Any] | None = None,
+    calibration_library_limitations: list[str] | None = None,
 ) -> dict[str, Any]:
     """Build a single-frame v1 or v2 control payload for one event UUID."""
     config.validate()
@@ -156,9 +160,14 @@ def build_keyframe_pitch_control(
             tracking, config, position_by_player
         )
         for player in players:
-            calibration = tracking_calibrations.get(str(player["id"]))
-            if calibration is None:
-                continue
+            calibration = (
+                tracking_calibrations.get(str(player["id"]))
+                or _calibration_from_player(player)
+            )
+            calibration = blend_player_calibration(
+                calibration, calibration_library, config.prior_strength
+            )
+            tracking_calibrations[str(player["id"])] = calibration
             player["calibration"] = calibration.to_dict()
             player["reaction_time"] = calibration.reaction_time
             player["effective_speed"] = calibration.effective_speed
@@ -179,12 +188,22 @@ def build_keyframe_pitch_control(
         imputation_supported = all(
             bool(player.get("stable_identity")) for player in players
         )
+        for player in players:
+            calibration = blend_player_calibration(
+                _calibration_from_player(player),
+                calibration_library,
+                config.prior_strength,
+            )
+            player["calibration"] = calibration.to_dict()
+            player["reaction_time"] = calibration.reaction_time
+            player["effective_speed"] = calibration.effective_speed
 
     imputed_count = 0
     limitations = [
         "This is a scalar pitch-control estimate, not a physical fluid-flow field.",
         "Each key frame is calculated independently; no field interpolation is used.",
     ]
+    limitations.extend(calibration_library_limitations or [])
     if frame_source != "tracking":
         limitations.extend(
             [
@@ -310,6 +329,11 @@ def build_keyframe_pitch_control(
             ),
             "position_prior_mapping": "POSITION_GROUP_BY_NAME and POSITION_GROUP_PRIORS in config.py",
             "anonymous_player_policy": "global defaults unless an observed goalkeeper flag supplies a position prior",
+            "library_used": any(
+                bool(player["calibration"].get("blend", {}).get("library_used"))
+                for player in players
+            ),
+            "prior_strength": config.prior_strength,
         },
         "visible_player_count": visible_count,
         "total_expected": 22,
@@ -369,6 +393,33 @@ def calibrate_tracking_players(
             reaction_sample_count=len(reactions),
         )
     return output
+
+
+def blend_player_calibration(
+    calibration: PlayerCalibration,
+    library: dict[str, Any] | None,
+    prior_strength: float,
+) -> PlayerCalibration:
+    """Blend one player estimate with a position-group library median."""
+    blended = blend_calibration_values(
+        effective_speed=calibration.effective_speed,
+        reaction_time=calibration.reaction_time,
+        speed_sample_count=calibration.speed_sample_count,
+        reaction_sample_count=calibration.reaction_sample_count,
+        position_group=calibration.position_group,
+        prior_strength=prior_strength,
+        library=library,
+    )
+    return PlayerCalibration(
+        reaction_time=float(blended["reaction_time"]),
+        effective_speed=float(blended["effective_speed"]),
+        source=calibration.source,
+        position_name=calibration.position_name,
+        position_group=calibration.position_group,
+        speed_sample_count=calibration.speed_sample_count,
+        reaction_sample_count=calibration.reaction_sample_count,
+        blend=blended["blend"],
+    )
 
 
 def calibration_for_position(
@@ -435,6 +486,24 @@ def impute_missing_tracking_players(
             source=base.source,
             position_name=base.position_name,
             position_group=base.position_group,
+            speed_sample_count=base.speed_sample_count,
+            reaction_sample_count=base.reaction_sample_count,
+            blend={
+                **(base.blend or {
+                    "match_samples": {
+                        "effective_speed": base.speed_sample_count,
+                        "reaction_time": base.reaction_sample_count,
+                    },
+                    "prior_samples": 0.0,
+                    "library_position_group": None,
+                    "library_used": False,
+                    "library_medians": {
+                        "effective_speed": None,
+                        "reaction_time": None,
+                    },
+                }),
+                "imputation_speed_discount": 0.7,
+            },
         )
         output.append(
             {
@@ -678,6 +747,25 @@ def _overall_calibration_source(players: list[dict[str, Any]]) -> str:
     if "position_prior" in sources:
         return "position_prior"
     return "global_default"
+
+
+def _calibration_from_player(player: dict[str, Any]) -> PlayerCalibration:
+    """Rehydrate one calibration already attached to a player payload."""
+    payload = dict(player.get("calibration") or {})
+    return PlayerCalibration(
+        reaction_time=float(
+            player.get("reaction_time", payload.get("reaction_time", 0.4))
+        ),
+        effective_speed=float(
+            player.get("effective_speed", payload.get("effective_speed", 6.0))
+        ),
+        source=str(payload.get("source") or "global_default"),
+        position_name=payload.get("position_name"),
+        position_group=payload.get("position_group"),
+        speed_sample_count=int(payload.get("speed_sample_count") or 0),
+        reaction_sample_count=int(payload.get("reaction_sample_count") or 0),
+        blend=payload.get("blend"),
+    )
 
 
 def _oriented_point(

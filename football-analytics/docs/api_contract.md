@@ -223,6 +223,38 @@ The response adds only this new contract and does not change `/results`:
 }
 ```
 
+Each player calibration may additionally contain a provenance-preserving
+`blend` object:
+
+```json
+{
+  "blend": {
+    "match_samples": {"effective_speed": 1500, "reaction_time": 15},
+    "prior_samples": 20.0,
+    "library_position_group": "goalkeeper",
+    "library_used": true,
+    "library_medians": {
+      "effective_speed": 1.78856,
+      "reaction_time": 2.25
+    }
+  }
+}
+```
+
+The optional library is built only from completed local tracking revisions.
+Missing or invalid libraries preserve original calibration behavior and add a
+limitation instead of failing the endpoint.
+
+## Latest evaluation
+
+```text
+GET /api/football/evaluation/latest
+```
+
+Returns the latest v1/v2 sample count, hit rate, Wilson 95% interval,
+descriptive difference, artifact paths, and evidence limitations. A missing
+evaluation artifact returns the standard 404 error envelope.
+
 StatsBomb 360 anonymous points are not matched across events. Missing-player
 imputation is supported only where stable tracking identities exist. Any
 imputed player is explicitly marked and uses 70% of the calibrated effective

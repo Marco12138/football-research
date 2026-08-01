@@ -52,8 +52,19 @@ class Settings:
         """Return the re-downloadable sample cache directory."""
         return self.var_dir / "sample_cache"
 
+    @property
+    def evaluation_dir(self) -> Path:
+        """Return versioned model-comparison artifacts."""
+        return Path(
+            os.getenv(
+                "FOOTBALL_ANALYTICS_EVALUATION_DIR",
+                self.project_root / "outputs" / "evaluation",
+            )
+        )
+
     def ensure_directories(self) -> None:
         """Create runtime directories before database or storage access."""
         self.var_dir.mkdir(parents=True, exist_ok=True)
         self.analyses_dir.mkdir(parents=True, exist_ok=True)
         self.sample_cache_dir.mkdir(parents=True, exist_ok=True)
+        self.evaluation_dir.mkdir(parents=True, exist_ok=True)

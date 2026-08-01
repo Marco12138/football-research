@@ -20,6 +20,9 @@ os.environ["FOOTBALL_ANALYTICS_VAR_DIR"] = str(TEST_VAR)
 os.environ["FOOTBALL_ANALYTICS_DATABASE_URL"] = (
     f"sqlite:///{TEST_VAR / 'tests.db'}"
 )
+os.environ["FOOTBALL_ANALYTICS_EVALUATION_DIR"] = str(
+    TEST_VAR / "evaluation"
+)
 
 
 @pytest.fixture
