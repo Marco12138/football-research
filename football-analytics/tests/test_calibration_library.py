@@ -20,18 +20,20 @@ from football_analytics.interaction_field import (
 def _library(speed: float = 7.0, reaction: float = 0.3) -> dict:
     """Return one compact valid library prior."""
     return {
-        "schema_version": 1,
+        "schema_version": 2,
+        "detected_only": True,
         "source_revisions": [],
         "groups": {
             "winger": {
                 "sample_count": 3,
+                "detected_only": True,
                 "effective_speed": {
                     "median": speed, "p25": speed, "p75": speed,
-                    "sample_count": 3,
+                    "sample_count": 3, "detected_only": True,
                 },
                 "reaction_time": {
                     "median": reaction, "p25": reaction, "p75": reaction,
-                    "sample_count": 3,
+                    "sample_count": 3, "detected_only": True,
                 },
             }
         },
@@ -54,11 +56,14 @@ def test_calibration_distribution_uses_observed_samples_only() -> None:
     groups = aggregate_calibration_samples(samples)
 
     assert groups["winger"]["sample_count"] == 3
+    assert groups["winger"]["detected_only"] is True
     assert groups["winger"]["effective_speed"] == {
         "median": 7.0, "p25": 6.0, "p75": 8.0, "sample_count": 3,
+        "detected_only": True,
     }
     assert groups["winger"]["reaction_time"] == {
         "median": 0.3, "p25": 0.25, "p75": 0.35, "sample_count": 2,
+        "detected_only": True,
     }
 
 

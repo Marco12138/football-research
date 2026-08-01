@@ -36,6 +36,9 @@ class PlayerCalibration:
     position_group: str | None = None
     speed_sample_count: int = 0
     reaction_sample_count: int = 0
+    detected_sample_count: int = 0
+    extrapolated_sample_count: int = 0
+    downgraded_reason: str | None = None
     blend: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
@@ -234,6 +237,14 @@ def build_keyframe_pitch_control(
         limitations.append(
             f"Only {len(players)} of 22 expected on-field players are visible in this frame."
         )
+    extrapolated_visible_count = sum(
+        not player.get("imputed") and player.get("observed") is False
+        for player in players
+    )
+    if extrapolated_visible_count:
+        limitations.append(
+            "Some player positions are broadcast-view extrapolations; their control ranges are estimates."
+        )
     if any(player["calibration"]["source"] == "global_default" for player in players):
         limitations.append(
             "Global movement defaults are used where no tracking or lineup-position evidence is available."
@@ -259,6 +270,7 @@ def build_keyframe_pitch_control(
                 "actor": bool(player.get("actor")),
                 "keeper": bool(player.get("keeper")),
                 "imputed": bool(player.get("imputed")),
+                "observed": bool(player.get("observed", True)),
                 "stable_identity": bool(player.get("stable_identity")),
                 "calibration": player["calibration"],
                 "layers": {"control": np.round(layer, 6).tolist()},
@@ -266,6 +278,10 @@ def build_keyframe_pitch_control(
         )
 
     visible_count = sum(not player.get("imputed") for player in players)
+    observed_count = sum(
+        not player.get("imputed") and player.get("observed", True)
+        for player in players
+    )
     source_counts: dict[str, int] = defaultdict(int)
     for player in players:
         source_counts[player["calibration"]["source"]] += 1
@@ -327,7 +343,7 @@ def build_keyframe_pitch_control(
         "calibration_provenance": {
             "source_counts": dict(sorted(source_counts.items())),
             "tracking_method": (
-                f"player speed p{config.speed_percentile:g} after position smoothing; median 0.5-to-2.0 m/s acceleration time"
+                f"detected-only player speed p{config.speed_percentile:g} after position smoothing; median 0.5-to-2.0 m/s acceleration time"
             ),
             "position_prior_mapping": "POSITION_GROUP_BY_NAME and POSITION_GROUP_PRIORS in config.py",
             "anonymous_player_policy": "global defaults unless an observed goalkeeper flag supplies a position prior",
@@ -338,6 +354,7 @@ def build_keyframe_pitch_control(
             "prior_strength": config.prior_strength,
         },
         "visible_player_count": visible_count,
+        "observed_player_count": observed_count,
         "total_expected": 22,
         "impute_missing_requested": bool(impute_missing),
         "imputation_supported": imputation_supported,
@@ -360,31 +377,82 @@ def calibrate_tracking_players(
     config: InteractionFieldConfig,
     position_by_player: dict[str, str] | None = None,
 ) -> dict[str, PlayerCalibration]:
-    """Estimate player speed percentile and reaction time from tracking."""
+    """Estimate motion parameters from detected provider positions only."""
     config.validate()
-    observations: dict[str, list[tuple[float, float]]] = defaultdict(list)
+    positions: dict[str, list[tuple[int, float, float, float]]] = defaultdict(list)
+    provider_speed_samples: dict[str, list[tuple[float, float]]] = defaultdict(list)
+    detected_counts: dict[str, int] = defaultdict(int)
+    extrapolated_counts: dict[str, int] = defaultdict(int)
     for frame in sequence.frames:
+        if not frame.is_observed:
+            continue
         for player in frame.players:
-            if player.position_valid and player.speed is not None and np.isfinite(player.speed):
-                observations[str(player.player_id)].append(
-                    (float(frame.timestamp), float(player.speed))
+            if not player.position_valid:
+                continue
+            player_id = str(player.player_id)
+            if player.is_provider_extrapolated is True:
+                extrapolated_counts[player_id] += 1
+                continue
+            detected_counts[player_id] += 1
+            positions[player_id].append(
+                (
+                    int(frame.period),
+                    float(frame.timestamp),
+                    float(player.x),
+                    float(player.y),
+                )
+            )
+            if (
+                player.is_provider_extrapolated is None
+                and player.speed is not None
+                and np.isfinite(player.speed)
+                and 0 <= float(player.speed) <= config.max_speed
+            ):
+                provider_speed_samples[player_id].append(
+                    (
+                        int(frame.period) * 10_000.0 + float(frame.timestamp),
+                        float(player.speed),
+                    )
                 )
 
     output: dict[str, PlayerCalibration] = {}
-    for player_id, values in observations.items():
-        values.sort(key=lambda item: item[0])
-        speeds = np.asarray([value[1] for value in values], dtype=float)
+    player_ids = sorted(set(detected_counts) | set(extrapolated_counts))
+    for player_id in player_ids:
+        detected_count = detected_counts[player_id]
+        extrapolated_count = extrapolated_counts[player_id]
+        fallback = calibration_for_position(
+            position_by_player.get(player_id) if position_by_player else None,
+            config,
+        )
+        if detected_count < config.min_detected_samples:
+            reason = "insufficient_detected_samples"
+            output[player_id] = PlayerCalibration(
+                reaction_time=fallback.reaction_time,
+                effective_speed=fallback.effective_speed,
+                source=fallback.source,
+                position_name=fallback.position_name,
+                position_group=fallback.position_group,
+                detected_sample_count=detected_count,
+                extrapolated_sample_count=extrapolated_count,
+                downgraded_reason=reason,
+                blend={"downgraded_reason": reason},
+            )
+            continue
+        speed_values = (
+            sorted(provider_speed_samples[player_id])
+            if provider_speed_samples[player_id]
+            else _detected_speed_samples(
+                positions[player_id], config.max_speed
+            )
+        )
+        speeds = np.asarray([value[1] for value in speed_values], dtype=float)
         speed_value = (
             float(np.percentile(speeds, config.speed_percentile))
             if len(speeds) >= 5
             else None
         )
-        reactions = _reaction_samples(values)
+        reactions = _reaction_samples(speed_values)
         reaction_value = float(np.median(reactions)) if len(reactions) >= 2 else None
-        fallback = calibration_for_position(
-            position_by_player.get(player_id) if position_by_player else None,
-            config,
-        )
         output[player_id] = PlayerCalibration(
             reaction_time=(
                 reaction_value if reaction_value is not None else fallback.reaction_time
@@ -397,6 +465,8 @@ def calibrate_tracking_players(
             position_group=fallback.position_group,
             speed_sample_count=len(speeds),
             reaction_sample_count=len(reactions),
+            detected_sample_count=detected_count,
+            extrapolated_sample_count=extrapolated_count,
         )
     return output
 
@@ -424,7 +494,17 @@ def blend_player_calibration(
         position_group=calibration.position_group,
         speed_sample_count=calibration.speed_sample_count,
         reaction_sample_count=calibration.reaction_sample_count,
-        blend=blended["blend"],
+        detected_sample_count=calibration.detected_sample_count,
+        extrapolated_sample_count=calibration.extrapolated_sample_count,
+        downgraded_reason=calibration.downgraded_reason,
+        blend={
+            **blended["blend"],
+            **(
+                {"downgraded_reason": calibration.downgraded_reason}
+                if calibration.downgraded_reason
+                else {}
+            ),
+        },
     )
 
 
@@ -494,6 +574,9 @@ def impute_missing_tracking_players(
             position_group=base.position_group,
             speed_sample_count=base.speed_sample_count,
             reaction_sample_count=base.reaction_sample_count,
+            detected_sample_count=base.detected_sample_count,
+            extrapolated_sample_count=base.extrapolated_sample_count,
+            downgraded_reason=base.downgraded_reason,
             blend={
                 **(base.blend or {
                     "match_samples": {
@@ -522,6 +605,7 @@ def impute_missing_tracking_players(
                 "actor": False,
                 "keeper": position == "Goalkeeper",
                 "imputed": True,
+                "observed": False,
                 "stable_identity": True,
                 "calibration": calibration.to_dict(),
                 "reaction_time": calibration.reaction_time,
@@ -601,6 +685,7 @@ def _players_from_snapshot(
                 "actor": actor,
                 "keeper": keeper,
                 "imputed": False,
+                "observed": True,
                 "stable_identity": bool(actor and actor_key),
                 "calibration": calibration.to_dict(),
                 "reaction_time": calibration.reaction_time,
@@ -646,6 +731,7 @@ def _players_from_tracking(
                 "actor": str(player.player_id) == str(event.get("player_id")),
                 "keeper": position == "Goalkeeper",
                 "imputed": False,
+                "observed": player.is_provider_extrapolated is not True,
                 "stable_identity": True,
                 "calibration": calibration.to_dict(),
                 "reaction_time": calibration.reaction_time,
@@ -693,6 +779,49 @@ def _reaction_samples(values: list[tuple[float, float]]) -> list[float]:
                 if delta > 0:
                     samples.append(float(delta))
                 break
+    return samples
+
+
+def _detected_speed_samples(
+    values: list[tuple[int, float, float, float]],
+    max_speed: float,
+    max_gap_seconds: float = 0.2,
+) -> list[tuple[float, float]]:
+    """Derive speed only within contiguous detected-position segments."""
+    ordered = sorted(values, key=lambda item: (item[0], item[1]))
+    segments: list[list[tuple[int, float, float, float]]] = []
+    for item in ordered:
+        if (
+            not segments
+            or item[0] != segments[-1][-1][0]
+            or item[1] - segments[-1][-1][1] > max_gap_seconds
+        ):
+            segments.append([item])
+        elif item[1] > segments[-1][-1][1]:
+            segments[-1].append(item)
+
+    samples: list[tuple[float, float]] = []
+    for segment in segments:
+        if len(segment) < 2:
+            continue
+        times = np.asarray([item[1] for item in segment], dtype=float)
+        xs = pd.Series([item[2] for item in segment]).rolling(
+            3, center=True, min_periods=1
+        ).mean().to_numpy(dtype=float)
+        ys = pd.Series([item[3] for item in segment]).rolling(
+            3, center=True, min_periods=1
+        ).mean().to_numpy(dtype=float)
+        period_offset = float(segment[0][0]) * 10_000.0
+        for index in range(1, len(segment)):
+            delta = times[index] - times[index - 1]
+            if not 0 < delta <= max_gap_seconds:
+                continue
+            speed = float(
+                np.hypot(xs[index] - xs[index - 1], ys[index] - ys[index - 1])
+                / delta
+            )
+            if np.isfinite(speed) and 0 <= speed <= max_speed:
+                samples.append((period_offset + float(times[index]), speed))
     return samples
 
 
@@ -770,6 +899,11 @@ def _calibration_from_player(player: dict[str, Any]) -> PlayerCalibration:
         position_group=payload.get("position_group"),
         speed_sample_count=int(payload.get("speed_sample_count") or 0),
         reaction_sample_count=int(payload.get("reaction_sample_count") or 0),
+        detected_sample_count=int(payload.get("detected_sample_count") or 0),
+        extrapolated_sample_count=int(
+            payload.get("extrapolated_sample_count") or 0
+        ),
+        downgraded_reason=payload.get("downgraded_reason"),
         blend=payload.get("blend"),
     )
 
@@ -840,6 +974,7 @@ def _insufficient_payload(
         "advantage_field": [],
         "calibration_source": "global_default",
         "visible_player_count": 0,
+        "observed_player_count": 0,
         "total_expected": 22,
         "parameters": config.to_dict(),
         "reason": reason,

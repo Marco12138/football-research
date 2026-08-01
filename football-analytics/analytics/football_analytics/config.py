@@ -103,6 +103,7 @@ class InteractionFieldConfig:
     key_frame_full_render: bool = True
     prior_strength: float = 20.0
     speed_percentile: float = 85.0
+    min_detected_samples: int = 5
 
     def validate(self) -> None:
         """Validate model parameters before allocating grids."""
@@ -128,6 +129,8 @@ class InteractionFieldConfig:
             raise ValueError("prior_strength cannot be negative.")
         if not 50 <= self.speed_percentile <= 99:
             raise ValueError("speed_percentile must stay between 50 and 99.")
+        if self.min_detected_samples < 1:
+            raise ValueError("min_detected_samples must be at least one.")
 
     def to_dict(self) -> dict[str, Any]:
         """Return a JSON-compatible model parameter representation."""

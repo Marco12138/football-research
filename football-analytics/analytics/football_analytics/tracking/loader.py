@@ -223,6 +223,9 @@ def _rows_to_frames(
                         and _optional_number(row.get("vy")) is not None
                         else None
                     ),
+                    is_provider_extrapolated=_optional_bool(
+                        row.get("is_provider_extrapolated")
+                    ),
                     position_valid=position_valid,
                 )
             )
@@ -374,6 +377,7 @@ def _interpolate_player(
         x=_lerp(before.x, after.x, ratio),
         y=_lerp(before.y, after.y, ratio),
         identity_source=before.identity_source or after.identity_source,
+        is_provider_extrapolated=None,
         is_interpolated=True,
         position_valid=before.position_valid and after.position_valid,
     )
@@ -595,6 +599,20 @@ def _optional_number(value: Any) -> float | None:
     except (TypeError, ValueError):
         return None
     return number if np.isfinite(number) else None
+
+
+def _optional_bool(value: Any) -> bool | None:
+    """Return a nullable provider boolean without coercing missing values."""
+    if value is None or pd.isna(value):
+        return None
+    if isinstance(value, (bool, np.bool_)):
+        return bool(value)
+    text = str(value).strip().lower()
+    if text in {"1", "true", "yes"}:
+        return True
+    if text in {"0", "false", "no"}:
+        return False
+    return None
 
 
 def _frame_event(group: pd.DataFrame) -> dict[str, Any] | None:

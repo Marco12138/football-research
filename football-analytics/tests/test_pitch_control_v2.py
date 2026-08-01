@@ -293,7 +293,11 @@ def test_tracking_keyframe_endpoint_payload_marks_imputed_player() -> None:
     assert result["imputed_player_count"] == 1
     imputed = next(player for player in result["players"] if player["id"] == "p2")
     assert imputed["imputed"] is True
-    assert imputed["calibration"]["source"] == "tracking"
+    assert imputed["observed"] is False
+    assert imputed["calibration"]["source"] == "global_default"
+    assert imputed["calibration"]["downgraded_reason"] == (
+        "insufficient_detected_samples"
+    )
     assert np.isclose(imputed["calibration"]["effective_speed"], 4.2)
 
 
@@ -331,6 +335,105 @@ def test_three_calibration_tiers_are_explicit() -> None:
     assert calibrated.speed_sample_count == len(speeds)
     assert calibrated.reaction_sample_count == 2
     assert calibrated.effective_speed > 4.0
+
+
+def test_tracking_calibration_filters_extrapolated_positions_and_downgrades() -> None:
+    """Exclude provider extrapolation and report threshold fallback evidence."""
+    frames = []
+    for index in range(7):
+        detected = index < 6
+        frames.append(
+            TrackingFrame(
+                frame_id=str(index),
+                timestamp=index * 0.04,
+                period=1,
+                frame_source="skillcorner_broadcast_tracking",
+                is_observed=True,
+                is_interpolated=False,
+                ball=None,
+                players=[
+                    TrackingPlayer(
+                        player_id="enough",
+                        player_name="Enough",
+                        team_id="1",
+                        team_name="Home",
+                        x=10 + index * (0.08 if detected else 20),
+                        y=20,
+                        speed=99.0 if not detected else None,
+                        is_provider_extrapolated=not detected,
+                    ),
+                    TrackingPlayer(
+                        player_id="short",
+                        player_name="Short",
+                        team_id="1",
+                        team_name="Home",
+                        x=30,
+                        y=20,
+                        is_provider_extrapolated=index >= 4,
+                    ),
+                ],
+            )
+        )
+    calibrations = calibrate_tracking_players(
+        TrackingSequence(mode="continuous_tracking", frames=frames, quality={}),
+        InteractionFieldConfig(model_version="v2", min_detected_samples=5),
+        {"enough": "Right Wing", "short": "Right Wing"},
+    )
+
+    enough = calibrations["enough"]
+    assert enough.detected_sample_count == 6
+    assert enough.extrapolated_sample_count == 1
+    assert enough.speed_sample_count == 5
+    assert enough.effective_speed < 5.0
+    short = calibrations["short"]
+    assert short.detected_sample_count == 4
+    assert short.extrapolated_sample_count == 3
+    assert short.source == "position_prior"
+    assert short.downgraded_reason == "insufficient_detected_samples"
+    assert short.blend["downgraded_reason"] == "insufficient_detected_samples"
+
+
+def test_tracking_keyframe_exposes_provider_observation_status() -> None:
+    """Return observed flags and a limitation without changing team fields."""
+    frame = TrackingFrame(
+        frame_id="10",
+        timestamp=10.0,
+        period=1,
+        frame_source="skillcorner_broadcast_tracking",
+        is_observed=True,
+        is_interpolated=False,
+        ball=None,
+        players=[
+            TrackingPlayer(
+                player_id="p1", player_name="Observed", team_id="1",
+                team_name="Home", x=40, y=40,
+                is_provider_extrapolated=False,
+            ),
+            TrackingPlayer(
+                player_id="p2", player_name="Extrapolated", team_id="2",
+                team_name="Away", x=70, y=40,
+                is_provider_extrapolated=True,
+            ),
+        ],
+    )
+    events = pd.DataFrame([{
+        "event_id": "shot", "index": 1, "period": 1,
+        "elapsed_seconds": 10.0, "timestamp": "00:00:10.000",
+        "event_type": "Shot", "team": "Home", "player": "Observed",
+        "player_id": "p1", "location_x": 40.0, "location_y": 40.0,
+    }])
+    result = build_keyframe_pitch_control(
+        events, {}, [], MatchInfo(1, "Home", "Away"), "shot",
+        InteractionFieldConfig(model_version="v2", grid_x=20, grid_y=12),
+        tracking=TrackingSequence(
+            mode="continuous_tracking", frames=[frame], quality={}
+        ),
+    )
+
+    assert result["visible_player_count"] == 2
+    assert result["observed_player_count"] == 1
+    assert [player["observed"] for player in result["players"]] == [True, False]
+    assert any("broadcast-view extrapolations" in item for item in result["limitations"])
 
 
 def test_v1_real_sample_regression_is_unchanged() -> None:

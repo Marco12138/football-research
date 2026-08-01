@@ -38,6 +38,7 @@ advantage(cell) = P_home(cell) - P_away(cell)
 | `max_reach` | 25 m | 单名球员影响拖尾的截断距离 |
 | `key_frame_full_render` | true | 关键帧不使用全场 `max_frames` 抽样 |
 | `prior_strength` | 20 | 标定库中位数的等效样本权重 |
+| `min_detected_samples` | 5 | 球员进入 tracking 标定所需的最少实测位置数 |
 
 ## 三档参数来源
 
@@ -47,6 +48,10 @@ advantage(cell) = P_home(cell) - P_away(cell)
 速度分布的 85 分位估计 `effective_speed`。`reaction_time` 使用从低于
 0.5 m/s 到首次高于 2 m/s 的时间差中位数。速度样本少于 5 个或加速样本少于
 2 个时，该参数分别回退到位置先验或全局默认；输出仍保留样本数。
+
+对于带 `is_detected` 的 SkillCorner 数据，平滑、位置差分、速度分位数和反应
+时间识别只使用实测位置。画面外推断位置完全排除，但其数量会随球员标定返回。
+实测位置少于 5 个时整名球员降级，并显式记录原因。
 
 ### 位置先验
 
@@ -80,6 +85,8 @@ StatsBomb 360 没有连续速度。只有事件执行者能由事件记录绑定
 ## 缺位与身份边界
 
 - 默认只计算当前真实快照中的可见球员，并返回 `visible_player_count/22`。
+- SkillCorner 返回 `observed_player_count/visible_player_count`；当前帧中
+  `observed=false` 的供应商外推位置仍参与原公式，但在页面以虚线低透明度标注。
 - 只有连续 tracking 提供稳定身份时，`impute_missing=true` 才能从最近真实
   观测帧补位；补位球员标记 `imputed=true`，有效速度乘 0.7。
 - StatsBomb 360 匿名点不允许跨帧最近邻匹配，因此即使请求补位也不会执行，

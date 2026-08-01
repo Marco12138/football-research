@@ -24,6 +24,8 @@ TRACKING_EVENT_EXTRA_COLUMNS = [
     "provider_event_subtype",
     "provider_frame_id",
     "provider_fully_extrapolated",
+    "provider_player_observed",
+    "provider_recipient_observed",
     "tracking_location_x",
     "tracking_location_y",
     "tracking_end_location_x",
@@ -141,6 +143,8 @@ def _standardize_skillcorner(
         team = team_aliases.get(team_id) or _text(row.get("team_shortname"))
         player_id = _identifier(row.get("player_id"))
         player = _text(row.get("player_name"))
+        recipient_id = _identifier(row.get("player_targeted_id"))
+        recipient_name = _text(row.get("player_targeted_name"))
         attacks_left_to_right = (
             (_text(row.get("attacking_side")) or "left_to_right").lower()
             == "left_to_right"
@@ -212,8 +216,8 @@ def _standardize_skillcorner(
                 "location_y": start[1] if start else None,
                 "end_location_x": end[0] if end else None,
                 "end_location_y": end[1] if end else None,
-                "pass_recipient": _text(row.get("player_targeted_name")),
-                "pass_recipient_id": _identifier(row.get("player_targeted_id")),
+                "pass_recipient": recipient_name,
+                "pass_recipient_id": recipient_id,
                 "pass_outcome": pass_outcome if event_type == "Pass" else None,
                 "pass_type": None,
                 "pass_height": (
@@ -236,6 +240,12 @@ def _standardize_skillcorner(
                 "provider_event_subtype": provider_subtype or end_type or None,
                 "provider_frame_id": frame_id,
                 "provider_fully_extrapolated": _optional_bool(row.get("fully_extrapolated")),
+                "provider_player_observed": _tracked_player_observed(
+                    frame, player_id, player
+                ),
+                "provider_recipient_observed": _tracked_player_observed(
+                    frame, recipient_id, recipient_name
+                ),
                 "tracking_location_x": start_global[0] if start_global else None,
                 "tracking_location_y": start_global[1] if start_global else None,
                 "tracking_end_location_x": end_global[0] if end_global else None,
@@ -299,6 +309,8 @@ def _standardize_metrica(
                 "provider_event_subtype": _text(row.get("Subtype")),
                 "provider_frame_id": frame_id,
                 "provider_fully_extrapolated": None,
+                "provider_player_observed": None,
+                "provider_recipient_observed": None,
                 "tracking_location_x": start[0] if start else None,
                 "tracking_location_y": start[1] if start else None,
                 "tracking_end_location_x": end[0] if end else None,
@@ -365,6 +377,30 @@ def _tracked_player_point(
     if len(candidates) != 1:
         return None
     return float(candidates[0].x), float(candidates[0].y)
+
+
+def _tracked_player_observed(
+    frame: TrackingFrame,
+    player_id: str | None,
+    player_name: str | None,
+) -> bool | None:
+    """Return provider detection status for one exact same-frame player."""
+    candidates = [
+        player
+        for player in frame.players
+        if (
+            (player_id is not None and str(player.player_id) == str(player_id))
+            or (
+                player_id is None
+                and player_name is not None
+                and player.player_name == player_name
+            )
+        )
+    ]
+    if len(candidates) != 1:
+        return None
+    extrapolated = candidates[0].is_provider_extrapolated
+    return None if extrapolated is None else not extrapolated
 
 
 def _skillcorner_event_type(

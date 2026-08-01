@@ -39,6 +39,7 @@ class TrackingPlayer:
     orientation: float | None = None
     identity_source: str | None = None
     kinematics_source: str | None = None
+    is_provider_extrapolated: bool | None = None
     is_interpolated: bool = False
     abnormal_speed: bool = False
     position_valid: bool = True

@@ -272,8 +272,10 @@ advantage = sum(P_home) - sum(P_away)
 ```
 
 参数依次使用 continuous tracking 实测标定、阵容位置先验、全局默认三档
-证据。StatsBomb 360 普通位置点没有稳定身份时保持匿名，不用阵容名单静默
-补全；页面显示“可见球员 N/22”和参数来源。完整公式、位置映射、缺位政策与
+证据。SkillCorner 速度与反应时间只用 `is_detected=true` 的位置，画面外推断
+位置单独计数；实测少于 5 帧时显式降级。StatsBomb 360 普通位置点没有稳定
+身份时保持匿名，不用阵容名单静默补全；页面显示“可见球员 N/22”“实测球员
+M/N”和参数来源。完整公式、位置映射、缺位政策与
 参数边界见 [docs/pitch_control_v2.md](docs/pitch_control_v2.md)，样例一致性检验
 见 [docs/pitch_control_v2_validation.md](docs/pitch_control_v2_validation.md)。
 
@@ -286,6 +288,10 @@ advantage = sum(P_home) - sum(P_away)
 当前默认参数为 `lambda=1.8`。它在 574 个调参事件上由九组候选中选出，并在
 未参与调参的 500 个独立事件上通过“不低于原 v2 且不低于 v1”的闸门。
 评测结果是描述性模型比较，不是职业足球预测概率或有效性证明。
+
+最新检测专用标定库在固定独立集取得 66.2%（331/500），通过任务前 66.0%
+硬门槛。评测另外按下一个触球者位置证据输出 `observed / extrapolated /
+unknown` 三档，避免把广播外推位置与实测位置混为同一证据质量。
 
 ## 连续 Tracking 与运动向量场
 

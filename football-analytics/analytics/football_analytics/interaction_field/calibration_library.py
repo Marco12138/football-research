@@ -10,7 +10,7 @@ from typing import Any, Iterable
 import numpy as np
 
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 POSITION_GROUPS = (
     "goalkeeper",
     "center_back",
@@ -43,6 +43,11 @@ def calibration_samples(
                 "reaction_time": float(calibration.reaction_time),
                 "speed_sample_count": int(calibration.speed_sample_count),
                 "reaction_sample_count": int(calibration.reaction_sample_count),
+                "detected_sample_count": int(calibration.detected_sample_count),
+                "extrapolated_sample_count": int(
+                    calibration.extrapolated_sample_count
+                ),
+                "downgraded_reason": calibration.downgraded_reason,
                 "calibration_source": str(calibration.source),
             }
         )
@@ -73,8 +78,15 @@ def aggregate_calibration_samples(
         ]
         groups[group] = {
             "sample_count": len(selected),
-            "effective_speed": _distribution(speed_values),
-            "reaction_time": _distribution(reaction_values),
+            "detected_only": True,
+            "effective_speed": {
+                **_distribution(speed_values),
+                "detected_only": True,
+            },
+            "reaction_time": {
+                **_distribution(reaction_values),
+                "detected_only": True,
+            },
         }
     return groups
 
@@ -95,15 +107,25 @@ def build_library(
         for sample in source.get("samples", [])
     ]
     source_ids = sorted({str(item["analysis_id"]) for item in sources})
+    rebuilt_at = datetime.now(timezone.utc).isoformat()
     return {
         "schema_version": SCHEMA_VERSION,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": rebuilt_at,
+        "rebuilt_at": rebuilt_at,
+        "detected_only": True,
         "source_analysis_ids": source_ids,
         "source_revision_count": len(sources),
         "source_revisions": sources,
         "samples": samples,
         "groups": aggregate_calibration_samples(samples),
-        "limitations": list(dict.fromkeys(str(item) for item in limitations)),
+        "limitations": list(
+            dict.fromkeys(
+                [
+                    "Speed and reaction-time distributions use detected provider positions only; provider-extrapolated observations are excluded.",
+                ]
+                + [str(item) for item in limitations]
+            )
+        ),
     }
 
 
@@ -137,8 +159,18 @@ def load_library(path: Path) -> tuple[dict[str, Any] | None, list[str]]:
             "Calibration library is invalid; unblended match or position parameters are used."
         ]
     if (
+        isinstance(payload, dict)
+        and payload.get("schema_version") == 1
+        and isinstance(payload.get("groups"), dict)
+        and isinstance(payload.get("source_revisions"), list)
+    ):
+        return payload, [
+            "Legacy calibration library may include provider-extrapolated positions; rebuild is required for detected-only provenance."
+        ]
+    if (
         not isinstance(payload, dict)
         or payload.get("schema_version") != SCHEMA_VERSION
+        or payload.get("detected_only") is not True
         or not isinstance(payload.get("groups"), dict)
         or not isinstance(payload.get("source_revisions"), list)
     ):

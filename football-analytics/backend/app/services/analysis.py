@@ -897,8 +897,12 @@ class AnalysisService:
         _write_json_atomic(path, payload)
         return payload
 
-    def rebuild_calibration_library(self) -> dict[str, Any]:
-        """Rebuild local priors from every completed tracking revision."""
+    def rebuild_calibration_library(
+        self,
+        *,
+        write: bool = True,
+    ) -> dict[str, Any]:
+        """Rebuild detected-only priors from completed tracking revisions."""
         source_revisions: list[dict[str, Any]] = []
         limitations: list[str] = []
         for record in self.repository.list_recent(limit=10000):
@@ -926,6 +930,14 @@ class AnalysisService:
                         load_tracking_csv(tracking_path),
                         TrackingConfig(smoothing_window=3),
                     )
+                    if (
+                        dataset_id.startswith("skillcorner-match-")
+                        and not _has_provider_detection_evidence(sequence)
+                    ):
+                        limitations.append(
+                            f"Skipped {record.analysis_id}:{revision}: stored SkillCorner revision predates provider detection provenance."
+                        )
+                        continue
                     source_revisions.append(
                         self._calibration_revision_payload(
                             record.analysis_id,
@@ -941,7 +953,8 @@ class AnalysisService:
                         f"Skipped {record.analysis_id}:{revision}: {exc}"
                     )
         payload = build_library(source_revisions, limitations=limitations)
-        write_library(self.storage.calibration_library_path(), payload)
+        if write:
+            write_library(self.storage.calibration_library_path(), payload)
         return payload
 
     def _update_calibration_library_revision(
@@ -999,11 +1012,20 @@ class AnalysisService:
             "samples": samples,
         }
 
-    def run_pitch_control_evaluation(self) -> dict[str, Any]:
-        """Evaluate all locally completed event-capable revisions."""
-        calibration_library, library_warnings = load_library(
-            self.storage.calibration_library_path()
-        )
+    def run_pitch_control_evaluation(
+        self,
+        calibration_library_override: dict[str, Any] | None = None,
+        *,
+        persist: bool = True,
+    ) -> dict[str, Any]:
+        """Evaluate revisions, optionally against an in-memory candidate library."""
+        if calibration_library_override is None:
+            calibration_library, library_warnings = load_library(
+                self.storage.calibration_library_path()
+            )
+        else:
+            calibration_library = calibration_library_override
+            library_warnings = []
         analyses: list[dict[str, Any]] = []
         skipped: list[dict[str, Any]] = []
         for record in self.repository.list_recent(limit=10000):
@@ -1050,6 +1072,16 @@ class AnalysisService:
         payload["limitations"] = list(
             dict.fromkeys(payload["limitations"] + library_warnings)
         )
+        if not persist:
+            payload["artifacts"] = {}
+            return payload
+        return self.persist_pitch_control_evaluation(payload)
+
+    def persist_pitch_control_evaluation(
+        self,
+        payload: dict[str, Any],
+    ) -> dict[str, Any]:
+        """Persist one already-computed evaluation without recalculating fields."""
         timestamp_slug = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         json_path = self.storage.evaluation_result_path(timestamp_slug)
         report_path = self.storage.evaluation_report_path(timestamp_slug)
@@ -2135,6 +2167,9 @@ def _sequence_to_csv(sequence, output: Path) -> None:
                     "vy": player.vy,
                     "speed": player.speed,
                     "orientation": player.orientation,
+                    "is_provider_extrapolated": (
+                        player.is_provider_extrapolated
+                    ),
                     **event_columns,
                 }
             )
@@ -2156,6 +2191,15 @@ def _sequence_to_csv(sequence, output: Path) -> None:
             )
     output.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(output, index=False)
+
+
+def _has_provider_detection_evidence(sequence: TrackingSequence) -> bool:
+    """Return whether any player carries an explicit provider detection flag."""
+    return any(
+        player.is_provider_extrapolated is not None
+        for frame in sequence.frames
+        for player in frame.players
+    )
 
 
 def _tracking_report(result: dict[str, Any]) -> str:
@@ -2243,6 +2287,41 @@ def _evaluation_markdown(payload: dict[str, Any]) -> str:
             f"{_rate_text(row['models']['v2']['hit_rate'])} | "
             f"{_difference_text(row['comparison']['v2_minus_v1'])} |"
         )
+    lines.extend(
+        [
+            "",
+            "## 下一个触球者证据分层",
+            "",
+            "| 证据层 | 独立事件 | v1 命中/样本 | v1 命中率 | v1 Wilson 95% | v2 命中/样本 | v2 命中率 | v2 Wilson 95% |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+    )
+    tier_labels = {
+        "observed": "实测触球者",
+        "extrapolated": "外推触球者",
+        "unknown": "观测状态未知",
+    }
+    for tier, label in tier_labels.items():
+        row = summary["touch_player_observation"][tier]
+        v1 = row["models"]["v1"]
+        v2 = row["models"]["v2"]
+        lines.append(
+            f"| {label} | {row['unique_event_count']} | "
+            f"{v1['hits']}/{v1['sample_count']} | {_rate_text(v1['hit_rate'])} | "
+            f"{_interval_text(v1['wilson_95']['low'], v1['wilson_95']['high'])} | "
+            f"{v2['hits']}/{v2['sample_count']} | {_rate_text(v2['hit_rate'])} | "
+            f"{_interval_text(v2['wilson_95']['low'], v2['wilson_95']['high'])} |"
+        )
+    observed_only = summary["overall_excluding_extrapolated_touch"]
+    lines.extend(
+        [
+            "",
+            "排除外推与未知触球者后，仅实测触球者的总命中率为："
+            f"v1 `{_rate_text(observed_only['models']['v1']['hit_rate'])}`，"
+            f"v2 `{_rate_text(observed_only['models']['v2']['hit_rate'])}`。"
+            "该分层仅用于描述证据质量差异。",
+        ]
+    )
     lines.extend(
         [
             "",

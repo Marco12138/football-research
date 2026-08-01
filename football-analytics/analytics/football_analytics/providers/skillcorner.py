@@ -210,9 +210,12 @@ class SkillCornerProvider(FootballDataProvider):
             frame.frame_source = "skillcorner_broadcast_tracking"
             for player in frame.players:
                 player.identity_source = "skillcorner_match_roster"
-                player.is_interpolated = (
+                player.is_provider_extrapolated = (
                     str(frame.frame_id), str(player.player_id)
                 ) in extrapolated
+                # Preserve the legacy API marker while exposing provider
+                # extrapolation separately for evaluation and calibration.
+                player.is_interpolated = bool(player.is_provider_extrapolated)
         sequence.quality["provider_extrapolated_player_observations"] = len(
             extrapolated
         )

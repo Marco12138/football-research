@@ -39,6 +39,7 @@ class InteractionFieldRequest(BaseModel):
     max_frames: int | None = Field(default=None, ge=1, le=1000)
     prior_strength: float | None = Field(default=None, ge=0, le=10000)
     speed_percentile: float | None = Field(default=None, ge=50, le=99)
+    min_detected_samples: int | None = Field(default=None, ge=1, le=10000)
 
 
 class RecalculateRequest(BaseModel):

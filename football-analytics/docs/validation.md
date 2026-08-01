@@ -1,77 +1,134 @@
-# Calibration Library, Dataset Expansion, and v2 Validation
+# SkillCorner 检测证据分层与 v2 标定验证
 
-Validation date: 2026-08-01
+验证日期：2026-08-01
 
-## Calibration Library
+## 结论摘要
 
-- Path: `var/calibration_library.json` (local runtime artifact)
-- Completed tracking revisions: 18
-- Source analyses: 12
-- Position groups: goalkeeper, center_back, fullback, midfielder, winger, forward
-- Player-revision samples: 30 / 61 / 60 / 63 / 70 / 46 respectively
-- Build limitations: none
+- 评测行已按下一个触球者的位置证据分为 `observed`、`extrapolated`、
+  `unknown`，未知状态不会被丢弃。
+- SkillCorner 的速度与反应时间标定只使用 `is_detected=true` 的位置；
+  广播画面外推断位置只计数，不进入参数估计。
+- 检测专用候选库在固定独立评测集的 v2 命中率为 **66.2%**，不低于
+  任务前门槛 **66.0%**，因此通过闸门并替换旧库。
+- 关键帧队级场公式不变；外推位置只在个人位置渲染上降透明度并使用虚线。
 
-The library is provenance-labelled and does not copy raw tracking frames. Metrica
-anonymous samples remain unassigned when a position group cannot be evidenced.
+这些命中率是描述性一致性检查，不是模型科学有效性证明。
 
-## Expanded Evidence
+## 检测专用标定库
 
-- SkillCorner tracking matches: `1886347`, `2017461`, `2015213`, `2013725`
-- StatsBomb tuning matches: Euro 2024 `3930166`, `3930159`
-- Fixed independent matches: World Cup 2022 `3869685`, Bundesliga `3895158`
-- Unique matches in the deduplicated evaluation: 8
+- 文件：`var/calibration_library.json`（本机运行产物，不提交原始 tracking）
+- schema：`2`
+- `detected_only`：`true`
+- 重建时间：`2026-08-01T15:03:21.234605+00:00`
+- 纳入 revision：7
+- 纳入 analysis：7
+- SkillCorner 旧 revision 因缺少检测证据被明确跳过；Metrica 没有供应商
+  外推标记，仍按其原始观测 tracking 处理。
 
-The four SkillCorner windows contain 291 scored Shot/Pass research cards. The
-repeatable audit in `outputs/evaluation/tracking-keyframe-audit.json` confirms
-291/291 available v2 key frames, 20–22 visible players per frame, and tracking
-calibration provenance for every card.
+| 位置组 | 球员-revision 样本 | effective_speed 中位数 | reaction_time 中位数 |
+|---|---:|---:|---:|
+| goalkeeper | 8 | 2.696 m/s | 1.50 s |
+| center_back | 17 | 4.374 m/s | 1.75 s |
+| fullback | 16 | 4.610 m/s | 1.65 s |
+| midfielder | 8 | 4.787 m/s | 1.50 s |
+| winger | 26 | 4.880 m/s | 1.55 s |
+| forward | 13 | 4.862 m/s | 1.50 s |
 
-## Deduplicated Latest-Revision Evaluation
+旧文档记录的各组样本数为 `30 / 61 / 60 / 63 / 70 / 46`；仅实测重建后为
+`8 / 17 / 16 / 8 / 26 / 13`。差异来自旧 SkillCorner revision 缺少
+`is_detected` 证据而被排除，不能解释为球员能力变化。
 
-- Raw event/model rows: 2,170
-- Unique events after match/event/model deduplication: 1,151
-- Duplicate rows excluded: 1,019
-- v1: 647/1,151, 56.21%
-- v2 using each match's latest immutable revision: 732/1,151, 63.60%
-- Descriptive difference: +7.39 percentage points
-- Skipped revision errors: 0
+每名球员标定公开：
 
-Split results:
+- `detected_sample_count`
+- `extrapolated_sample_count`
+- `speed_sample_count`
+- `reaction_sample_count`
+- `downgraded_reason`
 
-| Split | Matches | Events | v1 | latest-revision v2 |
+实测位置少于 `min_detected_samples=5` 时，系统降级到位置先验或全局默认，
+并在 `blend.downgraded_reason` 写入 `insufficient_detected_samples`。
+
+## 标定库闸门
+
+闸门产物：`outputs/evaluation/calibration-rebuild-gate-latest.json`
+
+| 指标 | 结果 |
+|---|---:|
+| 任务前独立集 v2 | 66.0% |
+| 检测专用候选库独立集 v2 | 66.2%（331/500） |
+| 最低允许值 | 66.0% |
+| 闸门 | 通过，替换旧库 |
+
+重建脚本先在内存中评测候选库；只有候选命中率不低于任务前水平和 66.0%
+硬门槛时才写入正式库，否则保留旧文件并记录 `retained_previous`。
+
+## 最新去重评测
+
+- analysis revision：23
+- 原始事件观测：2,383
+- 去重后事件：1,151
+- 排除重复事件观测：1,232
+- v1：647/1,151，56.21%
+- v2：730/1,151，63.42%
+- 描述性差值：+7.21 个百分点
+
+| 分区 | 比赛 | 事件 | v1 | v2 |
 |---|---:|---:|---:|---:|
-| Tuning | 5 | 574 | 54.53% | 61.67% |
-| Independent evaluation | 2 | 500 | 59.20% | 66.00% |
-| Diagnostic | 1 | 77 | 49.35% | 62.34% |
+| 调参集 | 5 | 574 | 54.53% | 62.02% |
+| 固定独立集 | 2 | 500 | 59.20% | 66.20% |
+| 历史诊断集 | 1 | 77 | 49.35% | 55.84% |
 
-## Parameter Sensitivity and Gate
+## 触球者证据分层
 
-Nine deterministic candidates were evaluated on the tuning split only. The
-best candidate was `lambda_1_8`:
+全部 8 场去重结果：
 
-- controlled baseline v2 (`lambda=1.5`) on the independent set: 64.80%
-- tuning v2: 369/574, 64.29%
-- independent baseline v2: 64.80%
-- independent candidate v2: 67.20%
-- independent same-rule v1: 59.20%
+| 证据层 | 事件 | v1 命中率 | v2 命中率 | v2 Wilson 95% |
+|---|---:|---:|---:|---:|
+| 实测触球者 | 1,057 | 57.81% | 64.62% | 61.69%–67.44% |
+| 外推触球者 | 94 | 38.30% | 50.00% | 40.09%–59.91% |
+| 未知 | 0 | 数据不足 | 数据不足 | 数据不足 |
 
-The candidate passed both acceptance rules: it did not reduce independent v2
-performance and remained no worse than v1. New analyses therefore default to
-v2 with `lambda=1.8`. Explicit v1 remains available, and immutable historical
-revisions retain their recorded parameters.
+仅 SkillCorner 4 场：
 
-## Interpretation Boundary
+| 证据层 | 事件 | v1 | v2 | v2 Wilson 95% |
+|---|---:|---:|---:|---:|
+| 实测触球者 | 170 | 51.18%（87/170） | 57.65%（98/170） | 50.13%–64.83% |
+| 外推触球者 | 94 | 38.30%（36/94） | 50.00%（47/94） | 40.09%–59.91% |
 
-The evaluation predicts which team has greater model control at the evidenced
-next-touch location. It is a descriptive consistency check, not a causal test,
-player rating, or probability forecast. Tracking provider limitations,
-incomplete 360 visibility, event proxies, and correlated match situations still
-apply.
+该量级与任务前独立审计的“实测约 60.0%、外推约 48.9%”一致，但事件去重、
+标定库和 revision 选择更新后数字不应被要求完全相同。分层结果显示外推触球
+位置对应的两种模型命中率都更低，支持将其作为较弱评测证据，而不是据此修改
+模型方向。
 
-## Regression
+StatsBomb 4 场共 887 个事件全部为 `observed=true`，外推与未知均为 0；v1
+为 59.08%，v2 为 65.95%，保持原有 StatsBomb 证据语义。
 
-- Explicit `model_version="v1"` retains the pre-v2 real-sample hash regression.
-- Per-cell v2 player probabilities sum to one within `1e-6`.
-- Expanded tracking key frames do not interpolate positions or anonymous IDs.
-- Existing API fields retain their meanings; split and tuning evidence use new
-  additive fields and artifacts.
+## 接口与前端验收
+
+- `GET /api/football/evaluation/latest` 返回三档统计及
+  `overall_excluding_extrapolated_touch`。
+- SkillCorner 关键帧 `8_244`（18:03.100，E. Adams 射门）返回 22 名球员，
+  其中实测 15 名、画面外推断 7 名。
+- 每名球员都包含 `observed`、`detected_sample_count` 和
+  `extrapolated_sample_count`。
+- 页面显示“可见球员 22/22”“实测球员 15/22”，并将 7 名外推位置以低透明度
+  虚线轮廓显示；队级合成场数值未改。
+- 浏览器控制台新增错误：0。
+- 375px 移动视口无页面、控制面板、画布或参数区横向溢出。
+- 实际验收地址：
+  `http://127.0.0.1:8012/analyses/457b1dad-6397-48eb-bcf6-efe867f19759`
+
+## 自动化回归
+
+- `.venv/bin/pytest -q`：80 项通过。
+- 覆盖触球状态解析、三档边界、实测过滤计数、最低样本降级、关键帧
+  `observed` 输出、StatsBomb v1 数值回归。
+- `model_version="v1"` 的勒沃库森对多特蒙德真实样例哈希保持不变。
+
+## 仍然存在的边界
+
+- SkillCorner 的画面外位置来自供应商广播 tracking 外推，不是本项目生成的插值。
+- 外推球员仍参与队级场计算，以保持模型定义稳定；前端降权只改变证据呈现。
+- 触球者证据分层是描述性质量控制，不能证明预测或因果有效性。
+- 当前公开数据仍不足以把控制力命中率直接解释为球员能力或战术价值。

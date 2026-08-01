@@ -71,6 +71,11 @@ def next_touch_observation(
                 "y": point[1],
                 "elapsed_seconds": float(anchor.get("elapsed_seconds") or 0),
                 "evidence": "completed_pass_recipient",
+                "touch_player_observed": (
+                    _nullable_bool(anchor.get("provider_recipient_observed"))
+                    if tracking_mode
+                    else True
+                ),
             }
 
     anchor_time = _number(anchor.get("elapsed_seconds"))
@@ -98,6 +103,11 @@ def next_touch_observation(
             "y": point[1],
             "elapsed_seconds": float(candidate.get("elapsed_seconds")),
             "evidence": "next_on_ball_event_within_2s",
+            "touch_player_observed": (
+                _nullable_bool(candidate.get("provider_player_observed"))
+                if tracking_mode
+                else True
+            ),
         }
     return None
 
@@ -216,6 +226,9 @@ def evaluate_revision(
                     "touch_x": round(x_value, 4),
                     "touch_y": round(y_value, 4),
                     "touch_evidence": touch["evidence"],
+                    "touch_player_observed": touch.get(
+                        "touch_player_observed"
+                    ),
                     "home_control": round(decision["home_control"], 6),
                     "away_control": round(decision["away_control"], 6),
                     "calibration_source": payload.get("calibration_source"),
@@ -270,8 +283,12 @@ def build_evaluation_result(
             "diagnostic",
         )
     }
+    observation_tiers = summarize_touch_observation_tiers(
+        deduplicated_rows
+    )
+    observed_only = observation_tiers["observed"]
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "status": "completed" if rows else "insufficient_data",
         "summary": {
@@ -284,6 +301,8 @@ def build_evaluation_result(
             "models": models,
             "comparison": _comparison(models),
             "sets": split_summaries,
+            "touch_player_observation": observation_tiers,
+            "overall_excluding_extrapolated_touch": observed_only,
         },
         "analyses": analyses,
         "limitations": [
@@ -292,6 +311,7 @@ def build_evaluation_result(
             "Other anchors require a located on-ball event executor within two seconds.",
             "StatsBomb 360 is event-time freeze-frame evidence, not continuous tracking.",
             "Tracking broadcast extrapolation and provider identity uncertainty remain in the source evidence.",
+            "Observed, provider-extrapolated, and unknown next-touch evidence are reported separately; this stratification is descriptive and does not establish model validity.",
             "Repeated local revisions are reported separately and may represent the same underlying match clip.",
             "Aggregate hit rates deduplicate by match and event, retaining the latest analysis update deterministically; per-analysis details remain unchanged.",
             "Only newly registered datasets are eligible for parameter tuning; the two named original StatsBomb matches remain the independent evaluation set.",
@@ -364,6 +384,29 @@ def summarize_evaluation_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def summarize_touch_observation_tiers(
+    rows: list[dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    """Summarize observed, extrapolated, and unresolved touch evidence."""
+    tiers: dict[str, list[dict[str, Any]]] = {
+        "observed": [],
+        "extrapolated": [],
+        "unknown": [],
+    }
+    for row in rows:
+        observed = _nullable_bool(row.get("touch_player_observed"))
+        key = (
+            "observed"
+            if observed is True
+            else "extrapolated"
+            if observed is False
+            else "unknown"
+        )
+        tiers[key].append(row)
+    return {
+        key: summarize_evaluation_rows(selected)
+        for key, selected in tiers.items()
+    }
 def summarize_models(rows: list[dict[str, Any]]) -> dict[str, Any]:
     """Return hit rates and Wilson intervals for v1 and v2."""
     output: dict[str, Any] = {}
@@ -517,3 +560,17 @@ def _text(value: Any) -> str | None:
         return None
     text = str(value).strip()
     return text or None
+
+
+def _nullable_bool(value: Any) -> bool | None:
+    """Normalize nullable booleans from pandas, JSON, or CSV values."""
+    if value is None or pd.isna(value):
+        return None
+    if isinstance(value, (bool, np.bool_)):
+        return bool(value)
+    text = str(value).strip().lower()
+    if text in {"1", "true", "yes"}:
+        return True
+    if text in {"0", "false", "no"}:
+        return False
+    return None

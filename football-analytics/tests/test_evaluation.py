@@ -63,6 +63,7 @@ def test_completed_pass_recipient_is_direct_next_touch_evidence() -> None:
         "player": "Receiver", "player_id": "p2", "team": "Home",
         "x": 70.0, "y": 30.0, "elapsed_seconds": 10.0,
         "evidence": "completed_pass_recipient",
+        "touch_player_observed": True,
     }
 
 
@@ -106,8 +107,74 @@ def test_revision_evaluation_and_wilson_summary_are_deterministic() -> None:
     assert analysis["models"]["v2"]["hits"] == 1
     assert result["summary"]["models"]["v2"]["sample_count"] == 1
     assert result["summary"]["unique_event_count"] == 1
+    assert result["summary"]["touch_player_observation"]["observed"][
+        "models"
+    ]["v2"]["sample_count"] == 1
     low, high = wilson_interval(1, 1)
     assert 0 < low < high == 1.0
+
+
+def test_touch_observation_tiers_keep_observed_extrapolated_and_unknown() -> None:
+    """Report every evidence tier without dropping unresolved rows."""
+    rows = []
+    for index, observed in enumerate((True, False, None), start=1):
+        for version in ("v1", "v2"):
+            rows.append(
+                {
+                    "analysis_id": "analysis",
+                    "revision": 1,
+                    "match_key": "match",
+                    "event_id": f"event-{index}",
+                    "model_version": version,
+                    "correct": version == "v2",
+                    "evaluation_split": "tuning",
+                    "touch_player_observed": observed,
+                }
+            )
+    result = build_evaluation_result(
+        [{"analysis_id": "analysis", "provider": "test", "rows": rows}]
+    )
+    tiers = result["summary"]["touch_player_observation"]
+
+    assert {key: value["unique_event_count"] for key, value in tiers.items()} == {
+        "observed": 1,
+        "extrapolated": 1,
+        "unknown": 1,
+    }
+    observed_only = result["summary"]["overall_excluding_extrapolated_touch"]
+    assert observed_only["models"]["v2"]["hits"] == 1
+    assert observed_only["models"]["v2"]["sample_count"] == 1
+
+
+def test_tracking_recipient_observation_uses_provider_evidence() -> None:
+    """Resolve a SkillCorner pass recipient from the synchronized frame flag."""
+    events = pd.DataFrame(
+        [
+            {
+                "event_id": "pass",
+                "index": 1,
+                "period": 1,
+                "elapsed_seconds": 10.0,
+                "event_type": "Pass",
+                "team": "Home",
+                "player": "Passer",
+                "player_id": "p1",
+                "pass_recipient": "Receiver",
+                "pass_recipient_id": "p2",
+                "pass_outcome": None,
+                "tracking_end_location_x": 70.0,
+                "tracking_end_location_y": 30.0,
+                "provider_recipient_observed": False,
+            }
+        ]
+    )
+
+    touch = next_touch_observation(
+        events, events.iloc[0], tracking_mode=True
+    )
+
+    assert touch is not None
+    assert touch["touch_player_observed"] is False
 
 
 def test_evaluation_deduplicates_revisions_by_match_and_event() -> None:

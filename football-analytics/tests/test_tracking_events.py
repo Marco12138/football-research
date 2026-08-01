@@ -26,6 +26,7 @@ def _sequence() -> TrackingSequence:
                 team_name="Home FC",
                 x=40 + timestamp,
                 y=30,
+                is_provider_extrapolated=False,
             ),
             TrackingPlayer(
                 player_id="2",
@@ -34,6 +35,7 @@ def _sequence() -> TrackingSequence:
                 team_name="Away FC",
                 x=80,
                 y=45,
+                is_provider_extrapolated=True,
             ),
         ]
         frames.append(
@@ -74,6 +76,8 @@ def test_skillcorner_clip_events_include_explicit_shot_and_position_source() -> 
                 "pass_outcome": "successful",
                 "player_targeted_x_pass": 5,
                 "player_targeted_y_pass": 3,
+                "player_targeted_id": 2,
+                "player_targeted_name": "Away Player",
                 "phase_index": 1,
             },
             {
@@ -119,6 +123,8 @@ def test_skillcorner_clip_events_include_explicit_shot_and_position_source() -> 
     assert mapped.events.iloc[0]["position_source"] == "tracking_frame"
     assert mapped.events.iloc[0]["location_x"] == 49.0
     assert mapped.events.iloc[0]["tracking_location_x"] == 49.0
+    assert bool(mapped.events.iloc[0]["provider_player_observed"]) is True
+    assert bool(mapped.events.iloc[0]["provider_recipient_observed"]) is False
     assert mapped.events.iloc[0]["end_location_x"] > mapped.events.iloc[0]["location_x"]
     assert mapped.events["provider_frame_id"].tolist() == ["100", "110"]
     assert mapped.events["elapsed_seconds"].tolist() == [9.0, 10.0]

@@ -212,6 +212,7 @@ The response adds only this new contract and does not change `/results`:
       "name": null,
       "team": "...",
       "imputed": false,
+      "observed": true,
       "stable_identity": false,
       "calibration": {"source": "global_default"},
       "layers": {"control": []}
@@ -222,6 +223,7 @@ The response adds only this new contract and does not change `/results`:
   "advantage_field": [],
   "calibration_source": "position_prior",
   "visible_player_count": 11,
+  "observed_player_count": 11,
   "total_expected": 22,
   "parameters": {},
   "quality": {},
@@ -247,6 +249,12 @@ Each player calibration may additionally contain a provenance-preserving
 }
 ```
 
+Tracking calibrations also expose `detected_sample_count`,
+`extrapolated_sample_count`, and nullable `downgraded_reason`. SkillCorner
+players with `observed=false` are provider-extrapolated positions, not silent
+application interpolation. They remain in the unchanged team-field formula and
+are visually de-emphasized in the browser.
+
 The optional library is built only from completed local tracking revisions.
 Missing or invalid libraries preserve original calibration behavior and add a
 limitation instead of failing the endpoint.
@@ -262,6 +270,11 @@ descriptive difference, artifact paths, evidence limitations, and deduplicated
 `tuning` / `independent_evaluation` / `diagnostic` summaries. It also reports
 raw rows, unique events, unique matches, and excluded duplicate rows. A missing
 evaluation artifact returns the standard 404 error envelope.
+
+The summary additionally contains `touch_player_observation` with
+`observed`, `extrapolated`, and `unknown` tiers, plus
+`overall_excluding_extrapolated_touch`. Every tier reports v1/v2 hits, sample
+count, hit rate, and Wilson 95% interval.
 
 StatsBomb 360 anonymous points are not matched across events. Missing-player
 imputation is supported only where stable tracking identities exist. Any

@@ -18,6 +18,13 @@ revision 后只增量加入新 revision，重复调用不会重复计数。库�
 forward`。每组分别输出 `effective_speed` 和 `reaction_time` 的 median、p25、
 p75 和有效样本数。没有稳定球员 ID 或明确位置组的样本不会被强行分类。
 
+SkillCorner 标定只使用 `is_detected=true`（标准字段
+`is_provider_extrapolated=false`）的位置。广播画面外推断位置不参与速度分位数
+或反应时间估计，但会分别计入 `detected_sample_count` 和
+`extrapolated_sample_count`。实测样本少于 `min_detected_samples=5` 时降级到
+位置先验/全局默认，并公开 `downgraded_reason=insufficient_detected_samples`。
+库和每档分布都标记 `detected_only=true` 及 `rebuilt_at`。
+
 ## 标定融合
 
 对于参数 `theta`：
@@ -56,6 +63,11 @@ PYTHONPATH=analytics:. .venv/bin/python scripts/evaluate_pitch_control.py
 接球人和传球落点；其他事件必须在 2 秒内找到具名、带坐标的 on-ball 事件。
 对实际触球位置比较主客队场面控制值：实际触球队控制值更高则记为命中。v1
 与 v2 使用同一判定口径，并输出 Wilson 95% 区间。
+
+每条评测行增加可空的 `touch_player_observed`。SkillCorner 按同一动态事件帧
+判断下一个触球者是否实测；StatsBomb 恒为实测；无法确定者进入 `unknown`。
+汇总分别报告实测、外推、未知三档，并提供仅实测触球者的
+`overall_excluding_extrapolated_touch`。
 
 这项命中率是模型间的描述性比较证据，不是职业足球评价标准，也不能证明模型
 具有因果解释力或科学有效性。

@@ -252,6 +252,9 @@ function limitationLabel(value) {
   if (value.includes("Global movement defaults")) {
     return "缺少 tracking 或阵容位置证据的球员使用全局移动参数，并已标注来源。";
   }
+  if (value.includes("broadcast-view extrapolations")) {
+    return "部分球员位置来自广播画面外推断，其个人控制范围是估计值；队级合成公式未改变。";
+  }
   if (value.includes("expected on-field players are visible")) {
     return value.replace(
       /Only (\d+) of 22 expected on-field players are visible in this frame\./,
@@ -370,6 +373,8 @@ function renderPitchControlPanel(payload) {
   }
   document.getElementById("pitch-control-visible").textContent =
     `可见球员 ${payload.visible_player_count}/${payload.total_expected}`;
+  document.getElementById("pitch-control-observed").textContent =
+    `实测球员 ${payload.observed_player_count ?? payload.visible_player_count}/${payload.visible_player_count}`;
   document.getElementById("pitch-control-source").textContent =
     `参数来源：${calibrationSourceLabel(payload.calibration_source)}`;
   const frame = payload.frames?.[0] || {};
@@ -388,8 +393,14 @@ function renderPitchControlPanel(payload) {
     (payload.limitations || []).slice(0, 5)
       .map((item) => `<li>${escapeHtml(limitationLabel(item))}</li>`).join("");
   const fallbackCells = Number(payload.quality?.reach_fallback_cell_count || 0);
+  const extrapolatedCount = Math.max(
+    0,
+    Number(payload.visible_player_count || 0) - Number(payload.observed_player_count ?? payload.visible_player_count ?? 0),
+  );
   status.textContent = payload.imputed_player_count
     ? `已明确标记 ${payload.imputed_player_count} 名补位球员；补位速度按先验的 70% 处理。`
+    : extrapolatedCount
+      ? `${extrapolatedCount} 名球员为画面外推断位置，个人位置以低透明度虚线标记；队级公式保持不变。`
     : fallbackCells
       ? `${fallbackCells} 个远离全部可见球员的网格使用最近球员归一化回退，详见限制说明。`
       : "关键帧控制力计算完成。";
@@ -473,9 +484,10 @@ function drawPitchControlPlayers(context, canvas, players) {
     context.beginPath();
     context.arc(point.x, point.y, player.keeper ? 9 : 7, 0, Math.PI * 2);
     context.fillStyle = player.team === analysisResult.match.home_team ? "#75b9ff" : "#ff8b8b";
-    context.globalAlpha = player.imputed ? 0.42 : 1;
+    const estimatedPosition = player.imputed || player.observed === false;
+    context.globalAlpha = estimatedPosition ? 0.42 : 1;
     context.fill();
-    context.setLineDash(player.imputed ? [4, 3] : []);
+    context.setLineDash(estimatedPosition ? [4, 3] : []);
     context.lineWidth = player.actor ? 4 : 2;
     context.strokeStyle = player.actor ? "#ffd166" : "#ffffff";
     context.stroke();
@@ -486,6 +498,9 @@ function drawPitchControlPlayers(context, canvas, players) {
     } else if (player.imputed) {
       context.fillStyle = "#ffffff";
       context.fillText(`补位 ${index + 1}`, point.x + 10, point.y - 9);
+    } else if (player.observed === false) {
+      context.fillStyle = "#ffffff";
+      context.fillText(`推断 ${index + 1}`, point.x + 10, point.y - 9);
     }
   });
   context.restore();
