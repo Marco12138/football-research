@@ -87,6 +87,33 @@
       <p class="muted">正在计算关键片段规则评分…</p>
     </div>
     <p class="evidence-note research-boundary">重要性分数是透明规则评分，不是机器学习预测概率；人工评价属于复核记录，不能证明模型有效。</p>
+    <section id="pitch-control-panel" class="pitch-control-panel" hidden aria-live="polite">
+      <div class="pitch-control-heading">
+        <div><p class="eyebrow">关键帧独立计算</p><h3>场面控制力</h3></div>
+        <div class="pitch-control-controls">
+          <label>模型
+            <select id="pitch-control-model"><option value="v2" selected>v2 到达时间</option><option value="v1">v1 高斯</option></select>
+          </label>
+          <label>图层
+            <select id="pitch-control-view"><option value="advantage" selected>主客控制差值</option><option value="home">主队控制力</option><option value="away">客队控制力</option><option value="player">个人控制层</option></select>
+          </label>
+          <label id="pitch-control-player-label" hidden>球员<select id="pitch-control-player"></select></label>
+          <label class="inline-check"><input id="pitch-control-impute" type="checkbox">补全缺位球员</label>
+        </div>
+      </div>
+      <div class="pitch-control-layout">
+        <canvas id="pitch-control-canvas" width="960" height="640" aria-label="关键帧场面控制力"></canvas>
+        <aside class="pitch-control-facts">
+          <strong id="pitch-control-visible">可见球员 0/22</strong>
+          <span id="pitch-control-source">参数来源：正在读取</span>
+          <span id="pitch-control-frame-source">帧来源：正在读取</span>
+          <span id="pitch-control-event">关键事件：正在读取</span>
+          <p id="pitch-control-status" class="note" role="status"></p>
+          <ul id="pitch-control-limitations" class="compact-list"></ul>
+        </aside>
+      </div>
+      <p class="evidence-note">该图对一个真实观测快照独立计算；StatsBomb 360 不是连续 tracking，匿名球员不连接轨迹、不推断速度或身份。</p>
+    </section>
     <div class="replay-workspace">
       <aside class="moment-panel" aria-label="关键时刻索引">
         <div id="full-event-index">
@@ -293,4 +320,4 @@
   </section>
 </div>
 {% endblock %}
-{% block scripts %}<script src="/static/js/analysis.js"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/analysis.js?v=20260801-2"></script>{% endblock %}

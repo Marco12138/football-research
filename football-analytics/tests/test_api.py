@@ -6,6 +6,7 @@ import csv
 import io
 
 from fastapi.testclient import TestClient
+import numpy as np
 
 from backend.app.main import app
 
@@ -152,15 +153,51 @@ def test_analysis_api_and_revision_flow(statsbomb_files) -> None:
     assert dense_payload["frames"][-1]["is_interpolated"] is False
     assert dense_payload["coverage"]["anonymous_trajectories_created"] is False
     assert payload["links"]["dense_segment"].endswith("/dense-segment")
+
+    pitch_control = client.get(
+        f"/api/football/analyses/{analysis_id}/keyframes/e4/pitch-control",
+        params={"revision": 1, "model_version": "v2"},
+    )
+    assert pitch_control.status_code == 200, pitch_control.text
+    control_payload = pitch_control.json()
+    assert control_payload["schema_version"] == 1
+    assert control_payload["model_version"] == "v2"
+    assert control_payload["visible_player_count"] == 4
+    assert control_payload["total_expected"] == 22
+    assert control_payload["frames"][0]["event_id"] == "e4"
+    assert control_payload["frames"][0]["is_interpolated"] is False
+    assert control_payload["players"][0]["layers"]["control"]
+    team_total = (
+        np.asarray(control_payload["home_field"])
+        + np.asarray(control_payload["away_field"])
+    )
+    assert np.max(np.abs(team_total - 1.0)) < 1e-6
+    assert control_payload["quality"]["probability_normalization_max_error"] < 1e-6
+    assert control_payload["calibration_source"] == "position_prior"
+    assert payload["links"]["keyframe_pitch_control"].endswith(
+        "/keyframes/{event_id}/pitch-control"
+    )
+
+    v1_pitch_control = client.get(
+        f"/api/football/analyses/{analysis_id}/keyframes/e4/pitch-control",
+        params={"model_version": "v1"},
+    )
+    assert v1_pitch_control.status_code == 200
+    assert v1_pitch_control.json()["model_version"] == "v1"
+    assert v1_pitch_control.json()["quality"]["probability_normalization_max_error"] is None
     analysis_page = client.get(f"/analyses/{analysis_id}")
     assert analysis_page.status_code == 200
     assert 'id="return-full-playback"' in analysis_page.text
     assert 'id="dense-event-chain"' in analysis_page.text
+    assert 'id="pitch-control-panel"' in analysis_page.text
+    assert 'id="pitch-control-model"' in analysis_page.text
     frontend_script = client.get("/static/js/analysis.js")
     assert frontend_script.status_code == 200
     assert "await enterDenseSegment(moment)" in frontend_script.text
     assert 'animationState.playbackMode = "dense"' in frontend_script.text
     assert "returnToFullPlayback" in frontend_script.text
+    assert "openPitchControl" in frontend_script.text
+    assert "renderPitchControlCanvas" in frontend_script.text
 
     missing_dense_event = client.get(
         f"/api/football/analyses/{analysis_id}/dense-segment",
@@ -183,6 +220,19 @@ def test_analysis_api_and_revision_flow(statsbomb_files) -> None:
     assert unknown_dense_analysis.json()["error"]["code"] == (
         "analysis_not_found"
     )
+    missing_pitch_event = client.get(
+        f"/api/football/analyses/{analysis_id}/keyframes/missing/pitch-control"
+    )
+    assert missing_pitch_event.status_code == 404
+    missing_pitch_revision = client.get(
+        f"/api/football/analyses/{analysis_id}/keyframes/e4/pitch-control",
+        params={"revision": 99},
+    )
+    assert missing_pitch_revision.status_code == 404
+    unknown_pitch_analysis = client.get(
+        "/api/football/analyses/unknown/keyframes/e4/pitch-control"
+    )
+    assert unknown_pitch_analysis.status_code == 404
 
     tracking_csv = "\n".join(
         [

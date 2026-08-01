@@ -242,6 +242,25 @@ def get_dense_segment(
     )
 
 
+@router.get("/{analysis_id}/keyframes/{event_id}/pitch-control")
+def get_keyframe_pitch_control(
+    analysis_id: str,
+    event_id: str,
+    request: Request,
+    revision: int | None = Query(default=None, ge=1),
+    model_version: str = Query(default="v2", pattern="^(v1|v2)$"),
+    impute_missing: bool = Query(default=False),
+):
+    """Return one full-resolution observed key-frame control calculation."""
+    return _service(request).load_keyframe_pitch_control(
+        analysis_id,
+        event_id,
+        revision=revision,
+        model_version=model_version,
+        impute_missing=impute_missing,
+    )
+
+
 @router.post("/{analysis_id}/tracking")
 async def upload_tracking(
     analysis_id: str,
@@ -391,7 +410,11 @@ def recalculate(
     record = service.repository.get(analysis_id)
     if record is None:
         raise KeyError(f"Unknown analysis_id: {analysis_id}")
-    segment = dict(record.segment_json)
+    segment = {
+        key: value
+        for key, value in dict(record.segment_json).items()
+        if key in SegmentFilter.__dataclass_fields__
+    }
     model = dict(record.model_params_json)
     if payload.segment is not None:
         segment.update(payload.segment.model_dump(exclude_none=True))

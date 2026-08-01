@@ -175,6 +175,60 @@ endpoint returns `status=insufficient_data`, the event chain, zero frames, and
 a readable reason. Unknown analyses, revisions, and event IDs use the standard
 error envelope.
 
+## Key-frame pitch control v2
+
+`GET /api/football/analyses/{analysis_id}/keyframes/{event_id}/pitch-control`
+
+Query parameters:
+
+- `revision`: optional completed revision; defaults to latest
+- `model_version`: `v1` or `v2`, defaults to `v2`
+- `impute_missing`: defaults to `false`
+
+The endpoint reloads the immutable revision input and calculates one observed
+key frame independently. It does not use the full-match `max_frames=200`
+sample. `v2` returns one cell-wise arrival-time softmax layer per visible
+player, team sums, and `home_field - away_field`. `v1` returns the existing
+Gaussian layer calculation on the same frame for comparison.
+
+The response adds only this new contract and does not change `/results`:
+
+```json
+{
+  "analysis_id": "...",
+  "revision": 1,
+  "event_id": "...",
+  "model_version": "v2",
+  "frames": [],
+  "players": [
+    {
+      "id": "...",
+      "name": null,
+      "team": "...",
+      "imputed": false,
+      "stable_identity": false,
+      "calibration": {"source": "global_default"},
+      "layers": {"control": []}
+    }
+  ],
+  "home_field": [],
+  "away_field": [],
+  "advantage_field": [],
+  "calibration_source": "position_prior",
+  "visible_player_count": 11,
+  "total_expected": 22,
+  "parameters": {},
+  "quality": {},
+  "limitations": []
+}
+```
+
+StatsBomb 360 anonymous points are not matched across events. Missing-player
+imputation is supported only where stable tracking identities exist. Any
+imputed player is explicitly marked and uses 70% of the calibrated effective
+speed. Provider position, global-default, and tracking parameter sources remain
+visible in both the player records and top-level provenance.
+
 ## Continuous tracking upload
 
 `POST /api/football/analyses/{analysis_id}/tracking`

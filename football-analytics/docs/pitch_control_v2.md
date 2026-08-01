@@ -1,0 +1,99 @@
+# Interaction Field v2：基于到达时间的场面控制力
+
+## 研究定位
+
+v2 用球员到达网格所需的估计时间替代 v1 的统一高斯距离衰减。它仍是一个
+实验性标量空间分配模型，不是真实流体流场，也不是经过职业比赛验证的球员
+评价标准。v1 完整保留，既有分析结果与 API 字段不改变；v2 仅通过关键帧新
+接口按需计算。
+
+## 数学定义
+
+对某一真实观测帧、网格 cell 和每名可见球员 `i`：
+
+```text
+t_i(cell) = reaction_time_i + distance(player_i, cell) / effective_speed_i
+w_i(cell) = exp(-lambda * t_i(cell))
+P_i(cell) = w_i(cell) / sum_j(w_j(cell))
+
+P_home(cell) = sum P_i(cell), i in home
+P_away(cell) = sum P_i(cell), i in away
+advantage(cell) = P_home(cell) - P_away(cell)
+```
+
+每格所有球员的 `P_i` 之和为 1，`advantage` 位于 `[-1, 1]`。距离超过
+`max_reach` 的球员权重置零。若一个网格离所有可见球员都超过
+`max_reach`，为同时保持概率归一，系统只在该格保留最近球员，并通过
+`reach_fallback_cell_count` 和 `limitations` 显式报告，不能把这一区域解释为
+充分观测的真实控制。
+
+默认参数：
+
+| 参数 | 默认值 | 含义 |
+| --- | ---: | --- |
+| `grid_x`, `grid_y` | 60, 40 | 120×80 米球场上的网格精度 |
+| `reaction_time` | 0.4 s | 无个体证据时的反应时间 |
+| `effective_speed` | 6.0 m/s | 无个体证据时的有效移动速度 |
+| `lambda_` | 1.5 | softmax 温度，越大则控制归属越尖锐 |
+| `max_reach` | 25 m | 单名球员影响拖尾的截断距离 |
+| `key_frame_full_render` | true | 关键帧不使用全场 `max_frames` 抽样 |
+
+## 三档参数来源
+
+### tracking 实测标定
+
+有稳定 `player_id` 的连续 tracking 时，先用既有平滑流程处理位置，再以球员
+速度分布的 85 分位估计 `effective_speed`。`reaction_time` 使用从低于
+0.5 m/s 到首次高于 2 m/s 的时间差中位数。速度样本少于 5 个或加速样本少于
+2 个时，该参数分别回退到位置先验或全局默认；输出仍保留样本数。
+
+### 位置先验
+
+StatsBomb 360 没有连续速度。只有事件执行者能由事件记录绑定阵容位置；普通
+360 点多数匿名，只有 `keeper=true` 可提供门将位置证据。映射常量位于
+`config.py` 的 `POSITION_GROUP_BY_NAME` 与 `POSITION_GROUP_PRIORS`：
+
+| 位置组 | reaction_time | effective_speed |
+| --- | ---: | ---: |
+| 前锋 | 0.3 s | 6.0 m/s |
+| 边锋/边前卫 | 0.3 s | 7.0 m/s |
+| 中场/边后卫 | 0.4 s | 6.0 m/s |
+| 中卫 | 0.5 s | 5.0 m/s |
+| 门将 | 0.5 s | 5.0 m/s |
+
+### 全局默认
+
+没有 tracking、阵容位置或门将标记时，使用 0.4 s 和 6.0 m/s。响应中的
+`calibration_source`、`calibration_provenance.source_counts` 及每名球员的
+`calibration.source` 均会标明证据层级。
+
+## 缺位与身份边界
+
+- 默认只计算当前真实快照中的可见球员，并返回 `visible_player_count/22`。
+- 只有连续 tracking 提供稳定身份时，`impute_missing=true` 才能从最近真实
+  观测帧补位；补位球员标记 `imputed=true`，有效速度乘 0.7。
+- StatsBomb 360 匿名点不允许跨帧最近邻匹配，因此即使请求补位也不会执行，
+  响应会返回 `imputation_supported=false` 和限制说明。
+- 不推断匿名球员姓名、号码、速度、朝向或连续轨迹。
+
+## 关键帧接口
+
+```text
+GET /api/football/analyses/{analysis_id}/keyframes/{event_id}/pitch-control
+    ?revision=1&model_version=v2&impute_missing=false
+```
+
+接口对一个射门或进球事件的 freeze frame 独立计算，不使用全场 200 帧抽样，
+也不做跨帧平均。返回每名球员的 `layers.control`、主客队合成场、差值场、参数、
+来源、可见人数、补位状态和限制。`model_version=v1` 使用同一关键帧生成 v1
+高斯层，方便页面无刷新对比。
+
+## 当前样例边界
+
+`78:45` 进球帧有 11 个 StatsBomb 360 可见位置。事件记录能可靠命名射门者
+Victor Okoh Boniface；其余 10 个点不带稳定球员身份。系统因此显示
+“可见球员 11/22”，不会把阵容名单强行分配给匿名点。
+
+客观一致性检验见 [pitch_control_v2_validation.md](pitch_control_v2_validation.md)。
+当前公开样例中可用于身份级验证的射门极少，默认模型继续保持 v1，待连续
+tracking 提供足够稳定身份样本后再决定是否切换默认值。

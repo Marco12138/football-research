@@ -35,6 +35,7 @@ def segment_label(segment: SegmentFilter) -> str:
         "first_half": "上半场",
         "second_half": "下半场",
         "custom": "自定义时段",
+        "tracking_clip": "连续位置片段",
     }
     label = labels[segment.preset]
     details: list[str] = []

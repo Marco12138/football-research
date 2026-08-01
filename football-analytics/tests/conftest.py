@@ -116,15 +116,15 @@ def statsbomb_files(tmp_path: Path) -> dict[str, Path]:
         {
             "team_name": "Home FC",
             "lineup": [
-                {"player_id": 101, "player_name": "Home One"},
-                {"player_id": 102, "player_name": "Home Two"},
+                {"player_id": 101, "player_name": "Home One", "jersey_number": 8, "positions": [{"position": "Center Midfield"}]},
+                {"player_id": 102, "player_name": "Home Two", "jersey_number": 9, "positions": [{"position": "Center Forward"}]},
             ],
         },
         {
             "team_name": "Away FC",
             "lineup": [
-                {"player_id": 201, "player_name": "Away One"},
-                {"player_id": 202, "player_name": "Away Two"},
+                {"player_id": 201, "player_name": "Away One", "jersey_number": 5, "positions": [{"position": "Center Back"}]},
+                {"player_id": 202, "player_name": "Away Two", "jersey_number": 11, "positions": [{"position": "Right Wing"}]},
             ],
         },
     ]

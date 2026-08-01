@@ -22,12 +22,19 @@ from football_analytics import (
     run_analysis,
 )
 from football_analytics.filters import filter_events
-from football_analytics.ingestion import load_statsbomb_bundle
+from football_analytics.domain import MatchInfo
+from football_analytics.ingestion import (
+    load_statsbomb_bundle,
+    standardize_tracking_events,
+)
 from football_analytics.interaction_field import (
     build_dense_event_segment,
+    build_keyframe_pitch_control,
     compute_interaction_animation,
 )
+from football_analytics.metrics import calculate_basic_metrics
 from football_analytics.tracking import derive_kinematics, load_tracking_csv
+from football_analytics.tracking.models import TrackingSequence
 from football_analytics.providers import build_default_registry, get_dataset
 from football_analytics.providers.download import download_open_dataset
 from football_analytics.tracking.animation import (
@@ -43,6 +50,7 @@ from .storage import AnalysisStorage
 
 ANIMATION_SCHEMA_VERSION = 2
 DENSE_SEGMENT_SCHEMA_VERSION = 2
+KEYFRAME_PITCH_CONTROL_SCHEMA_VERSION = 1
 
 
 class AnalysisService:
@@ -97,6 +105,15 @@ class AnalysisService:
         output_dir = self.storage.revision_dir(analysis_id, revision)
         inputs = record.inputs_json
         try:
+            if "events" not in inputs and inputs.get("dataset_id"):
+                self._run_tracking_catalog_revision(
+                    analysis_id,
+                    str(inputs["dataset_id"]),
+                    segment=segment,
+                    field_config=field_config,
+                    mark_running=False,
+                )
+                return
             result = run_analysis(
                 events_path=inputs["events"],
                 matches_path=inputs.get("matches"),
@@ -166,10 +183,21 @@ class AnalysisService:
         self,
         analysis_id: str,
         dataset_id: str,
+        *,
+        segment: SegmentFilter | None = None,
+        field_config: InteractionFieldConfig | None = None,
+        mark_running: bool = True,
     ) -> None:
-        """Create a tracking-only result and reuse the production animation path."""
+        """Build one tracking catalog revision with synchronized event metrics."""
         record = self._get_or_raise(analysis_id)
-        self.repository.mark_running(analysis_id)
+        if mark_running:
+            self.repository.mark_running(analysis_id)
+        segment = segment or SegmentFilter(**record.segment_json)
+        field_config = field_config or InteractionFieldConfig(
+            **record.model_params_json
+        )
+        segment.validate()
+        field_config.validate()
         descriptor = get_dataset(dataset_id)
         provider = self.providers.get(descriptor.provider_id)
         source = Path(record.inputs_json["dataset_root"])
@@ -189,11 +217,9 @@ class AnalysisService:
                 "competition": "Anonymous sample match",
                 "season": "Not disclosed",
             }
-            auxiliary = {
-                "native_event_rows": int(len(provider.load_events(source))),
-                "dynamic_event_rows": None,
-                "phase_rows": None,
-            }
+            native_events = provider.load_events(source)
+            auxiliary = {"native_event_rows": int(len(native_events)), "dynamic_event_rows": None, "phase_rows": None}
+            match_info = MatchInfo(**match)
         elif dataset_id == "skillcorner-match-1886347":
             native_match = provider.load_matches(source)[0]
             match = {
@@ -215,15 +241,46 @@ class AnalysisService:
                     .get("name")
                 ),
             }
+            native_events = provider.load_events(source)
             auxiliary = {
                 "native_event_rows": None,
-                "dynamic_event_rows": int(len(provider.load_events(source))),
+                "dynamic_event_rows": int(len(native_events)),
                 "phase_rows": int(len(provider.load_phases(source))),
             }
+            match_info = MatchInfo(**match)
         else:
             raise ValueError(
                 f"Dataset is not configured as a tracking sample: {dataset_id}"
             )
+
+        sequence = _filter_tracking_sequence(sequence, segment)
+        if not sequence.frames:
+            raise ValueError("The requested tracking interval contains no frames.")
+        event_mapping = standardize_tracking_events(
+            descriptor.provider_id,
+            native_events,
+            sequence,
+            match_info,
+            pitch_length_metres=(
+                float(native_match.get("pitch_length") or 105)
+                if dataset_id == "skillcorner-match-1886347"
+                else 105.0
+            ),
+            pitch_width_metres=(
+                float(native_match.get("pitch_width") or 68)
+                if dataset_id == "skillcorner-match-1886347"
+                else 68.0
+            ),
+        )
+        events = event_mapping.events
+        _attach_primary_standard_events(sequence, events)
+        metrics = calculate_basic_metrics(events, match_info)
+        metrics["definitions"]["completed_pass"] = (
+            "Provider successful pass outcomes are mapped to the common empty-outcome success convention."
+        )
+        metrics["definitions"]["tracking_event_window"] = (
+            "Only provider events whose synchronized start frame is present in this tracking clip are counted."
+        )
 
         revision = int(record.latest_revision) + 1
         output_dir = self.storage.revision_dir(analysis_id, revision)
@@ -235,51 +292,47 @@ class AnalysisService:
             "speed": True,
             "orientation": True,
         }
+        segment_payload = {
+            "preset": (
+                "tracking_clip" if segment.preset == "full_match" else segment.preset
+            ),
+            "start_second": sequence.frames[0].timestamp,
+            "end_second": sequence.frames[-1].timestamp,
+            "possession_id": segment.possession_id,
+            "label": f"连续位置片段 · {len(sequence.frames)} 帧",
+        }
+        limitations = list(
+            dict.fromkeys(
+                list(descriptor.limitations)
+                + event_mapping.limitations
+                + [
+                    (
+                        f"This revision covers only the loaded tracking clip "
+                        f"({sequence.frames[0].timestamp:.1f}-{sequence.frames[-1].timestamp:.1f}s), not the full match."
+                    )
+                ]
+            )
+        )
+        event_records = _json_records(events)
         result = {
             "analysis_id": analysis_id,
             "status": "completed",
             "revision": revision,
             "match": match,
-            "segment": {
-                "preset": "tracking_clip",
-                "start_second": sequence.frames[0].timestamp,
-                "end_second": sequence.frames[-1].timestamp,
-                "possession_id": None,
-                "label": (
-                    f"连续位置片段 · {len(sequence.frames)} 帧"
-                ),
-            },
+            "segment": segment_payload,
             "data_source": descriptor.title,
             "provenance": provenance,
             "data_quality": {
-                "event_rows": auxiliary["native_event_rows"] or 0,
-                "selected_event_rows": auxiliary["native_event_rows"] or 0,
-                "located_event_rows": 0,
+                **event_mapping.quality(),
                 "linked_360_rows": 0,
                 "tracking": sequence.quality,
                 **auxiliary,
-                "issues": list(descriptor.limitations),
+                "issues": limitations,
             },
             "capabilities": capabilities,
             "players": _sequence_players(sequence),
-            "metrics": {
-                "event_count": auxiliary["native_event_rows"] or 0,
-                "pass_count": 0,
-                "completed_pass_count": 0,
-                "shot_count": 0,
-                "touch_proxy_count": 0,
-                "teams": [
-                    _empty_team_metrics(match["home_team"]),
-                    _empty_team_metrics(match["away_team"]),
-                ],
-                "halves": [],
-                "player_profiles": [],
-                "key_moments": [],
-                "key_moment_research_cards": [],
-                "brief_key_moments": [],
-                "key_moment_score_config": {},
-                "turnovers_leading_to_shots": [],
-            },
+            "events": event_records,
+            "metrics": metrics,
             "visualizations": [],
             "interaction_field": {
                 "available": False,
@@ -289,7 +342,7 @@ class AnalysisService:
                     "samples; scalar fields are calculated frame by frame."
                 ),
                 "frame_count_used": len(sequence.frames),
-                "parameters": InteractionFieldConfig().to_dict(),
+                "parameters": field_config.to_dict(),
                 "data_support": {
                     "speed_observations": sequence.quality.get(
                         "kinematics", {}
@@ -302,14 +355,14 @@ class AnalysisService:
             "summary": [
                 (
                     f"已从{descriptor.title}载入{len(sequence.frames)}个连续位置帧；"
-                    "当前片段可用于观察站位和空间变化，不包含标准事件指标。"
+                    f"同步映射{len(events)}条片段事件，其中射门{metrics['shot_count']}次。"
                 ),
                 (
                     "Player names are shown only when the provider roster "
                     "supplies a verified identity mapping."
                 ),
             ],
-            "limitations": list(descriptor.limitations),
+            "limitations": limitations,
             "links": self._links(analysis_id),
         }
         output_dir.mkdir(parents=True, exist_ok=True)
@@ -322,13 +375,9 @@ class AnalysisService:
             json.dumps(result, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
-        self.repository.mark_completed(
-            analysis_id,
-            revision,
-            match=match,
-            capabilities=capabilities,
-            segment=result["segment"],
-            model_params=InteractionFieldConfig().to_dict(),
+        events.to_csv(
+            self.storage.tracking_events_path(analysis_id, revision),
+            index=False,
         )
         pending = self.storage.tracking_source_path(
             analysis_id,
@@ -341,6 +390,14 @@ class AnalysisService:
             revision=revision,
             chunk_duration_seconds=10.0,
             source_path=pending,
+        )
+        self.repository.mark_completed(
+            analysis_id,
+            revision,
+            match=match,
+            capabilities=capabilities,
+            segment=result["segment"],
+            model_params=field_config.to_dict(),
         )
 
     def queue_recalculation(
@@ -657,6 +714,135 @@ class AnalysisService:
         _write_json_atomic(path, dense)
         return dense
 
+    def load_keyframe_pitch_control(
+        self,
+        analysis_id: str,
+        event_id: str,
+        revision: int | None = None,
+        model_version: str = "v2",
+        impute_missing: bool = False,
+    ) -> dict[str, Any]:
+        """Build one observed key frame with v1 or arrival-time v2 layers."""
+        record = self._get_or_raise(analysis_id)
+        selected_revision = revision or int(record.latest_revision)
+        if selected_revision <= 0:
+            raise RuntimeError("Analysis has no completed revision.")
+        if model_version not in {"v1", "v2"}:
+            raise ValueError("model_version must be 'v1' or 'v2'.")
+        result = self.load_result(analysis_id, selected_revision)
+        inputs = record.inputs_json
+        field_parameters = dict(
+            result.get("interaction_field", {}).get("parameters")
+            or record.model_params_json
+            or InteractionFieldConfig().to_dict()
+        )
+        field_parameters["model_version"] = model_version
+        field_config = InteractionFieldConfig(**field_parameters)
+        field_config.validate()
+        tracking_path = self.storage.tracking_source_path(
+            analysis_id, selected_revision
+        )
+        tracking_fingerprint = None
+        if tracking_path.exists():
+            stat = tracking_path.stat()
+            tracking_fingerprint = f"{stat.st_size}:{stat.st_mtime_ns}"
+        tracking_events_path = self.storage.tracking_events_path(
+            analysis_id, selected_revision
+        )
+        tracking_events_fingerprint = None
+        if tracking_events_path.exists():
+            stat = tracking_events_path.stat()
+            tracking_events_fingerprint = f"{stat.st_size}:{stat.st_mtime_ns}"
+        cache_material = json.dumps(
+            {
+                "schema_version": KEYFRAME_PITCH_CONTROL_SCHEMA_VERSION,
+                "event_id": event_id,
+                "model": field_config.to_dict(),
+                "impute_missing": bool(impute_missing),
+                "tracking_fingerprint": tracking_fingerprint,
+                "tracking_events_fingerprint": tracking_events_fingerprint,
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+        cache_key = hashlib.sha256(cache_material.encode("utf-8")).hexdigest()[:24]
+        path = self.storage.keyframe_pitch_control_path(
+            analysis_id, selected_revision, cache_key
+        )
+        if path.exists():
+            return json.loads(path.read_text(encoding="utf-8"))
+
+        tracking = None
+        if tracking_path.exists():
+            tracking = derive_kinematics(
+                load_tracking_csv(tracking_path), TrackingConfig()
+            )
+        if "events" in inputs:
+            bundle = load_statsbomb_bundle(
+                events_path=inputs["events"],
+                matches_path=inputs.get("matches"),
+                lineups_path=inputs.get("lineups"),
+                three_sixty_path=inputs.get("three_sixty"),
+                match_id=(
+                    int(inputs["match_id"])
+                    if inputs.get("match_id") is not None
+                    else (
+                        self.settings.sample_match_id
+                        if record.source == "sample"
+                        else None
+                    )
+                ),
+            )
+            events = bundle.events
+            three_sixty = bundle.three_sixty
+            lineups = bundle.lineups
+            match_info = bundle.match
+        elif tracking_events_path.exists() and tracking is not None:
+            events = pd.read_csv(tracking_events_path)
+            three_sixty = {}
+            match_info = MatchInfo(**result["match"])
+            lineups = _tracking_provider_lineups(
+                str(inputs.get("dataset_id") or ""),
+                Path(inputs.get("dataset_root") or "."),
+                self.providers,
+            )
+        else:
+            return {
+                "schema_version": KEYFRAME_PITCH_CONTROL_SCHEMA_VERSION,
+                "analysis_id": analysis_id,
+                "revision": selected_revision,
+                "available": False,
+                "status": "insufficient_data",
+                "event_id": event_id,
+                "model_version": model_version,
+                "frames": [],
+                "players": [],
+                "visible_player_count": 0,
+                "total_expected": 22,
+                "limitations": [
+                    "Key-frame pitch control requires synchronized provider events and tracking positions."
+                ],
+            }
+        payload = build_keyframe_pitch_control(
+            events,
+            three_sixty,
+            lineups,
+            match_info,
+            event_id,
+            field_config,
+            impute_missing=impute_missing,
+            tracking=tracking,
+        )
+        payload.update(
+            {
+                "schema_version": KEYFRAME_PITCH_CONTROL_SCHEMA_VERSION,
+                "analysis_id": analysis_id,
+                "revision": selected_revision,
+            }
+        )
+        _write_json_atomic(path, payload)
+        return payload
+
     def ingest_tracking(
         self,
         analysis_id: str,
@@ -810,7 +996,7 @@ class AnalysisService:
                     sequence.quality["team_mapping_complete"]
                     and team_mapping_matches_analysis
                 ),
-                "events": False,
+                "events": any(frame.event is not None for frame in sequence.frames),
             },
             "quality": sequence.quality,
             "model_parameters": {
@@ -1146,6 +1332,10 @@ class AnalysisService:
             "dense_segment": (
                 f"/api/football/analyses/{analysis_id}/dense-segment"
             ),
+            "keyframe_pitch_control": (
+                f"/api/football/analyses/{analysis_id}/keyframes/"
+                "{event_id}/pitch-control"
+            ),
             "tracking_quality": (
                 f"/api/football/analyses/{analysis_id}/tracking/quality"
             ),
@@ -1225,6 +1415,122 @@ def _sequence_players(sequence) -> list[dict[str, Any]]:
                 "source": player.identity_source,
             }
     return list(players.values())
+
+
+def _filter_tracking_sequence(
+    sequence: TrackingSequence,
+    segment: SegmentFilter,
+) -> TrackingSequence:
+    """Apply an inclusive period-local time filter without inventing frames."""
+    frames = list(sequence.frames)
+    if segment.preset == "first_half":
+        frames = [frame for frame in frames if frame.period == 1]
+    elif segment.preset == "second_half":
+        frames = [frame for frame in frames if frame.period == 2]
+    if segment.start_second is not None:
+        frames = [
+            frame for frame in frames if frame.timestamp >= segment.start_second
+        ]
+    if segment.end_second is not None:
+        frames = [frame for frame in frames if frame.timestamp <= segment.end_second]
+    quality = dict(sequence.quality)
+    quality["observed_frame_count"] = sum(frame.is_observed for frame in frames)
+    quality["interpolated_frame_count"] = sum(
+        frame.is_interpolated for frame in frames
+    )
+    quality["selected_frame_count"] = len(frames)
+    return TrackingSequence(
+        mode=sequence.mode,
+        frames=frames,
+        quality=quality,
+        metadata=dict(sequence.metadata),
+    )
+
+
+def _attach_primary_standard_events(
+    sequence: TrackingSequence,
+    events: pd.DataFrame,
+) -> None:
+    """Attach one deterministic display event while retaining all event records."""
+    priorities = {
+        "Shot": 0,
+        "Pass": 1,
+        "Player Possession": 2,
+        "Pressure": 3,
+        "Off-ball Run": 4,
+        "Passing Option": 5,
+    }
+    by_frame: dict[tuple[int, str], list[dict[str, Any]]] = {}
+    for row in _json_records(events):
+        key = (int(row["period"]), str(row.get("provider_frame_id")))
+        by_frame.setdefault(key, []).append(row)
+    for frame in sequence.frames:
+        rows = by_frame.get((int(frame.period), str(frame.frame_id)), [])
+        if not rows:
+            continue
+        rows.sort(
+            key=lambda row: (
+                priorities.get(str(row.get("event_type")), 99),
+                int(row.get("index") or 0),
+                str(row.get("event_id") or ""),
+            )
+        )
+        primary = rows[0]
+        frame.event = {
+            "event_id": primary.get("event_id"),
+            "event_ids": [row.get("event_id") for row in rows],
+            "event_type": primary.get("event_type"),
+            "subtype": primary.get("provider_event_subtype"),
+            "team": primary.get("team"),
+            "player": primary.get("player"),
+            "phase": primary.get("play_pattern"),
+            "event_count": len(rows),
+        }
+
+
+def _tracking_provider_lineups(
+    dataset_id: str,
+    source: Path,
+    registry,
+) -> list[dict[str, Any]]:
+    """Build lineup-like rows only from verified provider roster metadata."""
+    if dataset_id != "skillcorner-match-1886347":
+        return []
+    match = registry.get("skillcorner").load_matches(source)[0]
+    team_names = {
+        str(match["home_team"]["id"]): match["home_team"]["name"],
+        str(match["away_team"]["id"]): match["away_team"]["name"],
+    }
+    grouped: dict[str, list[dict[str, Any]]] = {
+        name: [] for name in team_names.values()
+    }
+    for player in match.get("players", []):
+        team_name = team_names.get(str(player.get("team_id")))
+        if not team_name or player.get("id") is None:
+            continue
+        role = player.get("player_role") or {}
+        grouped[team_name].append(
+            {
+                "player_id": player["id"],
+                "player_name": player.get("short_name"),
+                "jersey_number": player.get("number"),
+                "positions": (
+                    [{"position": role.get("name")}] if role.get("name") else []
+                ),
+            }
+        )
+    return [
+        {"team_name": team_name, "lineup": players}
+        for team_name, players in grouped.items()
+    ]
+
+
+def _json_records(dataframe: pd.DataFrame) -> list[dict[str, Any]]:
+    """Return records with pandas and NumPy missing values converted to None."""
+    if dataframe.empty:
+        return []
+    clean = dataframe.astype(object).where(pd.notna(dataframe), None)
+    return clean.to_dict(orient="records")
 
 
 def _sequence_to_csv(sequence, output: Path) -> None:

@@ -6,6 +6,46 @@ from dataclasses import asdict, dataclass
 from typing import Any
 
 
+# StatsBomb lineup positions are grouped into broad priors. These values are
+# evidence-labelled fallbacks for event snapshots, not measured player traits.
+POSITION_GROUP_BY_NAME: dict[str, str] = {
+    "Goalkeeper": "goalkeeper",
+    "Center Back": "center_back",
+    "Left Center Back": "center_back",
+    "Right Center Back": "center_back",
+    "Left Back": "fullback",
+    "Right Back": "fullback",
+    "Left Wing Back": "fullback",
+    "Right Wing Back": "fullback",
+    "Center Defensive Midfield": "midfielder",
+    "Left Defensive Midfield": "midfielder",
+    "Right Defensive Midfield": "midfielder",
+    "Center Midfield": "midfielder",
+    "Left Center Midfield": "midfielder",
+    "Right Center Midfield": "midfielder",
+    "Center Attacking Midfield": "midfielder",
+    "Left Attacking Midfield": "midfielder",
+    "Right Attacking Midfield": "midfielder",
+    "Left Midfield": "winger",
+    "Right Midfield": "winger",
+    "Left Wing": "winger",
+    "Right Wing": "winger",
+    "Center Forward": "forward",
+    "Left Center Forward": "forward",
+    "Right Center Forward": "forward",
+    "Second Striker": "forward",
+}
+
+POSITION_GROUP_PRIORS: dict[str, dict[str, float]] = {
+    "goalkeeper": {"reaction_time": 0.5, "effective_speed": 5.0},
+    "center_back": {"reaction_time": 0.5, "effective_speed": 5.0},
+    "fullback": {"reaction_time": 0.4, "effective_speed": 6.0},
+    "midfielder": {"reaction_time": 0.4, "effective_speed": 6.0},
+    "winger": {"reaction_time": 0.3, "effective_speed": 7.0},
+    "forward": {"reaction_time": 0.3, "effective_speed": 6.0},
+}
+
+
 @dataclass(frozen=True)
 class SegmentFilter:
     """Select a match interval or possession for one analysis revision."""
@@ -17,7 +57,8 @@ class SegmentFilter:
 
     def validate(self) -> None:
         """Raise a clear error when the requested interval is invalid."""
-        if self.preset not in {"full_match", "first_half", "second_half", "custom"}:
+        allowed = {"full_match", "first_half", "second_half", "custom", "tracking_clip"}
+        if self.preset not in allowed:
             raise ValueError(f"Unsupported segment preset: {self.preset}")
         if self.start_second is not None and self.start_second < 0:
             raise ValueError("start_second must be zero or greater.")
@@ -50,6 +91,12 @@ class InteractionFieldConfig:
     max_speed: float = 8.0
     max_frames: int = 200
     epsilon: float = 1e-9
+    model_version: str = "v1"
+    reaction_time: float = 0.4
+    effective_speed: float = 6.0
+    lambda_: float = 1.5
+    max_reach: float = 25.0
+    key_frame_full_render: bool = True
 
     def validate(self) -> None:
         """Validate model parameters before allocating grids."""
@@ -63,6 +110,14 @@ class InteractionFieldConfig:
             raise ValueError("decay_exponent must be greater than zero.")
         if self.max_speed <= 0 or self.max_frames <= 0:
             raise ValueError("max_speed and max_frames must be greater than zero.")
+        if self.model_version not in {"v1", "v2"}:
+            raise ValueError("model_version must be 'v1' or 'v2'.")
+        if self.reaction_time < 0:
+            raise ValueError("reaction_time cannot be negative.")
+        if self.effective_speed <= 0 or self.lambda_ <= 0:
+            raise ValueError("effective_speed and lambda_ must be positive.")
+        if self.max_reach <= 0:
+            raise ValueError("max_reach must be greater than zero.")
 
     def to_dict(self) -> dict[str, Any]:
         """Return a JSON-compatible model parameter representation."""

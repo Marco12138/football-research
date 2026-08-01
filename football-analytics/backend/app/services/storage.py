@@ -59,6 +59,23 @@ class AnalysisStorage:
         path.parent.mkdir(parents=True, exist_ok=True)
         return path
 
+    def keyframe_pitch_control_path(
+        self,
+        analysis_id: str,
+        revision: int,
+        cache_key: str,
+    ) -> Path:
+        """Return one revision-scoped key-frame pitch-control cache path."""
+        if not cache_key.isalnum():
+            raise ValueError("Invalid key-frame pitch-control cache key.")
+        path = (
+            self.revision_dir(analysis_id, revision)
+            / "keyframe_pitch_control"
+            / f"{cache_key}.json"
+        )
+        path.parent.mkdir(parents=True, exist_ok=True)
+        return path
+
     def tracking_dir(self, analysis_id: str, revision: int) -> Path:
         """Return revision-scoped continuous-tracking storage."""
         path = self.revision_dir(analysis_id, revision) / "tracking"
@@ -68,6 +85,10 @@ class AnalysisStorage:
     def tracking_source_path(self, analysis_id: str, revision: int) -> Path:
         """Return the single retained raw tracking CSV path."""
         return self.tracking_dir(analysis_id, revision) / "source.csv"
+
+    def tracking_events_path(self, analysis_id: str, revision: int) -> Path:
+        """Return revision-scoped normalized tracking-provider events."""
+        return self.tracking_dir(analysis_id, revision) / "events.csv"
 
     def tracking_quality_path(self, analysis_id: str, revision: int) -> Path:
         """Return the tracking quality report path."""

@@ -18,6 +18,8 @@ Interaction Field（交互场）和结构化报告放进同一个可复现流程
 - 计算传球、传球成功率、射门、进球、xG、渐进传球、进入进攻三区、
   失误致对方射门、事件触球代理和进攻区域分布。
 - 生成事件图、触球热力图、成功传球网络、射门图和 Interaction Field。
+- 在射门研究卡中按单个真实快照渲染 v2 到达时间场面控制力，支持与 v1
+  高斯模型无刷新切换，并展示队级合成场和每名可见球员的独立层。
 - 按比赛顺序播放 StatsBomb 360 事件快照，支持播放/暂停、时间轴、逐帧和速度控制。
 - 自动索引射门、进球、角球/任意球和失误致射门；点击研究卡后读取所选
   时间窗内的全部真实事件快照，不受全场 200 帧抽样限制。外部 360 缺少
@@ -251,6 +253,23 @@ StatsBomb 360 没有连续速度和朝向观测，因此样例会自动退化为
 球员位置和标量优势场；不会在事件之间插值或虚构运动轨迹。当前样例没有速度
 向量，因此不显示物理意义上的向量流场。
 
+### v2 到达时间 Pitch Control
+
+v2 只通过关键帧新接口按需运行，v1 全场分析和既有 API 保持不变。每名球员
+到网格的估计时间及控制概率为：
+
+```text
+t_i = reaction_time_i + distance_i / effective_speed_i
+P_i = softmax(-lambda * t_i)
+advantage = sum(P_home) - sum(P_away)
+```
+
+参数依次使用 continuous tracking 实测标定、阵容位置先验、全局默认三档
+证据。StatsBomb 360 普通位置点没有稳定身份时保持匿名，不用阵容名单静默
+补全；页面显示“可见球员 N/22”和参数来源。完整公式、位置映射、缺位政策与
+参数边界见 [docs/pitch_control_v2.md](docs/pitch_control_v2.md)，样例一致性检验
+见 [docs/pitch_control_v2_validation.md](docs/pitch_control_v2_validation.md)。
+
 ## 连续 Tracking 与运动向量场
 
 网站同时支持一套独立的长表 CSV 适配器。最小必需字段为：
@@ -377,19 +396,19 @@ python -m pip install -r requirements.txt
 
 ```bash
 cd /Users/hamiltonyoung/Documents/足球科研/football-analytics
-python main.py
+FOOTBALL_ANALYTICS_PORT=8012 .venv/bin/python main.py
 ```
 
 浏览器打开：
 
-- 应用：`http://127.0.0.1:8000`
-- API 文档：`http://127.0.0.1:8000/docs`
-- 数据集目录：`http://127.0.0.1:8000/datasets`
-- World Cup 2026：`http://127.0.0.1:8000/world-cup-2026`
-- 健康检查：`http://127.0.0.1:8000/health`
+- 应用：`http://127.0.0.1:8012`
+- API 文档：`http://127.0.0.1:8012/docs`
+- 数据集目录：`http://127.0.0.1:8012/datasets`
+- World Cup 2026：`http://127.0.0.1:8012/world-cup-2026`
+- 健康检查：`http://127.0.0.1:8012/health`
 
-`.env.example` 列出可配置环境变量。当前版本直接读取系统环境变量；如端口已
-占用，可在启动前执行 `export FOOTBALL_ANALYTICS_PORT=8010`。
+`.env.example` 列出可配置环境变量。当前版本直接读取系统环境变量；本项目
+的启动验收统一使用 `FOOTBALL_ANALYTICS_PORT=8012 .venv/bin/python main.py`。
 
 首页点击 **打开示例比赛** 会从 StatsBomb Open Data 的固定提交下载并
 缓存四个 JSON，创建分析任务并跳转到详情页。之后可在模型实验页修改时间
@@ -477,6 +496,7 @@ GET  /api/football/analyses/{analysis_id}
 GET  /api/football/analyses/{analysis_id}/results
 GET  /api/football/analyses/{analysis_id}/animation
 GET  /api/football/analyses/{analysis_id}/dense-segment
+GET  /api/football/analyses/{analysis_id}/keyframes/{event_id}/pitch-control
 POST /api/football/analyses/{analysis_id}/tracking
 GET  /api/football/analyses/{analysis_id}/tracking/quality
 GET  /api/football/analyses/{analysis_id}/animation/manifest
@@ -495,13 +515,20 @@ GET  /api/football/world-cup-2026
 
 ```bash
 curl \
-  "http://127.0.0.1:8000/api/football/analyses/ANALYSIS_ID/dense-segment?revision=1&event_id=EVENT_ID&before_seconds=10&after_seconds=2"
+  "http://127.0.0.1:8012/api/football/analyses/ANALYSIS_ID/dense-segment?revision=1&event_id=EVENT_ID&before_seconds=10&after_seconds=2"
+```
+
+读取一个 v2 关键帧控制力结果：
+
+```bash
+curl \
+  "http://127.0.0.1:8012/api/football/analyses/ANALYSIS_ID/keyframes/EVENT_ID/pitch-control?revision=1&model_version=v2&impute_missing=false"
 ```
 
 创建样例任务：
 
 ```bash
-curl -X POST http://127.0.0.1:8000/api/football/analyses \
+curl -X POST http://127.0.0.1:8012/api/football/analyses \
   -F sample_id=leverkusen-dortmund-3895158
 ```
 
@@ -509,7 +536,7 @@ curl -X POST http://127.0.0.1:8000/api/football/analyses \
 
 ```bash
 curl -X POST \
-  http://127.0.0.1:8000/api/football/analyses/ANALYSIS_ID/tracking \
+  http://127.0.0.1:8012/api/football/analyses/ANALYSIS_ID/tracking \
   -F tracking_file=@data/sample/tracking_sample.csv \
   -F revision=1 \
   -F smoothing_window=3
@@ -519,7 +546,7 @@ curl -X POST \
 
 ```bash
 curl -X POST \
-  http://127.0.0.1:8000/api/football/analyses/ANALYSIS_ID/recalculate \
+  http://127.0.0.1:8012/api/football/analyses/ANALYSIS_ID/recalculate \
   -H "Content-Type: application/json" \
   -d '{
     "segment": {
@@ -537,9 +564,12 @@ curl -X POST \
 详细合约见 [docs/api_contract.md](docs/api_contract.md)，外部网站示例见
 [docs/integration_client.py](docs/integration_client.py)。通过
 `FOOTBALL_ANALYTICS_CORS_ORIGINS` 配置允许调用 API 的既有网站域名。
-当服务不是 `8000` 端口时，可用
-`FOOTBALL_ANALYTICS_BASE_URL=http://127.0.0.1:8010 python docs/integration_client.py`
+可用
+`FOOTBALL_ANALYTICS_BASE_URL=http://127.0.0.1:8012 .venv/bin/python docs/integration_client.py`
 验证外部客户端。
+
+SkillCorner tracking 事件、关键时刻、recalculate 和 v2 关键帧的实测记录见
+[docs/tracking_keyframe_e2e.md](docs/tracking_keyframe_e2e.md)。
 
 ## 结果与报告
 
@@ -593,6 +623,8 @@ MVP 保留可读 JSON 以便科研复核，二进制格式和 Web Worker 只在�
 ## 已知限制
 
 - Interaction Field 是启发式标量影响模型，尚未用比赛结果或专家评分校准。
+- v2 的到达时间参数只有在 tracking 证据充分时才是球员实测值；位置先验和
+  全局默认不能解释为真实个体速度或反应能力。
 - 360 只覆盖事件时刻和摄像机可见区域，不能代表连续空间控制。
 - StatsBomb 样例缺少连续速度与朝向，相关权重不会产生实际效果。
 - 连续 tracking 样例只用于验证接口与计算，不代表完整职业比赛采集质量。
@@ -622,4 +654,4 @@ python -m pytest
 半径变化、方向退化、多球员叠加、优势范围、tracking 排序/缺帧/插值/速度、
 标量和向量场、分块边界、球队映射、API 创建/查询/结果/报告/重算、人工反馈
 教练指标、关键时刻、球员视图数据、嵌入式射门定格位置和未知
-`analysis_id`。当前版本通过 35 项测试。
+`analysis_id`。当前版本通过 56 项测试。

@@ -5,6 +5,7 @@ let analysisResult = null;
 let activeMomentCategory = "all";
 let activeMomentEventId = null;
 let feedbackRows = [];
+const pitchControlState = {eventId: null, payload: null};
 const animationState = {
   manifest: null,
   fullManifest: null,
@@ -236,6 +237,36 @@ function limitationLabel(value) {
   if (value.includes("event-time freeze")) {
     return "位置数据是事件时刻的定格画面，不是连续追踪，不能还原完整跑动过程。";
   }
+  if (value.includes("scalar pitch-control estimate")) {
+    return "场面控制力是标量估计，不是真实物理流体场。";
+  }
+  if (value.includes("calculated independently")) {
+    return "每个关键帧独立计算，帧与帧之间不插值控制力。";
+  }
+  if (value.includes("non-actor freeze-frame points")) {
+    return "除事件执行者外，多数定格位置点没有稳定球员身份或姓名。";
+  }
+  if (value.includes("not inferred from anonymous")) {
+    return "匿名事件快照不推断球员速度、朝向或连续轨迹。";
+  }
+  if (value.includes("Global movement defaults")) {
+    return "缺少 tracking 或阵容位置证据的球员使用全局移动参数，并已标注来源。";
+  }
+  if (value.includes("expected on-field players are visible")) {
+    return value.replace(
+      /Only (\d+) of 22 expected on-field players are visible in this frame\./,
+      "当前帧只真实可见 $1/22 名在场球员。",
+    );
+  }
+  if (value.includes("all players exceeded max_reach")) {
+    return value.replace(
+      /At (\d+) grid cells all players exceeded max_reach; the nearest player was retained only to preserve probability normalization\./,
+      "$1 个网格离全部可见球员均超过最大作用距离，仅保留最近球员以维持概率归一。",
+    );
+  }
+  if (value.includes("imputation was requested but not applied")) {
+    return "已请求缺位补全，但匿名 360 点无法跨快照可靠关联，因此没有执行补位。";
+  }
   if (value.includes("velocity") || value.includes("speed")) {
     return "当前数据缺少可靠速度信息，速度相关图层不可用或仅供实验观察。";
   }
@@ -266,6 +297,7 @@ function renderMomentResearchCards(moments) {
       ? `${feedbackRatingLabel(reviews[0].rating)} · ${reviews.length}条`
       : "尚未复核";
     return `
+      <article class="research-card-shell">
       <button type="button" class="research-card ${activeMomentEventId === moment.event_id ? "active" : ""}"
         data-event-id="${escapeHtml(moment.event_id)}">
         <span class="research-card-head">
@@ -280,6 +312,8 @@ function renderMomentResearchCards(moments) {
         <span class="research-summary">${escapeHtml(moment.summary || "建议结合比赛画面复核。")}</span>
         <span class="research-review ${reviews.length ? "reviewed" : ""}">${escapeHtml(reviewLabel)}</span>
       </button>
+      ${moment.event_type === "Shot" ? `<button type="button" class="pitch-control-trigger" data-event-id="${escapeHtml(moment.event_id)}">控制力渲染</button>` : ""}
+      </article>
     `;
   }).join("");
   container.querySelectorAll(".research-card").forEach((button) => {
@@ -290,6 +324,183 @@ function renderMomentResearchCards(moments) {
       if (moment) playKeyMoment(moment, button);
     });
   });
+  container.querySelectorAll(".pitch-control-trigger").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const moment = moments.find((item) => item.event_id === trigger.dataset.eventId);
+      if (moment) openPitchControl(moment);
+    });
+  });
+}
+
+async function openPitchControl(moment) {
+  const panel = document.getElementById("pitch-control-panel");
+  pitchControlState.eventId = moment.event_id;
+  panel.hidden = false;
+  document.getElementById("pitch-control-status").textContent =
+    `正在计算 ${moment.clock} 的独立控制力图层…`;
+  panel.scrollIntoView({behavior: "smooth", block: "nearest"});
+  await loadPitchControl();
+}
+
+async function loadPitchControl() {
+  if (!pitchControlState.eventId || !analysisResult) return;
+  const status = document.getElementById("pitch-control-status");
+  const query = new URLSearchParams({
+    revision: String(analysisResult.revision),
+    model_version: document.getElementById("pitch-control-model").value,
+    impute_missing: document.getElementById("pitch-control-impute").checked ? "true" : "false",
+  });
+  status.textContent = "正在读取关键帧并计算控制力…";
+  try {
+    const payload = await apiFetch(
+      `/api/football/analyses/${analysisId}/keyframes/${encodeURIComponent(pitchControlState.eventId)}/pitch-control?${query.toString()}`,
+    );
+    pitchControlState.payload = payload;
+    renderPitchControlPanel(payload);
+  } catch (error) {
+    status.textContent = error.message;
+  }
+}
+
+function renderPitchControlPanel(payload) {
+  const status = document.getElementById("pitch-control-status");
+  if (!payload.available) {
+    status.textContent = `数据不足：${payload.reason || "该事件没有可用位置快照"}`;
+    return;
+  }
+  document.getElementById("pitch-control-visible").textContent =
+    `可见球员 ${payload.visible_player_count}/${payload.total_expected}`;
+  document.getElementById("pitch-control-source").textContent =
+    `参数来源：${calibrationSourceLabel(payload.calibration_source)}`;
+  const frame = payload.frames?.[0] || {};
+  document.getElementById("pitch-control-frame-source").textContent =
+    `帧来源：${frameSourceLabel(frame.frame_source)}`;
+  document.getElementById("pitch-control-event").textContent =
+    `关键事件：${formatPreciseClock(frame.elapsed_seconds)} ${eventTypeLabel(frame.event_type)} · ${frame.player || "球员未知"}`;
+  const playerSelect = document.getElementById("pitch-control-player");
+  playerSelect.innerHTML = payload.players.map((player, index) => {
+    const label = player.name
+      ? `${player.name}${player.jersey_number ? ` #${player.jersey_number}` : ""}`
+      : `匿名可见球员 ${index + 1}`;
+    return `<option value="${escapeHtml(player.id)}">${escapeHtml(label)}</option>`;
+  }).join("");
+  document.getElementById("pitch-control-limitations").innerHTML =
+    (payload.limitations || []).slice(0, 5)
+      .map((item) => `<li>${escapeHtml(limitationLabel(item))}</li>`).join("");
+  const fallbackCells = Number(payload.quality?.reach_fallback_cell_count || 0);
+  status.textContent = payload.imputed_player_count
+    ? `已明确标记 ${payload.imputed_player_count} 名补位球员；补位速度按先验的 70% 处理。`
+    : fallbackCells
+      ? `${fallbackCells} 个远离全部可见球员的网格使用最近球员归一化回退，详见限制说明。`
+      : "关键帧控制力计算完成。";
+  renderPitchControlCanvas();
+}
+
+function calibrationSourceLabel(value) {
+  return {
+    tracking: "tracking 实测标定",
+    position_prior: "位置先验",
+    global_default: "全局默认",
+  }[value] || "数据不足";
+}
+
+function frameSourceLabel(value) {
+  return {
+    tracking: "连续 tracking 观测",
+    statsbomb_360: "StatsBomb 360 定格位置",
+    embedded_shot_freeze_frame: "shot.freeze_frame 回退",
+  }[value] || value || "数据不足";
+}
+
+function renderPitchControlCanvas() {
+  const payload = pitchControlState.payload;
+  if (!payload?.available) return;
+  const canvas = document.getElementById("pitch-control-canvas");
+  const context = canvas.getContext("2d");
+  const view = document.getElementById("pitch-control-view").value;
+  const playerLabel = document.getElementById("pitch-control-player-label");
+  playerLabel.hidden = view !== "player";
+  let field = payload.advantage_field;
+  let colorMode = "difference";
+  if (view === "home") {
+    field = payload.home_field;
+    colorMode = "home";
+  } else if (view === "away") {
+    field = payload.away_field;
+    colorMode = "away";
+  } else if (view === "player") {
+    const selectedId = document.getElementById("pitch-control-player").value;
+    const selected = payload.players.find((player) => String(player.id) === selectedId)
+      || payload.players[0];
+    field = selected?.layers?.control || [];
+    colorMode = selected?.team === analysisResult.match.home_team ? "home" : "away";
+  }
+  drawPitchControlField(context, canvas, field, colorMode);
+  drawPitchLines(context, canvas.width, canvas.height);
+  drawPitchControlPlayers(context, canvas, payload.players);
+  drawPitchControlEvent(context, canvas, payload.frames?.[0]);
+}
+
+function drawPitchControlField(context, canvas, field, colorMode) {
+  drawPitchBackground(context, canvas.width, canvas.height);
+  if (!field?.length || !field[0]?.length) return;
+  const rows = field.length;
+  const columns = field[0].length;
+  const offscreen = document.createElement("canvas");
+  offscreen.width = columns;
+  offscreen.height = rows;
+  const offscreenContext = offscreen.getContext("2d");
+  const image = offscreenContext.createImageData(columns, rows);
+  for (let row = 0; row < rows; row += 1) {
+    for (let column = 0; column < columns; column += 1) {
+      const color = scalarColor(Number(field[row][column]) || 0, colorMode);
+      const offset = (row * columns + column) * 4;
+      image.data[offset] = color[0];
+      image.data[offset + 1] = color[1];
+      image.data[offset + 2] = color[2];
+      image.data[offset + 3] = color[3];
+    }
+  }
+  offscreenContext.putImageData(image, 0, 0);
+  context.drawImage(offscreen, 0, 0, canvas.width, canvas.height);
+}
+
+function drawPitchControlPlayers(context, canvas, players) {
+  context.save();
+  context.font = "11px sans-serif";
+  players.forEach((player, index) => {
+    const point = toCanvasPoint(canvas, player);
+    context.beginPath();
+    context.arc(point.x, point.y, player.keeper ? 9 : 7, 0, Math.PI * 2);
+    context.fillStyle = player.team === analysisResult.match.home_team ? "#75b9ff" : "#ff8b8b";
+    context.globalAlpha = player.imputed ? 0.42 : 1;
+    context.fill();
+    context.setLineDash(player.imputed ? [4, 3] : []);
+    context.lineWidth = player.actor ? 4 : 2;
+    context.strokeStyle = player.actor ? "#ffd166" : "#ffffff";
+    context.stroke();
+    context.setLineDash([]);
+    if (player.name) {
+      context.fillStyle = "#ffffff";
+      context.fillText(player.name, point.x + 10, point.y - 9);
+    } else if (player.imputed) {
+      context.fillStyle = "#ffffff";
+      context.fillText(`补位 ${index + 1}`, point.x + 10, point.y - 9);
+    }
+  });
+  context.restore();
+}
+
+function drawPitchControlEvent(context, canvas, frame) {
+  if (!frame?.ball || !frame?.event_end) return;
+  const start = toCanvasPoint(canvas, frame.ball);
+  const end = toCanvasPoint(canvas, frame.event_end);
+  context.save();
+  context.strokeStyle = "#ffd166";
+  context.fillStyle = "#ffd166";
+  context.lineWidth = 3;
+  drawArrow(context, start.x, start.y, end.x, end.y);
+  context.restore();
 }
 
 function renderFullMomentIndex(moments) {
@@ -1132,9 +1343,10 @@ function renderAnimationFrame() {
 
 function frameSourceLabel(value) {
   return {
-    statsbomb_360: "StatsBomb 360",
+    tracking: "连续 tracking 观测",
+    statsbomb_360: "StatsBomb 360 定格位置",
     embedded_shot_freeze_frame: "shot.freeze_frame 回退",
-    continuous_tracking: "连续 tracking",
+    continuous_tracking: "连续 tracking 观测",
   }[value] || (value ? String(value) : "原回放数据");
 }
 
@@ -1646,6 +1858,18 @@ document.getElementById("retry-animation").addEventListener("click", async () =>
   } catch (_) {
     // The visible status already contains the actionable retry error.
   }
+});
+document.getElementById("pitch-control-model").addEventListener("change", () => {
+  loadPitchControl();
+});
+document.getElementById("pitch-control-impute").addEventListener("change", () => {
+  loadPitchControl();
+});
+document.getElementById("pitch-control-view").addEventListener("change", () => {
+  renderPitchControlCanvas();
+});
+document.getElementById("pitch-control-player").addEventListener("change", () => {
+  renderPitchControlCanvas();
 });
 
 document.getElementById("tracking-upload-form").addEventListener("submit", async (event) => {
