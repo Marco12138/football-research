@@ -306,7 +306,9 @@ unknown` 三档，避免把广播外推位置与实测位置混为同一证据�
 
 补位球员始终带 `imputed=true`、`observed=false`、`imputation_method`、
 `uncertainty_radius` 和 `identity_assignment`，并继续使用 0.7 速度折扣及虚线
-低透明度渲染。SkillCorner 离线门槛中，L1 管线 RMSE 5.45 米，相对 L0
+低透明度渲染。StatsBomb 360 事件快照回放动画的 chunk 端点同样支持
+`impute_missing=true`：每帧按同一策略补全到 22 人，动画控制区提供
+“补全缺位球员”开关并显示“本帧实测 N/22”。SkillCorner 离线门槛中，L1 管线 RMSE 5.45 米，相对 L0
 下降 49.36%；StatsBomb 独立集由 66.20% 变为 66.40%，没有触发 1 个百分点
 回滚门槛。纯角色模型单独 RMSE 仍为 13.00 米，因此不能脱离近期实测证据
 解释为真实位置还原。完整方法和局限见

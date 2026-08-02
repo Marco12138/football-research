@@ -1133,6 +1133,15 @@ function configureCapabilities(manifest) {
     document.getElementById("layer-trails").checked = false;
   }
   document.getElementById("layer-labels").disabled = !capabilities.labels;
+  const imputeToggle = document.getElementById("animation-impute");
+  if (imputeToggle) {
+    const imputeSupported = manifest.data_mode === "event_snapshot";
+    imputeToggle.disabled = !imputeSupported;
+    if (!imputeSupported) imputeToggle.checked = false;
+    imputeToggle.title = imputeSupported
+      ? "用角色模型把每帧补全到 22 人，补位以虚线低透明度标记"
+      : "仅 StatsBomb 360 事件快照回放支持缺位补全。";
+  }
   const teamView = document.getElementById("team-view");
   for (const option of teamView.options) {
     if (["home", "away"].includes(option.value)) {
@@ -1153,23 +1162,41 @@ function unsupportedReason(manifest, feature) {
   return "当前数据不支持这一图层。";
 }
 
+function animationImputeEnabled() {
+  return Boolean(
+    document.getElementById("animation-impute")?.checked
+    && animationState.playbackMode === "full"
+    && animationState.manifest?.data_mode === "event_snapshot"
+  );
+}
+
+function chunkCacheKey(descriptor) {
+  return animationImputeEnabled()
+    ? `${descriptor.chunk_id}|imputed`
+    : descriptor.chunk_id;
+}
+
 async function fetchChunk(index, force = false, silent = false) {
   const manifest = animationState.manifest;
   if (!manifest || index < 0 || index >= manifest.chunks.length) {
     throw new Error("回放片段编号超出可用范围。");
   }
   const descriptor = manifest.chunks[index];
-  if (!force && animationState.chunkCache.has(descriptor.chunk_id)) {
-    return animationState.chunkCache.get(descriptor.chunk_id);
+  const cacheKey = chunkCacheKey(descriptor);
+  if (!force && animationState.chunkCache.has(cacheKey)) {
+    return animationState.chunkCache.get(cacheKey);
   }
-  if (!force && animationState.inFlight.has(descriptor.chunk_id)) {
-    return animationState.inFlight.get(descriptor.chunk_id);
+  if (!force && animationState.inFlight.has(cacheKey)) {
+    return animationState.inFlight.get(cacheKey);
   }
   const animationMessage = document.getElementById("animation-message");
   if (!silent) animationMessage.textContent = `正在加载片段 ${index + 1} / ${manifest.chunks.length}…`;
-  const request = apiFetch(descriptor.url)
+  const url = animationImputeEnabled()
+    ? `${descriptor.url}&impute_missing=true`
+    : descriptor.url;
+  const request = apiFetch(url)
     .then((payload) => {
-      animationState.chunkCache.set(descriptor.chunk_id, payload);
+      animationState.chunkCache.set(cacheKey, payload);
       trimChunkCache();
       animationState.lastFailedChunk = null;
       document.getElementById("retry-animation").hidden = true;
@@ -1183,8 +1210,8 @@ async function fetchChunk(index, force = false, silent = false) {
       }
       throw error;
     })
-    .finally(() => animationState.inFlight.delete(descriptor.chunk_id));
-  animationState.inFlight.set(descriptor.chunk_id, request);
+    .finally(() => animationState.inFlight.delete(cacheKey));
+  animationState.inFlight.set(cacheKey, request);
   return request;
 }
 
@@ -1193,7 +1220,8 @@ function trimChunkCache() {
   if (!manifest) return;
   while (animationState.chunkCache.size > 3) {
     const candidates = [...animationState.chunkCache.keys()];
-    const currentId = manifest.chunks[animationState.chunkIndex]?.chunk_id;
+    const currentDescriptor = manifest.chunks[animationState.chunkIndex];
+    const currentId = currentDescriptor ? chunkCacheKey(currentDescriptor) : null;
     const removable = candidates.find((id) => id !== currentId);
     if (!removable) break;
     animationState.chunkCache.delete(removable);
@@ -1220,7 +1248,7 @@ function currentChunk() {
   const manifest = animationState.manifest;
   if (!manifest) return null;
   const descriptor = manifest.chunks[animationState.chunkIndex];
-  return animationState.chunkCache.get(descriptor.chunk_id) || null;
+  return animationState.chunkCache.get(chunkCacheKey(descriptor)) || null;
 }
 
 function currentFrame() {
@@ -1344,11 +1372,22 @@ function renderAnimationFrame() {
   const visiblePlayers = frame.players.filter(
     (player) => player.position_valid !== false,
   );
+  const observedPlayers = visiblePlayers.filter((player) => !player.imputed);
+  const imputedCount = visiblePlayers.length - observedPlayers.length;
   const namedPlayers = visiblePlayers.filter(
     (player) => Boolean(player.player_name),
   );
   document.getElementById("frame-name-coverage").textContent =
     `可确认姓名 ${namedPlayers.length} / ${visiblePlayers.length}`;
+  const observedElement = document.getElementById("frame-observed-count");
+  if (imputedCount || animationImputeEnabled()) {
+    observedElement.hidden = false;
+    observedElement.textContent = imputedCount
+      ? `本帧实测 ${observedPlayers.length}/22 · 虚线补位 ${imputedCount} 名`
+      : `本帧实测 ${observedPlayers.length}/22`;
+  } else {
+    observedElement.hidden = true;
+  }
   document.getElementById("frame-source").textContent =
     `帧来源：${frameSourceLabel(frame.frame_source)}`;
   const gapElement = document.getElementById("frame-gap");
@@ -1370,11 +1409,12 @@ function renderAnimationFrame() {
   const qualityElement = document.getElementById("frame-quality");
   if (frame.quality_notes?.length) {
     qualityElement.textContent =
-      `位置覆盖提示：当前仅 ${visiblePlayers.length} 名可见球员`;
+      `位置覆盖提示：当前仅 ${observedPlayers.length} 名实测可见球员`;
     qualityElement.classList.add("gap-warning");
   } else {
-    qualityElement.textContent =
-      `位置覆盖：${visiblePlayers.length} 名可见球员`;
+    qualityElement.textContent = imputedCount
+      ? `位置覆盖：实测 ${observedPlayers.length} 名 + 虚线补位 ${imputedCount} 名`
+      : `位置覆盖：${visiblePlayers.length} 名可见球员`;
     qualityElement.classList.remove("gap-warning");
   }
   document.getElementById("frame-counter").textContent =
@@ -1529,13 +1569,18 @@ function drawPlayers(context, canvas, players, teams) {
     if (teamView === "away" && player.team_name !== teams.away) continue;
     if (player.position_valid === false) continue;
     const point = toCanvasPoint(canvas, player);
+    const estimatedPosition = player.imputed === true || player.observed === false;
     context.beginPath();
     context.arc(point.x, point.y, player.keeper ? 9 : 7, 0, Math.PI * 2);
     context.fillStyle = player.team_name === teams.home ? "#75b9ff" : "#ff8b8b";
+    context.globalAlpha = estimatedPosition ? 0.42 : 1;
     context.fill();
+    context.setLineDash(estimatedPosition ? [4, 3] : []);
     context.lineWidth = player.actor ? 4 : 2;
     context.strokeStyle = player.actor ? "#ffd166" : "#ffffff";
     context.stroke();
+    context.setLineDash([]);
+    context.globalAlpha = 1;
     visiblePlayers.push({ player, point });
   }
   if (!showLabels) return;
@@ -1544,11 +1589,17 @@ function drawPlayers(context, canvas, players, teams) {
   context.font = "11px sans-serif";
   for (const { player, point } of visiblePlayers) {
     const rawPlayerId = String(player.player_id ?? "");
-    const playerLabel = player.player_name
-      || (!["", "None", "null", "undefined"].includes(rawPlayerId)
-        ? rawPlayerId
-        : null);
-    if (!playerLabel) continue;
+    const baseLabel = player.player_name
+      || (player.imputed
+        ? "补位"
+        : (!["", "None", "null", "undefined"].includes(rawPlayerId)
+          ? rawPlayerId
+          : null));
+    if (!baseLabel) continue;
+    const uncertainty = Number(player.uncertainty_radius);
+    const playerLabel = player.imputed && Number.isFinite(uncertainty) && uncertainty > 0
+      ? `${baseLabel} · ±${uncertainty.toFixed(1)}m`
+      : baseLabel;
     const width = context.measureText(playerLabel).width + 8;
     const height = 16;
     const candidates = [
@@ -1728,6 +1779,7 @@ function setAnimationControlsDisabled(disabled) {
     "previous-frame", "play-pause", "next-frame", "frame-timeline",
     "playback-speed", "display-mode", "team-view", "jump-time",
     "jump-time-button", "segment-length", "set-segment", "loop-segment",
+    "animation-impute",
   ].forEach((id) => {
     const element = document.getElementById(id);
     if (element) element.disabled = disabled;
@@ -1908,6 +1960,32 @@ document.getElementById("pitch-control-model").addEventListener("change", () => 
 });
 document.getElementById("pitch-control-impute").addEventListener("change", () => {
   loadPitchControl();
+});
+document.getElementById("animation-impute").addEventListener("change", async () => {
+  if (!animationState.manifest) return;
+  const enabled = document.getElementById("animation-impute").checked;
+  animationState.chunkCache.clear();
+  animationState.inFlight.clear();
+  const animationMessage = document.getElementById("animation-message");
+  animationMessage.textContent = enabled
+    ? "正在按角色模型补全每帧缺位球员…"
+    : "已恢复仅实测快照。";
+  try {
+    await selectChunk(animationState.chunkIndex, animationState.frameIndex);
+    const chunk = currentChunk();
+    if (enabled && chunk?.imputation) {
+      const info = chunk.imputation;
+      const methodLabel = {
+        role_model: "角色模型",
+        dead_reckoning: "历史位置死推",
+      }[info.primary_method] || "角色模型";
+      animationMessage.textContent = info.applied
+        ? `本片段已明确标记 ${info.imputed_player_total} 个战术推测位置（${methodLabel}，补位速度按 70% 处理）。`
+        : "本片段阵容或身份证据不足，未执行补位。";
+    }
+  } catch (error) {
+    animationMessage.textContent = error.message;
+  }
 });
 document.getElementById("pitch-control-view").addEventListener("change", () => {
   renderPitchControlCanvas();

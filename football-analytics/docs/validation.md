@@ -199,3 +199,27 @@ Metrica sample-game-1 跨数据集描述性结果：L0 RMSE 2.1008 米，L1 管�
 - 既有 v1 哈希回归、`impute_missing=false`、全场回放和评测分层测试保持通过。
 
 这些误差与命中率均是描述性模型检查，不构成真实位置恢复证明或职业评价标准。
+
+## 回放动画 22 人补位（2026-08-03）
+
+- 范围：StatsBomb 360 事件快照回放 chunk 端点新增 `impute_missing`
+  （默认 `false`）；补位为显示层能力，不改动任何已存储 revision 数据与
+  评测口径。
+- 样例分析：`ea554a10-fe05-413a-848a-703f6b28e66a`（revision 2，Leverkusen）。
+  注：本机 8012 端口被旧进程占用，验收在 8013 端口完成。
+- `GET /animation/chunks/event-00000?impute_missing=true`：20 帧全部补全到
+  22 人（19 帧角色模型补位、1 帧阵容证据不足保持不变），共 93 个补位点，
+  `primary_method=role_model`；补位球员含 `imputed=true`、`observed=false`、
+  `imputation_method`、`uncertainty_radius`（如 3.97 米）与 0.7 速度折扣
+  （如 effective_speed 1.887 m/s）；帧标量差值层按补位后阵容重算。
+- `impute_missing=false` 与默认（无参数）响应逐字节一致（Leverkusen 样例
+  回归通过）；已存储 chunk 文件不含任何补位字段，补位副本写在独立的
+  `imputed_chunks/` 指纹缓存目录。
+- 性能：基线 chunk 请求约 0.032 s；补位冷请求（含 16 MB 角色模型与
+  bundle 一次性加载）0.41 s，缓存热请求 0.039 s（约为基线 1.2 倍，低于
+  2 倍上限）；分析层 20 帧 60×40 网格补位 smoke 实测 22.8 ms。
+- 前端：动画控制区新增“补全缺位球员”开关（默认关，仅事件快照模式可用），
+  补位球员沿用关键帧面板的虚线低透明度渲染与 ±不确定度标签，元信息区
+  显示“本帧实测 N/22”；开关切换仅重新请求 chunk，不刷新页面。
+- 自动化：91 项测试全部通过；新增 5 项覆盖动画帧补位、默认关闭不变、
+  库缺失 L0 回退、端点回归与性能 smoke。

@@ -371,6 +371,25 @@ unified players, ball, observed/interpolated flags, optional event metadata,
 independent scalar fields, and optional motion-vector grids. Responses use gzip
 when the client advertises support.
 
+`GET /api/football/analyses/{analysis_id}/animation/chunks/{chunk_id}` accepts
+an optional `impute_missing` query parameter (default `false`). With
+`impute_missing=false` the response is the stored revision chunk unchanged.
+With `impute_missing=true` and `data_mode=event_snapshot`, each frame is filled
+to 22 players under the same L1/L0 policy as the key-frame endpoint: a locally
+trained, offline-gated role model is preferred, a recent identity-supported
+actor position remains the stronger temporal anchor, and an unavailable or
+rejected role library falls back to L0 dead reckoning. Added players carry
+`imputed=true`, `observed=false`, `imputation_method`, `uncertainty_radius`,
+and a 0.7x `effective_speed` discount, and the frame scalar difference layer is
+recomputed including those discounted players. Frames that cannot confirm two
+complete 11-player lineups are returned unchanged. The chunk adds top-level
+`impute_missing`, `imputation` provenance, and `limitations` fields, plus
+per-frame `visible_player_count`, `imputed_player_count`, and `total_expected`.
+The stored chunk is never modified; the augmented copy is cached under a
+fingerprinted key so repeat requests cost the same as the observed-only path.
+For `continuous_tracking` manifests the parameter is accepted but the chunk is
+returned unchanged.
+
 ## Human model feedback
 
 - `POST /api/football/analyses/{analysis_id}/model-feedback`
