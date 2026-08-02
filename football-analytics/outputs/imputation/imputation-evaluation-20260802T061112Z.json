@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-02T06:11:12.033717+00:00",
+  "status": "completed",
+  "configuration": {
+    "min_visible_players": 11,
+    "max_visible_players": 18,
+    "sample_stride_frames": 10,
+    "validation_modulus": 5,
+    "validation_remainder": 0,
+    "min_team_visible": 4,
+    "min_profile_samples": 30,
+    "max_reference_gap_seconds": 30.0,
+    "recent_reference_cutoff_seconds": 5.0,
+    "imputed_speed_discount": 0.7,
+    "rmse_improvement_gate": 0.2,
+    "median_error_gate_metres": 7.0,
+    "downstream_drop_gate_percentage_points": 1.0,
+    "random_seed": 20260802
+  },
+  "visibility_distribution": {
+    "range": [
+      11,
+      18
+    ],
+    "counts": {
+      "11": 104,
+      "12": 117,
+      "13": 144,
+      "14": 211,
+      "15": 190,
+      "16": 317,
+      "17": 397,
+      "18": 530
+    },
+    "probabilities": {
+      "11": 0.051741293532338306,
+      "12": 0.058208955223880594,
+      "13": 0.07164179104477612,
+      "14": 0.10497512437810945,
+      "15": 0.0945273631840796,
+      "16": 0.15771144278606966,
+      "17": 0.19751243781094527,
+      "18": 0.263681592039801
+    },
+    "sample_count": 2010,
+    "source": "StatsBomb 360 local sample freeze-frame counts"
+  },
+  "training": {
+    "sources": [
+      {
+        "dataset_id": "skillcorner-match-1886347",
+        "match_id": "1886347",
+        "provider": "SkillCorner Open Data",
+        "sampled_frames": 5906,
+        "usable_mask_frames": 3183,
+        "detected_truth_observations": 5947,
+        "raw_tracking_committed": false
+      },
+      {
+        "dataset_id": "skillcorner-match-2013725",
+        "match_id": "2013725",
+        "provider": "SkillCorner Open Data",
+        "sampled_frames": 5681,
+        "usable_mask_frames": 2967,
+        "detected_truth_observations": 5022,
+        "raw_tracking_committed": false
+      },
+      {
+        "dataset_id": "skillcorner-match-2015213",
+        "match_id": "2015213",
+        "provider": "SkillCorner Open Data",
+        "sampled_frames": 5992,
+        "usable_mask_frames": 3197,
+        "detected_truth_observations": 5375,
+        "raw_tracking_committed": false
+      },
+      {
+        "dataset_id": "skillcorner-match-2017461",
+        "match_id": "2017461",
+        "provider": "SkillCorner Open Data",
+        "sampled_frames": 5847,
+        "usable_mask_frames": 2410,
+        "detected_truth_observations": 4031,
+        "raw_tracking_committed": false
+      }
+    ],
+    "sample_count": 16303,
+    "detected_only": true,
+    "profile_count": 157
+  },
+  "skillcorner": {
+    "sample_count": 4072,
+    "paired_sample_count": 3974,
+    "coverage": {
+      "l0": 0.9759332023575639,
+      "l1": 1.0,
+      "paired": 0.9759332023575639
+    },
+    "overall": {
+      "l0": {
+        "sample_count": 3974,
+        "rmse": 10.7628,
+        "median_error": 1.514,
+        "p75_error": 3.0882
+      },
+      "l1": {
+        "sample_count": 3974,
+        "rmse": 5.4504,
+        "median_error": 1.5034,
+        "p75_error": 2.9895
+      }
+    },
+    "role_only_diagnostic": {
+      "sample_count": 4072,
+      "rmse": 13.0026,
+      "median_error": 8.0866,
+      "p75_error": 13.2317
+    },
+    "by_position_group": {
+      "center_back": {
+        "l0": {
+          "sample_count": 669,
+          "rmse": 11.8069,
+          "median_error": 1.4004,
+          "p75_error": 2.9519
+        },
+        "l1": {
+          "sample_count": 669,
+          "rmse": 4.3952,
+          "median_error": 1.3982,
+          "p75_error": 2.886
+        }
+      },
+      "forward": {
+        "l0": {
+          "sample_count": 625,
+          "rmse": 12.6092,
+          "median_error": 1.5997,
+          "p75_error": 3.5294
+        },
+        "l1": {
+          "sample_count": 625,
+          "rmse": 6.6146,
+          "median_error": 1.5759,
+          "p75_error": 3.3565
+        }
+      },
+      "fullback": {
+        "l0": {
+          "sample_count": 824,
+          "rmse": 11.6792,
+          "median_error": 1.5837,
+          "p75_error": 3.6337
+        },
+        "l1": {
+          "sample_count": 824,
+          "rmse": 6.1859,
+          "median_error": 1.5259,
+          "p75_error": 3.2311
+        }
+      },
+      "goalkeeper": {
+        "l0": {
+          "sample_count": 100,
+          "rmse": 1.8166,
+          "median_error": 0.5327,
+          "p75_error": 0.9805
+        },
+        "l1": {
+          "sample_count": 100,
+          "rmse": 1.8636,
+          "median_error": 0.5327,
+          "p75_error": 0.9647
+        }
+      },
+      "midfielder": {
+        "l0": {
+          "sample_count": 436,
+          "rmse": 7.7751,
+          "median_error": 1.6036,
+          "p75_error": 2.7929
+        },
+        "l1": {
+          "sample_count": 436,
+          "rmse": 5.7947,
+          "median_error": 1.5777,
+          "p75_error": 2.754
+        }
+      },
+      "winger": {
+        "l0": {
+          "sample_count": 1320,
+          "rmse": 9.8712,
+          "median_error": 1.5751,
+          "p75_error": 3.0301
+        },
+        "l1": {
+          "sample_count": 1320,
+          "rmse": 4.8671,
+          "median_error": 1.573,
+          "p75_error": 3.0038
+        }
+      }
+    },
+    "rmse_improvement_rate": 0.4935890288772438,
+    "gate": {
+      "required_rmse_improvement_rate": 0.2,
+      "maximum_l1_median_error_metres": 7.0,
+      "passed": true,
+      "reason": "L1 passed both offline thresholds.",
+      "evaluated_pipeline": "recent detected reference when gap is within the configured cutoff; otherwise tactical role model"
+    }
+  },
+  "metrica": {
+    "sample_count": 3524,
+    "paired_sample_count": 3518,
+    "coverage": {
+      "l0": 0.9982973893303064,
+      "l1": 1.0,
+      "paired": 0.9982973893303064
+    },
+    "overall": {
+      "l0": {
+        "sample_count": 3518,
+        "rmse": 2.1008,
+        "median_error": 0.6273,
+        "p75_error": 1.431
+      },
+      "l1": {
+        "sample_count": 3518,
+        "rmse": 2.3375,
+        "median_error": 0.6273,
+        "p75_error": 1.431
+      }
+    },
+    "role_only_diagnostic": {
+      "sample_count": 3524,
+      "rmse": 27.6999,
+      "median_error": 22.1051,
+      "p75_error": 33.1206
+    },
+    "by_position_group": {
+      "center_back": {
+        "l0": {
+          "sample_count": 794,
+          "rmse": 1.8047,
+          "median_error": 0.6592,
+          "p75_error": 1.4682
+        },
+        "l1": {
+          "sample_count": 794,
+          "rmse": 1.8047,
+          "median_error": 0.6592,
+          "p75_error": 1.4682
+        }
+      },
+      "forward": {
+        "l0": {
+          "sample_count": 659,
+          "rmse": 2.0148,
+          "median_error": 0.6222,
+          "p75_error": 1.4302
+        },
+        "l1": {
+          "sample_count": 659,
+          "rmse": 2.0148,
+          "median_error": 0.6222,
+          "p75_error": 1.4302
+        }
+      },
+      "fullback": {
+        "l0": {
+          "sample_count": 477,
+          "rmse": 2.5537,
+          "median_error": 0.6632,
+          "p75_error": 1.4775
+        },
+        "l1": {
+          "sample_count": 477,
+          "rmse": 3.5472,
+          "median_error": 0.6632,
+          "p75_error": 1.4775
+        }
+      },
+      "goalkeeper": {
+        "l0": {
+          "sample_count": 319,
+          "rmse": 0.7755,
+          "median_error": 0.3313,
+          "p75_error": 0.6327
+        },
+        "l1": {
+          "sample_count": 319,
+          "rmse": 0.7755,
+          "median_error": 0.3313,
+          "p75_error": 0.6327
+        }
+      },
+      "midfielder": {
+        "l0": {
+          "sample_count": 616,
+          "rmse": 2.427,
+          "median_error": 0.7318,
+          "p75_error": 1.4618
+        },
+        "l1": {
+          "sample_count": 616,
+          "rmse": 2.427,
+          "median_error": 0.7318,
+          "p75_error": 1.4618
+        }
+      },
+      "winger": {
+        "l0": {
+          "sample_count": 653,
+          "rmse": 2.2597,
+          "median_error": 0.7099,
+          "p75_error": 1.8048
+        },
+        "l1": {
+          "sample_count": 653,
+          "rmse": 2.5174,
+          "median_error": 0.7099,
+          "p75_error": 1.8048
+        }
+      }
+    },
+    "rmse_improvement_rate": -0.11267136329017513,
+    "gate": {
+      "required_rmse_improvement_rate": 0.2,
+      "maximum_l1_median_error_metres": 7.0,
+      "passed": false,
+      "reason": "L1 did not pass both offline thresholds and must stay offline.",
+      "evaluated_pipeline": "recent detected reference when gap is within the configured cutoff; otherwise tactical role model"
+    },
+    "source": {
+      "dataset_id": "metrica-sample-game-1",
+      "provider": "Metrica Sports Sample Data",
+      "loaded_frames": 12000,
+      "usable_mask_frames": 593,
+      "position_group_evidence": "inferred from anonymous period-average formation ranks"
+    },
+    "used_for_gate": false
+  },
+  "gate_passed": true,
+  "limitations": [
+    "Imputed positions are tactical plausibility estimates, not recovered truth.",
+    "SkillCorner provider-extrapolated positions are excluded from truth.",
+    "Metrica position groups are inferred from anonymous average locations and are not used for the gate."
+  ]
+}

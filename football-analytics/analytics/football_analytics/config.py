@@ -49,6 +49,69 @@ POSITION_GROUP_PRIORS: dict[str, dict[str, float]] = {
     "forward": {"reaction_time": 0.3, "effective_speed": 6.0},
 }
 
+# SkillCorner uses broader provider-native labels than StatsBomb. Keeping the
+# mapping explicit lets offline imputation training reuse the same six tactical
+# groups without claiming that the providers' position taxonomies are equal.
+SKILLCORNER_POSITION_GROUP_MAP: dict[str, str] = {
+    "Goalkeeper": "goalkeeper",
+    "Central Defender": "center_back",
+    "Full Back": "fullback",
+    "Midfield": "midfielder",
+    "Wide Attacker": "winger",
+    "Center Forward": "forward",
+}
+
+
+@dataclass(frozen=True)
+class ImputationConfig:
+    """Deterministic masking, fitting, and evidence-gate parameters."""
+
+    min_visible_players: int = 11
+    max_visible_players: int = 18
+    sample_stride_frames: int = 10
+    validation_modulus: int = 5
+    validation_remainder: int = 0
+    min_team_visible: int = 4
+    min_profile_samples: int = 30
+    max_reference_gap_seconds: float = 30.0
+    recent_reference_cutoff_seconds: float = 5.0
+    imputed_speed_discount: float = 0.7
+    rmse_improvement_gate: float = 0.20
+    median_error_gate_metres: float = 7.0
+    downstream_drop_gate_percentage_points: float = 1.0
+    random_seed: int = 20260802
+
+    def validate(self) -> None:
+        """Reject masking or gate settings that would make evidence ambiguous."""
+        if not 1 <= self.min_visible_players <= self.max_visible_players <= 22:
+            raise ValueError("Visible-player bounds must stay between 1 and 22.")
+        if self.sample_stride_frames < 1 or self.validation_modulus < 2:
+            raise ValueError("Masking stride and validation modulus are invalid.")
+        if not 0 <= self.validation_remainder < self.validation_modulus:
+            raise ValueError("validation_remainder must fit validation_modulus.")
+        if self.min_team_visible < 1 or self.min_profile_samples < 1:
+            raise ValueError("Imputation sample thresholds must be positive.")
+        if self.max_reference_gap_seconds <= 0:
+            raise ValueError("max_reference_gap_seconds must be positive.")
+        if not 0 < self.recent_reference_cutoff_seconds <= self.max_reference_gap_seconds:
+            raise ValueError(
+                "recent_reference_cutoff_seconds must fit the reference window."
+            )
+        if not 0 < self.imputed_speed_discount <= 1:
+            raise ValueError("imputed_speed_discount must be in (0, 1].")
+        if not 0 <= self.rmse_improvement_gate < 1:
+            raise ValueError("rmse_improvement_gate must be in [0, 1).")
+        if self.median_error_gate_metres <= 0:
+            raise ValueError("median_error_gate_metres must be positive.")
+        if self.downstream_drop_gate_percentage_points < 0:
+            raise ValueError(
+                "downstream_drop_gate_percentage_points cannot be negative."
+            )
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return imputation settings in a JSON-compatible representation."""
+        return asdict(self)
+
 
 @dataclass(frozen=True)
 class SegmentFilter:

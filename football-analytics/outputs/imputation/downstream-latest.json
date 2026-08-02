@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-02T06:15:37.535269+00:00",
+  "status": "completed",
+  "source_revisions": [
+    {
+      "analysis_id": "f09a6d08-9c45-41e2-b5e5-37b67258524a",
+      "revision": 1,
+      "match_id": 3869685
+    },
+    {
+      "analysis_id": "606382f9-b90c-4084-88bd-db6ad367513a",
+      "revision": 1,
+      "match_id": 3895158
+    }
+  ],
+  "baseline": {
+    "unique_event_count": 500,
+    "unique_match_count": 2,
+    "models": {
+      "v1": {
+        "hits": 296,
+        "sample_count": 500,
+        "hit_rate": 0.592,
+        "wilson_95": {
+          "low": 0.5483795122858897,
+          "high": 0.6342176090691847
+        }
+      },
+      "v2": {
+        "hits": 331,
+        "sample_count": 500,
+        "hit_rate": 0.662,
+        "wilson_95": {
+          "low": 0.6194427380354692,
+          "high": 0.7020869756549879
+        }
+      }
+    },
+    "comparison": {
+      "v2_minus_v1": 0.07000000000000006,
+      "interpretation": "descriptive_model_comparison_only"
+    }
+  },
+  "impute_missing_true": {
+    "unique_event_count": 500,
+    "unique_match_count": 2,
+    "models": {
+      "v1": {
+        "hits": 294,
+        "sample_count": 500,
+        "hit_rate": 0.588,
+        "wilson_95": {
+          "low": 0.5443465920099858,
+          "high": 0.630311524068781
+        }
+      },
+      "v2": {
+        "hits": 332,
+        "sample_count": 500,
+        "hit_rate": 0.664,
+        "wilson_95": {
+          "low": 0.62148722415566,
+          "high": 0.704011992172951
+        }
+      }
+    },
+    "comparison": {
+      "v2_minus_v1": 0.07600000000000007,
+      "interpretation": "descriptive_model_comparison_only"
+    }
+  },
+  "v2_hit_rate_drop_percentage_points": -0.2,
+  "maximum_allowed_drop_percentage_points": 1.0,
+  "accepted": true,
+  "action": "role_model_enabled",
+  "limitations": [
+    "The next-touch hit rate is a descriptive downstream check, not scientific validation.",
+    "Imputed positions remain tactical estimates even when the gate passes."
+  ]
+}

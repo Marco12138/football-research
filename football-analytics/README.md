@@ -293,6 +293,33 @@ M/N”和参数来源。完整公式、位置映射、缺位政策与
 硬门槛。评测另外按下一个触球者位置证据输出 `observed / extrapolated /
 unknown` 三档，避免把广播外推位置与实测位置混为同一证据质量。
 
+### StatsBomb 镜头外球员补位
+
+关键帧端点继续默认 `impute_missing=false`。显式选择
+`impute_missing=true` 且阵容能确认双方各 11 名在场球员时，系统使用两层
+证据策略补到 22 人：
+
+- L0：稳定身份球员的最近两次事件执行者位置，按观测方向死推并裁剪球场边界；
+- L1：4 场 SkillCorner `is_detected=true` 人工遮罩样本训练的角色结构模型；
+- 5 秒内有实测历史时优先保留 L0，历史缺失或过旧时使用 L1；
+- 角色模型文件缺失或任一门槛失败时自动回退 L0。
+
+补位球员始终带 `imputed=true`、`observed=false`、`imputation_method`、
+`uncertainty_radius` 和 `identity_assignment`，并继续使用 0.7 速度折扣及虚线
+低透明度渲染。SkillCorner 离线门槛中，L1 管线 RMSE 5.45 米，相对 L0
+下降 49.36%；StatsBomb 独立集由 66.20% 变为 66.40%，没有触发 1 个百分点
+回滚门槛。纯角色模型单独 RMSE 仍为 13.00 米，因此不能脱离近期实测证据
+解释为真实位置还原。完整方法和局限见
+[docs/imputation.md](docs/imputation.md)，实际验收见
+[docs/validation.md](docs/validation.md)。
+
+离线重建与下游门槛：
+
+```bash
+.venv/bin/python scripts/evaluate_imputation.py
+PYTHONPATH=analytics:. .venv/bin/python scripts/evaluate_imputation_downstream.py
+```
+
 ## 连续 Tracking 与运动向量场
 
 网站同时支持一套独立的长表 CSV 适配器。最小必需字段为：
@@ -685,4 +712,5 @@ python -m pytest
 标量和向量场、分块边界、球队映射、API 创建/查询/结果/报告/重算、人工反馈
 教练指标、关键时刻、球员视图数据、嵌入式射门定格位置和未知
 `analysis_id`，以及 v2 概率归一、速度单调性、参数调优集/独立集隔离、
-重复 revision 去重和扩展 tracking 窗口。当前版本通过 76 项测试。
+重复 revision 去重、扩展 tracking 窗口、补位遮罩、L0 边界、L1 质心锚定与
+StatsBomb 22 人补位字段及双门槛加载保护。当前版本通过 86 项测试。

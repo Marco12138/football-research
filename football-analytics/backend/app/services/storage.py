@@ -23,6 +23,10 @@ class AnalysisStorage:
         """Return the machine-local calibration library path."""
         return self.settings.var_dir / "calibration_library.json"
 
+    def role_imputer_path(self) -> Path:
+        """Return the machine-local evidence-gated role imputer path."""
+        return self.settings.var_dir / "role_imputer.json"
+
     def evaluation_latest_path(self) -> Path:
         """Return the latest model-evaluation JSON alias."""
         return self.settings.evaluation_dir / "latest.json"

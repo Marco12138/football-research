@@ -270,6 +270,15 @@ function limitationLabel(value) {
   if (value.includes("imputation was requested but not applied")) {
     return "已请求缺位补全，但匿名 360 点无法跨快照可靠关联，因此没有执行补位。";
   }
+  if (value.includes("tactical position estimates")) {
+    return "镜头外补位是战术合理性估计，不是真实位置还原；补位点均使用虚线和低透明度。";
+  }
+  if (value.includes("Role imputer library is unavailable")) {
+    return "本机没有通过门槛的战术结构模型，当前仅可使用 L0 历史位置基线。";
+  }
+  if (value.includes("StatsBomb downstream gate")) {
+    return "战术结构模型尚未通过 StatsBomb 下游回归门槛，已自动回退 L0。";
+  }
   if (value.includes("velocity") || value.includes("speed")) {
     return "当前数据缺少可靠速度信息，速度相关图层不可用或仅供实验观察。";
   }
@@ -384,9 +393,15 @@ function renderPitchControlPanel(payload) {
     `关键事件：${formatPreciseClock(frame.elapsed_seconds)} ${eventTypeLabel(frame.event_type)} · ${frame.player || "球员未知"}`;
   const playerSelect = document.getElementById("pitch-control-player");
   playerSelect.innerHTML = payload.players.map((player, index) => {
-    const label = player.name
+    let label = player.name
       ? `${player.name}${player.jersey_number ? ` #${player.jersey_number}` : ""}`
       : `匿名可见球员 ${index + 1}`;
+    if (player.imputed) {
+      const uncertainty = Number(player.uncertainty_radius);
+      label += Number.isFinite(uncertainty) && uncertainty > 0
+        ? ` · 战术推测 ±${uncertainty.toFixed(1)}米`
+        : " · 历史位置推测";
+    }
     return `<option value="${escapeHtml(player.id)}">${escapeHtml(label)}</option>`;
   }).join("");
   document.getElementById("pitch-control-limitations").innerHTML =
@@ -397,8 +412,18 @@ function renderPitchControlPanel(payload) {
     0,
     Number(payload.visible_player_count || 0) - Number(payload.observed_player_count ?? payload.visible_player_count ?? 0),
   );
+  const imputedPlayers = (payload.players || []).filter((player) => player.imputed);
+  const roleImputed = imputedPlayers.filter(
+    (player) => player.imputation_method === "role_model",
+  );
+  const uncertaintyValues = roleImputed
+    .map((player) => Number(player.uncertainty_radius))
+    .filter((value) => Number.isFinite(value) && value > 0);
+  const uncertaintyText = uncertaintyValues.length
+    ? `；角色模型不确定度 ${Math.min(...uncertaintyValues).toFixed(1)}–${Math.max(...uncertaintyValues).toFixed(1)} 米`
+    : "";
   status.textContent = payload.imputed_player_count
-    ? `已明确标记 ${payload.imputed_player_count} 名补位球员；补位速度按先验的 70% 处理。`
+    ? `已明确标记 ${payload.imputed_player_count} 名战术推测位置，其中 ${roleImputed.length} 名来自角色模型${uncertaintyText}；补位速度按 70% 处理。`
     : extrapolatedCount
       ? `${extrapolatedCount} 名球员为画面外推断位置，个人位置以低透明度虚线标记；队级公式保持不变。`
     : fallbackCells
@@ -494,7 +519,11 @@ function drawPitchControlPlayers(context, canvas, players) {
     context.setLineDash([]);
     if (player.name) {
       context.fillStyle = "#ffffff";
-      context.fillText(player.name, point.x + 10, point.y - 9);
+      const uncertainty = Number(player.uncertainty_radius);
+      const suffix = player.imputed && Number.isFinite(uncertainty) && uncertainty > 0
+        ? ` · ±${uncertainty.toFixed(1)}m`
+        : "";
+      context.fillText(`${player.name}${suffix}`, point.x + 10, point.y - 9);
     } else if (player.imputed) {
       context.fillStyle = "#ffffff";
       context.fillText(`补位 ${index + 1}`, point.x + 10, point.y - 9);

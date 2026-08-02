@@ -45,6 +45,7 @@ from football_analytics.interaction_field import (
     update_library,
 )
 from football_analytics.interaction_field.calibration_library import write_library
+from football_analytics.interaction_field.role_imputer import load_role_imputer
 from football_analytics.metrics import calculate_basic_metrics
 from football_analytics.tracking import derive_kinematics, load_tracking_csv
 from football_analytics.tracking.models import TrackingSequence
@@ -67,7 +68,7 @@ from .storage import AnalysisStorage
 
 ANIMATION_SCHEMA_VERSION = 2
 DENSE_SEGMENT_SCHEMA_VERSION = 2
-KEYFRAME_PITCH_CONTROL_SCHEMA_VERSION = 1
+KEYFRAME_PITCH_CONTROL_SCHEMA_VERSION = 2
 
 
 class AnalysisService:
@@ -804,6 +805,15 @@ class AnalysisService:
         if library_path.exists():
             stat = library_path.stat()
             library_fingerprint = f"{stat.st_size}:{stat.st_mtime_ns}"
+        role_imputer = None
+        role_imputer_limitations: list[str] = []
+        role_imputer_fingerprint = None
+        if impute_missing:
+            role_path = self.storage.role_imputer_path()
+            role_imputer, role_imputer_limitations = load_role_imputer(role_path)
+            if role_path.exists():
+                stat = role_path.stat()
+                role_imputer_fingerprint = f"{stat.st_size}:{stat.st_mtime_ns}"
         cache_material = json.dumps(
             {
                 "schema_version": KEYFRAME_PITCH_CONTROL_SCHEMA_VERSION,
@@ -813,6 +823,7 @@ class AnalysisService:
                 "tracking_fingerprint": tracking_fingerprint,
                 "tracking_events_fingerprint": tracking_events_fingerprint,
                 "calibration_library_fingerprint": library_fingerprint,
+                "role_imputer_fingerprint": role_imputer_fingerprint,
             },
             sort_keys=True,
             separators=(",", ":"),
@@ -886,6 +897,8 @@ class AnalysisService:
             tracking=tracking,
             calibration_library=calibration_library,
             calibration_library_limitations=calibration_library_limitations,
+            role_imputer=role_imputer,
+            role_imputer_limitations=role_imputer_limitations,
         )
         payload.update(
             {
@@ -1313,6 +1326,9 @@ class AnalysisService:
         calibration_library: dict[str, Any] | None,
         library_warnings: list[str],
         parameter_overrides: dict[str, Any] | None = None,
+        impute_missing: bool = False,
+        role_imputer: dict[str, Any] | None = None,
+        role_imputer_limitations: list[str] | None = None,
     ) -> dict[str, Any]:
         """Load one provider context and run the pure evaluation rules."""
         inputs = record.inputs_json
@@ -1395,6 +1411,9 @@ class AnalysisService:
                 tracking_calibrations=revision_calibrations,
                 calibration_library=calibration_library,
                 calibration_library_limitations=library_warnings,
+                impute_missing=impute_missing,
+                role_imputer=role_imputer,
+                role_imputer_limitations=role_imputer_limitations,
             )
 
         return evaluate_revision(

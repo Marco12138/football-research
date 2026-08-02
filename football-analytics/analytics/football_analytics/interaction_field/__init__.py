@@ -32,6 +32,23 @@ from .pitch_control import (
     compute_arrival_time_pitch_control,
     impute_missing_tracking_players,
 )
+from .imputation import (
+    active_lineup_players,
+    build_statsbomb_actor_history,
+    dead_reckon_player,
+    impute_statsbomb_players,
+)
+from .imputation_eval import (
+    evaluate_imputation_records,
+    mask_detected_players,
+    visibility_distribution,
+)
+from .role_imputer import (
+    fit_role_imputer,
+    impute_role_slots,
+    load_role_imputer,
+    predict_role_position,
+)
 from .tracking_scalar import compute_tracking_scalar_fields
 from .vector import compute_motion_vector_field
 from .tuning import (
@@ -61,6 +78,17 @@ __all__ = [
     "calibration_for_position",
     "gaussian_player_influence",
     "impute_missing_tracking_players",
+    "active_lineup_players",
+    "build_statsbomb_actor_history",
+    "dead_reckon_player",
+    "impute_statsbomb_players",
+    "evaluate_imputation_records",
+    "mask_detected_players",
+    "visibility_distribution",
+    "fit_role_imputer",
+    "impute_role_slots",
+    "load_role_imputer",
+    "predict_role_position",
     "independent_gate",
     "evaluate_control_at_point",
     "evaluate_revision",

@@ -87,10 +87,13 @@ StatsBomb 360 没有连续速度。只有事件执行者能由事件记录绑定
 - 默认只计算当前真实快照中的可见球员，并返回 `visible_player_count/22`。
 - SkillCorner 返回 `observed_player_count/visible_player_count`；当前帧中
   `observed=false` 的供应商外推位置仍参与原公式，但在页面以虚线低透明度标注。
-- 只有连续 tracking 提供稳定身份时，`impute_missing=true` 才能从最近真实
-  观测帧补位；补位球员标记 `imputed=true`，有效速度乘 0.7。
-- StatsBomb 360 匿名点不允许跨帧最近邻匹配，因此即使请求补位也不会执行，
-  响应会返回 `imputation_supported=false` 和限制说明。
+- 连续 tracking 提供稳定身份时，`impute_missing=true` 可从最近真实观测帧
+  补位；补位球员标记 `imputed=true`，有效速度乘 0.7。
+- StatsBomb 只有在阵容区间能确认双方各 11 名在场球员时才支持补位。可见匿名
+  点仍保持匿名；系统推断尚未被代表的角色槽位，而不是给匿名点强行命名。
+- StatsBomb L0 使用身份明确的历史事件执行者位置；L1 使用通过离线遮罩与下游
+  门槛的角色结构模型。新增点公开方法、不确定度和身份推断边界；有效速度同样
+  乘 0.7。角色库缺失或门槛失败时回退 L0。
 - 不推断匿名球员姓名、号码、速度、朝向或连续轨迹。
 
 ## 关键帧接口
@@ -108,8 +111,9 @@ GET /api/football/analyses/{analysis_id}/keyframes/{event_id}/pitch-control
 ## 当前样例边界
 
 `78:45` 进球帧有 11 个 StatsBomb 360 可见位置。事件记录能可靠命名射门者
-Victor Okoh Boniface；其余 10 个点不带稳定球员身份。系统因此显示
-“可见球员 11/22”，不会把阵容名单强行分配给匿名点。
+Victor Okoh Boniface；其余 10 个点不带稳定球员身份。默认仍显示“可见球员
+11/22”。显式请求补位后返回 22 人，其中 11 个新增点均标为战术推测；原有
+10 个匿名可见点不会被重新命名。模型、门槛和误差见 [imputation.md](imputation.md)。
 
 客观一致性检验见 [pitch_control_v2_validation.md](pitch_control_v2_validation.md)。
 当前默认切换依据为去重后的多场下一触球点一致性检验，而不是早期单场射门

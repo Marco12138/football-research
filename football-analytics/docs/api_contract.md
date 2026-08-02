@@ -214,6 +214,10 @@ The response adds only this new contract and does not change `/results`:
       "imputed": false,
       "observed": true,
       "stable_identity": false,
+      "imputation_method": null,
+      "reference_frame_gap_seconds": null,
+      "uncertainty_radius": null,
+      "identity_assignment": null,
       "calibration": {"source": "global_default"},
       "layers": {"control": []}
     }
@@ -225,11 +229,31 @@ The response adds only this new contract and does not change `/results`:
   "visible_player_count": 11,
   "observed_player_count": 11,
   "total_expected": 22,
+  "imputation_provenance": {
+    "requested": false,
+    "applied": false,
+    "primary_method": null
+  },
   "parameters": {},
   "quality": {},
   "limitations": []
 }
 ```
+
+For StatsBomb analyses, `impute_missing=false` preserves the observed snapshot
+unchanged. With `impute_missing=true`, imputation is only supported when the
+lineup intervals identify 11 active players for each team. A locally trained,
+offline-gated role model is preferred; a recent identity-supported actor
+position remains the stronger temporal anchor, and an unavailable or rejected
+role library falls back to L0 dead reckoning. Every added point remains
+`imputed=true` and includes its method, uncertainty, identity-assignment
+boundary, and top-level provenance. Anonymous visible 360 points are not renamed
+or linked across snapshots.
+
+The model artifact is accepted only when the SkillCorner artificial-mask gate
+and the fixed StatsBomb downstream gate pass. Current descriptive evidence and
+limitations are documented in `docs/imputation.md`; passing these checks does
+not make an imputed point an observed off-camera location.
 
 Each player calibration may additionally contain a provenance-preserving
 `blend` object:

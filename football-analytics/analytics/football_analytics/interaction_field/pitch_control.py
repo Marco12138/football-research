@@ -17,12 +17,18 @@ import pandas as pd
 from ..config import (
     POSITION_GROUP_BY_NAME,
     POSITION_GROUP_PRIORS,
+    ImputationConfig,
     InteractionFieldConfig,
 )
 from ..domain import MatchInfo
 from ..tracking.models import TrackingFrame, TrackingSequence
 from .model import gaussian_player_influence
 from .calibration_library import blend_calibration_values
+from .imputation import (
+    active_lineup_players,
+    build_statsbomb_actor_history,
+    impute_statsbomb_players,
+)
 
 
 @dataclass(frozen=True)
@@ -141,6 +147,8 @@ def build_keyframe_pitch_control(
     tracking_calibrations: dict[str, PlayerCalibration] | None = None,
     calibration_library: dict[str, Any] | None = None,
     calibration_library_limitations: list[str] | None = None,
+    role_imputer: dict[str, Any] | None = None,
+    role_imputer_limitations: list[str] | None = None,
 ) -> dict[str, Any]:
     """Build a single-frame v1 or v2 control payload for one event UUID."""
     config.validate()
@@ -190,8 +198,19 @@ def build_keyframe_pitch_control(
             snapshot, event, match, lineup_index, config
         )
         calibration_source = _overall_calibration_source(players)
-        imputation_supported = all(
-            bool(player.get("stable_identity")) for player in players
+        active_players = active_lineup_players(lineups, event)
+        active_counts: dict[str, int] = defaultdict(int)
+        for active_player in active_players:
+            active_counts[str(active_player.get("team"))] += 1
+        complete_active_lineup = (
+            len(active_counts) == 2
+            and all(count == 11 for count in active_counts.values())
+        )
+        actor_history = build_statsbomb_actor_history(
+            events, three_sixty, match, config
+        )
+        imputation_supported = complete_active_lineup and bool(
+            role_imputer or actor_history
         )
         for player in players:
             calibration = blend_player_calibration(
@@ -209,6 +228,12 @@ def build_keyframe_pitch_control(
         "Each key frame is calculated independently; no field interpolation is used.",
     ]
     limitations.extend(calibration_library_limitations or [])
+    limitations.extend(role_imputer_limitations or [])
+    imputation_provenance: dict[str, Any] = {
+        "requested": bool(impute_missing),
+        "applied": False,
+        "primary_method": None,
+    }
     if frame_source != "tracking":
         limitations.extend(
             [
@@ -228,10 +253,81 @@ def build_keyframe_pitch_control(
                 config,
                 revision_calibrations,
             )
+            imputation_provenance = {
+                "requested": True,
+                "applied": bool(imputed_count),
+                "primary_method": "nearest_tracking_observation",
+            }
         elif not imputation_supported:
             limitations.append(
                 "Missing-player imputation was requested but not applied because anonymous 360 points cannot be linked across snapshots."
             )
+        else:
+            imputed_rows, imputation_provenance = impute_statsbomb_players(
+                players,
+                active_players,
+                actor_history,
+                event=event,
+                match=match,
+                ball=ball,
+                field_config=config,
+                role_model=role_imputer,
+            )
+            for row in imputed_rows:
+                base = blend_player_calibration(
+                    calibration_for_position(row.get("position_name"), config),
+                    calibration_library,
+                    config.prior_strength,
+                )
+                calibration = _discount_imputed_calibration(
+                    base, ImputationConfig().imputed_speed_discount
+                )
+                players.append(
+                    {
+                        "id": str(row.get("player_id")),
+                        "name": row.get("name"),
+                        "jersey_number": row.get("jersey_number"),
+                        "team": row.get("team"),
+                        "x": float(row["x"]),
+                        "y": float(row["y"]),
+                        "actor": False,
+                        "keeper": row.get("position_group") == "goalkeeper",
+                        "imputed": True,
+                        "observed": False,
+                        "stable_identity": True,
+                        "imputation_method": row.get("imputation_method"),
+                        "reference_frame_gap_seconds": row.get(
+                            "reference_frame_gap_seconds"
+                        ),
+                        "uncertainty_radius": row.get("uncertainty_radius"),
+                        "imputation_profile": row.get("imputation_profile"),
+                        "identity_assignment": row.get("identity_assignment"),
+                        "l1_selection": row.get("l1_selection"),
+                        "calibration": calibration.to_dict(),
+                        "reaction_time": calibration.reaction_time,
+                        "effective_speed": calibration.effective_speed,
+                    }
+                )
+            imputed_count = len(imputed_rows)
+            imputation_provenance = {
+                **imputation_provenance,
+                "applied": bool(imputed_rows),
+                "role_model_generated_at": (
+                    role_imputer.get("generated_at") if role_imputer else None
+                ),
+                "role_model_detected_only": (
+                    bool(role_imputer.get("detected_only"))
+                    if role_imputer else None
+                ),
+                "interpretation": (
+                    "Tactical plausibility estimate, not reconstruction of a "
+                    "true off-camera position."
+                ),
+            }
+            if imputed_rows:
+                limitations.append(
+                    "Missing StatsBomb players are tactical position estimates; they are not observed off-camera locations."
+                )
 
     if len(players) < 22:
         limitations.append(
@@ -272,6 +368,14 @@ def build_keyframe_pitch_control(
                 "imputed": bool(player.get("imputed")),
                 "observed": bool(player.get("observed", True)),
                 "stable_identity": bool(player.get("stable_identity")),
+                "imputation_method": player.get("imputation_method"),
+                "reference_frame_gap_seconds": player.get(
+                    "reference_frame_gap_seconds"
+                ),
+                "uncertainty_radius": player.get("uncertainty_radius"),
+                "imputation_profile": player.get("imputation_profile"),
+                "identity_assignment": player.get("identity_assignment"),
+                "l1_selection": player.get("l1_selection"),
                 "calibration": player["calibration"],
                 "layers": {"control": np.round(layer, 6).tolist()},
             }
@@ -359,6 +463,7 @@ def build_keyframe_pitch_control(
         "impute_missing_requested": bool(impute_missing),
         "imputation_supported": imputation_supported,
         "imputed_player_count": imputed_count,
+        "imputation_provenance": imputation_provenance,
         "parameters": config.to_dict(),
         "quality": {
             "probability_normalization_max_error": (
@@ -613,6 +718,41 @@ def impute_missing_tracking_players(
             }
         )
     return output, len(output) - len(current_players)
+
+
+def _discount_imputed_calibration(
+    base: PlayerCalibration,
+    discount: float,
+) -> PlayerCalibration:
+    """Apply the existing explicit movement discount to an imputed position."""
+    return PlayerCalibration(
+        reaction_time=base.reaction_time,
+        effective_speed=base.effective_speed * discount,
+        source=base.source,
+        position_name=base.position_name,
+        position_group=base.position_group,
+        speed_sample_count=base.speed_sample_count,
+        reaction_sample_count=base.reaction_sample_count,
+        detected_sample_count=base.detected_sample_count,
+        extrapolated_sample_count=base.extrapolated_sample_count,
+        downgraded_reason=base.downgraded_reason,
+        blend={
+            **(base.blend or {
+                "match_samples": {
+                    "effective_speed": base.speed_sample_count,
+                    "reaction_time": base.reaction_sample_count,
+                },
+                "prior_samples": 0.0,
+                "library_position_group": None,
+                "library_used": False,
+                "library_medians": {
+                    "effective_speed": None,
+                    "reaction_time": None,
+                },
+            }),
+            "imputation_speed_discount": discount,
+        },
+    )
 
 
 def _compute_v1_single_frame(
