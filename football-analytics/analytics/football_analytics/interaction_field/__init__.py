@@ -1,5 +1,9 @@
 """Experimental scalar interaction-field model."""
 
+from .animation_imputation import (
+    ANIMATION_IMPUTATION_SCHEMA_VERSION,
+    impute_event_snapshot_chunk_frames,
+)
 from .dense_segment import build_dense_event_segment
 from .evaluation import (
     build_evaluation_result,
@@ -58,6 +62,7 @@ from .tuning import (
 )
 
 __all__ = [
+    "ANIMATION_IMPUTATION_SCHEMA_VERSION",
     "build_dense_event_segment",
     "build_evaluation_result",
     "classify_evaluation_split",
@@ -78,6 +83,7 @@ __all__ = [
     "calibration_for_position",
     "gaussian_player_influence",
     "impute_missing_tracking_players",
+    "impute_event_snapshot_chunk_frames",
     "active_lineup_players",
     "build_statsbomb_actor_history",
     "dead_reckon_player",

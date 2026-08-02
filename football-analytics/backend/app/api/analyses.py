@@ -344,12 +344,18 @@ def get_animation_chunk(
     chunk_id: str,
     request: Request,
     revision: int | None = None,
+    impute_missing: bool = Query(default=False),
 ):
-    """Return one allow-listed animation chunk."""
+    """Return one allow-listed animation chunk.
+
+    ``impute_missing=true`` applies display-layer missing-player imputation
+    to event-snapshot chunks only; the stored revision chunk is unchanged.
+    """
     return _service(request).load_animation_chunk(
         analysis_id,
         chunk_id,
         revision,
+        impute_missing=impute_missing,
     )
 
 

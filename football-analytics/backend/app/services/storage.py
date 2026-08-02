@@ -175,6 +175,26 @@ class AnalysisStorage:
         chunks.mkdir(parents=True, exist_ok=True)
         return chunks / f"{safe_id}.json"
 
+    def animation_imputed_chunk_path(
+        self,
+        analysis_id: str,
+        revision: int,
+        chunk_id: str,
+        cache_key: str,
+    ) -> Path:
+        """Return one revision-scoped imputed event-snapshot chunk cache path."""
+        safe_id = Path(chunk_id).name
+        if safe_id != chunk_id or not safe_id.replace("-", "").isalnum():
+            raise ValueError("Invalid animation chunk ID.")
+        if not cache_key.isalnum():
+            raise ValueError("Invalid imputed-chunk cache key.")
+        directory = (
+            self.animation_mode_dir(analysis_id, revision, "event_snapshot")
+            / "imputed_chunks"
+        )
+        directory.mkdir(parents=True, exist_ok=True)
+        return directory / f"{safe_id}.{cache_key}.json"
+
     def figure_path(self, analysis_id: str, revision: int, filename: str) -> Path:
         """Resolve a chart filename while preventing path traversal."""
         safe_name = Path(filename).name

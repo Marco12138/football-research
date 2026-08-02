@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+from collections import OrderedDict
 from datetime import datetime, timezone
 import hashlib
 import io
@@ -29,6 +30,7 @@ from football_analytics.ingestion import (
     standardize_tracking_events,
 )
 from football_analytics.interaction_field import (
+    ANIMATION_IMPUTATION_SCHEMA_VERSION,
     DEFAULT_PARAMETER_CANDIDATES,
     build_dense_event_segment,
     build_evaluation_result,
@@ -39,12 +41,16 @@ from football_analytics.interaction_field import (
     classify_evaluation_split,
     compute_interaction_animation,
     evaluate_revision,
+    impute_event_snapshot_chunk_frames,
     independent_gate,
     load_library,
     select_tuning_candidate,
     update_library,
 )
 from football_analytics.interaction_field.calibration_library import write_library
+from football_analytics.interaction_field.imputation import (
+    build_statsbomb_actor_history,
+)
 from football_analytics.interaction_field.role_imputer import load_role_imputer
 from football_analytics.metrics import calculate_basic_metrics
 from football_analytics.tracking import derive_kinematics, load_tracking_csv
@@ -83,6 +89,9 @@ class AnalysisService:
         self.repository = repository
         self.storage = AnalysisStorage(settings)
         self.providers = build_default_registry()
+        self._imputation_contexts: OrderedDict[
+            tuple[str, int], dict[str, Any]
+        ] = OrderedDict()
 
     def new_analysis_id(self) -> str:
         """Return a stable UUID analysis identifier."""
@@ -1693,6 +1702,7 @@ class AnalysisService:
         analysis_id: str,
         chunk_id: str,
         revision: int | None = None,
+        impute_missing: bool = False,
     ) -> dict[str, Any]:
         """Load one allow-listed chunk from the active revision manifest."""
         manifest = self.load_animation_manifest(analysis_id, revision)
@@ -1718,7 +1728,190 @@ class AnalysisService:
             raise FileNotFoundError(
                 f"Animation chunk file is unavailable: {chunk_id}"
             )
-        return json.loads(path.read_text(encoding="utf-8"))
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if not impute_missing or manifest["data_mode"] != "event_snapshot":
+            return payload
+        return self._imputed_event_snapshot_chunk(
+            analysis_id,
+            manifest,
+            chunk_id,
+            payload,
+        )
+
+    def _imputed_event_snapshot_chunk(
+        self,
+        analysis_id: str,
+        manifest: dict[str, Any],
+        chunk_id: str,
+        payload: dict[str, Any],
+    ) -> dict[str, Any]:
+        """Return a cached display-layer copy of one chunk with 22 players.
+
+        The stored revision chunk is never modified; the imputed copy lives
+        under a fingerprinted cache key so repeated chunk requests cost the
+        same as the observed-only path.
+        """
+        revision = int(manifest["revision"])
+        role_path = self.storage.role_imputer_path()
+        library_path = self.storage.calibration_library_path()
+        role_fingerprint = _file_fingerprint(role_path)
+        library_fingerprint = _file_fingerprint(library_path)
+        field_config = self._animation_field_config(analysis_id, revision, manifest)
+        cache_material = json.dumps(
+            {
+                "schema_version": ANIMATION_IMPUTATION_SCHEMA_VERSION,
+                "chunk_id": chunk_id,
+                "revision": revision,
+                "model": field_config.to_dict(),
+                "role_imputer_fingerprint": role_fingerprint,
+                "calibration_library_fingerprint": library_fingerprint,
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+        cache_key = hashlib.sha256(cache_material.encode("utf-8")).hexdigest()[:24]
+        cache_path = self.storage.animation_imputed_chunk_path(
+            analysis_id,
+            revision,
+            chunk_id,
+            cache_key,
+        )
+        if cache_path.exists():
+            return json.loads(cache_path.read_text(encoding="utf-8"))
+
+        context = self._animation_imputation_context(
+            analysis_id,
+            revision,
+            role_fingerprint,
+            library_fingerprint,
+        )
+        result = impute_event_snapshot_chunk_frames(
+            payload.get("frames", []),
+            context["events"],
+            context["three_sixty"],
+            context["lineups"],
+            context["match"],
+            field_config,
+            role_imputer=context["role_imputer"],
+            role_imputer_limitations=context["role_imputer_limitations"],
+            calibration_library=context["calibration_library"],
+            calibration_library_limitations=context[
+                "calibration_library_limitations"
+            ],
+            actor_history=context["actor_history"],
+        )
+        output = {
+            **payload,
+            "frames": result["frames"],
+            "impute_missing": True,
+            "imputation": result["imputation"],
+            "limitations": [
+                *(payload.get("limitations") or []),
+                *result["limitations"],
+            ],
+        }
+        _write_json_atomic(cache_path, output)
+        return output
+
+    def _animation_field_config(
+        self,
+        analysis_id: str,
+        revision: int,
+        manifest: dict[str, Any],
+    ) -> InteractionFieldConfig:
+        """Rebuild the stored animation scalar config on the animation grid."""
+        record = self._get_or_raise(analysis_id)
+        result = self.load_result(analysis_id, revision)
+        field_parameters = dict(
+            result.get("interaction_field", {}).get("parameters")
+            or record.model_params_json
+            or InteractionFieldConfig().to_dict()
+        )
+        field_config = InteractionFieldConfig(**field_parameters)
+        grid = manifest.get("grid") or {}
+        field_config = replace(
+            field_config,
+            grid_x=int(grid.get("x") or min(field_config.grid_x, 60)),
+            grid_y=int(grid.get("y") or min(field_config.grid_y, 40)),
+        )
+        field_config.validate()
+        return field_config
+
+    def _animation_imputation_context(
+        self,
+        analysis_id: str,
+        revision: int,
+        role_fingerprint: str | None,
+        library_fingerprint: str | None,
+    ) -> dict[str, Any]:
+        """Load the immutable per-revision imputation context once in memory."""
+        key = (analysis_id, revision)
+        cached = self._imputation_contexts.get(key)
+        if (
+            cached is not None
+            and cached["role_imputer_fingerprint"] == role_fingerprint
+            and cached["calibration_library_fingerprint"] == library_fingerprint
+        ):
+            self._imputation_contexts.move_to_end(key)
+            return cached
+
+        record = self._get_or_raise(analysis_id)
+        inputs = record.inputs_json
+        if "events" not in inputs:
+            raise FileNotFoundError(
+                "Missing-player imputation requires StatsBomb event inputs."
+            )
+        bundle = load_statsbomb_bundle(
+            events_path=inputs["events"],
+            matches_path=inputs.get("matches"),
+            lineups_path=inputs.get("lineups"),
+            three_sixty_path=inputs.get("three_sixty"),
+            match_id=(
+                int(inputs["match_id"])
+                if inputs.get("match_id") is not None
+                else (
+                    self.settings.sample_match_id
+                    if record.source == "sample"
+                    else None
+                )
+            ),
+        )
+        result = self.load_result(analysis_id, revision)
+        field_parameters = dict(
+            result.get("interaction_field", {}).get("parameters")
+            or record.model_params_json
+            or InteractionFieldConfig().to_dict()
+        )
+        orientation_config = InteractionFieldConfig(**field_parameters)
+        actor_history = build_statsbomb_actor_history(
+            bundle.events,
+            bundle.three_sixty,
+            bundle.match,
+            orientation_config,
+        )
+        role_imputer, role_imputer_limitations = load_role_imputer(
+            self.storage.role_imputer_path()
+        )
+        calibration_library, calibration_library_limitations = load_library(
+            self.storage.calibration_library_path()
+        )
+        context = {
+            "events": bundle.events,
+            "three_sixty": bundle.three_sixty,
+            "lineups": bundle.lineups,
+            "match": bundle.match,
+            "actor_history": actor_history,
+            "role_imputer": role_imputer,
+            "role_imputer_limitations": role_imputer_limitations,
+            "calibration_library": calibration_library,
+            "calibration_library_limitations": calibration_library_limitations,
+            "role_imputer_fingerprint": role_fingerprint,
+            "calibration_library_fingerprint": library_fingerprint,
+        }
+        self._imputation_contexts[key] = context
+        while len(self._imputation_contexts) > 2:
+            self._imputation_contexts.popitem(last=False)
+        return context
 
     def create_model_feedback(
         self,
@@ -1948,6 +2141,14 @@ class AnalysisService:
             "model_page": f"/analyses/{analysis_id}/model",
             "brief_page": f"/analyses/{analysis_id}/brief",
         }
+
+
+def _file_fingerprint(path: Path) -> str | None:
+    """Return a cheap size/mtime fingerprint for one optional local artifact."""
+    if not path.exists():
+        return None
+    stat = path.stat()
+    return f"{stat.st_size}:{stat.st_mtime_ns}"
 
 
 def _write_json_atomic(path: Path, payload: dict[str, Any]) -> int:
