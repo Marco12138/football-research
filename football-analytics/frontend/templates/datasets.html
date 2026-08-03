@@ -1,26 +1,27 @@
 {% extends "base.html" %}
-{% block title %}比赛数据 · 足球交互分析平台{% endblock %}
+{% block title %}{{ t('page.datasets.title') }}{% endblock %}
+{% block title_key %}page.datasets.title{% endblock %}
 {% block content %}
 <section class="workspace-header">
   <div>
-    <p class="eyebrow">对手侦察数据</p>
-    <h1>选择公开比赛数据</h1>
-    <p class="lede">先确认每套数据能支持哪些复盘内容，再进入比赛分析；不具备的字段会明确标为不可用。</p>
+    <p class="eyebrow" data-i18n="datasets.eyebrow">{{ t('datasets.eyebrow') }}</p>
+    <h1 data-i18n="datasets.h1">{{ t('datasets.h1') }}</h1>
+    <p class="lede" data-i18n="datasets.lede">{{ t('datasets.lede') }}</p>
   </div>
   <div class="header-actions">
-    <a class="button secondary" href="/upload">导入已获授权的数据</a>
+    <a class="button secondary" href="/upload" data-i18n="datasets.importCta">{{ t('datasets.importCta') }}</a>
   </div>
 </section>
 
 <section class="status-strip">
-  <span>事件数据支持传球与射门复盘</span>
-  <span>360 支持事件时刻站位</span>
-  <span>连续位置数据支持完整动画</span>
+  <span data-i18n="datasets.status.events">{{ t('datasets.status.events') }}</span>
+  <span data-i18n="datasets.status.freeze">{{ t('datasets.status.freeze') }}</span>
+  <span data-i18n="datasets.status.tracking">{{ t('datasets.status.tracking') }}</span>
 </section>
 
 <section class="content-section">
   <div class="section-heading">
-    <div><p class="eyebrow">已核验来源</p><h2>数据能力对照</h2></div>
+    <div><p class="eyebrow" data-i18n="datasets.matrix.eyebrow">{{ t('datasets.matrix.eyebrow') }}</p><h2 data-i18n="datasets.matrix.title">{{ t('datasets.matrix.title') }}</h2></div>
   </div>
   <div class="dataset-grid">
     {% for dataset in datasets %}
@@ -31,32 +32,32 @@
           <h3>{{ dataset.title }}</h3>
         </div>
         <span class="status-pill {{ 'completed' if dataset.downloaded else '' }}">
-          {{ '已下载' if dataset.downloaded else status_labels.get(dataset.status, dataset.status) }}
+          {{ t('datasets.downloaded') if dataset.downloaded else status_labels.get(dataset.status, dataset.status) }}
         </span>
       </div>
       {% if dataset.historical_proxy %}
-      <div class="warning-banner">历史演示数据：仅用于方法展示，不代表 2026 世界杯比赛事实。</div>
+      <div class="warning-banner">{{ t('datasets.historicalProxy') }}</div>
       {% endif %}
-      <p>{{ dataset.competition }} · {{ dataset.season }} · {{ dataset.match_count or '未知' }} 场比赛</p>
-      <div class="capability-list" aria-label="数据能力">
+      <p>{{ t('datasets.matchCount', competition=dataset.competition, season=dataset.season, count=dataset.match_count or t('datasets.matchCountUnknown')) }}</p>
+      <div class="capability-list" aria-label="{{ t('datasets.matrix.title') }}">
         {% for name, enabled in dataset.capabilities.items() %}
           <span class="capability {{ 'enabled' if enabled else 'disabled' }}">{{ capability_labels.get(name, name|replace('_', ' ')) }}</span>
         {% endfor %}
       </div>
       <dl class="dataset-facts">
-        <div><dt>许可</dt><dd>{{ dataset.license_or_terms }}</dd></div>
-        <div><dt>体量</dt><dd>{{ dataset.download_size_note or '小型元数据或取决于数据源' }}</dd></div>
+        <div><dt>{{ t('datasets.license') }}</dt><dd>{{ dataset.license_or_terms }}</dd></div>
+        <div><dt>{{ t('datasets.size') }}</dt><dd>{{ dataset.download_size_note or t('datasets.sizeFallback') }}</dd></div>
       </dl>
       <ul class="limitation-list">
         {% for limitation in dataset.limitations %}<li>{{ limitation_labels.get(limitation, limitation) }}</li>{% endfor %}
       </ul>
       <div class="dataset-actions">
-        <a class="button secondary" href="{{ dataset.source_url }}" target="_blank" rel="noreferrer">查看来源</a>
+        <a class="button secondary" href="{{ dataset.source_url }}" target="_blank" rel="noreferrer">{{ t('datasets.viewSource') }}</a>
         {% if dataset.local_paths %}
-        <button class="secondary download-dataset" data-dataset-id="{{ dataset.dataset_id }}">下载</button>
+        <button class="secondary download-dataset" data-dataset-id="{{ dataset.dataset_id }}">{{ t('datasets.download') }}</button>
         {% endif %}
         {% if dataset.sample_supported %}
-        <button class="primary analyze-dataset" data-dataset-id="{{ dataset.dataset_id }}">开始复盘</button>
+        <button class="primary analyze-dataset" data-dataset-id="{{ dataset.dataset_id }}">{{ t('datasets.analyze') }}</button>
         {% endif %}
       </div>
     </article>

@@ -9,6 +9,12 @@ Interaction Field（交互场）和结构化报告放进同一个可复现流程
 > Interaction Field 描述为真实流体流场，也不把实验结果声明为经过验证的
 > 职业球员评价标准。
 
+界面支持中英文切换：导航栏右侧的“中文 / EN”控件即时切换全站界面文案，
+选择会保存在 localStorage 并同步到 URL；也可以用 `?lang=zh-CN` 或
+`?lang=en` 直接打开指定语言的页面（默认中文）。球员名、球队名、数字与
+API 字段保持原文不翻译。（The UI is bilingual: use the “中文 / EN” switcher
+in the top navigation or open any page with `?lang=en` / `?lang=zh-CN`.）
+
 ## 已完成能力
 
 - 首页提供“赛后复盘 / 对手侦察 / 球员表现”三个教练工作流入口。

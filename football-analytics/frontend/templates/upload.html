@@ -1,63 +1,69 @@
 {% extends "base.html" %}
-{% block title %}导入比赛 · 足球交互分析平台{% endblock %}
+{% block title %}{{ t('page.upload.title') }}{% endblock %}
+{% block title_key %}page.upload.title{% endblock %}
 {% block content %}
 <section class="workspace-header compact">
   <div>
-    <p class="eyebrow">新建复盘</p>
-    <h1>导入 StatsBomb 比赛数据</h1>
-    <p class="lede">事件文件为必需项；比赛信息、阵容与 360 定格位置可补充球员名单和场面控制力回放。</p>
+    <p class="eyebrow" data-i18n="upload.eyebrow">{{ t('upload.eyebrow') }}</p>
+    <h1 data-i18n="upload.h1">{{ t('upload.h1') }}</h1>
+    <p class="lede" data-i18n="upload.lede">{{ t('upload.lede') }}</p>
   </div>
 </section>
 
 <form id="upload-form" class="form-layout">
   <section class="content-section">
-    <h2>数据来源声明</h2>
-    <p class="section-note">来源声明用于记录数据授权边界，避免把未知格式强行解释为某个供应商的数据。</p>
+    <h2 data-i18n="upload.declaration.title">{{ t('upload.declaration.title') }}</h2>
+    <p class="section-note" data-i18n="upload.declaration.note">{{ t('upload.declaration.note') }}</p>
     <div class="field-grid">
-      <label>数据提供方
+      <label><span data-i18n="upload.provider">{{ t('upload.provider') }}</span>
         <select name="declared_provider">
           <option value="statsbomb">StatsBomb</option>
           <option value="metrica">Metrica</option>
           <option value="skillcorner">SkillCorner</option>
-          <option value="other">其他 / 未知</option>
+          <option value="other" data-i18n="upload.providerOther">{{ t('upload.providerOther') }}</option>
         </select>
       </label>
-      <label>数据类型
+      <label><span data-i18n="upload.dataType">{{ t('upload.dataType') }}</span>
         <select name="declared_data_type">
-          <option value="events">事件数据</option>
-          <option value="aggregate_statistics">汇总统计</option>
-          <option value="continuous_tracking">连续位置数据</option>
-          <option value="unknown">未知格式</option>
+          <option value="events" data-i18n="upload.dataType.events">{{ t('upload.dataType.events') }}</option>
+          <option value="aggregate_statistics" data-i18n="upload.dataType.aggregate">{{ t('upload.dataType.aggregate') }}</option>
+          <option value="continuous_tracking" data-i18n="upload.dataType.tracking">{{ t('upload.dataType.tracking') }}</option>
+          <option value="unknown" data-i18n="upload.dataType.unknown">{{ t('upload.dataType.unknown') }}</option>
         </select>
       </label>
-      <label>原始来源网址 <span>可选</span><input type="url" name="source_url"></label>
-      <label>许可或授权说明 <span>可选</span><input type="text" name="source_terms"></label>
-      <label class="inline-check"><input type="checkbox" name="public_distribution_allowed">允许公开再分发</label>
+      <label><span data-i18n="upload.sourceUrl">{{ t('upload.sourceUrl') }}</span> <span data-i18n="common.optional">{{ t('common.optional') }}</span><input type="url" name="source_url"></label>
+      <label><span data-i18n="upload.sourceTerms">{{ t('upload.sourceTerms') }}</span> <span data-i18n="common.optional">{{ t('common.optional') }}</span><input type="text" name="source_terms"></label>
+      <label class="inline-check"><input type="checkbox" name="public_distribution_allowed"><span data-i18n="upload.publicDistribution">{{ t('upload.publicDistribution') }}</span></label>
     </div>
-    <div class="warning-banner">文件默认仅保存在本地私有目录。选择提供方和数据类型只代表用户声明，不代表系统已证明格式兼容。</div>
+    <div class="warning-banner" data-i18n="upload.banner">{{ t('upload.banner') }}</div>
   </section>
   <section class="content-section">
-    <h2>比赛文件</h2>
+    <h2 data-i18n="upload.files.title">{{ t('upload.files.title') }}</h2>
     <div class="field-grid">
-      <label>事件 JSON <span>必需</span><input type="file" name="events_file" accept=".json" required></label>
-      <label>比赛信息 JSON <span>可选</span><input type="file" name="matches_file" accept=".json"></label>
-      <label>阵容 JSON <span>可选</span><input type="file" name="lineups_file" accept=".json"></label>
-      <label>StatsBomb 360 JSON <span>可选</span><input type="file" name="three_sixty_file" accept=".json"></label>
-      <label>比赛 ID <span>比赛信息含多场时需要</span><input type="number" name="match_id" min="1"></label>
+      <label><span data-i18n="upload.eventsJson">{{ t('upload.eventsJson') }}</span> <span data-i18n="upload.required">{{ t('upload.required') }}</span><input type="file" name="events_file" accept=".json" required></label>
+      <label><span data-i18n="upload.matchesJson">{{ t('upload.matchesJson') }}</span> <span data-i18n="common.optional">{{ t('common.optional') }}</span><input type="file" name="matches_file" accept=".json"></label>
+      <label><span data-i18n="upload.lineupsJson">{{ t('upload.lineupsJson') }}</span> <span data-i18n="common.optional">{{ t('common.optional') }}</span><input type="file" name="lineups_file" accept=".json"></label>
+      <label>StatsBomb 360 JSON <span data-i18n="common.optional">{{ t('common.optional') }}</span><input type="file" name="three_sixty_file" accept=".json"></label>
+      <label><span data-i18n="upload.matchId">{{ t('upload.matchId') }}</span> <span data-i18n="upload.matchIdHint">{{ t('upload.matchIdHint') }}</span><input type="number" name="match_id" min="1"></label>
     </div>
   </section>
   <section class="content-section">
-    <h2>分析时段</h2>
+    <h2 data-i18n="upload.segment.title">{{ t('upload.segment.title') }}</h2>
     <div class="field-grid">
-      <label>预设<select name="preset"><option value="full_match">全场</option><option value="first_half">上半场</option><option value="second_half">下半场</option><option value="custom">自定义时段</option></select></label>
-      <label>开始秒数<input type="number" name="start_second" min="0" step="1"></label>
-      <label>结束秒数<input type="number" name="end_second" min="0" step="1"></label>
-      <label>控球回合 ID<input type="number" name="possession_id" min="1"></label>
+      <label><span data-i18n="segment.preset">{{ t('segment.preset') }}</span><select name="preset">
+        <option value="full_match" data-i18n="segment.full_match">{{ t('segment.full_match') }}</option>
+        <option value="first_half" data-i18n="segment.first_half">{{ t('segment.first_half') }}</option>
+        <option value="second_half" data-i18n="segment.second_half">{{ t('segment.second_half') }}</option>
+        <option value="custom" data-i18n="segment.custom">{{ t('segment.custom') }}</option>
+      </select></label>
+      <label><span data-i18n="segment.start">{{ t('segment.start') }}</span><input type="number" name="start_second" min="0" step="1"></label>
+      <label><span data-i18n="segment.end">{{ t('segment.end') }}</span><input type="number" name="end_second" min="0" step="1"></label>
+      <label><span data-i18n="segment.possession">{{ t('segment.possession') }}</span><input type="number" name="possession_id" min="1"></label>
     </div>
   </section>
   <div class="form-actions">
-    <button class="primary" type="submit">开始复盘</button>
-    <a class="button secondary" href="/">取消</a>
+    <button class="primary" type="submit" data-i18n="upload.submit">{{ t('upload.submit') }}</button>
+    <a class="button secondary" href="/" data-i18n="common.cancel">{{ t('common.cancel') }}</a>
   </div>
   <p id="upload-message" class="message" role="status"></p>
 </form>

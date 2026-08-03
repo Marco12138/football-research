@@ -2,6 +2,14 @@ const modelRoot = document.getElementById("model-root");
 const analysisId = modelRoot.dataset.analysisId;
 const form = document.getElementById("model-form");
 const modelMessage = document.getElementById("model-message");
+let modelCapabilities = {speed: false, direction: false};
+
+function updatePositionNote() {
+  document.getElementById("position-note").textContent =
+    modelCapabilities.speed || modelCapabilities.direction
+      ? t("model.note.hasSpeed")
+      : t("model.note.noSpeed");
+}
 
 async function initializeModel() {
   try {
@@ -14,14 +22,13 @@ async function initializeModel() {
     for (const [key, value] of Object.entries(segment)) {
       if (form.elements[key] && value !== null) form.elements[key].value = value;
     }
-    const hasSpeed = Boolean(status.capabilities?.speed);
-    const hasDirection = Boolean(status.capabilities?.orientation);
-    document.getElementById("speed-weight").disabled = !hasSpeed;
-    document.getElementById("direction-weight").disabled = !hasDirection;
-    document.getElementById("position-note").textContent =
-      hasSpeed || hasDirection
-        ? "可用的位置属性会参与方向性影响计算。"
-        : "当前数据没有速度或朝向观测，相应权重不会生效。";
+    modelCapabilities = {
+      speed: Boolean(status.capabilities?.speed),
+      direction: Boolean(status.capabilities?.orientation),
+    };
+    document.getElementById("speed-weight").disabled = !modelCapabilities.speed;
+    document.getElementById("direction-weight").disabled = !modelCapabilities.direction;
+    updatePositionNote();
   } catch (error) {
     modelMessage.textContent = error.message;
   }
@@ -29,7 +36,7 @@ async function initializeModel() {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  modelMessage.textContent = "正在生成新的复盘版本…";
+  modelMessage.textContent = t("model.generating");
   const value = (name) => form.elements[name]?.value;
   const numberOrNull = (name) => value(name) === "" || form.elements[name]?.disabled ? null : Number(value(name));
   const payload = {
@@ -60,5 +67,7 @@ form.addEventListener("submit", async (event) => {
     modelMessage.textContent = error.message;
   }
 });
+
+window.addEventListener("i18n:changed", updatePositionNote);
 
 initializeModel();

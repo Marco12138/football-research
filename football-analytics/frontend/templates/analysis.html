@@ -1,39 +1,47 @@
 {% extends "base.html" %}
-{% block title %}比赛复盘 · 足球交互分析平台{% endblock %}
+{% block title %}{{ t('page.analysis.title') }}{% endblock %}
+{% block title_key %}page.analysis.title{% endblock %}
 {% block content %}
 <div id="analysis-root" data-analysis-id="{{ analysis_id }}">
   <section class="workspace-header compact">
     <div>
-      <p class="eyebrow">比赛复盘 <span id="analysis-id">{{ analysis_id }}</span></p>
-      <h1 id="match-title">正在加载比赛…</h1>
+      <p class="eyebrow"><span data-i18n="analysis.eyebrow">{{ t('analysis.eyebrow') }}</span> <span id="analysis-id">{{ analysis_id }}</span></p>
+      <h1 id="match-title" data-i18n="common.loadingMatch">{{ t('common.loadingMatch') }}</h1>
       <p id="match-meta" class="lede"></p>
     </div>
     <div class="header-actions">
-      <a class="button primary" id="brief-link" href="/analyses/{{ analysis_id }}/brief">打开一页复盘简报</a>
-      <a class="button secondary" id="model-link" href="/analyses/{{ analysis_id }}/model">调整模型</a>
-      <a class="button secondary" id="report-link" href="/api/football/analyses/{{ analysis_id }}/report">Markdown 报告</a>
+      <a class="button primary" id="brief-link" href="/analyses/{{ analysis_id }}/brief" data-i18n="analysis.openBrief">{{ t('analysis.openBrief') }}</a>
+      <a class="button secondary" id="model-link" href="/analyses/{{ analysis_id }}/model" data-i18n="analysis.adjustModel">{{ t('analysis.adjustModel') }}</a>
+      <a class="button secondary" id="report-link" href="/api/football/analyses/{{ analysis_id }}/report" data-i18n="analysis.report">{{ t('analysis.report') }}</a>
     </div>
   </section>
-  <section id="task-status" class="status-strip"><span>状态：正在加载</span></section>
+  <section id="task-status" class="status-strip"><span data-i18n="analysis.statusLoading">{{ t('analysis.statusLoading') }}</span></section>
   <p id="analysis-message" class="message" role="status"></p>
 
-  <section id="historical-proxy-banner" class="warning-banner prominent analysis-banner" hidden>
-    历史演示数据：本分析使用 2022 世界杯数据验证方法，不代表 2026 世界杯比赛事实。
+  <section id="historical-proxy-banner" class="warning-banner prominent analysis-banner" hidden data-i18n="analysis.proxyBanner">
+    {{ t('analysis.proxyBanner') }}
   </section>
 
   <section class="metric-band" id="metric-band"></section>
 
   <section class="content-section" id="event-metrics-section">
     <div class="section-heading">
-      <div><p class="eyebrow">双方对比</p><h2>核心比赛指标</h2></div>
-      <p class="section-note">xG 仅汇总数据源自带值；其余指标口径见表格下方。</p>
+      <div><p class="eyebrow" data-i18n="analysis.compare.eyebrow">{{ t('analysis.compare.eyebrow') }}</p><h2 data-i18n="analysis.compare.title">{{ t('analysis.compare.title') }}</h2></div>
+      <p class="section-note" data-i18n="analysis.compare.note">{{ t('analysis.compare.note') }}</p>
     </div>
     <div class="table-wrap coach-metrics-table">
       <table>
         <thead>
           <tr>
-            <th>球队</th><th>传球</th><th>成功率</th><th>射门</th><th>进球</th>
-            <th>xG</th><th>渐进传球</th><th>进入进攻三区</th><th>失误致射门</th>
+            <th data-i18n="analysis.col.team">{{ t('analysis.col.team') }}</th>
+            <th data-i18n="analysis.col.passes">{{ t('analysis.col.passes') }}</th>
+            <th data-i18n="analysis.col.passRate">{{ t('analysis.col.passRate') }}</th>
+            <th data-i18n="analysis.col.shots">{{ t('analysis.col.shots') }}</th>
+            <th data-i18n="analysis.col.goals">{{ t('analysis.col.goals') }}</th>
+            <th>xG</th>
+            <th data-i18n="analysis.col.progressive">{{ t('analysis.col.progressive') }}</th>
+            <th data-i18n="analysis.col.finalThird">{{ t('analysis.col.finalThird') }}</th>
+            <th data-i18n="analysis.col.turnoverShots">{{ t('analysis.col.turnoverShots') }}</th>
           </tr>
         </thead>
         <tbody id="team-metrics"></tbody>
@@ -45,109 +53,117 @@
   <section class="content-section" id="animation-section">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">关键片段复盘</p>
-        <h2>关键片段研究工作台</h2>
+        <p class="eyebrow" data-i18n="animation.eyebrow">{{ t('animation.eyebrow') }}</p>
+        <h2 data-i18n="animation.title">{{ t('animation.title') }}</h2>
       </div>
       <div class="section-actions">
-        <div class="animation-legend" aria-label="球队颜色图例">
-          <span><i class="legend-dot home"></i><span id="home-team-label">主队</span></span>
-          <span><i class="legend-dot away"></i><span id="away-team-label">客队</span></span>
+        <div class="animation-legend" aria-label="{{ t('animation.legendAria') }}" data-i18n-aria-label="animation.legendAria">
+          <span><i class="legend-dot home"></i><span id="home-team-label" data-i18n="animation.home">{{ t('animation.home') }}</span></span>
+          <span><i class="legend-dot away"></i><span id="away-team-label" data-i18n="animation.away">{{ t('animation.away') }}</span></span>
         </div>
-        <a class="button secondary compact-button" id="key-moments-csv" href="/api/football/analyses/{{ analysis_id }}/key-moments.csv">下载关键片段 CSV</a>
+        <a class="button secondary compact-button" id="key-moments-csv" href="/api/football/analyses/{{ analysis_id }}/key-moments.csv" data-i18n="animation.downloadCsv">{{ t('animation.downloadCsv') }}</a>
       </div>
     </div>
     <div class="animation-status-row">
-      <span class="status-pill" id="data-mode-badge">正在加载数据模式</span>
-      <span class="status-pill" id="observation-badge">帧状态</span>
-      <span id="fps-badge">帧率不可用</span>
-      <span id="smoothing-badge">平滑信息不可用</span>
-      <button type="button" class="secondary compact-button" id="return-full-playback" hidden>返回全场抽样回放</button>
+      <span class="status-pill" id="data-mode-badge" data-i18n="animation.loadingMode">{{ t('animation.loadingMode') }}</span>
+      <span class="status-pill" id="observation-badge" data-i18n="animation.frameStatus">{{ t('animation.frameStatus') }}</span>
+      <span id="fps-badge" data-i18n="animation.fpsUnavailable">{{ t('animation.fpsUnavailable') }}</span>
+      <span id="smoothing-badge" data-i18n="animation.smoothingUnavailable">{{ t('animation.smoothingUnavailable') }}</span>
+      <button type="button" class="secondary compact-button" id="return-full-playback" hidden data-i18n="animation.returnFull">{{ t('animation.returnFull') }}</button>
     </div>
-    <p class="dense-mode-note" id="dense-mode-note" hidden>
-      这是事件时刻的离散观测快照，不是连续tracking轨迹。
+    <p class="dense-mode-note" id="dense-mode-note" hidden data-i18n="animation.denseNote">
+      {{ t('animation.denseNote') }}
     </p>
     <div class="research-toolbar">
       <div class="moment-filters" id="moment-filters">
-        <button type="button" class="moment-filter active" data-category="all">全部</button>
-        <button type="button" class="moment-filter" data-category="goal">进球</button>
-        <button type="button" class="moment-filter" data-category="shot">射门</button>
-        <button type="button" class="moment-filter" data-category="set_piece">定位球</button>
-        <button type="button" class="moment-filter" data-category="turnover_shot">失误致射门</button>
+        <button type="button" class="moment-filter active" data-category="all" data-i18n="filter.all">{{ t('filter.all') }}</button>
+        <button type="button" class="moment-filter" data-category="goal" data-i18n="filter.goal">{{ t('filter.goal') }}</button>
+        <button type="button" class="moment-filter" data-category="shot" data-i18n="filter.shot">{{ t('filter.shot') }}</button>
+        <button type="button" class="moment-filter" data-category="set_piece" data-i18n="filter.setPiece">{{ t('filter.setPiece') }}</button>
+        <button type="button" class="moment-filter" data-category="turnover_shot" data-i18n="filter.turnoverShot">{{ t('filter.turnoverShot') }}</button>
       </div>
-      <label>回看窗口
+      <label><span data-i18n="animation.window">{{ t('animation.window') }}</span>
         <select id="moment-window">
-          <option value="10:2" selected>前 10 秒 / 后 2 秒</option>
-          <option value="3:3">前后各 3 秒</option>
-          <option value="5:5">前后各 5 秒</option>
-          <option value="10:10">前后各 10 秒</option>
+          <option value="10:2" selected data-i18n="animation.window.10_2">{{ t('animation.window.10_2') }}</option>
+          <option value="3:3" data-i18n="animation.window.3_3">{{ t('animation.window.3_3') }}</option>
+          <option value="5:5" data-i18n="animation.window.5_5">{{ t('animation.window.5_5') }}</option>
+          <option value="10:10" data-i18n="animation.window.10_10">{{ t('animation.window.10_10') }}</option>
         </select>
       </label>
     </div>
     <div id="research-cards" class="research-card-grid">
-      <p class="muted">正在计算关键片段规则评分…</p>
+      <p class="muted" data-i18n="animation.researchLoading">{{ t('animation.researchLoading') }}</p>
     </div>
-    <p class="evidence-note research-boundary">重要性分数是透明规则评分，不是机器学习预测概率；人工评价属于复核记录，不能证明模型有效。</p>
+    <p class="evidence-note research-boundary" data-i18n="animation.researchBoundary">{{ t('animation.researchBoundary') }}</p>
     <section id="pitch-control-panel" class="pitch-control-panel" hidden aria-live="polite">
       <div class="pitch-control-heading">
-        <div><p class="eyebrow">关键帧独立计算</p><h3>场面控制力</h3></div>
+        <div><p class="eyebrow" data-i18n="pc.eyebrow">{{ t('pc.eyebrow') }}</p><h3 data-i18n="pc.title">{{ t('pc.title') }}</h3></div>
         <div class="pitch-control-controls">
-          <label>模型
-            <select id="pitch-control-model"><option value="v2" selected>v2 到达时间</option><option value="v1">v1 高斯</option></select>
+          <label><span data-i18n="pc.model">{{ t('pc.model') }}</span>
+            <select id="pitch-control-model">
+              <option value="v2" selected data-i18n="pc.model.v2">{{ t('pc.model.v2') }}</option>
+              <option value="v1" data-i18n="pc.model.v1">{{ t('pc.model.v1') }}</option>
+            </select>
           </label>
-          <label>图层
-            <select id="pitch-control-view"><option value="advantage" selected>主客控制差值</option><option value="home">主队控制力</option><option value="away">客队控制力</option><option value="player">个人控制层</option></select>
+          <label><span data-i18n="pc.view">{{ t('pc.view') }}</span>
+            <select id="pitch-control-view">
+              <option value="advantage" selected data-i18n="pc.view.advantage">{{ t('pc.view.advantage') }}</option>
+              <option value="home" data-i18n="pc.view.home">{{ t('pc.view.home') }}</option>
+              <option value="away" data-i18n="pc.view.away">{{ t('pc.view.away') }}</option>
+              <option value="player" data-i18n="pc.view.player">{{ t('pc.view.player') }}</option>
+            </select>
           </label>
-          <label id="pitch-control-player-label" hidden>球员<select id="pitch-control-player"></select></label>
-          <label class="inline-check"><input id="pitch-control-impute" type="checkbox">补全缺位球员</label>
+          <label id="pitch-control-player-label" hidden><span data-i18n="pc.player">{{ t('pc.player') }}</span><select id="pitch-control-player"></select></label>
+          <label class="inline-check"><input id="pitch-control-impute" type="checkbox"><span data-i18n="common.imputeMissing">{{ t('common.imputeMissing') }}</span></label>
         </div>
       </div>
       <div class="pitch-control-layout">
-        <canvas id="pitch-control-canvas" width="960" height="640" aria-label="关键帧场面控制力"></canvas>
+        <canvas id="pitch-control-canvas" width="960" height="640" aria-label="{{ t('pc.canvasAria') }}" data-i18n-aria-label="pc.canvasAria"></canvas>
         <aside class="pitch-control-facts">
-          <strong id="pitch-control-visible">可见球员 0/22</strong>
-          <strong id="pitch-control-observed">实测球员 0/0</strong>
-          <span id="pitch-control-source">参数来源：正在读取</span>
-          <span id="pitch-control-frame-source">帧来源：正在读取</span>
-          <span id="pitch-control-event">关键事件：正在读取</span>
+          <strong id="pitch-control-visible">{{ t('pc.visible', visible=0, total=22) }}</strong>
+          <strong id="pitch-control-observed">{{ t('pc.observed', observed=0, visible=0) }}</strong>
+          <span id="pitch-control-source">{{ t('pc.source', source=t('pc.loading')) }}</span>
+          <span id="pitch-control-frame-source">{{ t('pc.frameSource', source=t('pc.loading')) }}</span>
+          <span id="pitch-control-event">{{ t('pc.event', clock='–', type='', player=t('pc.loading')) }}</span>
           <p id="pitch-control-status" class="note" role="status"></p>
-          <span class="pitch-control-legend">实心：实测位置；虚线低透明度：画面外推断位置或补位</span>
+          <span class="pitch-control-legend" data-i18n="pc.legend">{{ t('pc.legend') }}</span>
           <ul id="pitch-control-limitations" class="compact-list"></ul>
         </aside>
       </div>
-      <p class="evidence-note">该图对一个真实观测快照独立计算；StatsBomb 360 不是连续 tracking，匿名球员不连接轨迹、不推断速度或身份。</p>
+      <p class="evidence-note" data-i18n="pc.note">{{ t('pc.note') }}</p>
     </section>
     <div class="replay-workspace">
-      <aside class="moment-panel" aria-label="关键时刻索引">
+      <aside class="moment-panel" aria-label="{{ t('animation.indexEyebrow') }}">
         <div id="full-event-index">
-          <p class="eyebrow">完整事件索引</p>
-          <h3>按比赛时间查看</h3>
+          <p class="eyebrow" data-i18n="animation.indexEyebrow">{{ t('animation.indexEyebrow') }}</p>
+          <h3 data-i18n="animation.indexTitle">{{ t('animation.indexTitle') }}</h3>
           <details class="moment-index-details">
-            <summary>展开当前分类的全部事件（<span id="moment-index-count">0</span>）</summary>
+            <summary><span id="moment-index-summary">{{ t('animation.indexSummary', count=0) }}</span></summary>
             <div id="key-moments" class="moment-list">
-              <p class="muted">正在读取关键时刻…</p>
+              <p class="muted" data-i18n="animation.indexLoading">{{ t('animation.indexLoading') }}</p>
             </div>
           </details>
-          <p class="evidence-note">研究卡按分数排序；完整索引仍按比赛时间排序。</p>
+          <p class="evidence-note" data-i18n="animation.indexNote">{{ t('animation.indexNote') }}</p>
         </div>
         <div id="dense-event-panel" hidden>
-          <p class="eyebrow">进球形成事件链</p>
-          <h3>离散事件顺序</h3>
+          <p class="eyebrow" data-i18n="animation.denseEyebrow">{{ t('animation.denseEyebrow') }}</p>
+          <h3 data-i18n="animation.denseTitle">{{ t('animation.denseTitle') }}</h3>
           <div id="dense-event-chain" class="dense-event-chain"></div>
-          <p class="evidence-note">球路来自离散事件坐标，不代表逐帧球的真实飞行轨迹。</p>
+          <p class="evidence-note" data-i18n="animation.denseNoteSide">{{ t('animation.denseNoteSide') }}</p>
         </div>
       </aside>
 
       <div class="animation-shell">
         <div id="dense-quality" class="dense-quality" hidden></div>
-        <canvas id="interaction-animation" width="960" height="640" aria-label="足球场场面控制力动画"></canvas>
+        <canvas id="interaction-animation" width="960" height="640" aria-label="{{ t('animation.canvasAria') }}" data-i18n-aria-label="animation.canvasAria"></canvas>
         <div class="animation-controls playback-controls">
-          <button type="button" class="secondary compact-button" id="previous-frame" aria-label="上一帧">上一帧</button>
-          <button type="button" class="primary compact-button" id="play-pause">播放</button>
-          <button type="button" class="secondary compact-button" id="next-frame" aria-label="下一帧">下一帧</button>
-          <label class="timeline-label">时间轴
+          <button type="button" class="secondary compact-button" id="previous-frame" aria-label="{{ t('replay.prev') }}" data-i18n="replay.prev" data-i18n-aria-label="replay.prev">{{ t('replay.prev') }}</button>
+          <button type="button" class="primary compact-button" id="play-pause" data-i18n="replay.play">{{ t('replay.play') }}</button>
+          <button type="button" class="secondary compact-button" id="next-frame" aria-label="{{ t('replay.next') }}" data-i18n="replay.next" data-i18n-aria-label="replay.next">{{ t('replay.next') }}</button>
+          <label class="timeline-label"><span data-i18n="replay.timeline">{{ t('replay.timeline') }}</span>
             <input id="frame-timeline" type="range" min="0" max="0" value="0" step="1">
           </label>
-          <label class="speed-label">速度
+          <label class="speed-label"><span data-i18n="replay.speed">{{ t('replay.speed') }}</span>
             <select id="playback-speed">
               <option value="0.5">0.5×</option>
               <option value="1" selected>1×</option>
@@ -155,86 +171,90 @@
               <option value="4">4×</option>
             </select>
           </label>
-          <label class="inline-check"><input id="animation-impute" type="checkbox">补全缺位球员</label>
+          <label class="inline-check"><input id="animation-impute" type="checkbox"><span data-i18n="common.imputeMissing">{{ t('common.imputeMissing') }}</span></label>
         </div>
         <details class="advanced-controls">
-          <summary>高级回放与模型图层</summary>
+          <summary data-i18n="replay.advanced">{{ t('replay.advanced') }}</summary>
           <div class="animation-controls experiment-controls">
-            <label>显示方式
+            <label><span data-i18n="replay.displayMode">{{ t('replay.displayMode') }}</span>
               <select id="display-mode">
-                <option value="positions">球员站位</option>
-                <option value="scalar" selected>控制力分布</option>
-                <option value="vector">速度向量</option>
-                <option value="scalar_vector">控制力 + 向量</option>
+                <option value="positions" data-i18n="replay.display.positions">{{ t('replay.display.positions') }}</option>
+                <option value="scalar" selected data-i18n="replay.display.scalar">{{ t('replay.display.scalar') }}</option>
+                <option value="vector" data-i18n="replay.display.vector">{{ t('replay.display.vector') }}</option>
+                <option value="scalar_vector" data-i18n="replay.display.scalarVector">{{ t('replay.display.scalarVector') }}</option>
               </select>
             </label>
-            <label>球队视角
+            <label><span data-i18n="replay.teamView">{{ t('replay.teamView') }}</span>
               <select id="team-view">
-                <option value="difference" selected>主客队差值</option>
-                <option value="home">仅主队</option>
-                <option value="away">仅客队</option>
+                <option value="difference" selected data-i18n="replay.teamView.difference">{{ t('replay.teamView.difference') }}</option>
+                <option value="home" data-i18n="replay.teamView.home">{{ t('replay.teamView.home') }}</option>
+                <option value="away" data-i18n="replay.teamView.away">{{ t('replay.teamView.away') }}</option>
               </select>
             </label>
-            <label>跳转到秒数
+            <label><span data-i18n="replay.jumpTo">{{ t('replay.jumpTo') }}</span>
               <input id="jump-time" type="number" min="0" step="0.1">
             </label>
-            <button type="button" class="secondary compact-button" id="jump-time-button">跳转</button>
-            <label>片段长度
+            <button type="button" class="secondary compact-button" id="jump-time-button" data-i18n="replay.jump">{{ t('replay.jump') }}</button>
+            <label><span data-i18n="replay.segmentLength">{{ t('replay.segmentLength') }}</span>
               <select id="segment-length">
-                <option value="5">5 秒</option>
-                <option value="10" selected>10 秒</option>
-                <option value="30">30 秒</option>
+                <option value="5">{{ t('common.seconds', n=5) }}</option>
+                <option value="10" selected>{{ t('common.seconds', n=10) }}</option>
+                <option value="30">{{ t('common.seconds', n=30) }}</option>
               </select>
             </label>
-            <button type="button" class="secondary compact-button" id="set-segment">设为片段起点</button>
-            <label class="inline-check"><input id="loop-segment" type="checkbox">循环片段</label>
+            <button type="button" class="secondary compact-button" id="set-segment" data-i18n="replay.setSegment">{{ t('replay.setSegment') }}</button>
+            <label class="inline-check"><input id="loop-segment" type="checkbox"><span data-i18n="replay.loop">{{ t('replay.loop') }}</span></label>
           </div>
           <div class="layer-controls">
-            <label class="inline-check"><input id="layer-pitch" type="checkbox" checked>球场线</label>
-            <label class="inline-check"><input id="layer-scalar" type="checkbox" checked>控制力</label>
-            <label class="inline-check"><input id="layer-vector" type="checkbox">速度向量</label>
-            <label class="inline-check"><input id="layer-trails" type="checkbox">跑动轨迹</label>
-            <label class="inline-check"><input id="layer-labels" type="checkbox" checked>球员姓名</label>
-            <label class="inline-check"><input id="layer-ball" type="checkbox" checked>足球</label>
-            <label class="inline-check"><input id="layer-event" type="checkbox" checked>事件点</label>
-            <label>轨迹长度
-              <select id="trail-length"><option value="1">1 秒</option><option value="3" selected>3 秒</option><option value="5">5 秒</option></select>
+            <label class="inline-check"><input id="layer-pitch" type="checkbox" checked><span data-i18n="replay.layer.pitch">{{ t('replay.layer.pitch') }}</span></label>
+            <label class="inline-check"><input id="layer-scalar" type="checkbox" checked><span data-i18n="replay.layer.scalar">{{ t('replay.layer.scalar') }}</span></label>
+            <label class="inline-check"><input id="layer-vector" type="checkbox"><span data-i18n="replay.layer.vector">{{ t('replay.layer.vector') }}</span></label>
+            <label class="inline-check"><input id="layer-trails" type="checkbox"><span data-i18n="replay.layer.trails">{{ t('replay.layer.trails') }}</span></label>
+            <label class="inline-check"><input id="layer-labels" type="checkbox" checked><span data-i18n="replay.layer.labels">{{ t('replay.layer.labels') }}</span></label>
+            <label class="inline-check"><input id="layer-ball" type="checkbox" checked><span data-i18n="replay.layer.ball">{{ t('replay.layer.ball') }}</span></label>
+            <label class="inline-check"><input id="layer-event" type="checkbox" checked><span data-i18n="replay.layer.event">{{ t('replay.layer.event') }}</span></label>
+            <label><span data-i18n="replay.trailLength">{{ t('replay.trailLength') }}</span>
+              <select id="trail-length">
+                <option value="1">{{ t('common.seconds', n=1) }}</option>
+                <option value="3" selected>{{ t('common.seconds', n=3) }}</option>
+                <option value="5">{{ t('common.seconds', n=5) }}</option>
+              </select>
             </label>
           </div>
         </details>
         <div class="animation-meta">
-          <strong id="frame-clock">正在加载回放…</strong>
-          <span id="frame-event">暂无事件</span>
-          <span id="frame-name-coverage">姓名覆盖：正在检查</span>
-          <span id="frame-source">帧来源：正在检查</span>
-          <span id="frame-gap">观测间隔：正在检查</span>
-          <span id="frame-quality">位置覆盖：正在检查</span>
-          <span id="frame-observed-count" hidden>本帧实测：正在检查</span>
-          <span id="frame-counter">帧 0 / 0</span>
-          <span id="clip-range">未选择片段</span>
+          <strong id="frame-clock" data-i18n="replay.metaLoading">{{ t('replay.metaLoading') }}</strong>
+          <span id="frame-event" data-i18n="replay.metaNoEvent">{{ t('replay.metaNoEvent') }}</span>
+          <span id="frame-name-coverage" data-i18n="replay.metaNameCoverage">{{ t('replay.metaNameCoverage') }}</span>
+          <span id="frame-source" data-i18n="replay.metaFrameSource">{{ t('replay.metaFrameSource') }}</span>
+          <span id="frame-gap" data-i18n="replay.metaGap">{{ t('replay.metaGap') }}</span>
+          <span id="frame-quality" data-i18n="replay.metaQuality">{{ t('replay.metaQuality') }}</span>
+          <span id="frame-observed-count" hidden data-i18n="replay.metaObserved">{{ t('replay.metaObserved') }}</span>
+          <span id="frame-counter">{{ t('replay.frameCounter', current=0, total=0) }}</span>
+          <span id="clip-range" data-i18n="replay.noClip">{{ t('replay.noClip') }}</span>
         </div>
         <div class="loading-row">
           <p id="animation-message" class="note" role="status"></p>
-          <button type="button" class="secondary compact-button" id="retry-animation" hidden>重试载入</button>
+          <button type="button" class="secondary compact-button" id="retry-animation" hidden data-i18n="replay.retry">{{ t('replay.retry') }}</button>
         </div>
       </div>
     </div>
 
     <details class="secondary-panel">
-      <summary>导入连续位置数据</summary>
+      <summary data-i18n="tracking.title">{{ t('tracking.title') }}</summary>
       <form id="tracking-upload-form" class="tracking-upload-form">
-        <label>连续位置 CSV
+        <label><span data-i18n="tracking.file">{{ t('tracking.file') }}</span>
           <input type="file" name="tracking_file" accept=".csv" required>
         </label>
-        <label>平滑窗口
+        <label><span data-i18n="tracking.smoothing">{{ t('tracking.smoothing') }}</span>
           <select name="smoothing_window">
-            <option value="1">关闭</option>
-            <option value="3" selected>3 帧</option>
-            <option value="5">5 帧</option>
+            <option value="1" data-i18n="tracking.smoothingOff">{{ t('tracking.smoothingOff') }}</option>
+            <option value="3" selected>{{ t('tracking.smoothingFrames', n=3) }}</option>
+            <option value="5">{{ t('tracking.smoothingFrames', n=5) }}</option>
           </select>
         </label>
-        <label class="inline-check"><input type="checkbox" name="interpolate_short_gaps">插值短缺口</label>
-        <button type="submit" class="secondary">导入位置数据</button>
+        <label class="inline-check"><input type="checkbox" name="interpolate_short_gaps"><span data-i18n="tracking.interpolate">{{ t('tracking.interpolate') }}</span></label>
+        <button type="submit" class="secondary" data-i18n="tracking.submit">{{ t('tracking.submit') }}</button>
         <span id="tracking-upload-message" class="note" role="status"></span>
       </form>
     </details>
@@ -242,86 +262,91 @@
 
   <section class="content-section" id="player-view">
     <div class="section-heading">
-      <div><p class="eyebrow">球员表现</p><h2>个人触球与决策视图</h2></div>
-      <label class="player-selector">选择球员
-        <select id="player-select"><option value="">正在加载球员…</option></select>
+      <div><p class="eyebrow" data-i18n="player.eyebrow">{{ t('player.eyebrow') }}</p><h2 data-i18n="player.title">{{ t('player.title') }}</h2></div>
+      <label class="player-selector"><span data-i18n="player.select">{{ t('player.select') }}</span>
+        <select id="player-select"><option value="" data-i18n="player.loading">{{ t('player.loading') }}</option></select>
       </label>
     </div>
     <div class="player-workspace">
       <article class="player-panel">
-        <h3>触球热区</h3>
-        <canvas id="player-heatmap" width="720" height="480" aria-label="球员触球热力图"></canvas>
-        <p class="section-note">触球为事件中的持球动作代理，不等同于光学追踪的全部触球。</p>
+        <h3 data-i18n="player.heatmap">{{ t('player.heatmap') }}</h3>
+        <canvas id="player-heatmap" width="720" height="480" aria-label="{{ t('player.heatmapAria') }}" data-i18n-aria-label="player.heatmapAria"></canvas>
+        <p class="section-note" data-i18n="player.note">{{ t('player.note') }}</p>
       </article>
       <article class="player-panel">
-        <h3>传球方向</h3>
+        <h3 data-i18n="player.directions">{{ t('player.directions') }}</h3>
         <div id="player-pass-directions" class="direction-bars"></div>
-        <h3 class="subheading">个人关键事件</h3>
+        <h3 class="subheading" data-i18n="player.keyEvents">{{ t('player.keyEvents') }}</h3>
         <div id="player-key-events" class="player-event-list"></div>
       </article>
     </div>
   </section>
 
   <section class="content-section" id="visual-section">
-    <div class="section-heading"><div><p class="eyebrow">比赛图表</p><h2>传球、射门与空间分布</h2></div></div>
+    <div class="section-heading"><div><p class="eyebrow" data-i18n="visual.eyebrow">{{ t('visual.eyebrow') }}</p><h2 data-i18n="visual.title">{{ t('visual.title') }}</h2></div></div>
     <div id="visual-grid" class="visual-grid"></div>
   </section>
 
   <section class="split-section">
     <div>
-      <p class="eyebrow">规则化复盘</p>
-      <h2>本场观察</h2>
+      <p class="eyebrow" data-i18n="summary.eyebrow">{{ t('summary.eyebrow') }}</p>
+      <h2 data-i18n="summary.title">{{ t('summary.title') }}</h2>
       <ul id="summary-list"></ul>
     </div>
     <div>
-      <p class="eyebrow">证据边界</p>
-      <h2>这份分析不能说明什么</h2>
+      <p class="eyebrow" data-i18n="limits.eyebrow">{{ t('limits.eyebrow') }}</p>
+      <h2 data-i18n="limits.title">{{ t('limits.title') }}</h2>
       <ul id="limitations-list"></ul>
     </div>
   </section>
 
   <section class="content-section" id="model-validation-section">
     <details class="secondary-panel">
-      <summary>人工战术评价日志</summary>
+      <summary data-i18n="feedback.title">{{ t('feedback.title') }}</summary>
       <div class="section-heading nested-heading">
-        <div><p class="eyebrow">人工复核</p><h2>模型与实际比赛是否一致</h2></div>
-        <span id="feedback-count" class="status-pill">0 条评价</span>
+        <div><p class="eyebrow" data-i18n="feedback.eyebrow">{{ t('feedback.eyebrow') }}</p><h2 data-i18n="feedback.h2">{{ t('feedback.h2') }}</h2></div>
+        <span id="feedback-count" class="status-pill">{{ t('feedback.count', count=0) }}</span>
       </div>
-      <p id="feedback-target" class="evidence-note">当前评价目标：当前回放帧。</p>
+      <p id="feedback-target" class="evidence-note" data-i18n="feedback.targetDefault">{{ t('feedback.targetDefault') }}</p>
       <form id="feedback-form" class="feedback-form">
-        <label>判断
+        <label><span data-i18n="feedback.rating">{{ t('feedback.rating') }}</span>
           <select name="rating" required>
-            <option value="matches_tactical_intuition">符合战术直觉</option>
-            <option value="partially_matches">部分符合</option>
-            <option value="does_not_match">不符合</option>
-            <option value="insufficient_data">数据不足</option>
+            <option value="matches_tactical_intuition" data-i18n="rating.matches_tactical_intuition">{{ t('rating.matches_tactical_intuition') }}</option>
+            <option value="partially_matches" data-i18n="rating.partially_matches">{{ t('rating.partially_matches') }}</option>
+            <option value="does_not_match" data-i18n="rating.does_not_match">{{ t('rating.does_not_match') }}</option>
+            <option value="insufficient_data" data-i18n="rating.insufficient_data">{{ t('rating.insufficient_data') }}</option>
           </select>
         </label>
-        <label>依据
-          <textarea name="notes" maxlength="1000" rows="3" placeholder="简要记录可观察到的战术证据"></textarea>
+        <label><span data-i18n="feedback.notes">{{ t('feedback.notes') }}</span>
+          <textarea name="notes" maxlength="1000" rows="3" placeholder="{{ t('feedback.notesPlaceholder') }}" data-i18n-placeholder="feedback.notesPlaceholder"></textarea>
         </label>
-        <button type="submit" class="primary">保存当前帧评价</button>
+        <button type="submit" class="primary" data-i18n="feedback.submit">{{ t('feedback.submit') }}</button>
         <p id="feedback-message" class="note" role="status"></p>
       </form>
       <div class="table-wrap feedback-table">
         <table>
-          <thead><tr><th>帧 / 时段</th><th>判断</th><th>依据</th><th>创建时间</th></tr></thead>
-          <tbody id="feedback-body"><tr><td colspan="4" class="muted">暂无人工评价。</td></tr></tbody>
+          <thead><tr>
+            <th data-i18n="feedback.col.target">{{ t('feedback.col.target') }}</th>
+            <th data-i18n="feedback.col.rating">{{ t('feedback.col.rating') }}</th>
+            <th data-i18n="feedback.col.notes">{{ t('feedback.col.notes') }}</th>
+            <th data-i18n="feedback.col.created">{{ t('feedback.col.created') }}</th>
+          </tr></thead>
+          <tbody id="feedback-body"><tr><td colspan="4" class="muted" data-i18n="feedback.empty">{{ t('feedback.empty') }}</td></tr></tbody>
         </table>
       </div>
-      <p class="evidence-note">人工判断属于模型复核证据，本身不能证明模型已经通过科学验证。</p>
+      <p class="evidence-note" data-i18n="feedback.note">{{ t('feedback.note') }}</p>
     </details>
   </section>
 
   <section class="content-section provenance-section">
     <details class="secondary-panel">
-      <summary>数据来源与模型参数</summary>
-      <div class="section-heading nested-heading"><div><p class="eyebrow">数据来源</p><h2>来源与证据等级</h2></div></div>
+      <summary data-i18n="provenance.title">{{ t('provenance.title') }}</summary>
+      <div class="section-heading nested-heading"><div><p class="eyebrow" data-i18n="provenance.eyebrow">{{ t('provenance.eyebrow') }}</p><h2 data-i18n="provenance.h2">{{ t('provenance.h2') }}</h2></div></div>
       <div id="provenance-grid" class="definition-grid"></div>
-      <div class="section-heading nested-heading"><div><p class="eyebrow">模型状态</p><h2>场面控制力分布参数</h2></div></div>
+      <div class="section-heading nested-heading"><div><p class="eyebrow" data-i18n="modelState.eyebrow">{{ t('modelState.eyebrow') }}</p><h2 data-i18n="modelState.h2">{{ t('modelState.h2') }}</h2></div></div>
       <div id="field-summary" class="definition-grid"></div>
     </details>
   </section>
 </div>
 {% endblock %}
-{% block scripts %}<script src="/static/js/analysis.js?v=20260801-2"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/analysis.js?v=20260801-3"></script>{% endblock %}

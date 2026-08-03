@@ -223,3 +223,38 @@ Metrica sample-game-1 跨数据集描述性结果：L0 RMSE 2.1008 米，L1 管�
   显示“本帧实测 N/22”；开关切换仅重新请求 chunk，不刷新页面。
 - 自动化：91 项测试全部通过；新增 5 项覆盖动画帧补位、默认关闭不变、
   库缺失 L0 回退、端点回归与性能 smoke。
+
+## 中英文界面切换（2026-08-04）
+
+- 机制：单一字典 `frontend/static/i18n/messages.json`（622 个 key，每个 key
+  含 `zh-CN` 与 `en` 两条完整句子模板，支持 `{name}` 参数插值）。服务端
+  `backend/app/i18n.py` 读取同一字典，通过 `render_page` 向 Jinja 注入
+  `t()` 与当前语言；模板同时输出译文和 `data-i18n` 属性，并把完整字典作为
+  `window.I18N_BOOTSTRAP` 注入页面。前端 `i18n.js` 按
+  `?lang=` > localStorage > 默认中文 的顺序解析语言，切换时更新
+  localStorage、`history.replaceState` 同步 URL、刷新全部 `data-i18n`
+  元素并广播 `i18n:changed`；各页 JS 监听该事件重渲染动态内容，不刷新
+  页面、不丢失回放状态。数据中心卡片为服务端目录渲染，切换后按已更新的
+  URL 重载一次。
+- 验收环境：本机 8012 端口被旧进程占用（未 kill），验收在 8014 端口完成。
+- 验收结果：
+  a. `/?lang=en` 首页导航、三个工作流入口、状态条与复盘记录表头全部英文；
+     `/?lang=zh-CN` 与无参数默认均为中文；curl 抓取确认英文页除字典
+     bootstrap 与语言切换控件本身外无残留汉字。✔
+  b. `/analyses/ea554a10-fe05-413a-848a-703f6b28e66a?lang=en` 指标表头、
+     关键时刻筛选与卡片按钮、场面控制力面板（模型/图层/补位开关/图例）、
+     回放控制区（播放/逐帧/时间轴/速度/补位开关/高级图层）均为英文；
+     zh-CN 对应中文。动态渲染文案经 node 冒烟验证（分类标签、理由标签、
+     事件标签、时段标签、场面控制力状态句、"N/22 observed this frame"、
+     "11/22 players visible" 等 27 条用例全过）。✔
+  c. i18n.js 运行时 node 测试：URL 参数优先于 localStorage、选择持久化、
+     `history.replaceState` 同步 `lang` 参数、双向即时切换并触发
+     `i18n:changed` 事件。✔
+  d. `/analyses/ea554a10-fe05-413a-848a-703f6b28e66a/brief?lang=en` 简报页
+     标题、按钮、指标表头、三个板块均为英文。✔
+  e. `pytest tests/` 91 项全部通过；`node --check` 全部前端 JS 语法通过；
+     字典 key 与代码引用交叉核对无缺失。✔
+- 已知边界：后端规则生成的自由文本（"本场观察"在英文模式下由前端按同一
+  规则用英文字段重建；Markdown 报告与 PNG 图表内嵌文字）保持中文，属于
+  报告产物而非界面文案；数据集 limitation 的原始英文说明在英文模式按原文
+  显示。

@@ -5,20 +5,21 @@ async function loadHistory() {
   try {
     const payload = await apiFetch("/api/football/analyses");
     if (!payload.analyses.length) {
-      historyBody.innerHTML = '<tr><td colspan="6" class="muted">还没有复盘记录。</td></tr>';
+      historyBody.innerHTML =
+        `<tr><td colspan="6" class="muted">${t("home.history.empty")}</td></tr>`;
       return;
     }
     historyBody.innerHTML = payload.analyses.map((item) => {
       const match = item.match?.home_team
         ? `${item.match.home_team} vs ${item.match.away_team}`
-        : "等待比赛信息";
+        : t("home.history.waitingMatch");
       return `<tr>
         <td>${match}</td>
         <td>${statusPill(item.status)}</td>
         <td>${item.revision}</td>
         <td>${item.source}</td>
         <td>${formatDate(item.updated_at)}</td>
-        <td><a href="${item.links.detail_page}">打开</a></td>
+        <td><a href="${item.links.detail_page}">${t("home.history.open")}</a></td>
       </tr>`;
     }).join("");
   } catch (error) {
@@ -28,7 +29,7 @@ async function loadHistory() {
 
 document.getElementById("refresh-history").addEventListener("click", loadHistory);
 async function openSample(button, targetHash = "") {
-  homeMessage.textContent = "正在准备公开示例比赛…";
+  homeMessage.textContent = t("home.preparingSample");
   button.disabled = true;
   const form = new FormData();
   form.append("sample_id", button.dataset.sampleId);
@@ -49,5 +50,6 @@ document.getElementById("open-player-sample").addEventListener(
   "click",
   (event) => openSample(event.currentTarget, "#player-view"),
 );
+window.addEventListener("i18n:changed", loadHistory);
 
 loadHistory();

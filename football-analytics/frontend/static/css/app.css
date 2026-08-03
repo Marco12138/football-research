@@ -48,6 +48,18 @@ button, .button { min-height: 40px; }
 nav { display: flex; gap: 24px; }
 nav a { color: #dbe4ed; text-decoration: none; font-size: 14px; }
 nav a:hover { color: white; }
+.lang-switch { display: flex; gap: 0; margin-left: 18px; border: 1px solid #3a4a5c; border-radius: 4px; overflow: hidden; }
+.lang-switch button {
+  padding: 5px 10px;
+  background: transparent;
+  border: none;
+  color: #dbe4ed;
+  font-size: 12px;
+  cursor: pointer;
+}
+.lang-switch button + button { border-left: 1px solid #3a4a5c; }
+.lang-switch button:hover { color: white; }
+.lang-switch button.active { background: #e1a329; color: #17212b; font-weight: 700; }
 main { min-height: calc(100vh - 106px); }
 footer {
   padding: 16px 32px;

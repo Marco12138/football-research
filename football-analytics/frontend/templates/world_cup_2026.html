@@ -1,63 +1,70 @@
 {% extends "base.html" %}
-{% block title %}世界杯资料 · 足球交互分析平台{% endblock %}
+{% block title %}{{ t('page.worldCup.title') }}{% endblock %}
+{% block title_key %}page.worldCup.title{% endblock %}
 {% block content %}
 <section class="workspace-header">
   <div>
-    <p class="eyebrow">世界杯数据边界</p>
-    <h1>2026 世界杯资料</h1>
-    <p class="lede">官方事实、开放赛程、历史演示数据和已获授权的私有数据分层展示，避免把不同证据等级混在一起。</p>
+    <p class="eyebrow" data-i18n="wc.eyebrow">{{ t('wc.eyebrow') }}</p>
+    <h1 data-i18n="wc.h1">{{ t('wc.h1') }}</h1>
+    <p class="lede" data-i18n="wc.lede">{{ t('wc.lede') }}</p>
   </div>
   <div class="header-actions">
-    <a class="button secondary" href="/upload">导入已获授权的数据</a>
+    <a class="button secondary" href="/upload" data-i18n="datasets.importCta">{{ t('datasets.importCta') }}</a>
   </div>
 </section>
 
 <section class="content-section evidence-layer">
-  <p class="eyebrow">A · 官方事实层</p>
-  <h2>FIFA 赛程、赛果、球队与公开汇总</h2>
-  <p>平台只链接 FIFA 官方赛事页面，不抓取受限制的动态统计页，也不声称存在未经文档确认的开放接口。</p>
+  <p class="eyebrow" data-i18n="wc.layerA.eyebrow">{{ t('wc.layerA.eyebrow') }}</p>
+  <h2 data-i18n="wc.layerA.title">{{ t('wc.layerA.title') }}</h2>
+  <p data-i18n="wc.layerA.body">{{ t('wc.layerA.body') }}</p>
   <div class="dataset-actions">
-    <a class="button secondary" href="https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/statistics" target="_blank" rel="noreferrer">官方统计参考</a>
-    <a class="button secondary" href="https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/scores-fixtures" target="_blank" rel="noreferrer">官方赛程与赛果</a>
+    <a class="button secondary" href="https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/statistics" target="_blank" rel="noreferrer" data-i18n="wc.layerA.stats">{{ t('wc.layerA.stats') }}</a>
+    <a class="button secondary" href="https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/scores-fixtures" target="_blank" rel="noreferrer" data-i18n="wc.layerA.fixtures">{{ t('wc.layerA.fixtures') }}</a>
   </div>
 </section>
 
 <section class="content-section evidence-layer">
-  <p class="eyebrow">B · 开放元数据层</p>
-  <h2>OpenFootball CC0 赛程与赛果</h2>
-  <p>社区维护的比赛元数据可以在本地展示，但它不是 FIFA 官方接口，也不含传球、射门坐标、360 或连续位置记录。</p>
+  <p class="eyebrow" data-i18n="wc.layerB.eyebrow">{{ t('wc.layerB.eyebrow') }}</p>
+  <h2 data-i18n="wc.layerB.title">{{ t('wc.layerB.title') }}</h2>
+  <p data-i18n="wc.layerB.body">{{ t('wc.layerB.body') }}</p>
   <div class="dataset-actions">
-    <button id="download-worldcup" class="secondary">下载 CC0 赛程数据</button>
+    <button id="download-worldcup" class="secondary" data-i18n="wc.layerB.download">{{ t('wc.layerB.download') }}</button>
   </div>
   <div id="worldcup-summary" class="definition-grid"></div>
   <div class="table-wrap compact-table">
     <table>
-      <thead><tr><th>日期</th><th>轮次</th><th>比赛</th><th>比分</th><th>城市</th></tr></thead>
-      <tbody id="worldcup-matches"><tr><td colspan="5" class="muted">正在检查本地数据…</td></tr></tbody>
+      <thead><tr>
+        <th data-i18n="wc.table.date">{{ t('wc.table.date') }}</th>
+        <th data-i18n="wc.table.round">{{ t('wc.table.round') }}</th>
+        <th data-i18n="wc.table.match">{{ t('wc.table.match') }}</th>
+        <th data-i18n="wc.table.score">{{ t('wc.table.score') }}</th>
+        <th data-i18n="wc.table.city">{{ t('wc.table.city') }}</th>
+      </tr></thead>
+      <tbody id="worldcup-matches"><tr><td colspan="5" class="muted" data-i18n="wc.checking">{{ t('wc.checking') }}</td></tr></tbody>
     </table>
   </div>
 </section>
 
 <section class="content-section evidence-layer">
-  <p class="eyebrow">C · 历史模型演示</p>
-  <h2>2022 世界杯历史演示数据</h2>
-  <div class="warning-banner prominent">使用 2022 世界杯数据测试分析方法，不代表 2026 世界杯比赛事实。</div>
-  <p>阿根廷对法国的 2022 决赛提供真实事件、阵容和事件时刻 360 定格位置，可用于测试传球网络、射门图、场面控制力分布和片段回放。</p>
-  <button id="analyze-historical-proxy" class="primary">复盘 2022 历史样例</button>
+  <p class="eyebrow" data-i18n="wc.layerC.eyebrow">{{ t('wc.layerC.eyebrow') }}</p>
+  <h2 data-i18n="wc.layerC.title">{{ t('wc.layerC.title') }}</h2>
+  <div class="warning-banner prominent" data-i18n="wc.layerC.banner">{{ t('wc.layerC.banner') }}</div>
+  <p data-i18n="wc.layerC.body">{{ t('wc.layerC.body') }}</p>
+  <button id="analyze-historical-proxy" class="primary" data-i18n="wc.layerC.cta">{{ t('wc.layerC.cta') }}</button>
 </section>
 
 <section class="content-section evidence-layer">
-  <p class="eyebrow">D · 自有或已获授权数据</p>
-  <h2>导入私有 2026 数据</h2>
-  <p>已获授权的文件只保存在本地分析目录。导入页会记录提供方、数据类型、来源和分发许可；未知格式不会被系统猜测映射。</p>
-  <a class="button secondary" href="/upload">打开数据声明</a>
+  <p class="eyebrow" data-i18n="wc.layerD.eyebrow">{{ t('wc.layerD.eyebrow') }}</p>
+  <h2 data-i18n="wc.layerD.title">{{ t('wc.layerD.title') }}</h2>
+  <p data-i18n="wc.layerD.body">{{ t('wc.layerD.body') }}</p>
+  <a class="button secondary" href="/upload" data-i18n="wc.layerD.cta">{{ t('wc.layerD.cta') }}</a>
 </section>
 
 <section class="content-section">
   <div class="boundary-panel">
-    <strong>这份资料不能说明什么</strong>
-    <p>当前 StatsBomb 开放仓库未提供 2026 世界杯逐事件或 360 数据。</p>
-    <p>当前公开数据仅支持赛程、赛果和汇总统计参考，不支持传球网络、射门坐标、场面控制力分布或球员连续位置动画。</p>
+    <strong data-i18n="wc.boundary.title">{{ t('wc.boundary.title') }}</strong>
+    <p data-i18n="wc.boundary.no360">{{ t('wc.boundary.no360') }}</p>
+    <p data-i18n="wc.boundary.scheduleOnly">{{ t('wc.boundary.scheduleOnly') }}</p>
   </div>
   <p id="worldcup-message" class="message" role="status"></p>
 </section>

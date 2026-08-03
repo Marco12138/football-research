@@ -27,13 +27,13 @@ async function loadAnalysis() {
   try {
     const status = await apiFetch(`/api/football/analyses/${analysisId}`);
     document.getElementById("task-status").innerHTML =
-      `<span>状态：${statusPill(status.status)}</span><span>版本：${status.revision}</span>`;
+      `<span>${t("analysis.statusLine", {status: statusPill(status.status)})}</span><span>${t("analysis.revisionLine", {revision: status.revision})}</span>`;
     if (status.status === "failed") {
-      message.textContent = status.error || "分析失败。";
+      message.textContent = status.error || t("common.analysisFailed");
       return;
     }
     if (status.status !== "completed") {
-      message.textContent = "分析正在运行，页面会自动刷新。";
+      message.textContent = t("common.analysisRunning");
       window.setTimeout(loadAnalysis, 1200);
       return;
     }
@@ -50,20 +50,23 @@ function renderResult(result) {
   message.textContent = "";
   const match = result.match;
   document.getElementById("match-title").textContent = result.provenance?.historical_proxy
-    ? `2022 世界杯历史演示：${match.home_team} vs ${match.away_team}`
+    ? t("analysis.historicalTitle", {home: match.home_team, away: match.away_team})
     : `${match.home_team} vs ${match.away_team}`;
-  document.getElementById("match-meta").textContent =
-    `${match.match_date || "日期数据不足"} · ${result.segment.label} · 版本 ${result.revision}`;
+  document.getElementById("match-meta").textContent = t("analysis.meta", {
+    date: match.match_date || t("common.dateInsufficient"),
+    segment: segmentLabel(result.segment.label),
+    revision: result.revision,
+  });
   const provenance = result.provenance || {};
   document.getElementById("historical-proxy-banner").hidden =
     !provenance.historical_proxy;
   document.getElementById("provenance-grid").innerHTML = [
-    ["提供方", provenance.provider || result.data_source || "数据不足"],
-    ["赛事", provenance.competition || match.competition || "数据不足"],
-    ["赛季", provenance.season || match.season || "数据不足"],
-    ["数据层级", dataLevelLabel(provenance.data_level)],
-    ["许可 / 条款", provenance.license_or_terms || "数据不足"],
-    ["分发状态", provenance.public_distribution_allowed ? "声明允许公开分发" : "私有 / 未声明"],
+    [t("provenance.provider"), provenance.provider || result.data_source || t("common.insufficientData")],
+    [t("provenance.competition"), provenance.competition || match.competition || t("common.insufficientData")],
+    [t("provenance.season"), provenance.season || match.season || t("common.insufficientData")],
+    [t("provenance.dataLevel"), dataLevelLabel(provenance.data_level)],
+    [t("provenance.license"), provenance.license_or_terms || t("common.insufficientData")],
+    [t("provenance.distribution"), provenance.public_distribution_allowed ? t("provenance.publicAllowed") : t("provenance.private")],
   ].map(([label, value]) =>
     `<div class="definition"><span>${label}</span><strong>${value}</strong></div>`,
   ).join("");
@@ -73,21 +76,21 @@ function renderResult(result) {
       ? result.data_quality?.native_event_rows
       : null);
   const providerEventLabel = result.data_quality?.dynamic_event_rows
-    ? "动态事件"
-    : "原生事件记录";
+    ? t("analysis.metric.dynamicEvents")
+    : t("analysis.metric.nativeEvents");
   const standardEventsAvailable = Boolean(result.capabilities?.events);
   const continuousTracking = Boolean(result.capabilities?.continuous_tracking);
   const metricItems = [
     [
-      providerEventCount ? providerEventLabel : "事件",
+      providerEventCount ? providerEventLabel : t("analysis.metric.events"),
       providerEventCount || result.metrics.event_count,
     ],
-    ["传球", standardEventsAvailable ? result.metrics.pass_count : "数据不足"],
-    ["成功传球", standardEventsAvailable ? result.metrics.completed_pass_count : "数据不足"],
-    ["射门", standardEventsAvailable ? result.metrics.shot_count : "数据不足"],
+    [t("analysis.metric.passes"), standardEventsAvailable ? result.metrics.pass_count : t("common.insufficientData")],
+    [t("analysis.metric.completedPasses"), standardEventsAvailable ? result.metrics.completed_pass_count : t("common.insufficientData")],
+    [t("analysis.metric.shots"), standardEventsAvailable ? result.metrics.shot_count : t("common.insufficientData")],
     [
-      continuousTracking ? "位置数据帧" : "已用 360 帧",
-      result.interaction_field.frame_count_used ?? "数据不足",
+      continuousTracking ? t("analysis.metric.trackingFrames") : t("analysis.metric.freezeFrames"),
+      result.interaction_field.frame_count_used ?? t("common.insufficientData"),
     ],
   ];
   document.getElementById("metric-band").innerHTML = metricItems
@@ -98,20 +101,20 @@ function renderResult(result) {
     .map((team) => `<tr>
       <td>${escapeHtml(team.team)}</td>
       <td>${metricValue(team.passes, standardEventsAvailable)}</td>
-      <td>${standardEventsAvailable ? formatRate(team.pass_completion_rate) : "数据不足"}</td>
+      <td>${standardEventsAvailable ? formatRate(team.pass_completion_rate) : t("common.insufficientData")}</td>
       <td>${metricValue(team.shots, standardEventsAvailable)}</td>
       <td>${metricValue(team.goals, standardEventsAvailable)}</td>
-      <td>${standardEventsAvailable ? formatNumber(team.xg, 2) : "数据不足"}</td>
+      <td>${standardEventsAvailable ? formatNumber(team.xg, 2) : t("common.insufficientData")}</td>
       <td>${metricValue(team.progressive_passes, standardEventsAvailable)}</td>
       <td>${metricValue(team.final_third_entries, standardEventsAvailable)}</td>
       <td>${metricValue(team.turnovers_leading_to_shot, standardEventsAvailable)}</td>
     </tr>`)
     .join("");
   document.getElementById("metric-definitions").innerHTML = [
-    ["xG", "直接汇总事件自带的 StatsBomb xG；缺失时显示数据不足。"],
-    ["渐进传球", "成功传球使距球门缩短至少 10 米，或首次进入进攻三区。"],
-    ["进入进攻三区", "成功传球从 x＜80 越过 x=80，球场统一为 120×80。"],
-    ["失误致射门", "一次失误后 15 秒内对手完成射门，归因给最近一次失误。"],
+    ["xG", t("analysis.metricDef.xg")],
+    [t("analysis.col.progressive"), t("analysis.metricDef.progressive")],
+    [t("analysis.col.finalThird"), t("analysis.metricDef.finalThird")],
+    [t("analysis.col.turnoverShots"), t("analysis.metricDef.turnover")],
   ].map(([label, value]) =>
     `<div class="metric-definition"><strong>${label}</strong>${value}</div>`,
   ).join("");
@@ -129,7 +132,7 @@ function renderResult(result) {
       <img src="${chart.url}" alt="${escapeHtml(chartTitleLabel(chart.title))}">
     </article>`)
     .join("");
-  document.getElementById("summary-list").innerHTML = result.summary
+  document.getElementById("summary-list").innerHTML = localizedFindings(result)
     .slice(0, 5)
     .map((item) => `<li>${escapeHtml(item)}</li>`).join("");
   document.getElementById("limitations-list").innerHTML = result.limitations
@@ -139,20 +142,20 @@ function renderResult(result) {
   const params = field.parameters || {};
   const definitions = [
     [
-      "可用状态",
+      t("field.available"),
       field.available
-        ? "可生成汇总分布"
+        ? t("field.availableYes")
         : field.frame_by_frame_available
-          ? "可逐帧查看"
-          : "数据不足",
+          ? t("field.frameByFrame")
+          : t("common.insufficientData"),
     ],
-    ["网格", params.grid_x ? `${params.grid_x} × ${params.grid_y}` : "数据不足"],
-    ["影响半径", params.influence_radius ?? "数据不足"],
-    ["使用帧数", field.frame_count_used ?? "数据不足"],
-    ["主队优势区域", field.summary ? formatRate(field.summary.home_advantage_area_rate) : "数据不足"],
-    ["客队优势区域", field.summary ? formatRate(field.summary.away_advantage_area_rate) : "数据不足"],
-    ["速度观测", field.data_support?.speed_observations ?? 0],
-    ["方向观测", field.data_support?.direction_observations ?? 0],
+    [t("field.grid"), params.grid_x ? `${params.grid_x} × ${params.grid_y}` : t("common.insufficientData")],
+    [t("field.influenceRadius"), params.influence_radius ?? t("common.insufficientData")],
+    [t("field.framesUsed"), field.frame_count_used ?? t("common.insufficientData")],
+    [t("field.homeAdvantage"), field.summary ? formatRate(field.summary.home_advantage_area_rate) : t("common.insufficientData")],
+    [t("field.awayAdvantage"), field.summary ? formatRate(field.summary.away_advantage_area_rate) : t("common.insufficientData")],
+    [t("field.speedObs"), field.data_support?.speed_observations ?? 0],
+    [t("field.directionObs"), field.data_support?.direction_observations ?? 0],
   ];
   document.getElementById("field-summary").innerHTML = definitions
     .map(([label, value]) => `<div class="definition"><span>${label}</span><strong>${value}</strong></div>`)
@@ -160,132 +163,13 @@ function renderResult(result) {
 }
 
 function metricValue(value, available = true) {
-  return available && value !== null && value !== undefined ? value : "数据不足";
+  return available && value !== null && value !== undefined ? value : t("common.insufficientData");
 }
 
 function formatNumber(value, digits = 2) {
   return value === null || value === undefined || Number.isNaN(Number(value))
-    ? "数据不足"
+    ? t("common.insufficientData")
     : Number(value).toFixed(digits);
-}
-
-function dataLevelLabel(value) {
-  return {
-    events: "事件数据",
-    events_and_freeze_frames: "事件 + 360 定格位置",
-    continuous_tracking: "连续位置数据",
-    aggregate_statistics: "汇总统计",
-  }[value] || value || "数据不足";
-}
-
-function chartTitleLabel(value) {
-  return {
-    "Event map": "足球场事件图",
-    "Football event map": "足球场事件图",
-    "足球场事件图": "足球场事件图",
-    "Touch heatmap": "触球热力图",
-    "Touch proxy heatmap": "触球热力图",
-    "触球热力图": "触球热力图",
-    "Pass network": "传球网络",
-    "Completed-pass network": "成功传球网络",
-    "成功传球网络": "成功传球网络",
-    "Shot map": "射门图",
-    "射门图": "射门图",
-    "Interaction Field v1": "场面控制力分布",
-    "场面控制力分布": "场面控制力分布",
-  }[value] || value;
-}
-
-function chartDescriptionLabel(title, fallback) {
-  return {
-    "Event map": "展示所选时段内双方有坐标的事件位置，用于快速识别比赛活动区域。",
-    "Football event map": "展示所选时段内主队有坐标的持球事件位置。",
-    "足球场事件图": "展示所选时段内主队有坐标的持球事件位置。",
-    "Touch heatmap": "以事件中的持球动作作为触球代理，展示球队主要活动区域。",
-    "Touch proxy heatmap": "以事件中的持球动作作为触球代理，展示球队主要活动区域。",
-    "触球热力图": "以事件中的持球动作作为触球代理，展示球队主要活动区域。",
-    "Pass network": "节点为球员平均触球位置，连线为至少两次成功传球的组合。",
-    "Completed-pass network": "节点为球员平均触球位置，连线为至少两次成功传球的组合。",
-    "成功传球网络": "节点为球员平均触球位置，连线为至少两次成功传球的组合。",
-    "Shot map": "展示双方射门位置、结果与数据源自带 xG。",
-    "射门图": "展示双方射门位置、结果与数据源自带 xG。",
-    "Interaction Field v1": "基于可见球员位置的实验性场面控制力分布，不等同真实控球率。",
-    "场面控制力分布": "基于可见球员位置的实验性场面控制力分布，不等同真实控球率。",
-  }[title] || fallback;
-}
-
-function limitationLabel(value) {
-  const known = {
-    "Touch counts are event-based proxies rather than optical tracking touches.":
-      "触球数来自事件动作代理，不等同于光学追踪记录的全部触球。",
-    "This revision describes one selected interval and does not establish long-term player ability.":
-      "本结果只描述所选比赛时段，不能据此判断球员长期能力。",
-    "The rule-based summary does not use a generative AI model.":
-      "当前小结由确定性规则生成，不使用生成式人工智能。",
-    "This is a scalar influence model, not a physical fluid-flow field.":
-      "场面控制力分布是标量影响模型，不是真实的物理流体场。",
-    "StatsBomb 360 is an event-time visible-area snapshot, not continuous tracking.":
-      "StatsBomb 360 是事件时刻的可见区域定格位置，不是连续追踪。",
-    "The model has not been calibrated as a professional player-evaluation standard.":
-      "该模型尚未校准为职业球员评价标准。",
-    "StatsBomb 360 was not supplied; position and Interaction Field views are unavailable.":
-      "未提供 StatsBomb 360，因此球员站位和场面控制力分布不可用。",
-    "Lineups were not supplied; the player list is inferred from event actors.":
-      "未提供完整阵容，球员名单仅从事件参与者推断。",
-  };
-  if (known[value]) return known[value];
-  if (value.includes("event-time freeze")) {
-    return "位置数据是事件时刻的定格画面，不是连续追踪，不能还原完整跑动过程。";
-  }
-  if (value.includes("scalar pitch-control estimate")) {
-    return "场面控制力是标量估计，不是真实物理流体场。";
-  }
-  if (value.includes("calculated independently")) {
-    return "每个关键帧独立计算，帧与帧之间不插值控制力。";
-  }
-  if (value.includes("non-actor freeze-frame points")) {
-    return "除事件执行者外，多数定格位置点没有稳定球员身份或姓名。";
-  }
-  if (value.includes("not inferred from anonymous")) {
-    return "匿名事件快照不推断球员速度、朝向或连续轨迹。";
-  }
-  if (value.includes("Global movement defaults")) {
-    return "缺少 tracking 或阵容位置证据的球员使用全局移动参数，并已标注来源。";
-  }
-  if (value.includes("broadcast-view extrapolations")) {
-    return "部分球员位置来自广播画面外推断，其个人控制范围是估计值；队级合成公式未改变。";
-  }
-  if (value.includes("expected on-field players are visible")) {
-    return value.replace(
-      /Only (\d+) of 22 expected on-field players are visible in this frame\./,
-      "当前帧只真实可见 $1/22 名在场球员。",
-    );
-  }
-  if (value.includes("all players exceeded max_reach")) {
-    return value.replace(
-      /At (\d+) grid cells all players exceeded max_reach; the nearest player was retained only to preserve probability normalization\./,
-      "$1 个网格离全部可见球员均超过最大作用距离，仅保留最近球员以维持概率归一。",
-    );
-  }
-  if (value.includes("imputation was requested but not applied")) {
-    return "已请求缺位补全，但匿名 360 点无法跨快照可靠关联，因此没有执行补位。";
-  }
-  if (value.includes("tactical position estimates")) {
-    return "镜头外补位是战术合理性估计，不是真实位置还原；补位点均使用虚线和低透明度。";
-  }
-  if (value.includes("Role imputer library is unavailable")) {
-    return "本机没有通过门槛的战术结构模型，当前仅可使用 L0 历史位置基线。";
-  }
-  if (value.includes("StatsBomb downstream gate")) {
-    return "战术结构模型尚未通过 StatsBomb 下游回归门槛，已自动回退 L0。";
-  }
-  if (value.includes("velocity") || value.includes("speed")) {
-    return "当前数据缺少可靠速度信息，速度相关图层不可用或仅供实验观察。";
-  }
-  if (value.includes("orientation") || value.includes("direction")) {
-    return "当前数据缺少球员朝向信息，方向权重不能被真实观测验证。";
-  }
-  return value;
 }
 
 function renderKeyMoments(moments, researchCards = []) {
@@ -299,32 +183,32 @@ function renderMomentResearchCards(moments) {
     .filter((moment) => momentMatchesCategory(moment, activeMomentCategory))
     .slice(0, 5);
   if (!selected.length) {
-    container.innerHTML = '<p class="muted">当前分类没有可评分的研究片段。</p>';
+    container.innerHTML = `<p class="muted">${t("moment.emptyCategory")}</p>`;
     return;
   }
   container.innerHTML = selected.map((moment) => {
     const reviews = reviewsForMoment(moment);
     const reasonLabels = (moment.reason_labels || []).slice(0, 4);
     const reviewLabel = reviews.length
-      ? `${feedbackRatingLabel(reviews[0].rating)} · ${reviews.length}条`
-      : "尚未复核";
+      ? t("moment.reviewedSuffix", {rating: feedbackRatingLabel(reviews[0].rating), count: reviews.length})
+      : t("moment.notReviewed");
     return `
       <article class="research-card-shell">
       <button type="button" class="research-card ${activeMomentEventId === moment.event_id ? "active" : ""}"
         data-event-id="${escapeHtml(moment.event_id)}">
         <span class="research-card-head">
           <span class="research-time">${escapeHtml(moment.clock)}</span>
-          <span class="research-score"><strong>${formatScore(moment.importance_score)}</strong><small>规则评分</small></span>
+          <span class="research-score"><strong>${formatScore(moment.importance_score)}</strong><small>${t("moment.ruleScore")}</small></span>
         </span>
-        <span class="research-card-title">${escapeHtml(moment.category_label || eventTypeLabel(moment.event_type))}</span>
-        <span class="research-card-player">${escapeHtml(moment.team || "球队未知")} · ${escapeHtml(moment.player || "球员未知")}</span>
+        <span class="research-card-title">${escapeHtml(moment.category_label ? categoryLabel(moment.category_label) : eventTypeLabel(moment.event_type))}</span>
+        <span class="research-card-player">${escapeHtml(moment.team || t("common.teamUnknown"))} · ${escapeHtml(moment.player || t("common.playerUnknown"))}</span>
         <span class="research-reasons">
-          ${reasonLabels.map((reason) => `<i>${escapeHtml(reason)}</i>`).join("")}
+          ${reasonLabels.map((reason) => `<i>${escapeHtml(reasonLabel(reason))}</i>`).join("")}
         </span>
-        <span class="research-summary">${escapeHtml(moment.summary || "建议结合比赛画面复核。")}</span>
+        <span class="research-summary">${escapeHtml(momentSummaryLabel(moment.summary || "", moment.reason_labels))}</span>
         <span class="research-review ${reviews.length ? "reviewed" : ""}">${escapeHtml(reviewLabel)}</span>
       </button>
-      ${moment.event_type === "Shot" ? `<button type="button" class="pitch-control-trigger" data-event-id="${escapeHtml(moment.event_id)}">控制力渲染</button>` : ""}
+      ${moment.event_type === "Shot" ? `<button type="button" class="pitch-control-trigger" data-event-id="${escapeHtml(moment.event_id)}">${t("moment.renderPitchControl")}</button>` : ""}
       </article>
     `;
   }).join("");
@@ -349,7 +233,7 @@ async function openPitchControl(moment) {
   pitchControlState.eventId = moment.event_id;
   panel.hidden = false;
   document.getElementById("pitch-control-status").textContent =
-    `正在计算 ${moment.clock} 的独立控制力图层…`;
+    t("pc.computing", {clock: moment.clock});
   panel.scrollIntoView({behavior: "smooth", block: "nearest"});
   await loadPitchControl();
 }
@@ -362,7 +246,7 @@ async function loadPitchControl() {
     model_version: document.getElementById("pitch-control-model").value,
     impute_missing: document.getElementById("pitch-control-impute").checked ? "true" : "false",
   });
-  status.textContent = "正在读取关键帧并计算控制力…";
+  status.textContent = t("pc.loadingFrames");
   try {
     const payload = await apiFetch(
       `/api/football/analyses/${analysisId}/keyframes/${encodeURIComponent(pitchControlState.eventId)}/pitch-control?${query.toString()}`,
@@ -377,30 +261,37 @@ async function loadPitchControl() {
 function renderPitchControlPanel(payload) {
   const status = document.getElementById("pitch-control-status");
   if (!payload.available) {
-    status.textContent = `数据不足：${payload.reason || "该事件没有可用位置快照"}`;
+    status.textContent = t("pc.insufficient", {reason: payload.reason || t("pc.noSnapshot")});
     return;
   }
   document.getElementById("pitch-control-visible").textContent =
-    `可见球员 ${payload.visible_player_count}/${payload.total_expected}`;
+    t("pc.visible", {visible: payload.visible_player_count, total: payload.total_expected});
   document.getElementById("pitch-control-observed").textContent =
-    `实测球员 ${payload.observed_player_count ?? payload.visible_player_count}/${payload.visible_player_count}`;
+    t("pc.observed", {
+      observed: payload.observed_player_count ?? payload.visible_player_count,
+      visible: payload.visible_player_count,
+    });
   document.getElementById("pitch-control-source").textContent =
-    `参数来源：${calibrationSourceLabel(payload.calibration_source)}`;
+    t("pc.source", {source: calibrationSourceLabel(payload.calibration_source)});
   const frame = payload.frames?.[0] || {};
   document.getElementById("pitch-control-frame-source").textContent =
-    `帧来源：${frameSourceLabel(frame.frame_source)}`;
+    t("pc.frameSource", {source: frameSourceLabel(frame.frame_source)});
   document.getElementById("pitch-control-event").textContent =
-    `关键事件：${formatPreciseClock(frame.elapsed_seconds)} ${eventTypeLabel(frame.event_type)} · ${frame.player || "球员未知"}`;
+    t("pc.event", {
+      clock: formatPreciseClock(frame.elapsed_seconds),
+      type: eventTypeLabel(frame.event_type),
+      player: frame.player || t("common.playerUnknown"),
+    });
   const playerSelect = document.getElementById("pitch-control-player");
   playerSelect.innerHTML = payload.players.map((player, index) => {
     let label = player.name
       ? `${player.name}${player.jersey_number ? ` #${player.jersey_number}` : ""}`
-      : `匿名可见球员 ${index + 1}`;
+      : t("pc.anonymousPlayer", {index: index + 1});
     if (player.imputed) {
       const uncertainty = Number(player.uncertainty_radius);
       label += Number.isFinite(uncertainty) && uncertainty > 0
-        ? ` · 战术推测 ±${uncertainty.toFixed(1)}米`
-        : " · 历史位置推测";
+        ? t("pc.roleUncertainty", {radius: uncertainty.toFixed(1)})
+        : t("pc.historicalEstimate");
     }
     return `<option value="${escapeHtml(player.id)}">${escapeHtml(label)}</option>`;
   }).join("");
@@ -420,32 +311,19 @@ function renderPitchControlPanel(payload) {
     .map((player) => Number(player.uncertainty_radius))
     .filter((value) => Number.isFinite(value) && value > 0);
   const uncertaintyText = uncertaintyValues.length
-    ? `；角色模型不确定度 ${Math.min(...uncertaintyValues).toFixed(1)}–${Math.max(...uncertaintyValues).toFixed(1)} 米`
+    ? t("pc.statusUncertainty", {
+      min: Math.min(...uncertaintyValues).toFixed(1),
+      max: Math.max(...uncertaintyValues).toFixed(1),
+    })
     : "";
   status.textContent = payload.imputed_player_count
-    ? `已明确标记 ${payload.imputed_player_count} 名战术推测位置，其中 ${roleImputed.length} 名来自角色模型${uncertaintyText}；补位速度按 70% 处理。`
+    ? t("pc.statusImputed", {count: payload.imputed_player_count, role: roleImputed.length, uncertainty: uncertaintyText})
     : extrapolatedCount
-      ? `${extrapolatedCount} 名球员为画面外推断位置，个人位置以低透明度虚线标记；队级公式保持不变。`
+      ? t("pc.statusExtrapolated", {count: extrapolatedCount})
     : fallbackCells
-      ? `${fallbackCells} 个远离全部可见球员的网格使用最近球员归一化回退，详见限制说明。`
-      : "关键帧控制力计算完成。";
+      ? t("pc.statusFallback", {count: fallbackCells})
+      : t("pc.statusDone");
   renderPitchControlCanvas();
-}
-
-function calibrationSourceLabel(value) {
-  return {
-    tracking: "tracking 实测标定",
-    position_prior: "位置先验",
-    global_default: "全局默认",
-  }[value] || "数据不足";
-}
-
-function frameSourceLabel(value) {
-  return {
-    tracking: "连续 tracking 观测",
-    statsbomb_360: "StatsBomb 360 定格位置",
-    embedded_shot_freeze_frame: "shot.freeze_frame 回退",
-  }[value] || value || "数据不足";
 }
 
 function renderPitchControlCanvas() {
@@ -526,10 +404,10 @@ function drawPitchControlPlayers(context, canvas, players) {
       context.fillText(`${player.name}${suffix}`, point.x + 10, point.y - 9);
     } else if (player.imputed) {
       context.fillStyle = "#ffffff";
-      context.fillText(`补位 ${index + 1}`, point.x + 10, point.y - 9);
+      context.fillText(t("pc.imputedTag", {index: index + 1}), point.x + 10, point.y - 9);
     } else if (player.observed === false) {
       context.fillStyle = "#ffffff";
-      context.fillText(`推断 ${index + 1}`, point.x + 10, point.y - 9);
+      context.fillText(t("pc.extrapolatedTag", {index: index + 1}), point.x + 10, point.y - 9);
     }
   });
   context.restore();
@@ -556,10 +434,10 @@ function renderFullMomentIndex(moments) {
       Number(first.elapsed_seconds) - Number(second.elapsed_seconds)
       || String(first.moment_id).localeCompare(String(second.moment_id)),
     );
-  document.getElementById("moment-index-count").textContent =
-    String(selected.length);
+  document.getElementById("moment-index-summary").textContent =
+    t("animation.indexSummary", {count: selected.length});
   if (!selected.length) {
-    container.innerHTML = '<p class="muted">当前分类没有可回看的事件。</p>';
+    container.innerHTML = `<p class="muted">${t("moment.emptyIndex")}</p>`;
     return;
   }
   container.innerHTML = selected.map((moment) => `
@@ -567,8 +445,8 @@ function renderFullMomentIndex(moments) {
       data-moment-id="${escapeHtml(moment.moment_id)}" data-event-id="${escapeHtml(moment.event_id)}">
       <span class="moment-time">${escapeHtml(moment.clock)}</span>
       <span class="moment-copy">
-        <strong>${escapeHtml(moment.category_label)} · ${escapeHtml(moment.player || "球员未知")}</strong>
-        <span>${escapeHtml(moment.team || "球队未知")} · ${escapeHtml(eventDetailLabel(moment.detail || ""))}</span>
+        <strong>${escapeHtml(categoryLabel(moment.category_label))} · ${escapeHtml(moment.player || t("common.playerUnknown"))}</strong>
+        <span>${escapeHtml(moment.team || t("common.teamUnknown"))} · ${escapeHtml(eventDetailLabel(moment.detail || ""))}</span>
       </span>
     </button>
   `).join("");
@@ -609,13 +487,17 @@ function formatScore(value) {
 async function playKeyMoment(moment, button) {
   if (!animationState.manifest) {
     document.getElementById("animation-message").textContent =
-      "回放数据尚未加载完成，关键事件已保留在索引中。";
+      t("replay.awaitingManifest");
     return;
   }
   stopPlayback();
   activeMomentEventId = moment.event_id || null;
   document.getElementById("feedback-target").textContent =
-    `当前评价目标：${moment.clock} ${moment.category_label || eventTypeLabel(moment.event_type)} · ${moment.player || "球员未知"}。`;
+    t("replay.feedbackTarget", {
+      clock: moment.clock,
+      category: moment.category_label ? categoryLabel(moment.category_label) : eventTypeLabel(moment.event_type),
+      player: moment.player || t("common.playerUnknown"),
+    });
   document.querySelectorAll("[data-event-id]").forEach((item) => {
     item.classList.toggle(
       "active",
@@ -629,7 +511,7 @@ async function playKeyMoment(moment, button) {
       await playFullKeyMoment(moment);
     }
     animationState.playing = true;
-    document.getElementById("play-pause").textContent = "暂停";
+    document.getElementById("play-pause").textContent = t("replay.pause");
     scheduleNextFrame();
   } catch (error) {
     document.getElementById("animation-message").textContent = error.message;
@@ -663,13 +545,14 @@ async function enterDenseSegment(moment) {
     after_seconds: String(after),
   });
   const animationMessage = document.getElementById("animation-message");
-  animationMessage.textContent = `正在读取 ${moment.clock} 前后的全部真实事件快照…`;
+  animationMessage.textContent = t("replay.readingSnapshots", {clock: moment.clock});
   const payload = await apiFetch(
     `/api/football/analyses/${analysisId}/dense-segment?${query.toString()}`,
   );
   if (!payload.available || !payload.frames?.length) {
-    animationMessage.textContent =
-      `高密度片段数据不足：${payload.reason || "当前时间窗没有可用位置快照"}，已返回全场抽样回放。`;
+    animationMessage.textContent = t("replay.denseInsufficient", {
+      reason: payload.reason || t("replay.noSnapshotInWindow"),
+    });
     return false;
   }
 
@@ -693,7 +576,7 @@ async function enterDenseSegment(moment) {
   animationState.clipEnd = Number(payload.window_end);
   document.getElementById("loop-segment").checked = true;
   document.getElementById("clip-range").textContent =
-    `高密度片段 ${formatMatchClock(payload.window_start)}–${formatMatchClock(payload.window_end)}`;
+    t("replay.denseClip", {start: formatMatchClock(payload.window_start), end: formatMatchClock(payload.window_end)});
   configurePlaybackHeader(denseManifest);
   configureCapabilities(denseManifest);
   document.getElementById("frame-timeline").max =
@@ -706,8 +589,10 @@ async function enterDenseSegment(moment) {
     ),
   );
   await selectChunk(0, Math.max(0, anchorIndex));
-  animationMessage.textContent =
-    `高密度事件快照模式：${payload.frame_count} 个真实快照，完整保留 ${payload.event_chain.length} 条事件。`;
+  animationMessage.textContent = t("replay.denseMode", {
+    frames: payload.frame_count,
+    events: payload.event_chain.length,
+  });
   return true;
 }
 
@@ -765,30 +650,30 @@ function renderDensePanels(payload) {
   document.getElementById("dense-event-panel").hidden = false;
   const coverage = payload.coverage || {};
   const quality = [
-    ["真实快照", payload.frame_count],
-    ["不同观测时间", payload.distinct_timestamp_count],
-    ["最大观测间隔", formatSeconds(payload.maximum_gap_seconds)],
-    ["平均观测间隔", formatSeconds(payload.average_gap_seconds)],
+    [t("dense.quality.realSnapshots"), payload.frame_count],
+    [t("dense.quality.distinctTimes"), payload.distinct_timestamp_count],
+    [t("dense.quality.maxGap"), formatSeconds(payload.maximum_gap_seconds)],
+    [t("dense.quality.avgGap"), formatSeconds(payload.average_gap_seconds)],
     [
-      "每帧可见球员",
+      t("dense.quality.visiblePlayers"),
       coverage.visible_player_count_min === null
-        ? "数据不足"
+        ? t("common.insufficientData")
         : `${coverage.visible_player_count_min}–${coverage.visible_player_count_max}`,
     ],
     [
-      "执行者姓名覆盖",
+      t("dense.quality.actorNames"),
       coverage.actor_name_coverage_rate === null
-        ? "数据不足"
+        ? t("common.insufficientData")
         : `${(coverage.actor_name_coverage_rate * 100).toFixed(0)}%`,
     ],
     [
-      "匿名球员观测点",
+      t("dense.quality.anonymousPoints"),
       coverage.anonymous_player_observation_count
         ?? coverage.anonymous_player_count
         ?? 0,
     ],
-    ["shot.freeze_frame 回退", coverage.shot_freeze_frame_fallback_count ?? 0],
-    ["连续 tracking", coverage.continuous_tracking ? "是" : "否"],
+    [t("dense.quality.freezeFallback"), coverage.shot_freeze_frame_fallback_count ?? 0],
+    [t("dense.quality.continuousTracking"), coverage.continuous_tracking ? t("common.yes") : t("common.no")],
   ];
   const container = document.getElementById("dense-quality");
   container.hidden = false;
@@ -808,23 +693,23 @@ function renderDenseEventChain(events) {
       const details = [
         event.team,
         event.player,
-        event.recipient ? `接球：${event.recipient}` : null,
-        event.shot_outcome ? `结果：${event.shot_outcome}` : null,
+        event.recipient ? t("dense.event.recipient", {name: event.recipient}) : null,
+        event.shot_outcome ? t("dense.event.outcome", {outcome: event.shot_outcome}) : null,
         event.xg !== null ? `xG ${Number(event.xg).toFixed(3)}` : null,
-        event.possession_id !== null ? `控球 ${event.possession_id}` : null,
+        event.possession_id !== null ? t("dense.event.possession", {id: event.possession_id}) : null,
       ].filter(Boolean).join(" · ");
       return `
         <button type="button" class="dense-event-item" data-dense-event-id="${escapeHtml(event.event_id)}">
           <span class="dense-event-clock">${escapeHtml(formatPreciseClock(event.elapsed_seconds))}</span>
           <span class="dense-event-copy">
-            <strong>${escapeHtml(event.stage_label || eventTypeLabel(event.event_type))}</strong>
-            <span>${escapeHtml(details || "事件信息有限")}</span>
-            ${event.has_replay_frame ? '<span class="snapshot-badge">有真实快照</span>' : ""}
+            <strong>${escapeHtml(event.stage_label ? stageLabel(event.stage_label) : eventTypeLabel(event.event_type))}</strong>
+            <span>${escapeHtml(details || t("dense.event.limited"))}</span>
+            ${event.has_replay_frame ? `<span class="snapshot-badge">${t("dense.event.snapshot")}</span>` : ""}
           </span>
         </button>
       `;
     }).join("")
-    : '<p class="muted">当前时间窗没有事件记录。</p>';
+    : `<p class="muted">${t("dense.event.empty")}</p>`;
   container.querySelectorAll("[data-dense-event-id]").forEach((button) => {
     button.addEventListener("click", () => {
       jumpToDenseEvent(button.dataset.denseEventId).catch((error) => {
@@ -859,7 +744,7 @@ async function returnToFullPlayback() {
   animationState.clipStart = null;
   animationState.clipEnd = null;
   document.getElementById("loop-segment").checked = false;
-  document.getElementById("clip-range").textContent = "未选择片段";
+  document.getElementById("clip-range").textContent = t("replay.noClip");
   document.getElementById("return-full-playback").hidden = true;
   document.getElementById("dense-mode-note").hidden = true;
   document.getElementById("dense-quality").hidden = true;
@@ -872,7 +757,7 @@ async function returnToFullPlayback() {
   const position = animationState.fullPosition;
   await goToGlobalFrame(position?.globalIndex || 0);
   document.getElementById("animation-message").textContent =
-    `已返回全场抽样回放，共 ${animationState.manifest.total_frames} 帧。`;
+    t("replay.backToFull", {frames: animationState.manifest.total_frames});
 }
 
 async function playFullKeyMoment(moment) {
@@ -892,16 +777,16 @@ async function playFullKeyMoment(moment) {
   );
   document.getElementById("loop-segment").checked = true;
   document.getElementById("clip-range").textContent =
-    `关键片段 ${formatMatchClock(animationState.clipStart)}–${formatMatchClock(animationState.clipEnd)}`;
+    t("replay.keyClip", {start: formatMatchClock(animationState.clipStart), end: formatMatchClock(animationState.clipEnd)});
   await jumpToTime(animationState.clipStart);
   document.getElementById("animation-message").textContent =
-    `当前事件缺少可用高密度快照，正在使用全场抽样回放。`;
+    t("replay.fullFallback");
 }
 
 function renderPlayerProfiles(profiles) {
   const select = document.getElementById("player-select");
   if (!profiles.length) {
-    select.innerHTML = '<option value="">当前数据不支持球员视图</option>';
+    select.innerHTML = `<option value="">${t("player.unsupported")}</option>`;
     select.disabled = true;
     renderPlayerProfile(null);
     return;
@@ -928,9 +813,9 @@ function renderPlayerProfile(profile) {
   if (!profile) {
     drawPitchLines(context, canvas.width, canvas.height);
     document.getElementById("player-pass-directions").innerHTML =
-      '<p class="muted">数据不足</p>';
+      `<p class="muted">${t("common.insufficientData")}</p>`;
     document.getElementById("player-key-events").innerHTML =
-      '<p class="muted">数据不足</p>';
+      `<p class="muted">${t("common.insufficientData")}</p>`;
     return;
   }
   drawPlayerHeatmap(context, canvas, profile.touch_points || []);
@@ -940,7 +825,7 @@ function renderPlayerProfile(profile) {
   document.getElementById("player-pass-directions").innerHTML = directions
     .map((row) => `
       <div class="direction-row">
-        <span>${escapeHtml(row.label)}</span>
+        <span>${escapeHtml(passDirectionLabel(row.label))}</span>
         <div class="direction-track"><div class="direction-fill" style="width:${row.attempted / maximum * 100}%"></div></div>
         <span class="direction-value">${row.completed}/${row.attempted}</span>
       </div>
@@ -950,11 +835,11 @@ function renderPlayerProfile(profile) {
     ? keyEvents.map((event) => `
       <button type="button" class="player-event" data-event-id="${escapeHtml(event.event_id || "")}">
         <span class="event-clock">${escapeHtml(event.clock)}</span>
-        <span class="event-kind">${escapeHtml(event.label)}</span>
+        <span class="event-kind">${escapeHtml(playerEventLabel(event.label))}</span>
         <span>${escapeHtml(eventDetailLabel(event.detail || ""))}</span>
       </button>
     `).join("")
-    : '<p class="muted">该球员在所选时段没有射门、失误或被过记录。</p>';
+    : `<p class="muted">${t("player.noEvents")}</p>`;
   document.querySelectorAll("#player-key-events .player-event").forEach(
     (button) => {
       button.addEventListener("click", () => {
@@ -1014,35 +899,6 @@ function drawPlayerHeatmap(context, canvas, points) {
   context.restore();
 }
 
-function eventDetailLabel(value) {
-  return {
-    Goal: "进球",
-    Saved: "被扑出",
-    "Off T": "射偏",
-    Blocked: "被封堵",
-    Wayward: "偏离目标",
-    Post: "击中门框",
-    Pass: "传球未成功",
-    Miscontrol: "停球失误",
-    Dispossessed: "被断球",
-    Error: "明确失误",
-  }[value] || value;
-}
-
-function eventTypeLabel(value) {
-  return {
-    Pass: "传球",
-    Shot: "射门",
-    Carry: "带球",
-    Dribble: "过人",
-    Pressure: "施压",
-    Miscontrol: "停球失误",
-    Dispossessed: "被断球",
-    "Ball Receipt*": "接球",
-    "Goal Keeper": "门将动作",
-  }[value] || value;
-}
-
 async function loadAnimationManifest() {
   stopPlayback();
   animationState.manifest = null;
@@ -1061,12 +917,12 @@ async function loadAnimationManifest() {
   retry.hidden = true;
   setAnimationControlsDisabled(true);
   try {
-    animationMessage.textContent = "正在加载回放索引…";
+    animationMessage.textContent = t("replay.loadingIndex");
     const manifest = await apiFetch(
       `/api/football/analyses/${analysisId}/animation/manifest`,
     );
     if (!manifest.total_frames || !manifest.chunks?.length) {
-      throw new Error("当前数据没有可用的回放帧。");
+      throw new Error(t("replay.noFrames"));
     }
     animationState.manifest = manifest;
     animationState.fullManifest = manifest;
@@ -1081,8 +937,10 @@ async function loadAnimationManifest() {
     configurePlaybackHeader(manifest);
     await selectChunk(0, 0);
     setAnimationControlsDisabled(false);
-    animationMessage.textContent =
-      `共 ${manifest.total_frames} 帧，分为 ${manifest.chunks.length} 个片段。`;
+    animationMessage.textContent = t("replay.manifestSummary", {
+      frames: manifest.total_frames,
+      chunks: manifest.chunks.length,
+    });
     prefetchChunk(1);
     await loadFeedback();
   } catch (error) {
@@ -1095,22 +953,24 @@ async function loadAnimationManifest() {
 function configurePlaybackHeader(manifest) {
   document.getElementById("home-team-label").textContent = manifest.teams.home;
   document.getElementById("away-team-label").textContent = manifest.teams.away;
-  document.getElementById("data-mode-badge").textContent = {
-    continuous_tracking: "连续位置数据",
-    dense_event_snapshot: "高密度事件快照模式",
-    event_snapshot: "全场抽样回放",
-  }[manifest.data_mode] || "事件时刻定格位置";
+  const dataModeKey = {
+    continuous_tracking: "dataMode.continuous_tracking",
+    dense_event_snapshot: "dataMode.dense_event_snapshot",
+    event_snapshot: "dataMode.event_snapshot",
+  }[manifest.data_mode];
+  document.getElementById("data-mode-badge").textContent =
+    dataModeKey ? t(dataModeKey) : t("dataMode.default");
   document.getElementById("fps-badge").textContent =
     manifest.estimated_fps
-      ? `估计 ${manifest.estimated_fps} 帧/秒`
-      : "不适用连续帧率";
+      ? t("replay.fpsEstimate", {fps: manifest.estimated_fps})
+      : t("replay.fpsNotApplicable");
   const smoothing = manifest.model_parameters?.kinematics?.position_smoothing;
   document.getElementById("smoothing-badge").textContent =
     manifest.data_mode === "dense_event_snapshot"
-      ? "快照之间不插值"
+      ? t("replay.noInterpolation")
       : smoothing
-        ? `位置平滑：${smoothing}`
-        : "速度平滑数据不足";
+        ? t("replay.smoothing", {value: smoothing})
+        : t("replay.smoothingInsufficient");
 }
 
 function configureCapabilities(manifest) {
@@ -1139,8 +999,8 @@ function configureCapabilities(manifest) {
     imputeToggle.disabled = !imputeSupported;
     if (!imputeSupported) imputeToggle.checked = false;
     imputeToggle.title = imputeSupported
-      ? "用角色模型把每帧补全到 22 人，补位以虚线低透明度标记"
-      : "仅 StatsBomb 360 事件快照回放支持缺位补全。";
+      ? t("replay.imputeTitleOn")
+      : t("replay.imputeTitleOff");
   }
   const teamView = document.getElementById("team-view");
   for (const option of teamView.options) {
@@ -1156,10 +1016,10 @@ function unsupportedReason(manifest, feature) {
   if (row) return limitationLabel(row.reason);
   if (feature === "vector_field") {
     return ["event_snapshot", "dense_event_snapshot"].includes(manifest.data_mode)
-      ? "事件定格位置没有连续速度观测。"
-      : "当前位置数据质量不足以稳定汇总速度。";
+      ? t("replay.noVelocity")
+      : t("replay.lowQualityVelocity");
   }
-  return "当前数据不支持这一图层。";
+  return t("replay.unsupportedLayer");
 }
 
 function animationImputeEnabled() {
@@ -1179,7 +1039,7 @@ function chunkCacheKey(descriptor) {
 async function fetchChunk(index, force = false, silent = false) {
   const manifest = animationState.manifest;
   if (!manifest || index < 0 || index >= manifest.chunks.length) {
-    throw new Error("回放片段编号超出可用范围。");
+    throw new Error(t("replay.chunkOutOfRange"));
   }
   const descriptor = manifest.chunks[index];
   const cacheKey = chunkCacheKey(descriptor);
@@ -1190,7 +1050,7 @@ async function fetchChunk(index, force = false, silent = false) {
     return animationState.inFlight.get(cacheKey);
   }
   const animationMessage = document.getElementById("animation-message");
-  if (!silent) animationMessage.textContent = `正在加载片段 ${index + 1} / ${manifest.chunks.length}…`;
+  if (!silent) animationMessage.textContent = t("replay.loadingChunk", {current: index + 1, total: manifest.chunks.length});
   const url = animationImputeEnabled()
     ? `${descriptor.url}&impute_missing=true`
     : descriptor.url;
@@ -1205,7 +1065,7 @@ async function fetchChunk(index, force = false, silent = false) {
     .catch((error) => {
       animationState.lastFailedChunk = index;
       if (!silent) {
-        animationMessage.textContent = `片段加载失败：${error.message}`;
+        animationMessage.textContent = t("replay.chunkFailed", {message: error.message});
         document.getElementById("retry-animation").hidden = false;
       }
       throw error;
@@ -1366,9 +1226,9 @@ function renderAnimationFrame() {
       frame.event.team,
       eventPlayerLabel(frame.event),
       eventTypeLabel(frame.event.event_type),
-      frame.event.phase ? `阶段：${frame.event.phase}` : null,
+      frame.event.phase ? t("replay.phase", {phase: frame.event.phase}) : null,
     ].filter(Boolean).join(" · ")
-    : "位置数据帧";
+    : t("replay.positionFrame");
   const visiblePlayers = frame.players.filter(
     (player) => player.position_valid !== false,
   );
@@ -1378,60 +1238,49 @@ function renderAnimationFrame() {
     (player) => Boolean(player.player_name),
   );
   document.getElementById("frame-name-coverage").textContent =
-    `可确认姓名 ${namedPlayers.length} / ${visiblePlayers.length}`;
+    t("replay.nameCoverage", {named: namedPlayers.length, visible: visiblePlayers.length});
   const observedElement = document.getElementById("frame-observed-count");
   if (imputedCount || animationImputeEnabled()) {
     observedElement.hidden = false;
     observedElement.textContent = imputedCount
-      ? `本帧实测 ${observedPlayers.length}/22 · 虚线补位 ${imputedCount} 名`
-      : `本帧实测 ${observedPlayers.length}/22`;
+      ? t("replay.observedWithImputed", {observed: observedPlayers.length, imputed: imputedCount})
+      : t("replay.observedOnly", {observed: observedPlayers.length});
   } else {
     observedElement.hidden = true;
   }
   document.getElementById("frame-source").textContent =
-    `帧来源：${frameSourceLabel(frame.frame_source)}`;
+    t("pc.frameSource", {source: frameSourceLabel(frame.frame_source)});
   const gapElement = document.getElementById("frame-gap");
   const gap = Number(frame.gap_from_previous_seconds);
   if (Number.isFinite(gap)) {
-    gapElement.textContent = gap > Number(animationState.denseSegment?.gap_warning_seconds || 1.5)
-      ? `观测间隔 ${gap.toFixed(3)} 秒，中间运动未知`
-      : `与上一观测帧间隔 ${gap.toFixed(3)} 秒`;
-    gapElement.classList.toggle(
-      "gap-warning",
-      gap > Number(animationState.denseSegment?.gap_warning_seconds || 1.5),
-    );
+    const gapWarning = gap > Number(animationState.denseSegment?.gap_warning_seconds || 1.5);
+    gapElement.textContent = gapWarning
+      ? t("replay.gapUnknown", {gap: gap.toFixed(3)})
+      : t("replay.gap", {gap: gap.toFixed(3)});
+    gapElement.classList.toggle("gap-warning", gapWarning);
   } else {
     gapElement.textContent = animationState.playbackMode === "dense"
-      ? "片段首个真实快照"
-      : "观测间隔：按抽样索引";
+      ? t("replay.firstSnapshot")
+      : t("replay.gapSampled");
     gapElement.classList.remove("gap-warning");
   }
   const qualityElement = document.getElementById("frame-quality");
   if (frame.quality_notes?.length) {
     qualityElement.textContent =
-      `位置覆盖提示：当前仅 ${observedPlayers.length} 名实测可见球员`;
+      t("replay.qualityWarning", {count: observedPlayers.length});
     qualityElement.classList.add("gap-warning");
   } else {
     qualityElement.textContent = imputedCount
-      ? `位置覆盖：实测 ${observedPlayers.length} 名 + 虚线补位 ${imputedCount} 名`
-      : `位置覆盖：${visiblePlayers.length} 名可见球员`;
+      ? t("replay.coverageImputed", {observed: observedPlayers.length, imputed: imputedCount})
+      : t("replay.coverage", {count: visiblePlayers.length});
     qualityElement.classList.remove("gap-warning");
   }
   document.getElementById("frame-counter").textContent =
-    `帧 ${globalIndex + 1} / ${manifest.total_frames}`;
+    t("replay.frameCounter", {current: globalIndex + 1, total: manifest.total_frames});
   const observationBadge = document.getElementById("observation-badge");
-  observationBadge.textContent = frame.is_interpolated ? "插值帧" : "观测帧";
+  observationBadge.textContent = frame.is_interpolated ? t("replay.interpolated") : t("replay.observed");
   observationBadge.className = `status-pill ${frame.is_interpolated ? "interpolated" : "observed"}`;
   highlightDenseEventChain(frame.linked_event_ids || [frame.event_id]);
-}
-
-function frameSourceLabel(value) {
-  return {
-    tracking: "连续 tracking 观测",
-    statsbomb_360: "StatsBomb 360 定格位置",
-    embedded_shot_freeze_frame: "shot.freeze_frame 回退",
-    continuous_tracking: "连续 tracking 观测",
-  }[value] || (value ? String(value) : "原回放数据");
 }
 
 function highlightDenseEventChain(eventIds) {
@@ -1591,7 +1440,7 @@ function drawPlayers(context, canvas, players, teams) {
     const rawPlayerId = String(player.player_id ?? "");
     const baseLabel = player.player_name
       || (player.imputed
-        ? "补位"
+        ? t("pc.imputedBase")
         : (!["", "None", "null", "undefined"].includes(rawPlayerId)
           ? rawPlayerId
           : null));
@@ -1791,14 +1640,14 @@ function stopPlayback() {
   if (animationState.timer) window.clearTimeout(animationState.timer);
   animationState.timer = null;
   const button = document.getElementById("play-pause");
-  if (button) button.textContent = "播放";
+  if (button) button.textContent = t("replay.play");
 }
 
 function togglePlayback() {
   if (!animationState.manifest) return;
   animationState.playing = !animationState.playing;
   document.getElementById("play-pause").textContent =
-    animationState.playing ? "暂停" : "播放";
+    animationState.playing ? t("replay.pause") : t("replay.play");
   if (animationState.playing) scheduleNextFrame();
   else if (animationState.timer) window.clearTimeout(animationState.timer);
 }
@@ -1882,7 +1731,7 @@ function setClipStart() {
   animationState.clipEnd = animationState.clipStart
     + Number(document.getElementById("segment-length").value);
   document.getElementById("clip-range").textContent =
-    `片段 ${formatMatchClock(animationState.clipStart)}–${formatMatchClock(animationState.clipEnd)}`;
+    t("replay.clip", {start: formatMatchClock(animationState.clipStart), end: formatMatchClock(animationState.clipEnd)});
 }
 
 function formatMatchClock(seconds) {
@@ -1902,7 +1751,9 @@ function formatPreciseClock(seconds) {
 
 function formatSeconds(value) {
   const number = Number(value);
-  return Number.isFinite(number) ? `${number.toFixed(3)} 秒` : "数据不足";
+  return Number.isFinite(number)
+    ? t("dense.seconds", {value: number.toFixed(3)})
+    : t("common.insufficientData");
 }
 
 document.getElementById("play-pause").addEventListener("click", togglePlayback);
@@ -1968,20 +1819,20 @@ document.getElementById("animation-impute").addEventListener("change", async () 
   animationState.inFlight.clear();
   const animationMessage = document.getElementById("animation-message");
   animationMessage.textContent = enabled
-    ? "正在按角色模型补全每帧缺位球员…"
-    : "已恢复仅实测快照。";
+    ? t("replay.imputing")
+    : t("replay.imputeOff");
   try {
     await selectChunk(animationState.chunkIndex, animationState.frameIndex);
     const chunk = currentChunk();
     if (enabled && chunk?.imputation) {
       const info = chunk.imputation;
-      const methodLabel = {
-        role_model: "角色模型",
-        dead_reckoning: "历史位置死推",
-      }[info.primary_method] || "角色模型";
+      const methodKey = {
+        role_model: "replay.imputeMethod.role_model",
+        dead_reckoning: "replay.imputeMethod.dead_reckoning",
+      }[info.primary_method] || "replay.imputeMethod.role_model";
       animationMessage.textContent = info.applied
-        ? `本片段已明确标记 ${info.imputed_player_total} 个战术推测位置（${methodLabel}，补位速度按 70% 处理）。`
-        : "本片段阵容或身份证据不足，未执行补位。";
+        ? t("replay.imputeApplied", {count: info.imputed_player_total, method: t(methodKey)})
+        : t("replay.imputeNotApplied");
     }
   } catch (error) {
     animationMessage.textContent = error.message;
@@ -2003,14 +1854,16 @@ document.getElementById("tracking-upload-form").addEventListener("submit", async
     "interpolate_short_gaps",
     form.elements.interpolate_short_gaps.checked ? "true" : "false",
   );
-  uploadMessage.textContent = "正在校验位置数据并建立回放片段…";
+  uploadMessage.textContent = t("tracking.validating");
   try {
     const response = await apiFetch(
       `/api/football/analyses/${analysisId}/tracking`,
       {method: "POST", body: data},
     );
-    uploadMessage.textContent =
-      `已导入 ${response.quality.total_frame_count} 帧；估计帧率 ${response.quality.estimated_fps || "未知"}。`;
+    uploadMessage.textContent = t("tracking.imported", {
+      frames: response.quality.total_frame_count,
+      fps: response.quality.estimated_fps || t("tracking.fpsUnknown"),
+    });
     await loadAnimationManifest();
   } catch (error) {
     uploadMessage.textContent = error.message;
@@ -2026,30 +1879,35 @@ async function loadFeedback() {
     );
     const rows = payload.feedback || [];
     feedbackRows = rows;
-    document.getElementById("feedback-count").textContent =
-      `${rows.length} 条评价`;
-    document.getElementById("feedback-body").innerHTML = rows.length
-      ? rows.map((row) => `<tr class="feedback-row" data-feedback-id="${escapeHtml(row.feedback_id)}">
-          <td>${escapeHtml(feedbackTargetLabel(row))}</td>
-          <td>${escapeHtml(feedbackRatingLabel(row.rating))}</td>
-          <td>${escapeHtml(row.notes || "—")}</td>
-          <td>${escapeHtml(new Date(row.created_at).toLocaleString())}</td>
-        </tr>`).join("")
-      : '<tr><td colspan="4" class="muted">暂无人工评价。</td></tr>';
-    document.querySelectorAll(".feedback-row").forEach((tableRow) => {
-      tableRow.addEventListener("click", () => {
-        const row = rows.find(
-          (item) => item.feedback_id === tableRow.dataset.feedbackId,
-        );
-        if (row) playFeedbackRecord(row, tableRow);
-      });
-    });
+    renderFeedbackRows(rows);
     renderMomentResearchCards(
       analysisResult?.metrics?.key_moment_research_cards || [],
     );
   } catch (error) {
     document.getElementById("feedback-message").textContent = error.message;
   }
+}
+
+function renderFeedbackRows(rows) {
+  const locale = (window.currentLang?.() || "zh-CN") === "en" ? "en-US" : "zh-CN";
+  document.getElementById("feedback-count").textContent =
+    t("feedback.count", {count: rows.length});
+  document.getElementById("feedback-body").innerHTML = rows.length
+    ? rows.map((row) => `<tr class="feedback-row" data-feedback-id="${escapeHtml(row.feedback_id)}">
+        <td>${escapeHtml(feedbackTargetLabel(row))}</td>
+        <td>${escapeHtml(feedbackRatingLabel(row.rating))}</td>
+        <td>${escapeHtml(row.notes || "—")}</td>
+        <td>${escapeHtml(new Date(row.created_at).toLocaleString(locale))}</td>
+      </tr>`).join("")
+    : `<tr><td colspan="4" class="muted">${t("feedback.empty")}</td></tr>`;
+  document.querySelectorAll(".feedback-row").forEach((tableRow) => {
+    tableRow.addEventListener("click", () => {
+      const row = rows.find(
+        (item) => item.feedback_id === tableRow.dataset.feedbackId,
+      );
+      if (row) playFeedbackRecord(row, tableRow);
+    });
+  });
 }
 
 async function playFeedbackRecord(row, tableRow) {
@@ -2065,7 +1923,7 @@ async function playFeedbackRecord(row, tableRow) {
   const start = Number(row.start_time);
   if (!Number.isFinite(start)) {
     document.getElementById("feedback-message").textContent =
-      "这条旧评价缺少可跳转的时间信息。";
+      t("feedback.missingTime");
     return;
   }
   stopPlayback();
@@ -2076,7 +1934,7 @@ async function playFeedbackRecord(row, tableRow) {
   document.getElementById("loop-segment").checked =
     animationState.clipEnd > animationState.clipStart;
   document.getElementById("clip-range").textContent =
-    `评价片段 ${formatMatchClock(animationState.clipStart)}–${formatMatchClock(animationState.clipEnd)}`;
+    t("replay.feedbackClip", {start: formatMatchClock(animationState.clipStart), end: formatMatchClock(animationState.clipEnd)});
   await jumpToTime(start);
 }
 
@@ -2084,16 +1942,9 @@ function feedbackTargetLabel(row) {
   if (row.start_time !== null && row.end_time !== null) {
     return `${formatMatchClock(row.start_time)}–${formatMatchClock(row.end_time)}`;
   }
-  return row.frame_id ? `帧 ${row.frame_id}` : formatMatchClock(row.start_time);
-}
-
-function feedbackRatingLabel(value) {
-  return {
-    matches_tactical_intuition: "符合战术直觉",
-    partially_matches: "部分符合",
-    does_not_match: "不符合",
-    insufficient_data: "数据不足",
-  }[value] || value;
+  return row.frame_id
+    ? t("feedback.frameLabel", {id: row.frame_id})
+    : formatMatchClock(row.start_time);
 }
 
 function escapeHtml(value) {
@@ -2111,7 +1962,7 @@ document.getElementById("feedback-form").addEventListener("submit", async (event
   const manifest = animationState.manifest;
   const feedbackMessage = document.getElementById("feedback-message");
   if (!frame || !manifest) {
-    feedbackMessage.textContent = "请先加载一个回放帧，再保存评价。";
+    feedbackMessage.textContent = t("feedback.loadFrameFirst");
     return;
   }
   const form = event.currentTarget;
@@ -2130,7 +1981,7 @@ document.getElementById("feedback-form").addEventListener("submit", async (event
     rating: form.elements.rating.value,
     notes: form.elements.notes.value || null,
   };
-  feedbackMessage.textContent = "正在保存评价…";
+  feedbackMessage.textContent = t("feedback.saving");
   try {
     await apiFetch(`/api/football/analyses/${analysisId}/model-feedback`, {
       method: "POST",
@@ -2138,11 +1989,32 @@ document.getElementById("feedback-form").addEventListener("submit", async (event
       body: JSON.stringify(payload),
     });
     form.elements.notes.value = "";
-    feedbackMessage.textContent =
-      "评价已保存为定性复核证据，不代表模型已自动验证。";
+    feedbackMessage.textContent = t("feedback.saved");
     await loadFeedback();
   } catch (error) {
     feedbackMessage.textContent = error.message;
+  }
+});
+
+// Re-render all dynamic sections in the newly selected language without
+// losing playback or analysis state.
+window.addEventListener("i18n:changed", () => {
+  if (analysisResult) renderResult(analysisResult);
+  if (animationState.manifest) {
+    configurePlaybackHeader(animationState.manifest);
+    configureCapabilities(animationState.manifest);
+    renderAnimationFrame();
+  }
+  if (animationState.denseSegment) {
+    renderDensePanels(animationState.denseSegment);
+  }
+  if (pitchControlState.payload) {
+    renderPitchControlPanel(pitchControlState.payload);
+  }
+  renderFeedbackRows(feedbackRows);
+  const playButton = document.getElementById("play-pause");
+  if (playButton) {
+    playButton.textContent = animationState.playing ? t("replay.pause") : t("replay.play");
   }
 });
 

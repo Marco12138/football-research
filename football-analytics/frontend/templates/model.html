@@ -1,39 +1,48 @@
 {% extends "base.html" %}
-{% block title %}模型实验 · 足球交互分析平台{% endblock %}
+{% block title %}{{ t('page.model.title') }}{% endblock %}
+{% block title_key %}page.model.title{% endblock %}
 {% block content %}
 <div id="model-root" data-analysis-id="{{ analysis_id }}">
   <section class="workspace-header compact">
     <div>
-      <p class="eyebrow">复盘 {{ analysis_id }}</p>
-      <h1>场面控制力分布实验</h1>
-      <p class="lede">每次重新计算都会建立新版本，并保留之前的结果。</p>
+      <p class="eyebrow">{{ t('model.eyebrow', id=analysis_id) }}</p>
+      <h1 data-i18n="model.h1">{{ t('model.h1') }}</h1>
+      <p class="lede" data-i18n="model.lede">{{ t('model.lede') }}</p>
     </div>
-    <a class="button secondary" href="/analyses/{{ analysis_id }}">返回复盘</a>
+    <a class="button secondary" href="/analyses/{{ analysis_id }}" data-i18n="model.back">{{ t('model.back') }}</a>
   </section>
   <form id="model-form" class="form-layout">
     <section class="content-section">
-      <h2>空间模型参数</h2>
+      <h2 data-i18n="model.params.title">{{ t('model.params.title') }}</h2>
       <div class="field-grid">
-        <label>网格列数<input type="number" name="grid_x" min="20" max="120"></label>
-        <label>网格行数<input type="number" name="grid_y" min="12" max="80"></label>
-        <label>影响半径<input type="number" name="influence_radius" min="1" max="30" step="0.5"></label>
-        <label>衰减指数<input type="number" name="decay_exponent" min="0.5" max="6" step="0.25"></label>
-        <label>速度权重<input id="speed-weight" type="number" name="speed_weight" min="0" max="3" step="0.1"></label>
-        <label>方向权重<input id="direction-weight" type="number" name="direction_weight" min="0" max="3" step="0.1"></label>
-        <label>最大帧数<input type="number" name="max_frames" min="1" max="1000"></label>
+        <label><span data-i18n="model.gridX">{{ t('model.gridX') }}</span><input type="number" name="grid_x" min="20" max="120"></label>
+        <label><span data-i18n="model.gridY">{{ t('model.gridY') }}</span><input type="number" name="grid_y" min="12" max="80"></label>
+        <label><span data-i18n="model.influenceRadius">{{ t('model.influenceRadius') }}</span><input type="number" name="influence_radius" min="1" max="30" step="0.5"></label>
+        <label><span data-i18n="model.decayExponent">{{ t('model.decayExponent') }}</span><input type="number" name="decay_exponent" min="0.5" max="6" step="0.25"></label>
+        <label><span data-i18n="model.speedWeight">{{ t('model.speedWeight') }}</span><input id="speed-weight" type="number" name="speed_weight" min="0" max="3" step="0.1"></label>
+        <label><span data-i18n="model.directionWeight">{{ t('model.directionWeight') }}</span><input id="direction-weight" type="number" name="direction_weight" min="0" max="3" step="0.1"></label>
+        <label><span data-i18n="model.maxFrames">{{ t('model.maxFrames') }}</span><input type="number" name="max_frames" min="1" max="1000"></label>
       </div>
       <p id="position-note" class="note"></p>
     </section>
     <section class="content-section">
-      <h2>分析时段</h2>
+      <h2 data-i18n="upload.segment.title">{{ t('upload.segment.title') }}</h2>
       <div class="field-grid">
-        <label>预设<select name="preset"><option value="full_match">全场</option><option value="first_half">上半场</option><option value="second_half">下半场</option><option value="custom">自定义时段</option></select></label>
-        <label>开始秒数<input type="number" name="start_second" min="0" step="1"></label>
-        <label>结束秒数<input type="number" name="end_second" min="0" step="1"></label>
-        <label>控球回合 ID<input type="number" name="possession_id" min="1"></label>
+        <label><span data-i18n="segment.preset">{{ t('segment.preset') }}</span><select name="preset">
+          <option value="full_match" data-i18n="segment.full_match">{{ t('segment.full_match') }}</option>
+          <option value="first_half" data-i18n="segment.first_half">{{ t('segment.first_half') }}</option>
+          <option value="second_half" data-i18n="segment.second_half">{{ t('segment.second_half') }}</option>
+          <option value="custom" data-i18n="segment.custom">{{ t('segment.custom') }}</option>
+        </select></label>
+        <label><span data-i18n="segment.start">{{ t('segment.start') }}</span><input type="number" name="start_second" min="0" step="1"></label>
+        <label><span data-i18n="segment.end">{{ t('segment.end') }}</span><input type="number" name="end_second" min="0" step="1"></label>
+        <label><span data-i18n="segment.possession">{{ t('segment.possession') }}</span><input type="number" name="possession_id" min="1"></label>
       </div>
     </section>
-    <div class="form-actions"><button type="submit" class="primary">生成新版本</button><a class="button secondary" href="/analyses/{{ analysis_id }}">取消</a></div>
+    <div class="form-actions">
+      <button type="submit" class="primary" data-i18n="model.submit">{{ t('model.submit') }}</button>
+      <a class="button secondary" href="/analyses/{{ analysis_id }}" data-i18n="common.cancel">{{ t('common.cancel') }}</a>
+    </div>
     <p id="model-message" class="message" role="status"></p>
   </form>
 </div>

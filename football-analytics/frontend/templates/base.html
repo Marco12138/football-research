@@ -1,28 +1,34 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}足球交互分析平台{% endblock %}</title>
+  <title>{% block title %}{{ t('site.name') }}{% endblock %}</title>
   <link rel="stylesheet" href="/static/css/app.css">
   {% block head %}{% endblock %}
 </head>
-<body>
+<body data-i18n-title-key="{% block title_key %}{% endblock %}">
   <header class="topbar">
     <a class="brand" href="/">
       <span class="brand-mark">FIA</span>
-      <span>足球交互分析平台</span>
+      <span data-i18n="site.name">{{ t('site.name') }}</span>
     </a>
-    <nav aria-label="主导航">
-      <a href="/">复盘中心</a>
-      <a href="/datasets">比赛数据</a>
-      <a href="/world-cup-2026">世界杯资料</a>
-      <a href="/upload">导入比赛</a>
-      <a href="/docs">接口文档</a>
+    <nav aria-label="{{ t('nav.aria') }}" data-i18n-aria-label="nav.aria">
+      <a href="/" data-i18n="nav.home">{{ t('nav.home') }}</a>
+      <a href="/datasets" data-i18n="nav.datasets">{{ t('nav.datasets') }}</a>
+      <a href="/world-cup-2026" data-i18n="nav.worldCup">{{ t('nav.worldCup') }}</a>
+      <a href="/upload" data-i18n="nav.upload">{{ t('nav.upload') }}</a>
+      <a href="/docs" data-i18n="nav.docs">{{ t('nav.docs') }}</a>
     </nav>
+    <div class="lang-switch" role="group" aria-label="{{ t('nav.langSwitch') }}">
+      <button type="button" data-lang="zh-CN">中文</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
   </header>
   <main>{% block content %}{% endblock %}</main>
-  <footer>教练复盘与科研验证工具 · 数据版权与署名归原始提供方所有</footer>
+  <footer data-i18n="footer.text">{{ t('footer.text') }}</footer>
+  <script>window.I18N_BOOTSTRAP = {{ i18n_payload | safe }};</script>
+  <script src="/static/js/i18n.js"></script>
   <script src="/static/js/api.js"></script>
   {% block scripts %}{% endblock %}
 </body>

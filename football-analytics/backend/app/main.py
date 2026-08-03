@@ -14,6 +14,7 @@ from football_analytics.providers import DATASET_CATALOG
 
 from .api import datasets_router, evaluation_router, router as analyses_router
 from .database import create_database
+from .i18n import bootstrap_payload, request_lang, translate
 from .repositories import AnalysisRepository
 from .services import AnalysisService
 from .settings import Settings
@@ -56,20 +57,78 @@ app.mount(
 )
 
 
+def render_page(request: Request, name: str, **context):
+    """Render a page template with the shared bilingual UI context."""
+    lang = request_lang(request)
+    return templates.TemplateResponse(
+        request=request,
+        name=name,
+        context={
+            "lang": lang,
+            "t": lambda key, **params: translate(lang, key, **params),
+            "i18n_payload": bootstrap_payload(),
+            **context,
+        },
+    )
+
+
 @app.get("/", response_class=HTMLResponse)
 def home_page(request: Request):
     """Render the analysis workspace home page."""
-    return templates.TemplateResponse(
-        request=request,
-        name="home.html",
-        context={"sample_id": "leverkusen-dortmund-3895158"},
+    return render_page(
+        request,
+        "home.html",
+        sample_id="leverkusen-dortmund-3895158",
     )
 
 
 @app.get("/upload", response_class=HTMLResponse)
 def upload_page(request: Request):
     """Render the StatsBomb upload workflow."""
-    return templates.TemplateResponse(request=request, name="upload.html")
+    return render_page(request, "upload.html")
+
+
+CAPABILITY_LABEL_KEYS = [
+    "results", "aggregate_statistics", "events", "lineups", "freeze_frames",
+    "continuous_tracking", "player_names", "ball", "ball_tracking",
+    "velocity", "orientation", "dynamic_events", "phases_of_play",
+    "aggregate_results", "interaction_field", "event_maps",
+    "continuous_animation",
+]
+
+DATASET_STATUS_KEYS = [
+    "available", "supported", "supported_metadata", "adapter_ready",
+    "reference_only", "manual_download", "unavailable",
+]
+
+DATASET_LIMITATION_LABELS_ZH = {
+    "StatsBomb 360 contains event-time freeze frames, not continuous tracking.":
+        "StatsBomb 360 是事件时刻定格位置，不是连续追踪。",
+    "This 2022 sample is a historical method demo and is not 2026 match evidence.":
+        "该 2022 样例只用于历史方法演示，不是 2026 比赛证据。",
+    "The open repository has no 360 files for this season.":
+        "开放仓库未提供该赛季的 360 文件。",
+    "360 records are event-time freeze frames, not continuous tracking.":
+        "360 记录是事件时刻定格位置，不是连续追踪。",
+    "No legal open event, 360, or continuous tracking download was verified.":
+        "尚未核验到合法开放的事件、360 或连续位置下载。",
+    "The application does not scrape or bulk-copy the restricted dynamic page.":
+        "平台不会抓取或批量复制受限制的动态页面。",
+    "Community-maintained schedule and results, not an official FIFA API.":
+        "赛程与赛果由社区维护，不是 FIFA 官方接口。",
+    "No events, shot coordinates, freeze frames, or tracking are present.":
+        "不包含事件、射门坐标、定格位置或连续位置数据。",
+    "Teams, players, competition, and season are anonymized.":
+        "球队、球员、赛事和赛季均已匿名化。",
+    "The repository asks users to act responsibly and acknowledge the source.":
+        "数据仓库要求负责任使用并注明来源。",
+    "Broadcast tracking includes extrapolated positions outside the detected view.":
+        "转播画面位置数据包含视野外推算位置。",
+    "SkillCorner reports about 97% player-identity accuracy.":
+        "SkillCorner 报告球员身份识别准确率约为 97%。",
+    "Raw speed and acceleration require smoothing and anomaly control.":
+        "原始速度与加速度需要平滑和异常值控制。",
+}
 
 
 @app.get("/datasets", response_class=HTMLResponse)
@@ -79,108 +138,47 @@ def datasets_page(request: Request):
         item.to_dict(settings.project_root)
         for item in DATASET_CATALOG
     ]
-    return templates.TemplateResponse(
-        request=request,
-        name="datasets.html",
-        context={
-            "datasets": catalog,
-            "capability_labels": {
-                "results": "赛果",
-                "aggregate_statistics": "汇总统计",
-                "events": "事件",
-                "lineups": "阵容",
-                "freeze_frames": "360 定格位置",
-                "continuous_tracking": "连续位置",
-                "player_names": "球员姓名",
-                "ball": "足球位置",
-                "ball_tracking": "足球追踪",
-                "velocity": "速度",
-                "orientation": "朝向",
-                "dynamic_events": "动态事件",
-                "phases_of_play": "比赛阶段",
-                "aggregate_results": "赛果汇总",
-                "interaction_field": "场面控制力",
-                "event_maps": "事件图",
-                "continuous_animation": "连续动画",
-            },
-            "status_labels": {
-                "available": "可用",
-                "supported": "可直接使用",
-                "supported_metadata": "仅元数据可用",
-                "adapter_ready": "适配器已就绪",
-                "reference_only": "仅供参考",
-                "manual_download": "需手动下载",
-                "unavailable": "不可用",
-            },
-            "limitation_labels": {
-                "StatsBomb 360 contains event-time freeze frames, not continuous tracking.":
-                    "StatsBomb 360 是事件时刻定格位置，不是连续追踪。",
-                "This 2022 sample is a historical method demo and is not 2026 match evidence.":
-                    "该 2022 样例只用于历史方法演示，不是 2026 比赛证据。",
-                "The open repository has no 360 files for this season.":
-                    "开放仓库未提供该赛季的 360 文件。",
-                "360 records are event-time freeze frames, not continuous tracking.":
-                    "360 记录是事件时刻定格位置，不是连续追踪。",
-                "No legal open event, 360, or continuous tracking download was verified.":
-                    "尚未核验到合法开放的事件、360 或连续位置下载。",
-                "The application does not scrape or bulk-copy the restricted dynamic page.":
-                    "平台不会抓取或批量复制受限制的动态页面。",
-                "Community-maintained schedule and results, not an official FIFA API.":
-                    "赛程与赛果由社区维护，不是 FIFA 官方接口。",
-                "No events, shot coordinates, freeze frames, or tracking are present.":
-                    "不包含事件、射门坐标、定格位置或连续位置数据。",
-                "Teams, players, competition, and season are anonymized.":
-                    "球队、球员、赛事和赛季均已匿名化。",
-                "The repository asks users to act responsibly and acknowledge the source.":
-                    "数据仓库要求负责任使用并注明来源。",
-                "Broadcast tracking includes extrapolated positions outside the detected view.":
-                    "转播画面位置数据包含视野外推算位置。",
-                "SkillCorner reports about 97% player-identity accuracy.":
-                    "SkillCorner 报告球员身份识别准确率约为 97%。",
-                "Raw speed and acceleration require smoothing and anomaly control.":
-                    "原始速度与加速度需要平滑和异常值控制。",
-            },
+    lang = request_lang(request)
+    return render_page(
+        request,
+        "datasets.html",
+        datasets=catalog,
+        capability_labels={
+            name: translate(lang, f"capability.{name}")
+            for name in CAPABILITY_LABEL_KEYS
         },
+        status_labels={
+            name: translate(lang, f"datasetStatus.{name}")
+            for name in DATASET_STATUS_KEYS
+        },
+        limitation_labels=(
+            DATASET_LIMITATION_LABELS_ZH if lang == "zh-CN" else {}
+        ),
     )
 
 
 @app.get("/world-cup-2026", response_class=HTMLResponse)
 def world_cup_2026_page(request: Request):
     """Render the evidence-layered World Cup 2026 reference page."""
-    return templates.TemplateResponse(
-        request=request,
-        name="world_cup_2026.html",
-    )
+    return render_page(request, "world_cup_2026.html")
 
 
 @app.get("/analyses/{analysis_id}", response_class=HTMLResponse)
 def analysis_page(request: Request, analysis_id: str):
     """Render an API-backed analysis detail shell."""
-    return templates.TemplateResponse(
-        request=request,
-        name="analysis.html",
-        context={"analysis_id": analysis_id},
-    )
+    return render_page(request, "analysis.html", analysis_id=analysis_id)
 
 
 @app.get("/analyses/{analysis_id}/model", response_class=HTMLResponse)
 def model_page(request: Request, analysis_id: str):
     """Render the Interaction Field experiment controls."""
-    return templates.TemplateResponse(
-        request=request,
-        name="model.html",
-        context={"analysis_id": analysis_id},
-    )
+    return render_page(request, "model.html", analysis_id=analysis_id)
 
 
 @app.get("/analyses/{analysis_id}/brief", response_class=HTMLResponse)
 def brief_page(request: Request, analysis_id: str):
     """Render the printable one-page coach review."""
-    return templates.TemplateResponse(
-        request=request,
-        name="brief.html",
-        context={"analysis_id": analysis_id},
-    )
+    return render_page(request, "brief.html", analysis_id=analysis_id)
 
 
 @app.get("/health")
