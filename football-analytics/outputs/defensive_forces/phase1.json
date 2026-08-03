@@ -1,0 +1,177 @@
+{
+  "source_layer": "metrica_only",
+  "games": {
+    "sample-game-1": {
+      "frames": 145006,
+      "fps": 25.0,
+      "players_registered": 28,
+      "max_players_per_frame": 23,
+      "ball_observed_frac": 0.6086,
+      "possession_decided_frac": 0.6065,
+      "possession_share": {
+        "Home": 0.3154,
+        "Away": 0.2911
+      },
+      "inferred_groups": {
+        "goalkeeper": 2,
+        "center_back": 4,
+        "fullback": 6,
+        "midfielder": 10,
+        "winger": 1,
+        "forward": 5
+      }
+    },
+    "sample-game-2": {
+      "frames": 141156,
+      "fps": 25.0,
+      "players_registered": 26,
+      "max_players_per_frame": 23,
+      "ball_observed_frac": 0.5899,
+      "possession_decided_frac": 0.6146,
+      "possession_share": {
+        "Home": 0.3165,
+        "Away": 0.298
+      },
+      "inferred_groups": {
+        "goalkeeper": 2,
+        "center_back": 4,
+        "fullback": 5,
+        "midfielder": 10,
+        "winger": 1,
+        "forward": 4
+      }
+    },
+    "sample-game-3": {
+      "frames": 143761,
+      "fps": 25.0,
+      "players_registered": 35,
+      "max_players_per_frame": 22,
+      "ball_observed_frac": 0.6778,
+      "possession_decided_frac": 0.6919,
+      "possession_share": {
+        "Home": 0.3589,
+        "Away": 0.333
+      },
+      "inferred_groups": {
+        "goalkeeper": 2,
+        "center_back": 6,
+        "fullback": 7,
+        "midfielder": 14,
+        "winger": 3,
+        "forward": 3
+      }
+    }
+  },
+  "speed_caps_ms": {
+    "center_back": 4.866978,
+    "fullback": 4.547964,
+    "midfielder": 5.591794,
+    "winger": 4.437865,
+    "forward": 5.155017
+  },
+  "fit": {
+    "center_back": {
+      "train_samples": 66392,
+      "coefficients": {
+        "damping": -0.0105,
+        "ball": -0.2694,
+        "opponent": 0.0468,
+        "teammate": -0.1951,
+        "cover": -0.0117,
+        "goal": 0.0592
+      }
+    },
+    "fullback": {
+      "train_samples": 73399,
+      "coefficients": {
+        "damping": -0.0029,
+        "ball": -0.1942,
+        "opponent": 0.0096,
+        "teammate": -0.1975,
+        "cover": -0.0313,
+        "goal": 0.0987
+      }
+    },
+    "midfielder": {
+      "train_samples": 119408,
+      "coefficients": {
+        "damping": -0.0026,
+        "ball": -0.2361,
+        "opponent": 0.0041,
+        "teammate": -0.196,
+        "cover": 0.0725,
+        "goal": -0.0241
+      }
+    },
+    "winger": {
+      "train_samples": 13377,
+      "coefficients": {
+        "damping": 0.0044,
+        "ball": -0.1916,
+        "opponent": -0.0444,
+        "teammate": -0.1329,
+        "cover": -0.2144,
+        "goal": 0.2424
+      }
+    },
+    "forward": {
+      "train_samples": 59384,
+      "coefficients": {
+        "damping": 0.0109,
+        "ball": -0.1472,
+        "opponent": 0.005,
+        "teammate": -0.1194,
+        "cover": -0.2065,
+        "goal": 0.181
+      }
+    }
+  },
+  "validation": {
+    "setup": "fit on sample-game-1+2, test on sample-game-3, 1 s rollout, environment from ground truth, defender state simulated",
+    "groups": {
+      "center_back": {
+        "samples": 5828,
+        "rmse_model": 0.8567569908038761,
+        "rmse_dead_reckoning": 0.8232418132148303,
+        "mae_model": 0.6958122456963078,
+        "mae_dead_reckoning": 0.6737067781739562,
+        "gate_pass": false
+      },
+      "fullback": {
+        "samples": 9047,
+        "rmse_model": 0.9742872708436991,
+        "rmse_dead_reckoning": 0.845305897875011,
+        "mae_model": 0.7532833931686888,
+        "mae_dead_reckoning": 0.6732089389362411,
+        "gate_pass": false
+      },
+      "midfielder": {
+        "samples": 16345,
+        "rmse_model": 0.9397464388437593,
+        "rmse_dead_reckoning": 0.9314620973204275,
+        "mae_model": 0.7783281542281462,
+        "mae_dead_reckoning": 0.7609409962570187,
+        "gate_pass": false
+      },
+      "winger": {
+        "samples": 2856,
+        "rmse_model": 1.0802059421271717,
+        "rmse_dead_reckoning": 0.9202630314215865,
+        "mae_model": 0.8501009382409166,
+        "mae_dead_reckoning": 0.7419601716258046,
+        "gate_pass": false
+      },
+      "forward": {
+        "samples": 4054,
+        "rmse_model": 0.8959890886134405,
+        "rmse_dead_reckoning": 0.837685517799699,
+        "mae_model": 0.69083658063991,
+        "mae_dead_reckoning": 0.6524710147533062,
+        "gate_pass": false
+      }
+    },
+    "gate": "each group's model RMSE must beat dead reckoning",
+    "gate_pass": false
+  },
+  "runtime_seconds": 16.2
+}
