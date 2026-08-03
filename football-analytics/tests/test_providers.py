@@ -62,10 +62,10 @@ def test_registry_and_catalog_capabilities() -> None:
         "statsbomb-euro-2024-3930159",
     }
     assert expanded <= {item.dataset_id for item in DATASET_CATALOG}
-    assert get_dataset("metrica-sample-game-3").status == "adapter_ready"
+    assert get_dataset("metrica-sample-game-3").status == "supported"
     assert all(
         get_dataset(dataset_id).sample_supported
-        for dataset_id in expanded - {"metrica-sample-game-3"}
+        for dataset_id in expanded
     )
 
 
@@ -283,6 +283,127 @@ def test_historical_proxy_report_has_title_and_provenance(tmp_path: Path) -> Non
 
     assert text.startswith("# 2022 世界杯历史演示复盘报告")
     assert "- 提供方：StatsBomb" in text
+
+
+def test_metrica_epts_adapter_reads_channels_roster_and_events(
+    tmp_path: Path,
+) -> None:
+    """Resolve EPTS channel slots to stable shirt identities and positions."""
+    root = tmp_path / "sample-game-3"
+    root.mkdir()
+    metadata = """<?xml version="1.0" encoding="utf-8"?>
+<main>
+  <Metadata>
+    <GlobalConfig>
+      <FrameRate>25</FrameRate>
+      <ProviderGlobalParameters>
+        <ProviderParameter><Name>first_half_start</Name><Value>1</Value></ProviderParameter>
+        <ProviderParameter><Name>first_half_end</Name><Value>100</Value></ProviderParameter>
+        <ProviderParameter><Name>second_half_start</Name><Value>101</Value></ProviderParameter>
+        <ProviderParameter><Name>second_half_end</Name><Value>200</Value></ProviderParameter>
+      </ProviderGlobalParameters>
+    </GlobalConfig>
+    <Sessions>
+      <Session id="s1">
+        <MatchParameters>
+          <Score idLocalTeam="FIFATMA" idVisitingTeam="FIFATMB"/>
+        </MatchParameters>
+      </Session>
+    </Sessions>
+    <Teams>
+      <Team id="FIFATMA"><Name>Team A</Name></Team>
+      <Team id="FIFATMB"><Name>Team B</Name></Team>
+    </Teams>
+    <Players>
+      <Player id="P1" teamId="FIFATMA">
+        <Name>Player 1</Name><ShirtNumber>1</ShirtNumber>
+        <ProviderPlayerParameters>
+          <ProviderParameter><Name>position_type</Name><Value>Goalkeeper</Value></ProviderParameter>
+        </ProviderPlayerParameters>
+      </Player>
+      <Player id="P2" teamId="FIFATMB">
+        <Name>Player 2</Name><ShirtNumber>2</ShirtNumber>
+        <ProviderPlayerParameters>
+          <ProviderParameter><Name>position_type</Name><Value>Right Center Back (4)</Value></ProviderParameter>
+        </ProviderPlayerParameters>
+      </Player>
+    </Players>
+    <PlayerChannel channelId="x" id="player1_x" playerId="P1"/>
+    <PlayerChannel channelId="y" id="player1_y" playerId="P1"/>
+    <PlayerChannel channelId="x" id="player2_x" playerId="P2"/>
+    <PlayerChannel channelId="y" id="player2_y" playerId="P2"/>
+    <DataFormatSpecifications>
+      <DataFormatSpecification endFrame="200" separator=":" startFrame="1">
+        <StringRegister name="frameCount"/>
+        <SplitRegister separator=";">
+          <SplitRegister separator=",">
+            <PlayerChannelRef playerChannelId="player1_x"/>
+            <PlayerChannelRef playerChannelId="player1_y"/>
+          </SplitRegister>
+          <SplitRegister separator=",">
+            <PlayerChannelRef playerChannelId="player2_x"/>
+            <PlayerChannelRef playerChannelId="player2_y"/>
+          </SplitRegister>
+        </SplitRegister>
+        <SplitRegister separator=",">
+          <BallChannelRef channelId="x"/>
+          <BallChannelRef channelId="y"/>
+        </SplitRegister>
+      </DataFormatSpecification>
+    </DataFormatSpecifications>
+  </Metadata>
+</main>
+"""
+    (root / "Sample_Game_3_metadata.xml").write_text(metadata, encoding="utf-8")
+    (root / "Sample_Game_3_tracking.txt").write_text(
+        "1:0.05,0.50;0.90,0.50:0.50,0.50\n"
+        "2:0.05,0.51;0.90,0.51:0.51,0.50\n",
+        encoding="utf-8",
+    )
+    events = {
+        "data": [
+            {
+                "index": 1,
+                "team": {"name": "Team A", "id": "FIFATMA"},
+                "type": {"name": "SHOT", "id": 2},
+                "subtypes": [{"name": "ON TARGET", "id": 20}],
+                "start": {"frame": 2, "time": 0.08, "x": 0.9, "y": 0.5},
+                "end": {"frame": 2, "time": 0.08, "x": None, "y": None},
+                "period": 1,
+                "from": {"name": "Player 1", "id": "P1"},
+                "to": None,
+            }
+        ]
+    }
+    (root / "Sample_Game_3_events.json").write_text(
+        json.dumps(events), encoding="utf-8"
+    )
+
+    provider = MetricaProvider()
+    sequence = provider.load_tracking(root)
+
+    assert len(sequence.frames) == 2
+    assert {player.player_id for player in sequence.frames[0].players} == {
+        "Home-Player1",
+        "Away-Player2",
+    }
+    assert sequence.frames[0].ball is not None
+    assert sequence.frames[0].frame_source == "metrica_epts_tracking_txt"
+
+    roster = provider.load_roster(root)
+    assert roster["Home-Player1"]["position_name"] == "Goalkeeper"
+    assert roster["Away-Player2"]["position_name"] == "Right Center Back (4)"
+
+    native_events = provider.load_events(root)
+    assert native_events.iloc[0]["Team"] == "Home"
+    assert native_events.iloc[0]["Type"] == "SHOT"
+    assert native_events.iloc[0]["Subtype"] == "ON TARGET"
+    assert native_events.iloc[0]["From"] == "Player1"
+    assert sequence.frames[1].event["event_type"] == "SHOT"
+
+    capabilities = provider.get_capabilities(root)
+    assert capabilities.continuous_tracking is True
+    assert capabilities.dynamic_events is True
 
 
 def test_metrica_provenance_does_not_assert_redistribution(

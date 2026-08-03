@@ -8,7 +8,7 @@ It works on one observed frame at a time and never links anonymous StatsBomb
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from typing import Any, Iterable
 
 import numpy as np
@@ -19,6 +19,7 @@ from ..config import (
     POSITION_GROUP_PRIORS,
     ImputationConfig,
     InteractionFieldConfig,
+    metrica_epts_position_group,
 )
 from ..domain import MatchInfo
 from ..tracking.models import TrackingFrame, TrackingSequence
@@ -40,6 +41,7 @@ class PlayerCalibration:
     source: str
     position_name: str | None = None
     position_group: str | None = None
+    position_group_source: str | None = None
     speed_sample_count: int = 0
     reaction_sample_count: int = 0
     detected_sample_count: int = 0
@@ -147,10 +149,18 @@ def build_keyframe_pitch_control(
     tracking_calibrations: dict[str, PlayerCalibration] | None = None,
     calibration_library: dict[str, Any] | None = None,
     calibration_library_limitations: list[str] | None = None,
+    library_source: str | None = None,
+    position_group_overrides: dict[str, str] | None = None,
     role_imputer: dict[str, Any] | None = None,
     role_imputer_limitations: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Build a single-frame v1 or v2 control payload for one event UUID."""
+    """Build a single-frame v1 or v2 control payload for one event UUID.
+
+    ``library_source`` names the provider-source calibration layer
+    (``skillcorner`` / ``metrica``); priors are borrowed only from that
+    layer, never across provider sources. ``position_group_overrides``
+    carries tracking-inferred groups for anonymous-roster tracking samples.
+    """
     config.validate()
     matches = events.loc[events["event_id"].astype(str).eq(str(event_id))]
     if matches.empty:
@@ -170,7 +180,10 @@ def build_keyframe_pitch_control(
         }
         if tracking_calibrations is None:
             revision_calibrations = calibrate_tracking_players(
-                tracking, config, position_by_player
+                tracking,
+                config,
+                position_by_player,
+                position_group_overrides,
             )
         for player in players:
             calibration = (
@@ -178,7 +191,10 @@ def build_keyframe_pitch_control(
                 or _calibration_from_player(player)
             )
             calibration = blend_player_calibration(
-                calibration, calibration_library, config.prior_strength
+                calibration,
+                calibration_library,
+                config.prior_strength,
+                library_source,
             )
             revision_calibrations[str(player["id"])] = calibration
             player["calibration"] = calibration.to_dict()
@@ -217,6 +233,7 @@ def build_keyframe_pitch_control(
                 _calibration_from_player(player),
                 calibration_library,
                 config.prior_strength,
+                library_source,
             )
             player["calibration"] = calibration.to_dict()
             player["reaction_time"] = calibration.reaction_time
@@ -278,6 +295,7 @@ def build_keyframe_pitch_control(
                     calibration_for_position(row.get("position_name"), config),
                     calibration_library,
                     config.prior_strength,
+                    library_source,
                 )
                 calibration = _discount_imputed_calibration(
                     base, ImputationConfig().imputed_speed_discount
@@ -455,6 +473,7 @@ def build_keyframe_pitch_control(
                 bool(player["calibration"].get("blend", {}).get("library_used"))
                 for player in players
             ),
+            "library_source": library_source,
             "prior_strength": config.prior_strength,
         },
         "visible_player_count": visible_count,
@@ -481,8 +500,14 @@ def calibrate_tracking_players(
     sequence: TrackingSequence,
     config: InteractionFieldConfig,
     position_by_player: dict[str, str] | None = None,
+    position_group_overrides: dict[str, str] | None = None,
 ) -> dict[str, PlayerCalibration]:
-    """Estimate motion parameters from detected provider positions only."""
+    """Estimate motion parameters from detected provider positions only.
+
+    ``position_group_overrides`` supplies tracking-inferred broad groups for
+    anonymous-roster samples (labelled ``tracking_inferred``); they are used
+    only when no provider roster position is available for the player.
+    """
     config.validate()
     positions: dict[str, list[tuple[int, float, float, float]]] = defaultdict(list)
     provider_speed_samples: dict[str, list[tuple[float, float]]] = defaultdict(list)
@@ -529,6 +554,14 @@ def calibrate_tracking_players(
             position_by_player.get(player_id) if position_by_player else None,
             config,
         )
+        if fallback.position_group is None:
+            override = (position_group_overrides or {}).get(player_id)
+            if override:
+                fallback = replace(
+                    fallback,
+                    position_group=override,
+                    position_group_source="tracking_inferred",
+                )
         if detected_count < config.min_detected_samples:
             reason = "insufficient_detected_samples"
             output[player_id] = PlayerCalibration(
@@ -537,6 +570,7 @@ def calibrate_tracking_players(
                 source=fallback.source,
                 position_name=fallback.position_name,
                 position_group=fallback.position_group,
+                position_group_source=fallback.position_group_source,
                 detected_sample_count=detected_count,
                 extrapolated_sample_count=extrapolated_count,
                 downgraded_reason=reason,
@@ -568,6 +602,7 @@ def calibrate_tracking_players(
             source="tracking",
             position_name=fallback.position_name,
             position_group=fallback.position_group,
+            position_group_source=fallback.position_group_source,
             speed_sample_count=len(speeds),
             reaction_sample_count=len(reactions),
             detected_sample_count=detected_count,
@@ -580,8 +615,9 @@ def blend_player_calibration(
     calibration: PlayerCalibration,
     library: dict[str, Any] | None,
     prior_strength: float,
+    library_source: str | None = None,
 ) -> PlayerCalibration:
-    """Blend one player estimate with a position-group library median."""
+    """Blend one player estimate with a same-source library group median."""
     blended = blend_calibration_values(
         effective_speed=calibration.effective_speed,
         reaction_time=calibration.reaction_time,
@@ -590,6 +626,7 @@ def blend_player_calibration(
         position_group=calibration.position_group,
         prior_strength=prior_strength,
         library=library,
+        source_layer=library_source,
     )
     return PlayerCalibration(
         reaction_time=float(blended["reaction_time"]),
@@ -597,6 +634,7 @@ def blend_player_calibration(
         source=calibration.source,
         position_name=calibration.position_name,
         position_group=calibration.position_group,
+        position_group_source=calibration.position_group_source,
         speed_sample_count=calibration.speed_sample_count,
         reaction_sample_count=calibration.reaction_sample_count,
         detected_sample_count=calibration.detected_sample_count,
@@ -618,7 +656,9 @@ def calibration_for_position(
     config: InteractionFieldConfig,
 ) -> PlayerCalibration:
     """Return a position prior or explicit global fallback."""
-    group = POSITION_GROUP_BY_NAME.get(position_name or "")
+    group = POSITION_GROUP_BY_NAME.get(position_name or "") or (
+        metrica_epts_position_group(position_name)
+    )
     prior = POSITION_GROUP_PRIORS.get(group or "")
     if prior:
         return PlayerCalibration(
@@ -627,6 +667,7 @@ def calibration_for_position(
             source="position_prior",
             position_name=position_name,
             position_group=group,
+            position_group_source="provider_roster",
         )
     return PlayerCalibration(
         reaction_time=config.reaction_time,
@@ -634,6 +675,7 @@ def calibration_for_position(
         source="global_default",
         position_name=position_name,
         position_group=group,
+        position_group_source="provider_roster" if group else None,
     )
 
 
@@ -677,6 +719,7 @@ def impute_missing_tracking_players(
             source=base.source,
             position_name=base.position_name,
             position_group=base.position_group,
+            position_group_source=base.position_group_source,
             speed_sample_count=base.speed_sample_count,
             reaction_sample_count=base.reaction_sample_count,
             detected_sample_count=base.detected_sample_count,
@@ -695,6 +738,8 @@ def impute_missing_tracking_players(
                         "effective_speed": None,
                         "reaction_time": None,
                     },
+                    "prior_source": None,
+                    "prior_group_fallback": None,
                 }),
                 "imputation_speed_discount": 0.7,
             },
@@ -731,6 +776,7 @@ def _discount_imputed_calibration(
         source=base.source,
         position_name=base.position_name,
         position_group=base.position_group,
+        position_group_source=base.position_group_source,
         speed_sample_count=base.speed_sample_count,
         reaction_sample_count=base.reaction_sample_count,
         detected_sample_count=base.detected_sample_count,
@@ -749,6 +795,8 @@ def _discount_imputed_calibration(
                     "effective_speed": None,
                     "reaction_time": None,
                 },
+                "prior_source": None,
+                "prior_group_fallback": None,
             }),
             "imputation_speed_discount": discount,
         },
@@ -858,6 +906,7 @@ def _players_from_tracking(
             source="tracking",
             position_name=base.position_name,
             position_group=base.position_group,
+            position_group_source=base.position_group_source,
             speed_sample_count=1 if player.speed is not None else 0,
         )
         output.append(
@@ -1037,6 +1086,7 @@ def _calibration_from_player(player: dict[str, Any]) -> PlayerCalibration:
         source=str(payload.get("source") or "global_default"),
         position_name=payload.get("position_name"),
         position_group=payload.get("position_group"),
+        position_group_source=payload.get("position_group_source"),
         speed_sample_count=int(payload.get("speed_sample_count") or 0),
         reaction_sample_count=int(payload.get("reaction_sample_count") or 0),
         detected_sample_count=int(payload.get("detected_sample_count") or 0),

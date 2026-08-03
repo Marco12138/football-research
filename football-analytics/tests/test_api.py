@@ -160,7 +160,7 @@ def test_analysis_api_and_revision_flow(statsbomb_files) -> None:
     )
     assert pitch_control.status_code == 200, pitch_control.text
     control_payload = pitch_control.json()
-    assert control_payload["schema_version"] == 2
+    assert control_payload["schema_version"] == 3
     assert control_payload["model_version"] == "v2"
     assert control_payload["visible_player_count"] == 4
     assert control_payload["total_expected"] == 22

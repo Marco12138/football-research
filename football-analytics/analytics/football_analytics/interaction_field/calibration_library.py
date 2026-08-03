@@ -1,4 +1,12 @@
-"""Persistent, provenance-aware priors for player movement calibration."""
+"""Persistent, provenance-aware priors for player movement calibration.
+
+Schema 3 layers every position-group distribution by data-provider source
+(``skillcorner`` / ``metrica``). Broadcast tracking (SkillCorner, partially
+provider-extrapolated) and full-pitch optical truth (Metrica, 25 Hz) are
+never merged into one distribution: priors are borrowed only from the
+same-source layer, with a documented same-source adjacent-group fallback.
+Cross-source median deltas are stored as descriptive diagnostics only.
+"""
 
 from __future__ import annotations
 
@@ -10,7 +18,8 @@ from typing import Any, Iterable
 import numpy as np
 
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
+LEGACY_SCHEMA_VERSIONS = (1, 2)
 POSITION_GROUPS = (
     "goalkeeper",
     "center_back",
@@ -19,6 +28,21 @@ POSITION_GROUPS = (
     "winger",
     "forward",
 )
+SOURCE_LAYERS = ("skillcorner", "metrica")
+LEGACY_MERGED_SOURCE = "legacy_merged"
+GLOBAL_DEFAULT_SOURCE = "global_default"
+
+
+def source_layer_key(
+    provider: str | None = None,
+    dataset_id: str | None = None,
+) -> str | None:
+    """Return the calibration source layer for one provider or dataset."""
+    text = f"{provider or ''} {dataset_id or ''}".lower()
+    for layer in SOURCE_LAYERS:
+        if layer in text:
+            return layer
+    return None
 
 
 def calibration_samples(
@@ -39,6 +63,9 @@ def calibration_samples(
                 "player_id": str(player_id),
                 "position_name": getattr(calibration, "position_name", None),
                 "position_group": group,
+                "position_group_source": getattr(
+                    calibration, "position_group_source", None
+                ),
                 "effective_speed": float(calibration.effective_speed),
                 "reaction_time": float(calibration.reaction_time),
                 "speed_sample_count": int(calibration.speed_sample_count),
@@ -57,36 +84,49 @@ def calibration_samples(
 def aggregate_calibration_samples(
     samples: Iterable[dict[str, Any]],
 ) -> dict[str, Any]:
-    """Aggregate per-player revision samples by broad position group."""
+    """Aggregate per-player revision samples by broad position group.
+
+    This merged view is retained for legacy consumers and tests only; the
+    schema-3 library builds source-layered distributions via
+    :func:`aggregate_samples_by_source` and never merges provider sources.
+    """
     rows = list(samples)
     groups: dict[str, Any] = {}
     for group in POSITION_GROUPS:
         selected = [row for row in rows if row.get("position_group") == group]
         if not selected:
             continue
-        speed_values = [
-            float(row["effective_speed"])
-            for row in selected
-            if _positive_number(row.get("effective_speed"))
-            and int(row.get("speed_sample_count") or 0) > 0
-        ]
-        reaction_values = [
-            float(row["reaction_time"])
-            for row in selected
-            if _non_negative_number(row.get("reaction_time"))
-            and int(row.get("reaction_sample_count") or 0) > 0
-        ]
+        groups[group] = _group_distribution(selected)
+    return groups
+
+
+def aggregate_samples_by_source(
+    samples: Iterable[dict[str, Any]],
+) -> dict[str, Any]:
+    """Aggregate position-group distributions separately per source layer."""
+    rows = list(samples)
+    groups: dict[str, Any] = {}
+    for group in POSITION_GROUPS:
+        selected = [row for row in rows if row.get("position_group") == group]
+        if not selected:
+            continue
+        sources: dict[str, Any] = {}
+        for layer in SOURCE_LAYERS:
+            layered = [
+                row for row in selected if row.get("source_layer") == layer
+            ]
+            if layered:
+                sources[layer] = _group_distribution(layered)
+        unlayered = [row for row in selected if not row.get("source_layer")]
+        if unlayered and not sources:
+            # Samples without source provenance stay out of every layer.
+            continue
+        if not sources:
+            continue
         groups[group] = {
-            "sample_count": len(selected),
             "detected_only": True,
-            "effective_speed": {
-                **_distribution(speed_values),
-                "detected_only": True,
-            },
-            "reaction_time": {
-                **_distribution(reaction_values),
-                "detected_only": True,
-            },
+            "sources": sources,
+            "cross_source_diagnostic": _cross_source_diagnostic(sources),
         }
     return groups
 
@@ -96,16 +136,21 @@ def build_library(
     *,
     limitations: Iterable[str] = (),
 ) -> dict[str, Any]:
-    """Build a complete library payload from revision-level samples."""
+    """Build a complete source-layered library from revision-level samples."""
     sources = sorted(
         [dict(item) for item in source_revisions],
         key=lambda item: (str(item["analysis_id"]), int(item["revision"])),
     )
-    samples = [
-        dict(sample)
-        for source in sources
-        for sample in source.get("samples", [])
-    ]
+    samples: list[dict[str, Any]] = []
+    for source in sources:
+        layer = source.get("source_layer") or source_layer_key(
+            source.get("provider"), source.get("dataset_id")
+        )
+        source["source_layer"] = layer
+        for sample in source.get("samples", []):
+            row = dict(sample)
+            row["source_layer"] = layer
+            samples.append(row)
     source_ids = sorted({str(item["analysis_id"]) for item in sources})
     rebuilt_at = datetime.now(timezone.utc).isoformat()
     return {
@@ -113,15 +158,18 @@ def build_library(
         "generated_at": rebuilt_at,
         "rebuilt_at": rebuilt_at,
         "detected_only": True,
+        "source_layered": True,
         "source_analysis_ids": source_ids,
         "source_revision_count": len(sources),
         "source_revisions": sources,
         "samples": samples,
-        "groups": aggregate_calibration_samples(samples),
+        "groups": aggregate_samples_by_source(samples),
         "limitations": list(
             dict.fromkeys(
                 [
                     "Speed and reaction-time distributions use detected provider positions only; provider-extrapolated observations are excluded.",
+                    "Distributions are layered by data-provider source and are never merged across sources; priors are borrowed only from the same-source layer.",
+                    "Cross-source median deltas are descriptive diagnostics only and are not used for calibration.",
                 ]
                 + [str(item) for item in limitations]
             )
@@ -160,12 +208,12 @@ def load_library(path: Path) -> tuple[dict[str, Any] | None, list[str]]:
         ]
     if (
         isinstance(payload, dict)
-        and payload.get("schema_version") == 1
+        and payload.get("schema_version") in LEGACY_SCHEMA_VERSIONS
         and isinstance(payload.get("groups"), dict)
         and isinstance(payload.get("source_revisions"), list)
     ):
         return payload, [
-            "Legacy calibration library may include provider-extrapolated positions; rebuild is required for detected-only provenance."
+            "Legacy calibration library merges provider sources without source layers; rebuild is required for source-layered provenance."
         ]
     if (
         not isinstance(payload, dict)
@@ -200,9 +248,45 @@ def blend_calibration_values(
     position_group: str | None,
     prior_strength: float,
     library: dict[str, Any] | None,
+    source_layer: str | None = None,
 ) -> dict[str, Any]:
-    """Blend match estimates with one library group using equivalent samples."""
-    group = (library or {}).get("groups", {}).get(position_group or "")
+    """Blend match estimates with one same-source library layer.
+
+    The prior comes only from the distribution layer of the same provider
+    source (``source_layer``). If that layer lacks the player's position
+    group, the nearest adjacent group *within the same source* is used;
+    otherwise no library prior is applied (global default). Priors are
+    never borrowed across provider sources. A pre-layering legacy library
+    is labelled ``legacy_merged`` when its merged prior is used.
+    """
+    groups = (library or {}).get("groups", {})
+    entry = groups.get(position_group or "")
+    layered = any(
+        isinstance(candidate, dict)
+        and isinstance(candidate.get("sources"), dict)
+        for candidate in groups.values()
+    )
+    group: Any = None
+    used_group = position_group
+    prior_source: str | None = None
+    adjacent_fallback = False
+    if layered:
+        if source_layer:
+            layers = entry.get("sources") if isinstance(entry, dict) else None
+            if isinstance(layers, dict) and source_layer in layers:
+                group = layers[source_layer]
+                prior_source = source_layer
+            else:
+                adjacent = _adjacent_layered_group(
+                    groups, position_group, source_layer
+                )
+                if adjacent is not None:
+                    used_group, group = adjacent
+                    prior_source = source_layer
+                    adjacent_fallback = True
+    elif entry:
+        group = entry
+        prior_source = LEGACY_MERGED_SOURCE
     speed_prior = _median(group, "effective_speed")
     reaction_prior = _median(group, "reaction_time")
     speed_n = max(int(speed_sample_count), 0)
@@ -219,6 +303,8 @@ def blend_calibration_values(
         and group
         and (speed_prior is not None or reaction_prior is not None)
     )
+    if not used:
+        prior_source = GLOBAL_DEFAULT_SOURCE if k > 0 else None
     return {
         "effective_speed": blended_speed,
         "reaction_time": blended_reaction,
@@ -228,14 +314,104 @@ def blend_calibration_values(
                 "reaction_time": reaction_n,
             },
             "prior_samples": k if used else 0.0,
-            "library_position_group": position_group if used else None,
+            "library_position_group": used_group if used else None,
             "library_used": used,
             "library_medians": {
                 "effective_speed": speed_prior,
                 "reaction_time": reaction_prior,
             },
+            "prior_source": prior_source,
+            "prior_group_fallback": (
+                "adjacent_same_source" if used and adjacent_fallback else None
+            ),
         },
     }
+
+
+def _group_distribution(selected: list[dict[str, Any]]) -> dict[str, Any]:
+    """Return detected-only quartiles for one set of player samples."""
+    speed_values = [
+        float(row["effective_speed"])
+        for row in selected
+        if _positive_number(row.get("effective_speed"))
+        and int(row.get("speed_sample_count") or 0) > 0
+    ]
+    reaction_values = [
+        float(row["reaction_time"])
+        for row in selected
+        if _non_negative_number(row.get("reaction_time"))
+        and int(row.get("reaction_sample_count") or 0) > 0
+    ]
+    return {
+        "sample_count": len(selected),
+        "detected_only": True,
+        "effective_speed": {
+            **_distribution(speed_values),
+            "detected_only": True,
+        },
+        "reaction_time": {
+            **_distribution(reaction_values),
+            "detected_only": True,
+        },
+    }
+
+
+def _cross_source_diagnostic(sources: dict[str, Any]) -> dict[str, Any]:
+    """Report per-source median deltas without merging any distributions."""
+    compared = sorted(sources)
+    diagnostic: dict[str, Any] = {
+        "sources_compared": compared,
+        "interpretation": (
+            "Descriptive cross-source comparison only; source layers are "
+            "calibrated and reported separately and are never merged."
+        ),
+    }
+    for metric in ("effective_speed", "reaction_time"):
+        medians = {
+            layer: _median(sources[layer], metric) for layer in compared
+        }
+        deltas: dict[str, float | None] = {}
+        for index, left in enumerate(compared):
+            for right in compared[index + 1 :]:
+                left_value = medians[left]
+                right_value = medians[right]
+                deltas[f"{left}_minus_{right}"] = (
+                    round(left_value - right_value, 6)
+                    if left_value is not None and right_value is not None
+                    else None
+                )
+        diagnostic[f"{metric}_median_delta"] = deltas
+        diagnostic[f"{metric}_medians"] = medians
+    return diagnostic
+
+
+def _adjacent_layered_group(
+    groups: dict[str, Any],
+    position_group: str | None,
+    source_layer: str,
+    *,
+    max_offset: int = 2,
+) -> tuple[str, Any] | None:
+    """Find the nearest same-source adjacent position group distribution.
+
+    Adjacency is capped at two steps along the tactical ordering so a
+    goalkeeper never borrows a forward prior and vice versa.
+    """
+    if position_group not in POSITION_GROUPS:
+        return None
+    center = POSITION_GROUPS.index(str(position_group))
+    for offset in range(1, max_offset + 1):
+        for index in (center - offset, center + offset):
+            if not 0 <= index < len(POSITION_GROUPS):
+                continue
+            candidate = POSITION_GROUPS[index]
+            entry = groups.get(candidate)
+            if not isinstance(entry, dict):
+                continue
+            layers = entry.get("sources")
+            if isinstance(layers, dict) and source_layer in layers:
+                return candidate, layers[source_layer]
+    return None
 
 
 def _distribution(values: list[float]) -> dict[str, Any]:

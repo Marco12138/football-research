@@ -191,7 +191,11 @@ def _catalog_inputs(dataset_id: str, project_root: Path) -> dict[str, object]:
             / "skillcorner"
             / str(SKILLCORNER_MATCH_DATASETS[dataset_id])
         )
-    elif dataset_id in {"metrica-sample-game-1", "metrica-sample-game-2"}:
+    elif dataset_id in {
+        "metrica-sample-game-1",
+        "metrica-sample-game-2",
+        "metrica-sample-game-3",
+    }:
         root = (
             project_root
             / "data"

@@ -61,6 +61,40 @@ SKILLCORNER_POSITION_GROUP_MAP: dict[str, str] = {
     "Center Forward": "forward",
 }
 
+# Metrica Sample Game 3 (EPTS FIFA format) documents one position_type per
+# player in its metadata XML, with an optional formation suffix such as
+# "Right Center Back (4)". The base labels are mapped to the same six broad
+# groups without claiming the provider taxonomies are identical.
+METRICA_EPTS_POSITION_GROUP_MAP: dict[str, str] = {
+    "Goalkeeper": "goalkeeper",
+    "Right Back": "fullback",
+    "Left Back": "fullback",
+    "Right Center Back": "center_back",
+    "Left Center Back": "center_back",
+    "Right Midfielder": "winger",
+    "Left Midfielder": "winger",
+    "Attacking Right Midfielder": "winger",
+    "Attacking Left Midfielder": "winger",
+    "Defensive Right Center Midfielder": "midfielder",
+    "Defensive Left Center Midfielder": "midfielder",
+    "Right Center Midfielder": "midfielder",
+    "Left Center Midfielder": "midfielder",
+    "Attacking Center Midfielder": "midfielder",
+    "Center Forward": "forward",
+    "Right Forward": "forward",
+    "Left Forward": "forward",
+}
+
+
+def metrica_epts_position_group(position_name: str | None) -> str | None:
+    """Map one raw EPTS position_type, ignoring the formation suffix."""
+    if not position_name:
+        return None
+    base = str(position_name).strip()
+    if "(" in base:
+        base = base.split("(", 1)[0].strip()
+    return METRICA_EPTS_POSITION_GROUP_MAP.get(base)
+
 
 @dataclass(frozen=True)
 class ImputationConfig:

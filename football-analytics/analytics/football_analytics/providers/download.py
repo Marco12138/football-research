@@ -176,6 +176,33 @@ def _download_plan(
             "Source: Metrica Sports Sample Data; acknowledgement requested.",
             "About 62 MB; anonymized home/away tracking plus synchronized events.",
         )
+    if dataset_id == "metrica-sample-game-3":
+        target = base / "metrica" / "sample-game-3"
+        raw = (
+            "https://raw.githubusercontent.com/metrica-sports/sample-data/"
+            "e706dd506b360d69d9d123d5b8026e7294b13996/data/Sample_Game_3"
+        )
+        return (
+            [
+                DownloadItem(
+                    f"{raw}/Sample_Game_3_metadata.xml",
+                    target / "Sample_Game_3_metadata.xml",
+                    _validate_xml,
+                ),
+                DownloadItem(
+                    f"{raw}/Sample_Game_3_tracking.txt",
+                    target / "Sample_Game_3_tracking.txt",
+                    _validate_epts_tracking,
+                ),
+                DownloadItem(
+                    f"{raw}/Sample_Game_3_events.json",
+                    target / "Sample_Game_3_events.json",
+                    _validate_json,
+                ),
+            ],
+            "Source: Metrica Sports Sample Data; acknowledgement requested.",
+            "About 55 MB; EPTS FIFA tracking TXT, metadata XML, and event JSON.",
+        )
     if dataset_id in SKILLCORNER_MATCH_DATASETS:
         match_id = SKILLCORNER_MATCH_DATASETS[dataset_id]
         target = base / "skillcorner" / str(match_id)
@@ -282,3 +309,25 @@ def _validate_csv(path: Path) -> None:
         header = handle.readline()
     if "," not in header:
         raise ValueError(f"Downloaded CSV has no comma-delimited header: {path}")
+
+
+def _validate_xml(path: Path) -> None:
+    """Validate a parseable XML metadata file."""
+    import xml.etree.ElementTree as ET
+
+    try:
+        ET.parse(path)
+    except ET.ParseError as exc:
+        raise ValueError(f"Downloaded XML is invalid: {path}") from exc
+
+
+def _validate_epts_tracking(path: Path) -> None:
+    """Validate that an EPTS tracking TXT starts with channel rows."""
+    if path.stat().st_size < 100:
+        raise ValueError(f"Downloaded EPTS tracking is unexpectedly small: {path}")
+    with path.open("r", encoding="utf-8") as handle:
+        first = handle.readline()
+    if ":" not in first or ";" not in first:
+        raise ValueError(
+            f"Downloaded EPTS tracking lacks channel separators: {path}"
+        )

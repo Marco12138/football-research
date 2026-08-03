@@ -14,7 +14,7 @@ contains the same layers.
 | StatsBomb Open Data | UEFA Euro | 2024 | Yes | Derived from events | Yes | Yes | No | Event ball location only | Snapshot sequence only | Open Data terms; cite StatsBomb | Supported; two pinned tuning matches analyzed |
 | FIFA official site | FIFA World Cup | 2026 | Yes | Web reference only | No verified open file | No | No | No | No | FIFA.com Terms of Service | Reference only; no scraper |
 | OpenFootball | FIFA World Cup | 2026 | Yes | No | No | No | No | No | No | CC0 | Supported metadata/results |
-| Metrica Sports | Anonymous sample | Not disclosed | No verified identity | No | Synchronized native events | No | Yes, 25 Hz sample | Yes | Yes | Repository usage statement; acknowledge source | Games 1–2 supported; Game 3 EPTS adapter-ready |
+| Metrica Sports | Anonymous sample | Not disclosed | No verified identity | No | Synchronized native events | No | Yes, 25 Hz sample | Yes | Yes | Repository usage statement; acknowledge source | Games 1–3 supported; Game 3 via the EPTS FIFA adapter |
 | SkillCorner | A-League | 2024/2025 | Yes | Yes | Dynamic events | No | Yes, 10 Hz broadcast tracking | Yes | Yes | MIT; credit requested | Supported; four matches analyzed |
 
 ## Capability Rules
@@ -104,9 +104,27 @@ seasons. The platform displays anonymous player numbers and never guesses
 identities. The repository asks users to act responsibly and acknowledge
 Metrica Sports in public work.
 
-Sample Games 1 and 2 use the supported CSV adapter. Sample Game 3 remains
-`adapter_ready`: its EPTS FIFA structure is declared explicitly and is never
-silently parsed as the standard CSV format.
+Sample Games 1 and 2 use the supported CSV adapter. Sample Game 3 ships only
+in the EPTS FIFA format (metadata XML, channel tracking TXT, event JSON) and
+is parsed by a dedicated EPTS adapter that resolves channel slots through the
+declared per-frame-range channel mapping rather than by file position. Game 3
+metadata also documents per-player position types, which are used as provider
+roster positions; Sample Games 1 and 2 publish no roster positions, so their
+broad position groups are inferred from detected tracking geometry and are
+always labelled `tracking_inferred`.
+
+## Calibration Provenance Rule
+
+Movement-calibration priors and any conclusions drawn from them are layered
+by data-provider source (`skillcorner` / `metrica`) and are never merged
+across sources. SkillCorner broadcast tracking contains provider-extrapolated
+positions, while Metrica samples are full-pitch 25 Hz observations; pooling
+them would mix two measurement processes. The calibration library stores one
+distribution set per source per position group, reports cross-source median
+deltas as descriptive diagnostics only, and key-frame blending borrows priors
+only from the same-source layer (with a same-source adjacent-group fallback,
+then the global default). Any cross-source comparison view must present the
+layers side by side rather than a single pooled distribution.
 
 ### SkillCorner Open Data
 

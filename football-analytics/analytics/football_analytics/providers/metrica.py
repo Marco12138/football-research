@@ -12,10 +12,27 @@ from ..config import TrackingConfig
 from ..tracking import load_tracking_dataframe
 from .base import FootballDataProvider, ProviderCapabilities
 from .coordinates import normalized_unit_to_pitch
+from .metrica_epts import (
+    epts_paths,
+    epts_roster,
+    load_epts_events_dataframe,
+    load_epts_tracking_rows,
+    parse_epts_metadata,
+)
+
+
+def _is_epts_root(root: Path) -> bool:
+    """Return whether one sample root uses the EPTS FIFA format."""
+    return root.name == "sample-game-3" or epts_paths(root)["metadata"].exists()
 
 
 class MetricaProvider(FootballDataProvider):
-    """Convert Metrica's wide 0-1 tracking CSVs to unified frames."""
+    """Convert Metrica's wide 0-1 tracking CSVs to unified frames.
+
+    Sample Games 1 and 2 ship as wide CSV files; Sample Game 3 ships only in
+    the FIFA EPTS format (metadata XML, channel tracking text, event JSON)
+    and is parsed by the dedicated EPTS adapter with the same output schema.
+    """
 
     provider_id = "metrica"
     display_name = "Metrica Sports Sample Data"
@@ -24,7 +41,7 @@ class MetricaProvider(FootballDataProvider):
         self,
         source: str | Path | None = None,
     ) -> ProviderCapabilities:
-        """Return available layers for the standard CSV sample."""
+        """Return available layers for the CSV or EPTS sample formats."""
         if source is None:
             return ProviderCapabilities(
                 continuous_tracking=True,
@@ -32,6 +49,15 @@ class MetricaProvider(FootballDataProvider):
                 dynamic_events=True,
             )
         root = Path(source)
+        if _is_epts_root(root):
+            files = epts_paths(root)
+            return ProviderCapabilities(
+                continuous_tracking=(
+                    files["metadata"].exists() and files["tracking"].exists()
+                ),
+                ball_tracking=files["tracking"].exists(),
+                dynamic_events=files["events"].exists(),
+            )
         files = _resolve_files(root)
         return ProviderCapabilities(
             continuous_tracking=(
@@ -42,23 +68,53 @@ class MetricaProvider(FootballDataProvider):
         )
 
     def inspect_source(self, source: str | Path) -> dict[str, Any]:
-        """Inspect the three standard Sample Game files."""
+        """Inspect the standard Sample Game files in either format."""
         root = Path(source)
+        if _is_epts_root(root):
+            files = epts_paths(root)
+            return {
+                "exists": root.is_dir(),
+                "path": str(root),
+                "format": "epts_fifa",
+                "files": {key: value.exists() for key, value in files.items()},
+                "capabilities": self.get_capabilities(root).to_dict(),
+                "identity": "anonymous",
+            }
         files = _resolve_files(root)
         return {
             "exists": root.is_dir(),
             "path": str(root),
+            "format": "csv_wide",
             "files": {key: value.exists() for key, value in files.items()},
             "capabilities": self.get_capabilities(root).to_dict(),
             "identity": "anonymous",
         }
 
     def load_events(self, source: str | Path) -> pd.DataFrame:
-        """Load the synchronized native event CSV without inventing fields."""
-        path = _resolve_files(Path(source))["events"]
+        """Load the synchronized native events without inventing fields."""
+        root = Path(source)
+        if _is_epts_root(root):
+            path = epts_paths(root)["events"]
+            if not path.exists():
+                raise FileNotFoundError(f"Metrica EPTS events not found: {path}")
+            metadata = parse_epts_metadata(epts_paths(root)["metadata"])
+            return load_epts_events_dataframe(path, metadata)
+        path = _resolve_files(root)["events"]
         if not path.exists():
             raise FileNotFoundError(f"Metrica event CSV not found: {path}")
         return pd.read_csv(path)
+
+    def load_roster(self, source: str | Path) -> dict[str, dict[str, Any]]:
+        """Return provider-documented roster positions when published.
+
+        Only the EPTS sample (Game 3) declares per-player position metadata;
+        the CSV samples publish anonymous shirt numbers without positions.
+        """
+        root = Path(source)
+        if not _is_epts_root(root):
+            return {}
+        metadata = parse_epts_metadata(epts_paths(root)["metadata"])
+        return epts_roster(metadata)
 
     def load_tracking(
         self,
@@ -68,6 +124,8 @@ class MetricaProvider(FootballDataProvider):
     ):
         """Load a bounded continuous sequence from both anonymous teams."""
         root = Path(source)
+        if _is_epts_root(root):
+            return self._load_epts_tracking(root, max_frames, config)
         files = _resolve_files(root)
         if not files["home"].exists() or not files["away"].exists():
             raise FileNotFoundError(
@@ -92,6 +150,42 @@ class MetricaProvider(FootballDataProvider):
         _attach_metrica_events(sequence, self.load_events(root))
         for frame in sequence.frames:
             frame.frame_source = "metrica_tracking_csv"
+            for player in frame.players:
+                player.identity_source = "metrica_anonymous_player_number"
+        return sequence
+
+    def _load_epts_tracking(
+        self,
+        root: Path,
+        max_frames: int | None,
+        config: TrackingConfig | None,
+    ):
+        """Load the EPTS FIFA sample through the declared channel mapping."""
+        files = epts_paths(root)
+        if not files["metadata"].exists() or not files["tracking"].exists():
+            raise FileNotFoundError(
+                "Metrica Sample Game 3 requires the EPTS metadata XML and tracking TXT."
+            )
+        metadata = parse_epts_metadata(files["metadata"])
+        rows = load_epts_tracking_rows(files["tracking"], metadata, max_frames)
+        sequence = load_tracking_dataframe(
+            rows,
+            config=config,
+            source_label=root.name,
+            metadata={
+                "provider": self.display_name,
+                "native_coordinates": "0-1, origin at top left",
+                "native_pitch_metres": "105 x 68",
+                "identity": "anonymous player numbers only",
+                "direction_standard": "x=0 left, x=120 right",
+                "format": "epts_fifa",
+                "frame_rate": metadata["frame_rate"],
+                "limitations": self.get_limitations(),
+            },
+        )
+        _attach_metrica_events(sequence, self.load_events(root))
+        for frame in sequence.frames:
+            frame.frame_source = "metrica_epts_tracking_txt"
             for player in frame.players:
                 player.identity_source = "metrica_anonymous_player_number"
         return sequence

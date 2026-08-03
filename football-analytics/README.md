@@ -286,7 +286,10 @@ M/N”和参数来源。完整公式、位置映射、缺位政策与
 见 [docs/pitch_control_v2_validation.md](docs/pitch_control_v2_validation.md)。
 
 本机 tracking revision 可聚合为持久化标定库，并通过等效样本权重与单场标定
-融合。跨 revision 的 v1/v2 下一触球点评测会输出 JSON、Markdown 和 Wilson
+融合。标定库按数据供应商来源分层（`skillcorner` / `metrica` 各自一套位置组
+分布），跨来源只输出对比诊断、不做合并；关键帧融合只从同来源分层借先验
+（同来源相邻组兜底，再退全局默认），并在 `blend.prior_source` 如实标注来源。
+跨 revision 的 v1/v2 下一触球点评测会输出 JSON、Markdown 和 Wilson
 95% 区间。运行方式、判定口径和证据边界见
 [docs/calibration_evaluation.md](docs/calibration_evaluation.md)，端到端结果见
 [docs/validation.md](docs/validation.md)。
@@ -295,9 +298,10 @@ M/N”和参数来源。完整公式、位置映射、缺位政策与
 未参与调参的 500 个独立事件上通过“不低于原 v2 且不低于 v1”的闸门。
 评测结果是描述性模型比较，不是职业足球预测概率或有效性证明。
 
-最新检测专用标定库在固定独立集取得 66.2%（331/500），通过任务前 66.0%
-硬门槛。评测另外按下一个触球者位置证据输出 `observed / extrapolated /
-unknown` 三档，避免把广播外推位置与实测位置混为同一证据质量。
+最新分来源分层标定库在固定独立集取得 68.0%（340/500），通过任务前 66.0%
+硬门槛且不劣于分层前 66.2% 基线。评测另外按下一个触球者位置证据输出
+`observed / extrapolated / unknown` 三档，避免把广播外推位置与实测位置
+混为同一证据质量。
 
 ### StatsBomb 镜头外球员补位
 

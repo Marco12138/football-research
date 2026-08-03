@@ -15,8 +15,15 @@ revision 后只增量加入新 revision，重复调用不会重复计数。库�
 许可声明和聚合所需的逐球员 revision 样本，不复制原始 tracking 帧。
 
 位置组包括 `goalkeeper / center_back / fullback / midfielder / winger /
-forward`。每组分别输出 `effective_speed` 和 `reaction_time` 的 median、p25、
-p75 和有效样本数。没有稳定球员 ID 或明确位置组的样本不会被强行分类。
+forward`。每组按数据供应商来源分层（`sources.skillcorner` /
+`sources.metrica` 各存一套分布），分别输出 `effective_speed` 和
+`reaction_time` 的 median、p25、p75 和有效样本数；同一位置组的跨来源
+median 差异写入 `cross_source_diagnostic`，只作展示、不参与任何融合。
+跨来源永不合并：SkillCorner 广播 tracking 含供应商外推位置，Metrica 为
+全场 25 Hz 观测，两者是不同测量过程。没有稳定球员 ID 或明确位置组的样本
+不会被强行分类。Metrica Sample Game 1/2 无阵容位置元数据，其位置组由
+实测 tracking 几何推断并标记 `position_group_source=tracking_inferred`；
+Sample Game 3（EPTS）使用元数据中的供应商位置，标记 `provider_roster`。
 
 SkillCorner 标定只使用 `is_detected=true`（标准字段
 `is_provider_extrapolated=false`）的位置。广播画面外推断位置不参与速度分位数
@@ -39,8 +46,14 @@ theta_blended = (n * theta_match + k * theta_library_median) / (n + k)
 - `n` 很大时自然接近本场实测值；
 - `n=0` 且库先验存在时使用库中位数。
 
+先验只从**同来源**分层取：该来源没有此位置组时，按战术顺序在同来源
+相邻组（至多两步）内兜底，仍无则回退全局默认，绝不跨来源借先验。
+schema 3 之前的旧库若被保留，其合并先验会标记为 `legacy_merged`。
+
 关键帧每名球员的 `calibration.blend` 会公开本场样本数、先验样本数、位置组、
-库中位数和是否实际融合。`calibration_source` 原有三档语义保持不变。
+库中位数、是否实际融合、`prior_source`（`skillcorner` / `metrica` /
+`global_default` / `legacy_merged`）以及 `prior_group_fallback`。
+`calibration_source` 原有三档语义保持不变。
 
 库文件缺失、损坏或 schema 不兼容时，端点继续使用原本的本场参数/位置先验/
 全局默认，并在 `limitations` 中说明降级原因。

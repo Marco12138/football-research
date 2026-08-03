@@ -43,8 +43,10 @@ from football_analytics.interaction_field import (
     evaluate_revision,
     impute_event_snapshot_chunk_frames,
     independent_gate,
+    infer_position_groups_from_tracking,
     load_library,
     select_tuning_candidate,
+    source_layer_key,
     update_library,
 )
 from football_analytics.interaction_field.calibration_library import write_library
@@ -74,7 +76,7 @@ from .storage import AnalysisStorage
 
 ANIMATION_SCHEMA_VERSION = 2
 DENSE_SEGMENT_SCHEMA_VERSION = 2
-KEYFRAME_PITCH_CONTROL_SCHEMA_VERSION = 2
+KEYFRAME_PITCH_CONTROL_SCHEMA_VERSION = 3
 
 
 class AnalysisService:
@@ -895,6 +897,15 @@ class AnalysisService:
                     "Key-frame pitch control requires synchronized provider events and tracking positions."
                 ],
             }
+        dataset_id = str(inputs.get("dataset_id") or "")
+        library_source = source_layer_key(
+            (result.get("provenance") or {}).get("provider"), dataset_id
+        )
+        position_group_overrides = _position_group_overrides(
+            dataset_id,
+            _position_names_by_player(lineups),
+            tracking,
+        )
         payload = build_keyframe_pitch_control(
             events,
             three_sixty,
@@ -906,6 +917,8 @@ class AnalysisService:
             tracking=tracking,
             calibration_library=calibration_library,
             calibration_library_limitations=calibration_library_limitations,
+            library_source=library_source,
+            position_group_overrides=position_group_overrides,
             role_imputer=role_imputer,
             role_imputer_limitations=role_imputer_limitations,
         )
@@ -1015,10 +1028,12 @@ class AnalysisService:
             dataset_id, source, self.providers
         )
         positions = _position_names_by_player(lineups)
+        overrides = _position_group_overrides(dataset_id, positions, sequence)
         calibrations = calibrate_tracking_players(
             sequence,
             InteractionFieldConfig(model_version="v2"),
             positions,
+            overrides,
         )
         samples = calibration_samples(
             analysis_id, revision, calibrations
@@ -1028,6 +1043,12 @@ class AnalysisService:
             "revision": int(revision),
             "dataset_id": dataset_id,
             "provider": provenance.get("provider"),
+            "source_layer": source_layer_key(
+                provenance.get("provider"), dataset_id
+            ),
+            "position_group_provenance": (
+                "tracking_inferred" if overrides else "provider_roster"
+            ),
             "source_url": provenance.get("source_url"),
             "license_or_terms": provenance.get("license_or_terms"),
             "sample_count": len(samples),
@@ -1394,15 +1415,24 @@ class AnalysisService:
             or InteractionFieldConfig().to_dict()
         )
         parameters.update(parameter_overrides or {})
+        dataset_id = str(inputs.get("dataset_id") or "")
+        library_source = source_layer_key(
+            (result.get("provenance") or {}).get("provider"), dataset_id
+        )
         revision_calibrations = None
+        position_group_overrides = None
         if tracking is not None:
             position_by_player = _position_names_by_player(lineups)
+            position_group_overrides = _position_group_overrides(
+                dataset_id, position_by_player, tracking
+            )
             revision_calibrations = calibrate_tracking_players(
                 tracking,
                 InteractionFieldConfig(
                     **{**parameters, "model_version": "v2"}
                 ),
                 position_by_player,
+                position_group_overrides,
             )
 
         def payload_builder(event_id: str, model_version: str) -> dict[str, Any]:
@@ -1420,6 +1450,8 @@ class AnalysisService:
                 tracking_calibrations=revision_calibrations,
                 calibration_library=calibration_library,
                 calibration_library_limitations=library_warnings,
+                library_source=library_source,
+                position_group_overrides=position_group_overrides,
                 impute_missing=impute_missing,
                 role_imputer=role_imputer,
                 role_imputer_limitations=role_imputer_limitations,
@@ -2294,6 +2326,27 @@ def _tracking_provider_lineups(
     registry,
 ) -> list[dict[str, Any]]:
     """Build lineup-like rows only from verified provider roster metadata."""
+    if dataset_id.startswith("metrica-"):
+        provider = registry.get("metrica")
+        roster = provider.load_roster(source)
+        grouped: dict[str, list[dict[str, Any]]] = {}
+        for player_id, info in sorted(roster.items()):
+            grouped.setdefault(str(info["team_name"]), []).append(
+                {
+                    "player_id": player_id,
+                    "player_name": None,
+                    "jersey_number": info.get("jersey_number"),
+                    "positions": (
+                        [{"position": info["position_name"]}]
+                        if info.get("position_name")
+                        else []
+                    ),
+                }
+            )
+        return [
+            {"team_name": team_name, "lineup": players}
+            for team_name, players in sorted(grouped.items())
+        ]
     if not dataset_id.startswith("skillcorner-match-"):
         return []
     match = registry.get("skillcorner").load_matches(source)[0]
@@ -2348,6 +2401,29 @@ def _position_names_by_player(
             if position:
                 output[str(player_id)] = str(position)
     return output
+
+
+def _position_group_overrides(
+    dataset_id: str,
+    position_by_player: dict[str, str],
+    tracking: TrackingSequence | None,
+) -> dict[str, str] | None:
+    """Infer tracking-geometry groups for anonymous-roster Metrica samples.
+
+    Metrica Sample Games 1 and 2 publish no roster positions; broad groups
+    are inferred from detected tracking geometry and labelled
+    ``tracking_inferred``. Provider roster positions always win when they
+    exist (Sample Game 3 EPTS metadata, SkillCorner rosters).
+    """
+    if not dataset_id.startswith("metrica-") or tracking is None:
+        return None
+    inferred = infer_position_groups_from_tracking(tracking)
+    overrides = {
+        player_id: group
+        for player_id, group in inferred.items()
+        if player_id not in position_by_player
+    }
+    return overrides or None
 
 
 def _json_records(dataframe: pd.DataFrame) -> list[dict[str, Any]]:

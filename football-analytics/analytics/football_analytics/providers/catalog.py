@@ -285,10 +285,18 @@ DATASET_CATALOG: tuple[DatasetDescriptor, ...] = (
         source_url="https://github.com/metrica-sports/sample-data",
         license_or_terms="Repository usage statement; acknowledge Metrica Sports",
         terms_url="https://github.com/metrica-sports/sample-data/blob/master/README.md",
-        status="adapter_ready",
+        status="supported",
         limitations=(
-            "Sample Game 3 uses EPTS FIFA tracking, XML metadata, and JSON events rather than the CSV adapter.",
-            "It is catalogued but not silently parsed by the Sample Game 1/2 CSV adapter.",
+            "Teams, players, competition, and season are anonymized.",
+            "The repository asks users to act responsibly and acknowledge the source.",
+            "Sample Game 3 ships only in the EPTS FIFA format (metadata XML, channel tracking TXT, event JSON); channel slots are resolved through the declared per-frame-range channel mapping.",
+        ),
+        download_size_note="About 55 MB for the EPTS tracking TXT plus metadata and events.",
+        sample_supported=True,
+        local_paths=(
+            "data/downloads/metrica/sample-game-3/Sample_Game_3_metadata.xml",
+            "data/downloads/metrica/sample-game-3/Sample_Game_3_tracking.txt",
+            "data/downloads/metrica/sample-game-3/Sample_Game_3_events.json",
         ),
     ),
     DatasetDescriptor(

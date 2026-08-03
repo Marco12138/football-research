@@ -17,12 +17,15 @@ from .evaluation import (
 )
 from .calibration_library import (
     aggregate_calibration_samples,
+    aggregate_samples_by_source,
     blend_calibration_values,
     build_library,
     calibration_samples,
     load_library,
+    source_layer_key,
     update_library,
 )
+from .position_inference import infer_position_groups_from_tracking
 from .model import (
     compute_interaction_animation,
     compute_interaction_field,
@@ -68,9 +71,12 @@ __all__ = [
     "classify_evaluation_split",
     "deduplicate_evaluation_rows",
     "aggregate_calibration_samples",
+    "aggregate_samples_by_source",
     "blend_calibration_values",
     "build_library",
     "calibration_samples",
+    "infer_position_groups_from_tracking",
+    "source_layer_key",
     "compute_interaction_animation",
     "compute_interaction_field",
     "compute_arrival_time_pitch_control",

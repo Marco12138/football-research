@@ -258,3 +258,121 @@ Metrica sample-game-1 跨数据集描述性结果：L0 RMSE 2.1008 米，L1 管�
   规则用英文字段重建；Markdown 报告与 PNG 图表内嵌文字）保持中文，属于
   报告产物而非界面文案；数据集 limitation 的原始英文说明在英文模式按原文
   显示。
+
+# 标定库分来源分层 + Metrica Sample Game 2/3 接入验证
+
+验证日期：2026-08-03
+
+## 结论摘要
+
+- 标定库 schema 3 按数据供应商来源分层（`skillcorner` / `metrica`），
+  跨来源只输出 `cross_source_diagnostic` 对比诊断，不做任何合并。
+- 关键帧融合只从同来源分层借先验，并在 `blend.prior_source` 如实标注；
+  同来源缺组时按战术顺序在同来源相邻组（至多两步）兜底，再退全局默认。
+- 固定独立集 v2 命中率 **68.0%（340/500）**，相对任务前 66.2% 基线
+  上升 1.8 个百分点，通过 66.0% 硬门槛与“降幅不超过 1 个百分点”闸门，
+  新库已替换旧库（`library_action=replaced`）。
+- Metrica Sample Game 2（CSV）与 Sample Game 3（EPTS FIFA 格式）各有一条
+  completed 分析，关键时刻含射门，关键帧 v2 可见 22/22、
+  `calibration_source=tracking`、`prior_source=metrica`。
+
+这些命中率是描述性一致性检查，不是模型科学有效性证明。
+
+## 验收 a：分层标定库结构
+
+- 文件：`var/calibration_library.json`（本机运行产物，不提交原始 tracking）
+- schema：`3`；`detected_only`：`true`；重建时间：`2026-08-03T06:53:21Z`
+- 纳入 revision：9（skillcorner 4 场 ×1、metrica sample-game-1 ×3、
+  sample-game-2 ×1、sample-game-3 ×1）
+- 每个位置组的 `sources` 下按来源各存一套 median/p25/p75/sample_count
+  分布，`cross_source_diagnostic` 记录两来源 median 差（仅展示）。
+
+| 位置组 | 来源 | 样本 | effective_speed 中位数 | reaction_time 中位数 |
+|---|---|---:|---:|---:|
+| goalkeeper | skillcorner | 8 | 2.696 m/s | 1.50 s |
+| goalkeeper | metrica | 10 | 1.291 m/s | 0.42 s |
+| center_back | skillcorner | 17 | 4.374 m/s | 1.75 s |
+| center_back | metrica | 21 | 4.269 m/s | 1.46 s |
+| fullback | skillcorner | 16 | 4.610 m/s | 1.65 s |
+| fullback | metrica | 19 | 4.307 m/s | 0.98 s |
+| midfielder | skillcorner | 8 | 4.787 m/s | 1.50 s |
+| midfielder | metrica | 37 | 5.152 m/s | 1.10 s |
+| winger | skillcorner | 26 | 4.880 m/s | 1.55 s |
+| winger | metrica | 9 | 4.262 m/s | 1.52 s |
+| forward | skillcorner | 13 | 4.862 m/s | 1.50 s |
+| forward | metrica | 14 | 4.520 m/s | 1.46 s |
+
+两来源 winger 速度中位数差 -0.618 m/s，证实跨供应商直接合并会混合两种
+测量过程，分层是必要的方法论修正。位置组来源：SkillCorner 与 Metrica
+Sample Game 3 为 `provider_roster`（Game 3 位置来自 EPTS 元数据
+position_type），Metrica Sample Game 1/2 无阵容元数据，为
+`tracking_inferred`（由实测 tracking 几何推断，推断失败的队伍不强行分类）。
+
+## 验收 b：同来源先验，无跨来源借用
+
+- SkillCorner 分析 `457b1dad-6397-48eb-bcf6-efe867f19759` 关键帧
+  `8_244`（射门）：全部 22 名球员 `blend.prior_source=skillcorner`，
+  `position_group_source=provider_roster`。
+- Metrica Sample Game 2 分析 `7d5a7ace-55ea-4db7-a094-48627d0c7095`
+  关键帧 `metrica-83`（射门）：22 名球员 `prior_source=metrica`，
+  `position_group_source=tracking_inferred`。
+- Metrica Sample Game 3 分析 `2fb2885c-c0ec-46cd-9f00-a3583bdbff24`
+  关键帧 `metrica-130`（射门）：22 名球员 `prior_source=metrica`，
+  `position_group_source=provider_roster`。
+- StatsBomb 分析无同来源分层，先验回退全局默认（`library_used=false`），
+  不再借用 SkillCorner/Metrica 的合并先验。
+
+## 验收 c：独立集命中率闸门
+
+| 指标 | 结果 |
+|---|---:|
+| 任务前独立集 v2 基线 | 66.2%（331/500） |
+| 分层候选库独立集 v2 | 68.0%（340/500） |
+| 相对变化 | +1.8 个百分点（降幅 ≤1pp 要求满足） |
+| 最低允许值 | 66.0% |
+| 闸门 | 通过，替换旧库 |
+
+产物：`outputs/evaluation/calibration-rebuild-gate-latest.json`。
+
+## 验收 d：Metrica Game 2/3 分析
+
+- 下载：Game 2 三个 CSV（约 62 MB）与 Game 3 EPTS 三文件
+  （metadata.xml / tracking.txt 约 53 MB / events.json）均从官方仓库
+  `metrica-sports/sample-data` 锁定 commit
+  `e706dd506b360d69d9d123d5b8026e7294b13996` 下载，许可沿用仓库声明
+  （署名 + responsible use），已写入 provenance 与
+  `docs/data_source_matrix.md`。
+- Game 3 仓库只发布 EPTS FIFA 格式（无 RawTrackingData CSV），新增专用
+  EPTS 适配器：按元数据中逐帧区间的通道映射（替换导致通道布局变化）解析
+  tracking.txt，球衣号身份与 Game 1/2 的 `Home-PlayerN` 模式一致；
+  position_type 映射进六个位置组。
+- `metrica-sample-game-2` → 分析 `7d5a7ace-55ea-4db7-a094-48627d0c7095`
+  （completed）：196 条片段事件、射门 1 次、22 张研究卡（1 张射门卡）；
+  关键帧 v2 可见 22/22、`calibration_source=tracking`、
+  `prior_source=metrica`。
+- `metrica-sample-game-3` → 分析 `2fb2885c-c0ec-46cd-9f00-a3583bdbff24`
+  （completed）：279 条片段事件、射门 1 次、21 张研究卡（1 张射门卡）；
+  关键帧 v2 可见 22/22、`calibration_source=tracking`、
+  `prior_source=metrica`。
+- 标定库 metrica 分层覆盖三个场次、skillcorner 分层覆盖四个场次；
+  评测去重比赛数由 8 增至 10（Game 2/3 进入调参分区）。
+
+## 验收 e：自动化回归
+
+- `.venv/bin/python -m pytest tests/`：96 项全部通过（任务前 91 项，
+  新增 5 项：分层聚合与诊断、同来源融合与相邻组兜底、几何位置推断、
+  EPTS 适配器、Game 3 catalog 状态）。
+- 前端 i18n 双语机制未受影响：本次改动均为数据字段（`prior_source` 等
+  新增字段），未新增界面文案，`messages.json` 无需改动。
+- 既有 API 字段语义未变：分层与 `prior_source` 全部走新增字段，
+  `calibration_source` 三档语义保持不变。
+
+## 仍然存在的边界
+
+- Metrica Game 1/2 的位置组是几何启发式推断（门将按距球门线中位距离并
+  要求明显领先队友，其余按朝向化中位 x 分线、横向偏移分边中），不是
+  供应商发布的位置，结论按 `tracking_inferred` 证据等级使用。
+- 跨来源诊断仅描述两来源分布差异，不能解释球员能力差异（来源还混合了
+  不同比赛与推断/实测位置口径）。
+- 独立集命中率提升是移除跨来源合并先验后的描述性结果，不构成模型
+  有效性证明。
