@@ -332,6 +332,26 @@ Returns frame-rate, missing-frame, duplicate, coordinate, jump, ball, player,
 team, interpolation, kinematics, warning, and capability evidence. A missing
 tracking source returns the standard error envelope.
 
+## Defensive Interaction Phase 2
+
+`GET /api/football/analyses/{analysis_id}/defensive-interaction?revision=1`
+
+This research endpoint is intentionally restricted to
+`metrica-sample-game-3`. It loads the pre-evaluated Phase-2 sequence built
+from the three anonymous Metrica samples and refuses to pool coefficients
+with StatsBomb or SkillCorner analyses.
+
+The response includes `analysis_id`, `revision`, the 81-frame observed key
+sequence, per-frame players and ball, a 2-metre pitch-control grid, six fitted
+defensive interaction components, observed and predicted endpoints, selected
+defender, model parameters, independent-test/CV gate evidence, provenance,
+and limitations. Every sequence frame has `is_observed=true` and
+`is_interpolated=false`.
+
+The endpoint does not change the existing `/results`, animation, dense
+segment, or key-frame pitch-control contracts. Unsupported providers return
+the standard validation error instead of silently reusing Metrica outputs.
+
 ## Chunked animation
 
 - `GET /api/football/analyses/{analysis_id}/animation/manifest?revision=1`

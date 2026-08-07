@@ -240,6 +240,51 @@
       </div>
     </div>
 
+    <section id="defensive-interaction-panel" class="defensive-interaction-panel" hidden aria-live="polite">
+      <div class="defensive-interaction-heading">
+        <div>
+          <p class="eyebrow" data-i18n="defense.eyebrow">{{ t('defense.eyebrow') }}</p>
+          <h3 data-i18n="defense.title">{{ t('defense.title') }}</h3>
+          <p class="section-note" data-i18n="defense.note">{{ t('defense.note') }}</p>
+        </div>
+        <div class="defensive-interaction-controls">
+          <label><span data-i18n="defense.defender">{{ t('defense.defender') }}</span><select id="defensive-player"></select></label>
+          <label><span data-i18n="replay.speed">{{ t('replay.speed') }}</span><select id="defensive-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+        </div>
+      </div>
+      <div class="defensive-interaction-layout">
+        <div class="defensive-canvas-shell">
+          <canvas id="defensive-interaction-canvas" width="960" height="640" aria-label="{{ t('defense.canvasAria') }}" data-i18n-aria-label="defense.canvasAria"></canvas>
+          <div class="defensive-playback-controls">
+            <button type="button" class="secondary compact-button" id="defensive-previous" data-i18n="replay.prev">{{ t('replay.prev') }}</button>
+            <button type="button" class="primary compact-button" id="defensive-play" data-i18n="replay.play">{{ t('replay.play') }}</button>
+            <button type="button" class="secondary compact-button" id="defensive-next" data-i18n="replay.next">{{ t('replay.next') }}</button>
+            <label class="defensive-timeline"><span data-i18n="replay.timeline">{{ t('replay.timeline') }}</span><input id="defensive-timeline" type="range" min="0" max="0" value="0" step="1"></label>
+          </div>
+          <div class="defensive-layer-controls">
+            <label class="inline-check"><input id="defensive-layer-control" type="checkbox" checked><span data-i18n="defense.layer.control">{{ t('defense.layer.control') }}</span></label>
+            <label class="inline-check"><input id="defensive-layer-forces" type="checkbox" checked><span data-i18n="defense.layer.forces">{{ t('defense.layer.forces') }}</span></label>
+            <label class="inline-check"><input id="defensive-layer-trajectories" type="checkbox" checked><span data-i18n="defense.layer.trajectories">{{ t('defense.layer.trajectories') }}</span></label>
+          </div>
+        </div>
+        <aside class="defensive-interaction-facts">
+          <strong id="defensive-clock">--:--</strong>
+          <span id="defensive-event" data-i18n="replay.metaNoEvent">{{ t('replay.metaNoEvent') }}</span>
+          <span id="defensive-state">--</span>
+          <span id="defensive-possession">--</span>
+          <span id="defensive-error">--</span>
+          <span id="defensive-counter">0 / 0</span>
+          <div class="defensive-legend">
+            <span><i class="legend-line force-total"></i><span data-i18n="defense.legend.total">{{ t('defense.legend.total') }}</span></span>
+            <span><i class="legend-line force-actual"></i><span data-i18n="defense.legend.actual">{{ t('defense.legend.actual') }}</span></span>
+            <span><i class="legend-line force-model"></i><span data-i18n="defense.legend.model">{{ t('defense.legend.model') }}</span></span>
+          </div>
+          <p id="defensive-status" class="note" role="status"></p>
+          <ul id="defensive-limitations" class="compact-list"></ul>
+        </aside>
+      </div>
+    </section>
+
     <details class="secondary-panel">
       <summary data-i18n="tracking.title">{{ t('tracking.title') }}</summary>
       <form id="tracking-upload-form" class="tracking-upload-form">
@@ -349,4 +394,4 @@
   </section>
 </div>
 {% endblock %}
-{% block scripts %}<script src="/static/js/analysis.js?v=20260801-3"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/analysis.js?v=20260807-1"></script>{% endblock %}

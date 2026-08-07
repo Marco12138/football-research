@@ -55,6 +55,18 @@ class AnalysisStorage:
         """Return the latest parameter-tuning Markdown artifact."""
         return self.settings.evaluation_dir / "tuning-latest.md"
 
+    def defensive_interaction_dir(self) -> Path:
+        """Return the versioned Phase-2 defensive-interaction artifacts."""
+        return self.settings.project_root / "outputs" / "defensive_forces"
+
+    def defensive_interaction_sequence_path(self) -> Path:
+        """Return the observed key-sequence payload used by the web replay."""
+        return self.defensive_interaction_dir() / "key_sequence.json"
+
+    def defensive_interaction_report_path(self) -> Path:
+        """Return the machine-readable Phase-2 evaluation summary."""
+        return self.defensive_interaction_dir() / "phase2.json"
+
     def revision_dir(self, analysis_id: str, revision: int) -> Path:
         """Return and create an immutable revision directory."""
         path = (

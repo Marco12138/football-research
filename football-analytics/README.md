@@ -192,6 +192,25 @@ StatsBomb 2022 世界杯决赛（Argentina vs France，match ID `3869685`）用�
 - 可计算速度、方向、标量 Interaction Field 和运动向量场；
 - 不猜测任何真实球队或球员姓名。
 
+### 防守交互作用 Phase 2
+
+Metrica Sample Games 1/2/3 已形成一条独立的防守交互研究链。模型在官方
+`105 x 68` 米球场中计算，网页才转换到 `120 x 80` 展示坐标。控球优先使用
+同步事件，只有最近球员距球不超过 2.5 米时才使用明确标记的距离回退。
+
+Phase 2 以六类低容量向量项描述防守移动：速度衰减、持球人吸引、前三名威胁
+对手、队友分离、球门侧保护和阵型恢复，并按位置组与四类防守状态拟合岭回归。
+训练/验证按整场拆分，不随机混合相邻帧。
+
+在 Games 1+2 训练、Game 3 独立测试的 1 秒预测中，Phase 2 RMSE 为 0.7436
+米，匀速基线为 0.7713 米，改善 3.59%。三折留一平均为 0.7105 米，对应匀速
+基线 0.7410 米，两项预设门槛均通过。该结论只适用于三场匿名 Metrica 样例，
+不构成职业球员评价。
+
+Game 3 的分析页提供 81 帧关键进球序列，可切换控制力、六类作用箭头和
+实测/预测终点。完整定义、消融和边界见
+[docs/defensive-forces-phase2.md](docs/defensive-forces-phase2.md)。
+
 ### SkillCorner 四场跟踪样例
 
 比赛 `1886347`、`2017461`、`2015213`、`2013725` 的开放广播 tracking
@@ -566,6 +585,7 @@ GET  /api/football/analyses/{analysis_id}/results
 GET  /api/football/analyses/{analysis_id}/animation
 GET  /api/football/analyses/{analysis_id}/dense-segment
 GET  /api/football/analyses/{analysis_id}/keyframes/{event_id}/pitch-control
+GET  /api/football/analyses/{analysis_id}/defensive-interaction
 POST /api/football/analyses/{analysis_id}/tracking
 GET  /api/football/analyses/{analysis_id}/tracking/quality
 GET  /api/football/analyses/{analysis_id}/animation/manifest
@@ -593,6 +613,13 @@ curl \
 ```bash
 curl \
   "http://127.0.0.1:8012/api/football/analyses/ANALYSIS_ID/keyframes/EVENT_ID/pitch-control?revision=1&model_version=v2&impute_missing=false"
+```
+
+读取 Metrica Game 3 防守交互关键序列：
+
+```bash
+curl \
+  "http://127.0.0.1:8012/api/football/analyses/ANALYSIS_ID/defensive-interaction?revision=1"
 ```
 
 创建样例任务：
@@ -697,6 +724,8 @@ MVP 保留可读 JSON 以便科研复核，二进制格式和 Web Worker 只在�
 - 360 只覆盖事件时刻和摄像机可见区域，不能代表连续空间控制。
 - StatsBomb 样例缺少连续速度与朝向，相关权重不会产生实际效果。
 - 连续 tracking 样例只用于验证接口与计算，不代表完整职业比赛采集质量。
+- 防守交互 Phase 2 只在三场匿名 Metrica 样例内通过门槛，作用箭头不是物理力、
+  因果效应或球员能力分数。
 - 速度估计依赖时间戳、坐标尺度和身份映射；平滑及阈值会影响向量结果。
 - 插值默认关闭；即使启用，也只用于短缺口展示并始终标记为插值帧。
 - 人工战术评价是审查记录，不等同于统计验证或模型有效性证明。
@@ -725,4 +754,6 @@ python -m pytest
 教练指标、关键时刻、球员视图数据、嵌入式射门定格位置和未知
 `analysis_id`，以及 v2 概率归一、速度单调性、参数调优集/独立集隔离、
 重复 revision 去重、扩展 tracking 窗口、补位遮罩、L0 边界、L1 质心锚定与
-StatsBomb 22 人补位字段及双门槛加载保护。当前版本通过 86 项测试。
+StatsBomb 22 人补位字段及双门槛加载保护，以及防守交互 Phase 2 的米制坐标、
+事件优先控球、基线完整性、控制力归一、状态回退和 API 数据源隔离。当前版本
+通过 109 项测试。

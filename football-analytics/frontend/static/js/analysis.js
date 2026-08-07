@@ -6,6 +6,12 @@ let activeMomentCategory = "all";
 let activeMomentEventId = null;
 let feedbackRows = [];
 const pitchControlState = {eventId: null, payload: null};
+const defensiveState = {
+  payload: null,
+  frameIndex: 0,
+  playing: false,
+  timer: null,
+};
 const animationState = {
   manifest: null,
   fullManifest: null,
@@ -40,9 +46,245 @@ async function loadAnalysis() {
     const result = await apiFetch(`/api/football/analyses/${analysisId}/results`);
     renderResult(result);
     await loadAnimationManifest();
+    await loadDefensiveInteraction(result);
   } catch (error) {
     message.textContent = error.message;
   }
+}
+
+async function loadDefensiveInteraction(result) {
+  const panel = document.getElementById("defensive-interaction-panel");
+  if (!panel) return;
+  const datasetId = result?.match?.match_id || result?.data_quality?.dataset_id;
+  if (datasetId !== "metrica-sample-game-3") {
+    panel.hidden = true;
+    return;
+  }
+  panel.hidden = false;
+  document.getElementById("defensive-status").textContent = t("defense.loading");
+  try {
+    const payload = await apiFetch(
+      `/api/football/analyses/${analysisId}/defensive-interaction?revision=${result.revision}`,
+    );
+    defensiveState.payload = payload;
+    defensiveState.frameIndex = 0;
+    const timeline = document.getElementById("defensive-timeline");
+    timeline.max = Math.max(0, payload.frames.length - 1);
+    timeline.value = 0;
+    populateDefensivePlayers(payload);
+    document.getElementById("defensive-limitations").innerHTML =
+      (payload.limitations || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+    document.getElementById("defensive-status").textContent =
+      t("defense.ready", {frames: payload.frame_count});
+    renderDefensiveFrame();
+  } catch (error) {
+    document.getElementById("defensive-status").textContent = error.message;
+  }
+}
+
+function populateDefensivePlayers(payload) {
+  const ids = new Map();
+  for (const frame of payload.frames || []) {
+    for (const row of frame.forces || []) {
+      if (!ids.has(row.player_id)) ids.set(row.player_id, row.position_group);
+    }
+  }
+  const select = document.getElementById("defensive-player");
+  select.innerHTML = [...ids.entries()].map(([id, group]) =>
+    `<option value="${escapeHtml(id)}">${escapeHtml(id)} · ${escapeHtml(defensiveGroupLabel(group))}</option>`,
+  ).join("");
+  const preferred = payload.selected_defender_id;
+  if (preferred && ids.has(preferred)) select.value = preferred;
+}
+
+function renderDefensiveFrame() {
+  const payload = defensiveState.payload;
+  if (!payload?.frames?.length) return;
+  const frame = payload.frames[defensiveState.frameIndex];
+  const canvas = document.getElementById("defensive-interaction-canvas");
+  const context = canvas.getContext("2d");
+  drawPitchBackground(context, canvas.width, canvas.height);
+  if (document.getElementById("defensive-layer-control").checked) {
+    drawDefensiveControl(context, canvas, frame.pitch_control?.advantage);
+  }
+  drawPitchLines(context, canvas.width, canvas.height);
+  drawDefensivePlayers(context, canvas, frame);
+  if (document.getElementById("defensive-layer-forces").checked) {
+    drawDefensiveForces(context, canvas, frame);
+  }
+  if (document.getElementById("defensive-layer-trajectories").checked) {
+    drawDefensivePrediction(context, canvas, frame);
+  }
+  if (frame.ball?.observed && frame.ball.location) {
+    const ball = defensiveCanvasPoint(canvas, frame.ball.location);
+    context.beginPath();
+    context.arc(ball.x, ball.y, 5, 0, Math.PI * 2);
+    context.fillStyle = "#ffffff";
+    context.fill();
+    context.strokeStyle = "#17212b";
+    context.stroke();
+  }
+  document.getElementById("defensive-clock").textContent = formatMatchClock(frame.timestamp);
+  document.getElementById("defensive-event").textContent = frame.event
+    ? `${frame.event.type}${frame.event.subtype ? ` · ${frame.event.subtype}` : ""}`
+    : t("replay.metaNoEvent");
+  document.getElementById("defensive-state").textContent =
+    t("defense.state", {state: defensiveStateLabel(frame.defensive_state)});
+  document.getElementById("defensive-possession").textContent =
+    t("defense.possession", {team: frame.possession_team || t("common.insufficientData"), source: defensiveSourceLabel(frame.possession_source)});
+  const selected = selectedDefensiveForce(frame);
+  document.getElementById("defensive-error").textContent = selected?.prediction_error_metres !== null
+    && selected?.prediction_error_metres !== undefined
+    ? t("defense.error", {metres: Number(selected.prediction_error_metres).toFixed(2)})
+    : t("defense.errorUnavailable");
+  document.getElementById("defensive-counter").textContent =
+    `${defensiveState.frameIndex + 1} / ${payload.frames.length}`;
+  document.getElementById("defensive-timeline").value = defensiveState.frameIndex;
+}
+
+function drawDefensiveControl(context, canvas, field) {
+  if (!field?.length || !field[0]?.length) return;
+  const rows = field.length;
+  const columns = field[0].length;
+  const offscreen = document.createElement("canvas");
+  offscreen.width = columns;
+  offscreen.height = rows;
+  const offContext = offscreen.getContext("2d");
+  const image = offContext.createImageData(columns, rows);
+  for (let row = 0; row < rows; row += 1) {
+    for (let column = 0; column < columns; column += 1) {
+      const color = scalarColor(Number(field[row][column]) || 0, "difference");
+      const offset = (row * columns + column) * 4;
+      image.data[offset] = color[0];
+      image.data[offset + 1] = color[1];
+      image.data[offset + 2] = color[2];
+      image.data[offset + 3] = Math.min(150, color[3]);
+    }
+  }
+  offContext.putImageData(image, 0, 0);
+  context.drawImage(offscreen, 0, 0, canvas.width, canvas.height);
+}
+
+function drawDefensivePlayers(context, canvas, frame) {
+  const selectedId = document.getElementById("defensive-player").value;
+  for (const player of frame.players || []) {
+    const point = defensiveCanvasPoint(canvas, player);
+    const selected = player.id === selectedId;
+    context.beginPath();
+    context.arc(point.x, point.y, selected ? 9 : 6.5, 0, Math.PI * 2);
+    context.fillStyle = player.team === "Home" ? "#75b9ff" : "#ff8b8b";
+    context.fill();
+    context.lineWidth = selected ? 4 : 1.5;
+    context.strokeStyle = selected ? "#ffd166" : "#ffffff";
+    context.stroke();
+    if (selected) {
+      context.fillStyle = "rgba(17,27,36,0.86)";
+      context.fillRect(point.x + 10, point.y - 18, context.measureText(player.name).width + 8, 17);
+      context.fillStyle = "#ffffff";
+      context.font = "11px sans-serif";
+      context.fillText(player.name, point.x + 14, point.y - 6);
+    }
+  }
+}
+
+function drawDefensiveForces(context, canvas, frame) {
+  const row = selectedDefensiveForce(frame);
+  if (!row) return;
+  const start = defensiveCanvasPoint(canvas, row.start);
+  const colors = {
+    ball_carrier: "#ffd166",
+    threat_opponents: "#ff8b8b",
+    teammate_repulsion: "#d6a3ff",
+    goal_side: "#8dd3c7",
+    formation_recovery: "#b3de69",
+    damping: "#c7ccd1",
+  };
+  context.save();
+  context.lineWidth = 1.5;
+  for (const [name, vector] of Object.entries(row.components || {})) {
+    context.strokeStyle = colors[name] || "#ffffff";
+    context.fillStyle = colors[name] || "#ffffff";
+    drawArrow(context, start.x, start.y, start.x + Number(vector[0]) * 12, start.y + Number(vector[1]) * 12);
+  }
+  context.strokeStyle = "#ffffff";
+  context.fillStyle = "#ffffff";
+  context.lineWidth = 3;
+  drawArrow(context, start.x, start.y, start.x + Number(row.total[0]) * 12, start.y + Number(row.total[1]) * 12);
+  context.restore();
+}
+
+function drawDefensivePrediction(context, canvas, frame) {
+  const row = selectedDefensiveForce(frame);
+  if (!row?.actual_end || !row?.model_end) return;
+  const start = defensiveCanvasPoint(canvas, row.start);
+  const actual = defensiveCanvasPoint(canvas, row.actual_end);
+  const model = defensiveCanvasPoint(canvas, row.model_end);
+  context.save();
+  context.lineWidth = 3;
+  context.strokeStyle = "#45d483";
+  context.beginPath();
+  context.moveTo(start.x, start.y);
+  context.lineTo(actual.x, actual.y);
+  context.stroke();
+  context.setLineDash([7, 5]);
+  context.strokeStyle = "#ffd166";
+  context.beginPath();
+  context.moveTo(start.x, start.y);
+  context.lineTo(model.x, model.y);
+  context.stroke();
+  context.restore();
+}
+
+function selectedDefensiveForce(frame) {
+  const id = document.getElementById("defensive-player").value;
+  return (frame.forces || []).find((row) => row.player_id === id) || null;
+}
+
+function defensiveCanvasPoint(canvas, point) {
+  return {x: Number(point.x ?? point[0]) / 120 * canvas.width, y: Number(point.y ?? point[1]) / 80 * canvas.height};
+}
+
+function defensiveStateLabel(value) {
+  return t(`defense.state.${value || "unknown"}`);
+}
+
+function defensiveSourceLabel(value) {
+  return t(`defense.source.${value || "unknown"}`);
+}
+
+function defensiveGroupLabel(value) {
+  return t(`defense.group.${value || "unknown"}`);
+}
+
+function setDefensiveFrame(index) {
+  const total = defensiveState.payload?.frames?.length || 0;
+  if (!total) return;
+  defensiveState.frameIndex = Math.max(0, Math.min(total - 1, Number(index)));
+  renderDefensiveFrame();
+}
+
+function stopDefensivePlayback() {
+  defensiveState.playing = false;
+  window.clearTimeout(defensiveState.timer);
+  defensiveState.timer = null;
+  document.getElementById("defensive-play").textContent = t("replay.play");
+}
+
+function scheduleDefensiveFrame() {
+  if (!defensiveState.playing) return;
+  const frames = defensiveState.payload?.frames || [];
+  if (defensiveState.frameIndex >= frames.length - 1) {
+    stopDefensivePlayback();
+    return;
+  }
+  const current = frames[defensiveState.frameIndex];
+  const next = frames[defensiveState.frameIndex + 1];
+  const speed = Number(document.getElementById("defensive-speed").value) || 1;
+  const delay = Math.max(35, (Number(next.timestamp) - Number(current.timestamp)) * 1000 / speed);
+  defensiveState.timer = window.setTimeout(() => {
+    setDefensiveFrame(defensiveState.frameIndex + 1);
+    scheduleDefensiveFrame();
+  }, delay);
 }
 
 function renderResult(result) {
@@ -1996,6 +2238,36 @@ document.getElementById("feedback-form").addEventListener("submit", async (event
   }
 });
 
+document.getElementById("defensive-previous").addEventListener("click", () => {
+  stopDefensivePlayback();
+  setDefensiveFrame(defensiveState.frameIndex - 1);
+});
+document.getElementById("defensive-next").addEventListener("click", () => {
+  stopDefensivePlayback();
+  setDefensiveFrame(defensiveState.frameIndex + 1);
+});
+document.getElementById("defensive-play").addEventListener("click", () => {
+  if (!defensiveState.payload?.frames?.length) return;
+  if (defensiveState.playing) {
+    stopDefensivePlayback();
+    return;
+  }
+  if (defensiveState.frameIndex >= defensiveState.payload.frames.length - 1) {
+    setDefensiveFrame(0);
+  }
+  defensiveState.playing = true;
+  document.getElementById("defensive-play").textContent = t("replay.pause");
+  scheduleDefensiveFrame();
+});
+document.getElementById("defensive-timeline").addEventListener("input", (event) => {
+  stopDefensivePlayback();
+  setDefensiveFrame(event.currentTarget.value);
+});
+document.getElementById("defensive-player").addEventListener("change", renderDefensiveFrame);
+for (const id of ["defensive-layer-control", "defensive-layer-forces", "defensive-layer-trajectories"]) {
+  document.getElementById(id).addEventListener("change", renderDefensiveFrame);
+}
+
 // Re-render all dynamic sections in the newly selected language without
 // losing playback or analysis state.
 window.addEventListener("i18n:changed", () => {
@@ -2010,6 +2282,10 @@ window.addEventListener("i18n:changed", () => {
   }
   if (pitchControlState.payload) {
     renderPitchControlPanel(pitchControlState.payload);
+  }
+  if (defensiveState.payload) {
+    populateDefensivePlayers(defensiveState.payload);
+    renderDefensiveFrame();
   }
   renderFeedbackRows(feedbackRows);
   const playButton = document.getElementById("play-pause");

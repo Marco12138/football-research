@@ -169,6 +169,19 @@ def get_results(
     return _service(request).load_result(analysis_id, revision)
 
 
+@router.get("/{analysis_id}/defensive-interaction")
+def get_defensive_interaction(
+    analysis_id: str,
+    request: Request,
+    revision: int | None = Query(default=None, ge=1),
+):
+    """Return the Phase-2 Metrica defensive-interaction key sequence."""
+    return _service(request).load_defensive_interaction(
+        analysis_id,
+        revision=revision,
+    )
+
+
 @router.get("/{analysis_id}/report")
 def get_report(
     analysis_id: str,

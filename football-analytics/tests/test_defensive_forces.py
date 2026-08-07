@@ -25,7 +25,7 @@ def _toy_game(n: int = 200) -> GameArrays:
     period = np.ones(n, dtype=int)
     timestamp = frame / 25.0
     p = 8
-    xy = rng.uniform([10, 10], [110, 70], size=(n, p, 2))
+    xy = rng.uniform([10, 10], [100, 60], size=(n, p, 2))
     # smooth paths so velocities are derivable
     for k in range(p):
         xy[:, k, 0] = np.convolve(xy[:, k, 0], np.ones(15) / 15, mode="same")

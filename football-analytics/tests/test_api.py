@@ -198,6 +198,8 @@ def test_analysis_api_and_revision_flow(statsbomb_files) -> None:
     assert 'id="dense-event-chain"' in analysis_page.text
     assert 'id="pitch-control-panel"' in analysis_page.text
     assert 'id="pitch-control-model"' in analysis_page.text
+    assert 'id="defensive-interaction-panel"' in analysis_page.text
+    assert 'id="defensive-interaction-canvas"' in analysis_page.text
     frontend_script = client.get("/static/js/analysis.js")
     assert frontend_script.status_code == 200
     assert "await enterDenseSegment(moment)" in frontend_script.text
@@ -205,6 +207,8 @@ def test_analysis_api_and_revision_flow(statsbomb_files) -> None:
     assert "returnToFullPlayback" in frontend_script.text
     assert "openPitchControl" in frontend_script.text
     assert "renderPitchControlCanvas" in frontend_script.text
+    assert "loadDefensiveInteraction" in frontend_script.text
+    assert "renderDefensiveFrame" in frontend_script.text
 
     missing_dense_event = client.get(
         f"/api/football/analyses/{analysis_id}/dense-segment",

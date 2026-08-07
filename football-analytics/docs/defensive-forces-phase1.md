@@ -4,6 +4,12 @@
 samples, fitted coefficients, and conclusions below are valid only inside
 this 3-game Metrica sample. No SkillCorner/StatsBomb data was mixed in.**
 
+> Coordinate audit (Phase 2): Phase 1 converted normalized Metrica positions
+> to the project's 120 x 80 display coordinates and then treated those values
+> as metres. The official Metrica pitch is 105 x 68 metres. Phase 1 remains a
+> preserved failed historical result and is not recomputed or promoted; Phase
+> 2 corrects model-space geometry to 105 x 68 and converts only for display.
+
 ## 1. Data exploration findings
 
 | Fact | Finding |

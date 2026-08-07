@@ -487,6 +487,65 @@ class AnalysisService:
             raise FileNotFoundError("Structured result file is unavailable.")
         return json.loads(path.read_text(encoding="utf-8"))
 
+    def load_defensive_interaction(
+        self,
+        analysis_id: str,
+        revision: int | None = None,
+    ) -> dict[str, Any]:
+        """Return the evidence-gated Metrica Phase-2 sequence and metrics."""
+        record = self._get_or_raise(analysis_id)
+        selected_revision = revision or int(record.latest_revision)
+        if selected_revision <= 0:
+            raise RuntimeError("Analysis has no completed revision.")
+        self.load_result(analysis_id, selected_revision)
+        dataset_id = str(record.inputs_json.get("dataset_id") or "")
+        if dataset_id != "metrica-sample-game-3":
+            raise ValueError(
+                "Defensive Interaction Phase 2 is available only for Metrica "
+                "metrica-sample-game-3; other providers are not pooled."
+            )
+        sequence_path = self.storage.defensive_interaction_sequence_path()
+        report_path = self.storage.defensive_interaction_report_path()
+        if not sequence_path.exists() or not report_path.exists():
+            raise FileNotFoundError(
+                "Defensive Interaction Phase-2 artifacts are unavailable."
+            )
+        sequence = json.loads(sequence_path.read_text(encoding="utf-8"))
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        if sequence.get("dataset_id") != dataset_id:
+            raise ValueError(
+                "Defensive Interaction artifact dataset does not match analysis."
+            )
+        return {
+            **sequence,
+            "analysis_id": analysis_id,
+            "revision": selected_revision,
+            "available": True,
+            "status": "completed",
+            "model": {
+                **(report.get("model") or {}),
+                "selected_distance_scales_metres": report.get(
+                    "selected_distance_scales_metres", {}
+                ),
+            },
+            "evaluation": {
+                "gate": report.get("gate", {}),
+                "independent_test_metrics": report.get(
+                    "independent_test_metrics", []
+                ),
+                "cross_validation_one_second_mean_rmse": report.get(
+                    "cross_validation_one_second_mean_rmse", {}
+                ),
+            },
+            "links": {
+                "self": (
+                    f"/api/football/analyses/{analysis_id}/"
+                    "defensive-interaction"
+                ),
+                "detail_page": f"/analyses/{analysis_id}",
+            },
+        }
+
     def report_path(
         self,
         analysis_id: str,
@@ -2159,6 +2218,10 @@ class AnalysisService:
             "keyframe_pitch_control": (
                 f"/api/football/analyses/{analysis_id}/keyframes/"
                 "{event_id}/pitch-control"
+            ),
+            "defensive_interaction": (
+                f"/api/football/analyses/{analysis_id}/"
+                "defensive-interaction"
             ),
             "tracking_quality": (
                 f"/api/football/analyses/{analysis_id}/tracking/quality"

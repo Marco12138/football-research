@@ -53,11 +53,14 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from .interaction_field.position_inference import (
-    PITCH_LENGTH,
-    PITCH_WIDTH,
-    _infer_team_groups,
-)
+from .interaction_field.position_inference import _infer_team_groups
+
+# Metrica publishes normalized positions for a 105 x 68 metre pitch.  The
+# project's 120 x 80 convention is a display/API coordinate system only.
+PITCH_LENGTH = 105.0
+PITCH_WIDTH = 68.0
+DISPLAY_PITCH_LENGTH = 120.0
+DISPLAY_PITCH_WIDTH = 80.0
 
 FPS = 25.0
 DT = 1.0 / FPS
@@ -370,7 +373,13 @@ def infer_position_groups(game: GameArrays, subsample: int = 25) -> dict[str, st
         for i in range(0, game.frame.shape[0], subsample):
             x, y = game.xy[i, p]
             if not np.isnan(x):
-                points.append((int(game.period[i]), float(x), float(y)))
+                points.append(
+                    (
+                        int(game.period[i]),
+                        float(x) * DISPLAY_PITCH_LENGTH / PITCH_LENGTH,
+                        float(y) * DISPLAY_PITCH_WIDTH / PITCH_WIDTH,
+                    )
+                )
         if points:
             observations[pid] = points
     groups: dict[str, str] = {}
@@ -392,7 +401,7 @@ def infer_position_groups(game: GameArrays, subsample: int = 25) -> dict[str, st
 def orient_game(
     game: GameArrays, groups: dict[str, str]
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Return oriented xy/ball: every team defends x=0, attacks x=120."""
+    """Return metre-space xy/ball with the active defender oriented left."""
     xy = game.xy.copy()
     ball = game.ball.copy()
     n = game.frame.shape[0]
