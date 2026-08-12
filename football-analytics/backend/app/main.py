@@ -203,7 +203,7 @@ def brief_page(request: Request, analysis_id: str):
 
 
 @app.get("/health")
-def health() -> dict[str, str]:
+def health() -> dict[str, object]:
     """Return a minimal liveness response."""
     return {
         "status": "ok",
