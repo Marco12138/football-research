@@ -15,6 +15,7 @@ from football_analytics.providers import DATASET_CATALOG
 from .api import datasets_router, evaluation_router, router as analyses_router
 from .database import create_database
 from .cloud_seed import SEED_ANALYSES, bootstrap_cloud_seed
+from .cloud_persistence import CloudPersistenceClient
 from .i18n import bootstrap_payload, request_lang, translate
 from .repositories import AnalysisRepository
 from .services import AnalysisService
@@ -24,9 +25,17 @@ from .settings import Settings
 settings = Settings.from_environment()
 settings.ensure_directories()
 _, session_factory = create_database(settings.database_url)
-repository = AnalysisRepository(session_factory)
+cloud_persistence = (
+    CloudPersistenceClient(
+        settings.cloud_gateway_url,
+        settings.cloud_gateway_token,
+    )
+    if settings.serverless and settings.cloud_writes_enabled
+    else None
+)
+repository = AnalysisRepository(session_factory, cloud=cloud_persistence)
 bootstrap_cloud_seed(settings, repository)
-analysis_service = AnalysisService(settings, repository)
+analysis_service = AnalysisService(settings, repository, cloud=cloud_persistence)
 
 app = FastAPI(
     title="Football Interaction Analytics Platform",
@@ -200,6 +209,7 @@ def health() -> dict[str, str]:
         "status": "ok",
         "runtime": "serverless" if settings.serverless else "local",
         "storage": settings.cloud_storage_backend,
+        "durable_writes": settings.cloud_writes_enabled,
     }
 
 
@@ -208,7 +218,7 @@ def deployment_capabilities() -> dict[str, object]:
     """Expose honest runtime and persistence capabilities to clients."""
     return {
         "runtime": "serverless" if settings.serverless else "local",
-        "read_only_snapshots": settings.serverless,
+        "read_only_snapshots": settings.serverless and not settings.cloud_writes_enabled,
         "cloud_storage_backend": settings.cloud_storage_backend,
         "durable_writes": settings.cloud_writes_enabled,
         "available_seed_analyses": [

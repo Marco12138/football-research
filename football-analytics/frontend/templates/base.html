@@ -29,6 +29,8 @@
   <div class="warning-banner cloud-boundary" role="status">
     公网研究版已开放数据目录、已完成分析、回放、图表、简报和读取接口。上传、重新计算、追踪数据提交与人工评价需要接入 Cloudflare 持久存储后启用；本地版功能不受影响。
   </div>
+  {% elif deployment.serverless and deployment.cloud_writes_enabled %}
+  <div class="status-strip cloud-active" role="status">Cloudflare R2/D1 持久存储已启用：上传、分析 revision 与人工复核可跨云函数实例保存。</div>
   {% endif %}
   <main>{% block content %}{% endblock %}</main>
   <footer data-i18n="footer.text">{{ t('footer.text') }}</footer>

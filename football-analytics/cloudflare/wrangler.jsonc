@@ -1,0 +1,19 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "football-analytics-storage",
+  "main": "worker.js",
+  "compatibility_date": "2026-08-12",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "r2_buckets": [
+    { "binding": "ARTIFACTS", "bucket_name": "football-analytics-artifacts" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "football-analytics",
+      "database_id": "4b23e204-08a0-4e73-ac5f-ccea7f2e127a"
+    }
+  ]
+}

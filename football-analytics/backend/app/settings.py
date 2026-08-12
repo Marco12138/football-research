@@ -19,6 +19,8 @@ class Settings:
     sample_match_id: int = 3895158
     serverless: bool = False
     cloud_storage_backend: str = "local"
+    cloud_gateway_url: str | None = None
+    cloud_gateway_token: str | None = None
 
     @classmethod
     def from_environment(cls) -> "Settings":
@@ -52,6 +54,8 @@ class Settings:
             cloud_storage_backend=os.getenv(
                 "FOOTBALL_ANALYTICS_CLOUD_STORAGE", "local"
             ),
+            cloud_gateway_url=os.getenv("FOOTBALL_ANALYTICS_CLOUD_GATEWAY_URL"),
+            cloud_gateway_token=os.getenv("FOOTBALL_ANALYTICS_CLOUD_GATEWAY_TOKEN"),
         )
 
     @property
@@ -59,7 +63,13 @@ class Settings:
         """Return whether a durable write adapter is active for this build."""
         # The public build currently packages verified read-only snapshots.
         # Merely naming a provider must never imply that persistence exists.
-        return not self.serverless
+        if not self.serverless:
+            return True
+        return (
+            self.cloud_storage_backend == "cloudflare"
+            and bool(self.cloud_gateway_url)
+            and bool(self.cloud_gateway_token)
+        )
 
     @property
     def snapshot_dir(self) -> Path:

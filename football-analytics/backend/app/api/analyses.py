@@ -151,11 +151,15 @@ async def create_analysis(
     )
     if match_id is not None:
         status["requested_match_id"] = match_id
+    if request.app.state.settings.serverless:
+        service.run_revision(
+            analysis_id,
+            segment.to_dict(),
+            field_config.to_dict(),
+        )
+        return service.get_status(analysis_id)
     background_tasks.add_task(
-        service.run_revision,
-        analysis_id,
-        segment.to_dict(),
-        field_config.to_dict(),
+        service.run_revision, analysis_id, segment.to_dict(), field_config.to_dict()
     )
     return status
 
@@ -461,6 +465,10 @@ def recalculate(
     SegmentFilter(**segment).validate()
     InteractionFieldConfig(**model).validate()
     status = service.queue_recalculation(analysis_id)
+    if request.app.state.settings.serverless:
+        service.restore_cloud_inputs(analysis_id)
+        service.run_revision(analysis_id, segment, model)
+        return service.get_status(analysis_id)
     background_tasks.add_task(service.run_revision, analysis_id, segment, model)
     return status
 

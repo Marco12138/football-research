@@ -495,15 +495,44 @@ FOOTBALL_ANALYTICS_PORT=8012 .venv/bin/python main.py
 缓存四个 JSON，创建分析任务并跳转到详情页。之后可在模型实验页修改时间
 区间和模型参数，系统会创建新的 revision，旧结果不会被覆盖。
 
-## 公网部署
+## 公网部署与 Cloudflare 持久化
 
-仓库根目录的 `render.yaml` 定义了一个 Render Web Service，包含健康检查、
-安装与启动命令。公网版使用云端临时运行目录：
+公网前端与 FastAPI 入口部署在 Vercel；持久化层通过带 Bearer 认证的私有
+Cloudflare Worker 接入 R2 和 D1：
 
-- GitHub 不保存上传文件、SQLite 数据库或分析缓存。
-- 实例休眠、重启或重新部署后，运行中产生的历史任务可能被清除。
-- 内置 StatsBomb 示例会在首次使用时下载，冷启动可能需要等待。
-- 公网版开放 REST API 的跨域读取，但当前仍是研究演示环境，没有用户鉴权。
+- R2 保存上传的事件、阵容、360、Tracking 文件，以及每个 revision 的
+  JSON、PNG、Markdown 和回放分块。
+- D1 保存 `analysis_id`、revision、任务状态、能力矩阵和人工复核记录。
+- Vercel 的 `/tmp` 只作为一次请求内的计算缓存；冷启动时按需从 R2 恢复，
+  不再把临时磁盘当作永久存储。
+- Worker 的 `/health` 可公开检查，中间层的分析、反馈和文件接口全部要求
+  服务端密钥；该密钥只保存在 Cloudflare 与 Vercel 的 Secret/Environment
+  Variables 中，不发送到浏览器。
+
+Cloudflare 部署文件位于 `cloudflare/`：
+
+```bash
+npx wrangler d1 execute football-analytics --remote --file cloudflare/schema.sql
+npx wrangler secret put GATEWAY_TOKEN --config cloudflare/wrangler.jsonc
+npx wrangler deploy --config cloudflare/wrangler.jsonc
+```
+
+Vercel 至少需要配置：
+
+```text
+FOOTBALL_ANALYTICS_CLOUD_STORAGE=cloudflare
+FOOTBALL_ANALYTICS_CLOUD_GATEWAY_URL=https://WORKER.workers.dev
+FOOTBALL_ANALYTICS_CLOUD_GATEWAY_TOKEN=<server-side secret>
+```
+
+部署后的 `/api/football/deployment-capabilities` 必须返回
+`durable_writes=true` 才会开放上传、重算、Tracking 导入和人工复核。公开
+数据目录在 serverless 环境仍只运行仓库内已打包并验证的样例，避免把大型
+数据下载任务错误地交给短生命周期函数。
+
+当前公网仍是研究演示环境，没有用户账号和配额系统。上传方必须确认数据
+授权；Vercel 请求大小和执行时长仍会限制超大 Tracking 文件，生产化前应改为
+浏览器直传 R2 的受控上传会话，并增加身份认证、限流和配额。
 
 ## 下载公开样例
 

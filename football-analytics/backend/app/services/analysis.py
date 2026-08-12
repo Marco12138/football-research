@@ -70,6 +70,7 @@ from football_analytics.tracking.animation import (
 )
 
 from ..repositories import AnalysisRepository
+from ..cloud_persistence import CloudPersistenceClient
 from ..settings import Settings
 from .storage import AnalysisStorage
 
@@ -86,9 +87,11 @@ class AnalysisService:
         self,
         settings: Settings,
         repository: AnalysisRepository,
+        cloud: CloudPersistenceClient | None = None,
     ) -> None:
         self.settings = settings
         self.repository = repository
+        self.cloud = cloud
         self.storage = AnalysisStorage(settings)
         self.providers = build_default_registry()
         self._imputation_contexts: OrderedDict[
@@ -187,7 +190,13 @@ class AnalysisService:
                 segment=segment.to_dict(),
                 model_params=field_config.to_dict(),
             )
+            self._sync_analysis_to_cloud(analysis_id, revision)
         except Exception as exc:
+            if self.cloud is not None:
+                self.cloud.sync_tree(
+                    self.storage.input_dir(analysis_id),
+                    f"analyses/{analysis_id}/inputs",
+                )
             self.repository.mark_failed(analysis_id, str(exc))
 
     def run_catalog_dataset(
@@ -483,6 +492,9 @@ class AnalysisService:
         if selected_revision <= 0:
             raise RuntimeError("Analysis has no completed revision.")
         path = self.storage.result_path(analysis_id, selected_revision)
+        self._restore_cloud_revision_if_needed(
+            analysis_id, selected_revision, required=path
+        )
         if not path.exists():
             raise FileNotFoundError("Structured result file is unavailable.")
         return json.loads(path.read_text(encoding="utf-8"))
@@ -555,6 +567,9 @@ class AnalysisService:
         record = self._get_or_raise(analysis_id)
         selected_revision = revision or int(record.latest_revision)
         path = self.storage.report_path(analysis_id, selected_revision)
+        self._restore_cloud_revision_if_needed(
+            analysis_id, selected_revision, required=path
+        )
         if selected_revision <= 0 or not path.exists():
             raise FileNotFoundError("Markdown report is unavailable.")
         return path
@@ -714,6 +729,7 @@ class AnalysisService:
             encoding="utf-8",
         )
         temporary.replace(path)
+        self._sync_revision_to_cloud(analysis_id, selected_revision)
         return animation
 
     def load_dense_segment(
@@ -826,6 +842,7 @@ class AnalysisService:
             }
         )
         _write_json_atomic(path, dense)
+        self._sync_revision_to_cloud(analysis_id, selected_revision)
         return dense
 
     def load_keyframe_pitch_control(
@@ -989,6 +1006,7 @@ class AnalysisService:
             }
         )
         _write_json_atomic(path, payload)
+        self._sync_revision_to_cloud(analysis_id, selected_revision)
         return payload
 
     def rebuild_calibration_library(
@@ -1730,6 +1748,7 @@ class AnalysisService:
             ),
             sequence.quality,
         )
+        self._sync_revision_to_cloud(analysis_id, selected_revision)
         return manifest
 
     def load_tracking_quality(
@@ -1743,6 +1762,9 @@ class AnalysisService:
         path = self.storage.tracking_quality_path(
             analysis_id,
             selected_revision,
+        )
+        self._restore_cloud_revision_if_needed(
+            analysis_id, selected_revision, required=path
         )
         if selected_revision <= 0 or not path.exists():
             raise FileNotFoundError(
@@ -1764,6 +1786,9 @@ class AnalysisService:
             analysis_id,
             selected_revision,
             "continuous_tracking",
+        )
+        self._restore_cloud_revision_if_needed(
+            analysis_id, selected_revision, required=tracking_manifest
         )
         if tracking_manifest.exists():
             return json.loads(tracking_manifest.read_text(encoding="utf-8"))
@@ -1902,6 +1927,7 @@ class AnalysisService:
             ],
         }
         _write_json_atomic(cache_path, output)
+        self._sync_revision_to_cloud(analysis_id, revision)
         return output
 
     def _animation_field_config(
@@ -2152,6 +2178,7 @@ class AnalysisService:
             ),
             manifest,
         )
+        self._sync_revision_to_cloud(analysis_id, revision)
 
     def figure_path(
         self,
@@ -2173,9 +2200,56 @@ class AnalysisService:
             int(result["revision"]),
             filename,
         )
+        self._restore_cloud_revision_if_needed(
+            analysis_id, int(result["revision"]), required=path
+        )
         if not path.exists():
             raise FileNotFoundError("Figure file is unavailable.")
         return path
+
+    def _sync_analysis_to_cloud(self, analysis_id: str, revision: int) -> None:
+        """Upload controlled inputs and one completed revision to R2."""
+        if self.cloud is None:
+            return
+        analysis_root = self.settings.analyses_dir / analysis_id
+        self.cloud.sync_tree(
+            analysis_root / "inputs",
+            f"analyses/{analysis_id}/inputs",
+        )
+        self._sync_revision_to_cloud(analysis_id, revision)
+
+    def _sync_revision_to_cloud(self, analysis_id: str, revision: int) -> None:
+        """Upload all files currently present in one immutable revision."""
+        if self.cloud is None:
+            return
+        self.cloud.sync_tree(
+            self.storage.revision_dir(analysis_id, revision),
+            f"analyses/{analysis_id}/revisions/{revision}",
+        )
+
+    def _restore_cloud_revision_if_needed(
+        self,
+        analysis_id: str,
+        revision: int,
+        *,
+        required: Path,
+    ) -> None:
+        """Restore a revision from R2 after a stateless cold start."""
+        if required.exists() or self.cloud is None:
+            return
+        self.cloud.restore_prefix(
+            f"analyses/{analysis_id}/revisions/{revision}",
+            self.storage.revision_dir(analysis_id, revision),
+        )
+
+    def restore_cloud_inputs(self, analysis_id: str) -> int:
+        """Restore private inputs required for a recalculation."""
+        if self.cloud is None:
+            return 0
+        return self.cloud.restore_prefix(
+            f"analyses/{analysis_id}/inputs",
+            self.storage.input_dir(analysis_id),
+        )
 
     def status_payload(self, record) -> dict[str, Any]:
         """Build the stable status and navigation envelope."""
@@ -2199,6 +2273,27 @@ class AnalysisService:
         record = self.repository.get(analysis_id)
         if record is None:
             raise KeyError(f"Unknown analysis_id: {analysis_id}")
+        if self.cloud is not None:
+            inputs = dict(record.inputs_json or {})
+            input_dir = self.storage.input_dir(analysis_id)
+            controlled_names = {
+                "events": "events.json",
+                "matches": "matches.json",
+                "lineups": "lineups.json",
+                "three_sixty": "three-sixty.json",
+            }
+            for key, filename in controlled_names.items():
+                if key in inputs:
+                    inputs[key] = str(input_dir / filename)
+            record.inputs_json = inputs
+            input_paths = [
+                Path(value)
+                for key, value in inputs.items()
+                if key in {"events", "matches", "lineups", "three_sixty"}
+                and isinstance(value, str)
+            ]
+            if input_paths and any(not path.exists() for path in input_paths):
+                self.restore_cloud_inputs(analysis_id)
         return record
 
     @staticmethod

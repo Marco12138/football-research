@@ -8,13 +8,25 @@ from typing import Any
 from sqlalchemy import select
 
 from ..database import AnalysisRecord, ModelFeedbackRecord
+from ..cloud_persistence import (
+    CloudPersistenceClient,
+    cloud_payload_to_feedback,
+    cloud_payload_to_record,
+    feedback_to_cloud_payload,
+    record_to_cloud_payload,
+)
 
 
 class AnalysisRepository:
     """Small repository that keeps session handling out of API routes."""
 
-    def __init__(self, session_factory) -> None:
+    def __init__(
+        self,
+        session_factory,
+        cloud: CloudPersistenceClient | None = None,
+    ) -> None:
         self.session_factory = session_factory
+        self.cloud = cloud
 
     def create(
         self,
@@ -37,15 +49,26 @@ class AnalysisRepository:
             session.add(record)
             session.commit()
             session.refresh(record)
+            if self.cloud:
+                self.cloud.put_analysis(record_to_cloud_payload(record))
             return record
 
     def get(self, analysis_id: str) -> AnalysisRecord | None:
         """Return one analysis record."""
+        if self.cloud is not None:
+            payload = self.cloud.get_analysis(analysis_id)
+            return None if payload is None else self._hydrate_cloud_record(payload)
         with self.session_factory() as session:
-            return session.get(AnalysisRecord, analysis_id)
+            record = session.get(AnalysisRecord, analysis_id)
+        return record
 
     def list_recent(self, limit: int = 50) -> list[AnalysisRecord]:
         """Return recent analyses for the history page."""
+        if self.cloud is not None:
+            return [
+                cloud_payload_to_record(payload)
+                for payload in self.cloud.list_analyses(limit)
+            ]
         with self.session_factory() as session:
             statement = (
                 select(AnalysisRecord)
@@ -115,6 +138,8 @@ class AnalysisRepository:
             session.add(record)
             session.commit()
             session.refresh(record)
+            if self.cloud:
+                self.cloud.put_feedback(feedback_to_cloud_payload(record))
             return record
 
     def list_feedback(
@@ -124,6 +149,11 @@ class AnalysisRepository:
         limit: int = 100,
     ) -> list[ModelFeedbackRecord]:
         """Return recent feedback for one analysis and optional revision."""
+        if self.cloud is not None:
+            return [
+                cloud_payload_to_feedback(payload)
+                for payload in self.cloud.list_feedback(analysis_id, revision)
+            ]
         with self.session_factory() as session:
             statement = select(ModelFeedbackRecord).where(
                 ModelFeedbackRecord.analysis_id == analysis_id
@@ -147,3 +177,48 @@ class AnalysisRepository:
                 setattr(record, key, value)
             record.updated_at = datetime.now(timezone.utc)
             session.commit()
+            session.refresh(record)
+            if self.cloud:
+                self.cloud.put_analysis(record_to_cloud_payload(record))
+
+    def _hydrate_cloud_record(self, payload: dict[str, Any]) -> AnalysisRecord:
+        """Cache one D1 record in the ephemeral local SQLite database."""
+        cloud_record = cloud_payload_to_record(payload)
+        with self.session_factory() as session:
+            existing = session.get(AnalysisRecord, cloud_record.analysis_id)
+            if existing is not None:
+                for key in (
+                    "status",
+                    "source",
+                    "latest_revision",
+                    "inputs_json",
+                    "match_json",
+                    "capabilities_json",
+                    "segment_json",
+                    "model_params_json",
+                    "error_message",
+                    "created_at",
+                    "updated_at",
+                ):
+                    setattr(existing, key, getattr(cloud_record, key))
+                session.commit()
+                session.refresh(existing)
+                return existing
+            record = AnalysisRecord(
+                analysis_id=cloud_record.analysis_id,
+                status=cloud_record.status,
+                source=cloud_record.source,
+                latest_revision=cloud_record.latest_revision,
+                inputs_json=cloud_record.inputs_json,
+                match_json=cloud_record.match_json,
+                capabilities_json=cloud_record.capabilities_json,
+                segment_json=cloud_record.segment_json,
+                model_params_json=cloud_record.model_params_json,
+                error_message=cloud_record.error_message,
+                created_at=cloud_record.created_at,
+                updated_at=cloud_record.updated_at,
+            )
+            session.add(record)
+            session.commit()
+            session.refresh(record)
+            return record
