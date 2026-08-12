@@ -14,6 +14,7 @@ from football_analytics.providers import DATASET_CATALOG
 
 from .api import datasets_router, evaluation_router, router as analyses_router
 from .database import create_database
+from .cloud_seed import SEED_ANALYSES, bootstrap_cloud_seed
 from .i18n import bootstrap_payload, request_lang, translate
 from .repositories import AnalysisRepository
 from .services import AnalysisService
@@ -24,6 +25,7 @@ settings = Settings.from_environment()
 settings.ensure_directories()
 _, session_factory = create_database(settings.database_url)
 repository = AnalysisRepository(session_factory)
+bootstrap_cloud_seed(settings, repository)
 analysis_service = AnalysisService(settings, repository)
 
 app = FastAPI(
@@ -67,6 +69,11 @@ def render_page(request: Request, name: str, **context):
             "lang": lang,
             "t": lambda key, **params: translate(lang, key, **params),
             "i18n_payload": bootstrap_payload(),
+            "deployment": {
+                "serverless": settings.serverless,
+                "cloud_storage_backend": settings.cloud_storage_backend,
+                "cloud_writes_enabled": settings.cloud_writes_enabled,
+            },
             **context,
         },
     )
@@ -154,6 +161,11 @@ def datasets_page(request: Request):
         limitation_labels=(
             DATASET_LIMITATION_LABELS_ZH if lang == "zh-CN" else {}
         ),
+        packaged_dataset_ids={
+            str(item["dataset_id"])
+            for item in SEED_ANALYSES
+            if item["dataset_id"]
+        },
     )
 
 
@@ -184,7 +196,33 @@ def brief_page(request: Request, analysis_id: str):
 @app.get("/health")
 def health() -> dict[str, str]:
     """Return a minimal liveness response."""
-    return {"status": "ok"}
+    return {
+        "status": "ok",
+        "runtime": "serverless" if settings.serverless else "local",
+        "storage": settings.cloud_storage_backend,
+    }
+
+
+@app.get("/api/football/deployment-capabilities")
+def deployment_capabilities() -> dict[str, object]:
+    """Expose honest runtime and persistence capabilities to clients."""
+    return {
+        "runtime": "serverless" if settings.serverless else "local",
+        "read_only_snapshots": settings.serverless,
+        "cloud_storage_backend": settings.cloud_storage_backend,
+        "durable_writes": settings.cloud_writes_enabled,
+        "available_seed_analyses": [
+            "dd103238-f891-4d91-9978-8bb5dd9b12eb",
+            "6754b5ca-bb8c-41c9-8363-f0f5cb553dce",
+        ],
+        "limitations": (
+            []
+            if settings.cloud_writes_enabled
+            else [
+                "Upload, recalculation, tracking upload, and model feedback require configured durable cloud storage."
+            ]
+        ),
+    }
 
 
 @app.exception_handler(KeyError)

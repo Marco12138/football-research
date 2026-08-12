@@ -29,6 +29,7 @@ from football_analytics import (
 )
 
 from ..schemas import ModelFeedbackRequest, RecalculateRequest
+from ..cloud_seed import sample_seed_analysis_id
 from ..services.analysis import AnalysisService
 from ..services.sample_data import SAMPLE_ID, prepare_sample_inputs
 
@@ -69,6 +70,12 @@ async def create_analysis(
 ):
     """Upload a match or create an analysis from the pinned public sample."""
     service = _service(request)
+    if sample_id and request.app.state.settings.serverless:
+        return service.get_status(sample_seed_analysis_id())
+    if request.app.state.settings.serverless and not request.app.state.settings.cloud_writes_enabled:
+        raise RuntimeError(
+            "Public upload is disabled until Cloudflare durable storage is configured."
+        )
     analysis_id = service.new_analysis_id()
     input_dir = service.storage.input_dir(analysis_id)
     segment = SegmentFilter(
@@ -289,6 +296,10 @@ async def upload_tracking(
 ):
     """Upload, validate, and chunk a continuous tracking CSV."""
     service = _service(request)
+    if request.app.state.settings.serverless and not request.app.state.settings.cloud_writes_enabled:
+        raise RuntimeError(
+            "Tracking upload is disabled until Cloudflare durable storage is configured."
+        )
     record = service.repository.get(analysis_id)
     if record is None:
         raise KeyError(f"Unknown analysis_id: {analysis_id}")
@@ -379,6 +390,10 @@ def create_model_feedback(
     request: Request,
 ):
     """Save one coach or researcher review of a selected frame or interval."""
+    if request.app.state.settings.serverless and not request.app.state.settings.cloud_writes_enabled:
+        raise RuntimeError(
+            "Model feedback persistence requires configured Cloudflare storage."
+        )
     return _service(request).create_model_feedback(
         analysis_id,
         payload.model_dump(),
@@ -426,6 +441,10 @@ def recalculate(
 ):
     """Create a new immutable revision with merged filter/model parameters."""
     service = _service(request)
+    if request.app.state.settings.serverless and not request.app.state.settings.cloud_writes_enabled:
+        raise RuntimeError(
+            "Recalculation persistence requires configured Cloudflare storage."
+        )
     record = service.repository.get(analysis_id)
     if record is None:
         raise KeyError(f"Unknown analysis_id: {analysis_id}")

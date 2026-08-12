@@ -20,6 +20,7 @@ from football_analytics.providers.download import (
     STATSBOMB_MATCH_DATASETS,
     download_open_dataset,
 )
+from ..cloud_seed import seed_analysis_id_for_dataset
 
 
 router = APIRouter(prefix="/api/football", tags=["football datasets"])
@@ -44,6 +45,19 @@ def list_datasets(request: Request):
 def download_dataset(dataset_id: str, request: Request):
     """Download one allow-listed public dataset after explicit user action."""
     descriptor = get_dataset(dataset_id)
+    seed_id = seed_analysis_id_for_dataset(dataset_id)
+    if request.app.state.settings.serverless and seed_id:
+        return {
+            "dataset_id": dataset_id,
+            "downloaded": [],
+            "reused": ["packaged public analysis snapshot"],
+            "analysis_id": seed_id,
+            "storage_mode": "packaged_snapshot",
+        }
+    if request.app.state.settings.serverless:
+        raise RuntimeError(
+            "Cloud dataset downloads require configured Cloudflare storage."
+        )
     if descriptor.status == "reference_only":
         raise ValueError(
             "This reference has no verified open raw download and is not scraped."
@@ -62,6 +76,13 @@ def create_dataset_analysis(
 ):
     """Create an analysis from one supported public catalog sample."""
     descriptor = get_dataset(dataset_id)
+    seed_id = seed_analysis_id_for_dataset(dataset_id)
+    if request.app.state.settings.serverless and seed_id:
+        return request.app.state.analysis_service.get_status(seed_id)
+    if request.app.state.settings.serverless:
+        raise RuntimeError(
+            "This catalog analysis is not packaged; Cloudflare storage is required."
+        )
     if not descriptor.sample_supported:
         raise ValueError(
             "This dataset currently supports metadata display only, not analysis."

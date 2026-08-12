@@ -80,15 +80,15 @@ class AnalysisStorage:
 
     def result_path(self, analysis_id: str, revision: int) -> Path:
         """Return the structured result path."""
-        return self.revision_dir(analysis_id, revision) / "result.json"
+        return self._snapshot_or_runtime(analysis_id, revision, "result.json")
 
     def report_path(self, analysis_id: str, revision: int) -> Path:
         """Return the Markdown report path."""
-        return self.revision_dir(analysis_id, revision) / "report.md"
+        return self._snapshot_or_runtime(analysis_id, revision, "report.md")
 
     def animation_path(self, analysis_id: str, revision: int) -> Path:
         """Return the cached event-snapshot animation payload path."""
-        return self.revision_dir(analysis_id, revision) / "animation.json"
+        return self._snapshot_or_runtime(analysis_id, revision, "animation.json")
 
     def dense_segment_path(
         self,
@@ -212,4 +212,19 @@ class AnalysisStorage:
         safe_name = Path(filename).name
         if safe_name != filename or not safe_name.endswith(".png"):
             raise ValueError("Invalid figure filename.")
-        return self.revision_dir(analysis_id, revision) / "figures" / safe_name
+        return self._snapshot_or_runtime(
+            analysis_id, revision, f"figures/{safe_name}"
+        )
+
+    def _snapshot_or_runtime(
+        self,
+        analysis_id: str,
+        revision: int,
+        relative_path: str,
+    ) -> Path:
+        """Read revision-one public artifacts from the packaged snapshot."""
+        runtime = self.revision_dir(analysis_id, revision) / relative_path
+        if runtime.exists() or revision != 1:
+            return runtime
+        snapshot = self.settings.snapshot_dir / analysis_id / relative_path
+        return snapshot if snapshot.exists() else runtime

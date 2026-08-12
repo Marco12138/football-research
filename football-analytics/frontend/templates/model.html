@@ -12,6 +12,9 @@
     <a class="button secondary" href="/analyses/{{ analysis_id }}" data-i18n="model.back">{{ t('model.back') }}</a>
   </section>
   <form id="model-form" class="form-layout">
+    {% if deployment.serverless and not deployment.cloud_writes_enabled %}
+    <div class="warning-banner prominent">公网可以查看当前模型参数与结果；生成新 revision 需要持久存储，暂请在本地版执行。</div>
+    {% endif %}
     <section class="content-section">
       <h2 data-i18n="model.params.title">{{ t('model.params.title') }}</h2>
       <div class="field-grid">
@@ -40,7 +43,7 @@
       </div>
     </section>
     <div class="form-actions">
-      <button type="submit" class="primary" data-i18n="model.submit">{{ t('model.submit') }}</button>
+      <button type="submit" class="primary" data-i18n="model.submit" {% if deployment.serverless and not deployment.cloud_writes_enabled %}disabled title="等待 Cloudflare 持久存储"{% endif %}>{{ t('model.submit') }}</button>
       <a class="button secondary" href="/analyses/{{ analysis_id }}" data-i18n="common.cancel">{{ t('common.cancel') }}</a>
     </div>
     <p id="model-message" class="message" role="status"></p>

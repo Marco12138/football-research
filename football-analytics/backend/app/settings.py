@@ -17,12 +17,20 @@ class Settings:
     cors_origins: tuple[str, ...]
     sample_commit: str = "533862946a73"
     sample_match_id: int = 3895158
+    serverless: bool = False
+    cloud_storage_backend: str = "local"
 
     @classmethod
     def from_environment(cls) -> "Settings":
         """Build settings without requiring a third-party environment loader."""
         project_root = Path(__file__).resolve().parents[2]
-        var_dir = Path(os.getenv("FOOTBALL_ANALYTICS_VAR_DIR", project_root / "var"))
+        serverless = bool(os.getenv("VERCEL")) or os.getenv(
+            "FOOTBALL_ANALYTICS_SERVERLESS", "false"
+        ).lower() == "true"
+        default_var_dir = (
+            Path("/tmp/football-analytics") if serverless else project_root / "var"
+        )
+        var_dir = Path(os.getenv("FOOTBALL_ANALYTICS_VAR_DIR", default_var_dir))
         database_url = os.getenv(
             "FOOTBALL_ANALYTICS_DATABASE_URL",
             f"sqlite:///{var_dir / 'football_analytics.db'}",
@@ -40,7 +48,28 @@ class Settings:
             var_dir=var_dir,
             database_url=database_url,
             cors_origins=origins,
+            serverless=serverless,
+            cloud_storage_backend=os.getenv(
+                "FOOTBALL_ANALYTICS_CLOUD_STORAGE", "local"
+            ),
         )
+
+    @property
+    def cloud_writes_enabled(self) -> bool:
+        """Return whether a durable write adapter is active for this build."""
+        # The public build currently packages verified read-only snapshots.
+        # Merely naming a provider must never imply that persistence exists.
+        return not self.serverless
+
+    @property
+    def snapshot_dir(self) -> Path:
+        """Return packaged, read-only analysis snapshots used in production."""
+        return self.project_root / "vercel_frontend" / "data"
+
+    @property
+    def cloud_seed_dir(self) -> Path:
+        """Return packaged raw inputs for reproducible public demo analyses."""
+        return self.project_root / "cloud_seed"
 
     @property
     def analyses_dir(self) -> Path:

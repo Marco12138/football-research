@@ -299,7 +299,7 @@
           </select>
         </label>
         <label class="inline-check"><input type="checkbox" name="interpolate_short_gaps"><span data-i18n="tracking.interpolate">{{ t('tracking.interpolate') }}</span></label>
-        <button type="submit" class="secondary" data-i18n="tracking.submit">{{ t('tracking.submit') }}</button>
+        <button type="submit" class="secondary" data-i18n="tracking.submit" {% if deployment.serverless and not deployment.cloud_writes_enabled %}disabled title="等待 Cloudflare 持久存储"{% endif %}>{{ t('tracking.submit') }}</button>
         <span id="tracking-upload-message" class="note" role="status"></span>
       </form>
     </details>
@@ -365,7 +365,7 @@
         <label><span data-i18n="feedback.notes">{{ t('feedback.notes') }}</span>
           <textarea name="notes" maxlength="1000" rows="3" placeholder="{{ t('feedback.notesPlaceholder') }}" data-i18n-placeholder="feedback.notesPlaceholder"></textarea>
         </label>
-        <button type="submit" class="primary" data-i18n="feedback.submit">{{ t('feedback.submit') }}</button>
+        <button type="submit" class="primary" data-i18n="feedback.submit" {% if deployment.serverless and not deployment.cloud_writes_enabled %}disabled title="等待 Cloudflare 持久存储"{% endif %}>{{ t('feedback.submit') }}</button>
         <p id="feedback-message" class="note" role="status"></p>
       </form>
       <div class="table-wrap feedback-table">

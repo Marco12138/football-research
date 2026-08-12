@@ -10,6 +10,10 @@
   </div>
 </section>
 
+{% if deployment.serverless and not deployment.cloud_writes_enabled %}
+<div class="warning-banner prominent cloud-form-notice">公网研究版暂不保存上传文件。请使用已发布样例查看完整分析，或在本地版导入数据；Cloudflare R2/D1 接入后将开放公网上传。</div>
+{% endif %}
+
 <form id="upload-form" class="form-layout">
   <section class="content-section">
     <h2 data-i18n="upload.declaration.title">{{ t('upload.declaration.title') }}</h2>
@@ -62,7 +66,7 @@
     </div>
   </section>
   <div class="form-actions">
-    <button class="primary" type="submit" data-i18n="upload.submit">{{ t('upload.submit') }}</button>
+    <button class="primary" type="submit" data-i18n="upload.submit" {% if deployment.serverless and not deployment.cloud_writes_enabled %}disabled title="等待 Cloudflare 持久存储"{% endif %}>{{ t('upload.submit') }}</button>
     <a class="button secondary" href="/" data-i18n="common.cancel">{{ t('common.cancel') }}</a>
   </div>
   <p id="upload-message" class="message" role="status"></p>

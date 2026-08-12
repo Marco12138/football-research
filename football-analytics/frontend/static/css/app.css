@@ -460,6 +460,16 @@ ul { padding-left: 20px; line-height: 1.55; }
   line-height: 1.45;
 }
 .warning-banner.prominent { font-weight: 700; }
+.cloud-boundary {
+  max-width: none;
+  margin: 0;
+  border-left: 0;
+  border-bottom: 1px solid #dfc47f;
+  text-align: center;
+}
+.cloud-form-notice { max-width: 1320px; margin: 18px auto; }
+.cloud-unavailable { color: var(--muted); font-size: 12px; margin: 10px 0 0; }
+button:disabled { cursor: not-allowed; opacity: 0.58; }
 .analysis-banner { max-width: 1320px; margin: 18px auto 0; }
 .evidence-layer { border-bottom: 1px solid var(--line); }
 .boundary-panel {
