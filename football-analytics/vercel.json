@@ -3,13 +3,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 300,
-      "includeFiles": [
-        "frontend/**",
-        "vercel_frontend/data/**",
-        "cloud_seed/**",
-        "outputs/defensive_forces/**",
-        "outputs/evaluation/latest.*"
-      ]
+      "includeFiles": "{frontend/**,vercel_frontend/data/**,cloud_seed/**,outputs/defensive_forces/**,outputs/evaluation/latest.*}"
     }
   },
   "rewrites": [
