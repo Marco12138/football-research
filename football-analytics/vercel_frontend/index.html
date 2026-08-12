@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Football Interaction Analytics Platform 单场比赛研究展示版">
+  <title>比赛复盘 · Football Interaction Analytics</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="返回比赛概览">
+      <span class="brand-mark">FIA</span>
+      <span>足球交互分析平台</span>
+    </a>
+    <nav aria-label="页面导航">
+      <a href="#overview">比赛概览</a>
+      <a href="#moments">关键片段</a>
+      <a href="#figures">研究图表</a>
+      <a href="#limits">证据边界</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="overview" class="match-band">
+      <div class="match-copy">
+        <p class="eyebrow">单场比赛研究展示 · StatsBomb Open Data</p>
+        <h1>Bayer Leverkusen <span>1–1</span> Borussia Dortmund</h1>
+        <p>2023-12-03 · 德甲 2023/24 · 全场 · match_id 3895158</p>
+      </div>
+      <div class="mode-note">
+        <strong>展示模式</strong>
+        <span>只读研究成果</span>
+        <small>上传与重新计算功能保留在本机研究环境</small>
+      </div>
+    </section>
+
+    <section class="kpi-band" aria-label="比赛数据摘要">
+      <div><span>事件</span><strong>3,866</strong></div>
+      <div><span>传球</span><strong>1,066</strong></div>
+      <div><span>成功传球</span><strong>859</strong></div>
+      <div><span>射门</span><strong>30</strong></div>
+      <div><span>360 快照</span><strong>200</strong></div>
+    </section>
+
+    <section class="section metrics-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">双方对比</p>
+          <h2>核心比赛指标</h2>
+        </div>
+        <p>xG 直接汇总数据源自带值，其余指标采用项目中的确定性规则。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>球队</th><th>传球</th><th>成功率</th><th>射门</th><th>进球</th><th>xG</th><th>渐进传球</th><th>进攻三区进入</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Bayer Leverkusen</th><td>727</td><td>83.6%</td><td>24</td><td>1</td><td>2.15</td><td>157</td><td>59</td></tr>
+            <tr><th>Borussia Dortmund</th><td>339</td><td>74.0%</td><td>6</td><td>1</td><td>0.81</td><td>87</td><td>17</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="definition-row">
+        <p><strong>渐进传球</strong> 成功传球使距球门缩短至少 10 米，或首次进入进攻三区。</p>
+        <p><strong>触球代理</strong> 事件数据中的持球动作，不等同光学追踪记录的全部触球。</p>
+        <p><strong>场面控制力</strong> 基于事件时刻可见位置的实验性标量影响场，不等同控球率。</p>
+      </div>
+    </section>
+
+    <section id="moments" class="section moments-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">规则化复盘</p>
+          <h2>关键片段研究卡</h2>
+        </div>
+        <p>按 importance_score 排序。分数用于安排回看优先级，不是机器学习概率。</p>
+      </div>
+      <div class="moment-layout">
+        <div id="moment-list" class="moment-list" role="list"></div>
+        <aside id="moment-detail" class="moment-detail" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <section id="figures" class="section figures-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">真实分析输出</p>
+          <h2>比赛图表</h2>
+        </div>
+        <p>点击标签切换图表。所有图均来自同一场比赛的已验证分析结果。</p>
+      </div>
+      <div id="figure-tabs" class="figure-tabs" role="tablist" aria-label="图表类型"></div>
+      <figure class="figure-view">
+        <img id="figure-image" src="/figures/interaction_field.png" alt="场面控制力分布">
+        <figcaption>
+          <strong id="figure-title">场面控制力分布</strong>
+          <span id="figure-caption">基于 200 个 StatsBomb 360 事件时刻定格画面聚合，只用于定位值得复盘的空间区域。</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="section findings-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">规则化摘要</p><h2>本场观察</h2></div>
+      </div>
+      <ol class="findings">
+        <li><span>01</span><p>勒沃库森传球成功率为 83.6%，比多特蒙德高 9.6 个百分点；该差异仅描述本场。</p></li>
+        <li><span>02</span><p>勒沃库森累计 xG 为 2.15，多特蒙德为 0.81；这反映本场射门机会质量，不代表长期进攻能力。</p></li>
+        <li><span>03</span><p>勒沃库森完成 157 次渐进传球和 59 次进攻三区进入，可优先复盘推进后的接应结构。</p></li>
+        <li><span>04</span><p>实验性场面控制力显示主队明确优势区域占 69.7%、客队占 17.7%，仍受 360 可见范围限制。</p></li>
+      </ol>
+    </section>
+
+    <section id="limits" class="section limits-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">证据边界</p><h2>这份分析不能说明什么</h2></div>
+      </div>
+      <div class="limits-grid">
+        <p>StatsBomb 360 是事件时刻的可见区域定格位置，不是连续 tracking。</p>
+        <p>匿名球员不跨快照连接身份，不推断速度、朝向或连续轨迹。</p>
+        <p>Interaction Field 是实验性标量影响模型，不是真实物理流场。</p>
+        <p>单场结果不能直接用于长期球员能力评价或比赛预测。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Football Interaction Analytics Platform</span>
+    <span>Data: StatsBomb Open Data · 研究展示版</span>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>
