@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Football Interaction Analytics Platform 单场比赛研究展示版">
+  <meta name="description" content="Football Interaction Analytics Platform 多场比赛与足球科研成果展示版">
   <title>比赛复盘 · Football Interaction Analytics</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
@@ -16,7 +16,9 @@
     <nav aria-label="页面导航">
       <a href="#overview">比赛概览</a>
       <a href="#moments">关键片段</a>
+      <a href="#replay">事件回放</a>
       <a href="#figures">研究图表</a>
+      <a href="#research">研究模块</a>
       <a href="#limits">证据边界</a>
     </nav>
   </header>
@@ -24,23 +26,23 @@
   <main>
     <section id="overview" class="match-band">
       <div class="match-copy">
-        <p class="eyebrow">单场比赛研究展示 · StatsBomb Open Data</p>
-        <h1>Bayer Leverkusen <span>1–1</span> Borussia Dortmund</h1>
-        <p>2023-12-03 · 德甲 2023/24 · 全场 · match_id 3895158</p>
+        <p class="eyebrow">比赛研究成果展示 · StatsBomb Open Data</p>
+        <h1 id="match-title">Bayer Leverkusen <span>1–1</span> Borussia Dortmund</h1>
+        <p id="match-meta">2023-12-03 · 德甲 2023/24 · 全场 · match_id 3895158</p>
       </div>
       <div class="mode-note">
-        <strong>展示模式</strong>
-        <span>只读研究成果</span>
-        <small>上传与重新计算功能保留在本机研究环境</small>
+        <label for="match-select"><strong>选择已完成分析</strong></label>
+        <select id="match-select" aria-label="选择比赛"></select>
+        <small>云端同步已验证结果；上传与重新计算保留在本机研究环境。</small>
       </div>
     </section>
 
     <section class="kpi-band" aria-label="比赛数据摘要">
-      <div><span>事件</span><strong>3,866</strong></div>
-      <div><span>传球</span><strong>1,066</strong></div>
-      <div><span>成功传球</span><strong>859</strong></div>
-      <div><span>射门</span><strong>30</strong></div>
-      <div><span>360 快照</span><strong>200</strong></div>
+      <div><span>事件</span><strong id="kpi-events">3,866</strong></div>
+      <div><span>传球</span><strong id="kpi-passes">1,066</strong></div>
+      <div><span>成功传球</span><strong id="kpi-completed">859</strong></div>
+      <div><span>射门</span><strong id="kpi-shots">30</strong></div>
+      <div><span>360 快照</span><strong id="kpi-frames">200</strong></div>
     </section>
 
     <section class="section metrics-section">
@@ -56,10 +58,7 @@
           <thead>
             <tr><th>球队</th><th>传球</th><th>成功率</th><th>射门</th><th>进球</th><th>xG</th><th>渐进传球</th><th>进攻三区进入</th></tr>
           </thead>
-          <tbody>
-            <tr><th>Bayer Leverkusen</th><td>727</td><td>83.6%</td><td>24</td><td>1</td><td>2.15</td><td>157</td><td>59</td></tr>
-            <tr><th>Borussia Dortmund</th><td>339</td><td>74.0%</td><td>6</td><td>1</td><td>0.81</td><td>87</td><td>17</td></tr>
-          </tbody>
+          <tbody id="team-metrics"></tbody>
         </table>
       </div>
       <div class="definition-row">
@@ -81,6 +80,41 @@
         <div id="moment-list" class="moment-list" role="list"></div>
         <aside id="moment-detail" class="moment-detail" aria-live="polite"></aside>
       </div>
+      <div class="download-row">
+        <a id="csv-download" class="text-button" href="#" download>下载关键片段 CSV</a>
+        <a id="report-download" class="text-button" href="#" download>下载 Markdown 报告</a>
+      </div>
+    </section>
+
+    <section id="replay" class="section replay-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">StatsBomb 360</p><h2>事件快照回放</h2></div>
+        <p>200 个真实事件时刻快照。匿名球员只显示当前帧位置，不跨帧连接轨迹。</p>
+      </div>
+      <div class="replay-layout">
+        <div class="replay-stage">
+          <canvas id="replay-canvas" width="960" height="640" aria-label="足球场事件快照回放"></canvas>
+          <div class="replay-controls">
+            <button id="replay-prev" type="button" aria-label="上一帧">◀</button>
+            <button id="replay-play" type="button">播放</button>
+            <button id="replay-next" type="button" aria-label="下一帧">▶</button>
+            <input id="replay-range" type="range" min="0" max="0" value="0" aria-label="回放时间轴">
+            <select id="replay-speed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+          </div>
+        </div>
+        <aside class="replay-meta">
+          <p class="eyebrow">当前观测</p>
+          <h3 id="replay-time">00:00.0</h3>
+          <p id="replay-event">等待载入</p>
+          <dl>
+            <div><dt>帧</dt><dd id="replay-frame">—</dd></div>
+            <div><dt>可见球员</dt><dd id="replay-players">—</dd></div>
+            <div><dt>数据模式</dt><dd>离散事件快照</dd></div>
+            <div><dt>模型版本</dt><dd id="replay-model">—</dd></div>
+          </dl>
+          <p class="boundary-note">球路来自离散事件坐标，不代表逐帧足球飞行轨迹。</p>
+        </aside>
+      </div>
     </section>
 
     <section id="figures" class="section figures-section">
@@ -101,16 +135,42 @@
       </figure>
     </section>
 
+    <section class="section player-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">球员表现</p><h2>个人触球与决策视图</h2></div>
+        <label class="player-select-label">选择球员<select id="player-select"></select></label>
+      </div>
+      <div class="player-layout">
+        <div class="player-pitch"><canvas id="player-canvas" width="720" height="480" aria-label="球员触球热力图"></canvas></div>
+        <div class="player-stats">
+          <h3 id="player-name">—</h3>
+          <p id="player-team">—</p>
+          <div id="pass-directions" class="direction-list"></div>
+          <h4>个人关键事件</h4>
+          <div id="player-events" class="player-events"></div>
+        </div>
+      </div>
+      <p class="boundary-note">触球为事件持球动作代理，不等同光学追踪记录的全部触球。</p>
+    </section>
+
     <section class="section findings-section">
       <div class="section-heading">
         <div><p class="eyebrow">规则化摘要</p><h2>本场观察</h2></div>
       </div>
-      <ol class="findings">
-        <li><span>01</span><p>勒沃库森传球成功率为 83.6%，比多特蒙德高 9.6 个百分点；该差异仅描述本场。</p></li>
-        <li><span>02</span><p>勒沃库森累计 xG 为 2.15，多特蒙德为 0.81；这反映本场射门机会质量，不代表长期进攻能力。</p></li>
-        <li><span>03</span><p>勒沃库森完成 157 次渐进传球和 59 次进攻三区进入，可优先复盘推进后的接应结构。</p></li>
-        <li><span>04</span><p>实验性场面控制力显示主队明确优势区域占 69.7%、客队占 17.7%，仍受 360 可见范围限制。</p></li>
-      </ol>
+      <ol id="findings" class="findings"></ol>
+    </section>
+
+    <section id="research" class="section research-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">本地成果同步</p><h2>研究模块档案</h2></div>
+        <p>以下为项目中已经生成的研究结果，不与单场比赛数据混合解释。</p>
+      </div>
+      <div class="research-grid">
+        <article><img src="/research/world_cup_cross_comparison.png" alt="世界杯传中成功率与射门形成率"><div><h3>世界杯边路传中威胁</h3><p>2022 世界杯六队历史替代样本，比较传中完成率、射门形成率和 xT。</p></div></article>
+        <article><img src="/research/pass_pressure_sensitivity.png" alt="传球压力阈值敏感性"><div><h3>单场传球压力验证</h3><p>基于 StatsBomb 360 检查最近防守距离阈值及 under_pressure 标签一致性。</p></div></article>
+        <article><img src="/research/flow_pressure_comparison.png" alt="无压迫与有压迫传球价值对照"><div><h3>流场扰动概念实验</h3><p>模拟进攻回合中的跑动、传球、压迫与压力修正传球价值。</p></div></article>
+        <article><img src="/research/defensive_interaction_sequence.png" alt="防守交互模型关键序列"><div><h3>防守交互模型 Phase 2</h3><p>Metrica 三场匿名样本的可解释防守运动模型；结论只适用于当前样本。</p></div></article>
+      </div>
     </section>
 
     <section id="limits" class="section limits-section">
