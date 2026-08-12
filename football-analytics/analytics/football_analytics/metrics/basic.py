@@ -369,9 +369,9 @@ def _moment_row(
         "clock": f"{minute:02d}:{second:02d}",
         "minute": minute,
         "second": second,
-        "team": event.get("team"),
-        "player": event.get("player"),
-        "event_type": event.get("event_type"),
+        "team": _text_or_none(event.get("team")),
+        "player": _text_or_none(event.get("player")),
+        "event_type": _text_or_none(event.get("event_type")),
         "detail": detail,
     }
 
@@ -563,6 +563,19 @@ def _number_or_none(value: Any) -> float | None:
     except (TypeError, ValueError):
         return None
     return number if math.isfinite(number) else None
+
+
+def _text_or_none(value: Any) -> str | None:
+    """Return a non-empty string without leaking pandas missing values."""
+    if value is None:
+        return None
+    try:
+        if pd.isna(value):
+            return None
+    except (TypeError, ValueError):
+        pass
+    text = str(value).strip()
+    return text or None
 
 
 def _attack_zone_distribution(events: pd.DataFrame) -> list[dict[str, Any]]:

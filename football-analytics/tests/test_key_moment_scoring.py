@@ -228,6 +228,7 @@ def test_own_goal_for_is_counted_once_as_a_goal_key_moment() -> None:
     assert metrics["goal_key_moment_count"] == 1
     assert metrics["key_moment_research_cards"][0]["event_id"] == "own-for"
     assert metrics["key_moments"][0]["category"] == "goal"
+    assert metrics["key_moments"][0]["player"] is None
 
 
 def _events(rows: list[dict]) -> pd.DataFrame:
