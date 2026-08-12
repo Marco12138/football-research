@@ -208,7 +208,10 @@ Phase 2 以六类低容量向量项描述防守移动：速度衰减、持球人
 不构成职业球员评价。
 
 Game 3 的分析页提供 81 帧关键进球序列，可切换控制力、六类作用箭头和
-实测/预测终点。完整定义、消融和边界见
+实测/预测终点，并随所选防守球员显示当前主导作用、位置/状态系数、三名主要
+牵制对象和六组消融结果。公网打包样例使用分析 ID
+`261d970b-f5f5-4c1d-9f59-e0bcc9365c58`，只分发约 2.3 MB 派生结果与紧凑回放，
+不重复分发大型原始 tracking 文件。完整定义、消融和边界见
 [docs/defensive-forces-phase2.md](docs/defensive-forces-phase2.md)。
 
 ### SkillCorner 四场跟踪样例
@@ -529,6 +532,11 @@ FOOTBALL_ANALYTICS_CLOUD_GATEWAY_TOKEN=<server-side secret>
 `durable_writes=true` 才会开放上传、重算、Tracking 导入和人工复核。公开
 数据目录在 serverless 环境仍只运行仓库内已打包并验证的样例，避免把大型
 数据下载任务错误地交给短生命周期函数。
+
+当前打包三项可复现实例：勒沃库森对多特蒙德 StatsBomb 样例、葡萄牙对捷克
+StatsBomb 欧洲杯样例，以及 Metrica Sample Game 3 匿名 tracking 样例。进球
+统计同时识别 `Shot + Goal` 与数据源明确记录的 `Own Goal For`，后者不会与
+`Own Goal Against` 重复计数。
 
 当前公网仍是研究演示环境，没有用户账号和配额系统。上传方必须确认数据
 授权；Vercel 请求大小和执行时长仍会限制超大 Tracking 文件，生产化前应改为

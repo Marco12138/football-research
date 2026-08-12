@@ -49,7 +49,23 @@ def _service(tmp_path: Path, dataset_id: str = "metrica-sample-game-3") -> Analy
                 "dataset_id": "metrica-sample-game-3",
                 "frame_count": 1,
                 "selected_defender_id": "Home-1",
-                "frames": [{"is_observed": True, "is_interpolated": False}],
+                "frames": [
+                    {
+                        "is_observed": True,
+                        "is_interpolated": False,
+                        "defending_team": "Home",
+                        "players": [
+                            {"id": "Home-1", "name": "Home-1", "team": "Home"},
+                            {"id": "Away-9", "name": "Away-9", "team": "Away"},
+                        ],
+                        "forces": [
+                            {
+                                "player_id": "Home-1",
+                                "top_opponent_indices": [0],
+                            }
+                        ],
+                    }
+                ],
                 "limitations": ["anonymous sample players"],
             }
         ),
@@ -65,6 +81,16 @@ def _service(tmp_path: Path, dataset_id: str = "metrica-sample-game-3") -> Analy
         ),
         encoding="utf-8",
     )
+    service.storage.defensive_interaction_ablation_path().write_text(
+        "fold,train_games,test_game,ablation,removed_terms,state_gating,"
+        "position_rmse,position_mae,direction_angle_error_degrees,speed_mae,"
+        "game_id,horizon_seconds,model,scope,scope_value,sample_count,"
+        "improvement_vs_constant_velocity\n"
+        "fold-1,g1+g2,sample-game-3,without_ball_carrier,ball_carrier,True,"
+        "0.744314,0.604454,13.9,0.36,sample-game-3,1.0,phase2,overall,all,"
+        "38500,0.035038\n",
+        encoding="utf-8",
+    )
     return service
 
 
@@ -77,6 +103,12 @@ def test_defensive_interaction_returns_revision_scoped_contract(tmp_path: Path) 
     assert payload["frames"][0]["is_interpolated"] is False
     assert payload["model"]["selected_distance_scales_metres"]["ball"] == 18.0
     assert payload["evaluation"]["gate"]["status"] == "passed"
+    assert payload["evaluation"]["ablation"][0]["removed_terms"] == [
+        "ball_carrier"
+    ]
+    assert payload["frames"][0]["forces"][0]["top_opponents"][0][
+        "player_id"
+    ] == "Away-9"
 
 
 def test_defensive_interaction_rejects_provider_pooling(tmp_path: Path) -> None:

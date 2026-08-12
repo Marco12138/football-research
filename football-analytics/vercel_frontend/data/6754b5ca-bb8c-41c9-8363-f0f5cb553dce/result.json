@@ -377,7 +377,7 @@
         "completed_passes": 643,
         "pass_completion_rate": 0.8539,
         "shots": 19,
-        "goals": 1,
+        "goals": 2,
         "xg": 1.838,
         "progressive_passes": 125,
         "final_third_entries": 52,
@@ -16399,35 +16399,35 @@
         "player": "Pavel Šulc",
         "event_type": "Shot",
         "detail": "Nuno Mendes失误后8.2秒被对手射门",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 1.21,
           "turnover_leading_to_shot": 25.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.06",
+          "对手失误后15秒内形成射门",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:03:39.851",
         "importance_score": 46.21,
+        "categories": [
+          "shot",
+          "turnover_shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "turnover_leading_to_shot",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 7,
-        "categories": [
-          "shot",
-          "turnover_shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.06、对手失误后15秒内形成射门、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.06",
-          "对手失误后15秒内形成射门",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.06、对手失误后15秒内形成射门、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "shot:344bbdcd-69ad-4b60-8c7c-6d46826ea988:",
@@ -16442,35 +16442,35 @@
         "player": "Pavel Šulc",
         "event_type": "Shot",
         "detail": "Blocked",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 1.21,
           "turnover_leading_to_shot": 25.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.06",
+          "对手失误后15秒内形成射门",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:03:39.851",
         "importance_score": 46.21,
+        "categories": [
+          "shot",
+          "turnover_shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "turnover_leading_to_shot",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 7,
-        "categories": [
-          "shot",
-          "turnover_shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.06、对手失误后15秒内形成射门、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.06",
-          "对手失误后15秒内形成射门",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.06、对手失误后15秒内形成射门、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:22160d5f-ac31-4148-bf1f-a099af509729:",
@@ -16485,28 +16485,28 @@
         "player": "Diogo Meireles Costa",
         "event_type": "Pass",
         "detail": "任意球",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "定位球机会",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:04:01.496",
         "importance_score": 14.0,
+        "categories": [
+          "set_piece"
+        ],
         "reason_codes": [
           "set_piece",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 8,
-        "categories": [
-          "set_piece"
-        ],
-        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:99921432-3a5f-40fe-9d9b-08dcfe8b595a:",
@@ -16521,27 +16521,27 @@
         "player": "Vitor Machado Ferreira",
         "event_type": "Pass",
         "detail": "角球",
-        "context_before_seconds": 5.0,
-        "data_notes": [
-          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
-        ],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0
         },
+        "reason_labels": [
+          "定位球机会"
+        ],
         "timestamp": "00:05:55.492",
         "importance_score": 4.0,
-        "reason_codes": [
-          "set_piece"
-        ],
-        "possession_id": 10,
         "categories": [
           "set_piece"
         ],
-        "summary": "建议优先回看：定位球机会。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会"
-        ]
+        "reason_codes": [
+          "set_piece"
+        ],
+        "context_before_seconds": 5.0,
+        "possession_id": 10,
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
+        ],
+        "summary": "建议优先回看：定位球机会。"
       },
       {
         "moment_id": "turnover_shot:a591a39d-bc4a-4f8a-b789-9e09b603a77c:a9eb2b21-a1a4-4523-9eb7-1fc3d35d9c32",
@@ -16556,35 +16556,35 @@
         "player": "Cristiano Ronaldo dos Santos Aveiro",
         "event_type": "Shot",
         "detail": "Ladislav Krejčí失误后10.2秒被对手射门",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 1.09,
           "turnover_leading_to_shot": 25.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.05",
+          "对手失误后15秒内形成射门",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:07:30.928",
         "importance_score": 46.09,
+        "categories": [
+          "shot",
+          "turnover_shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "turnover_leading_to_shot",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 12,
-        "categories": [
-          "shot",
-          "turnover_shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.05、对手失误后15秒内形成射门、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.05",
-          "对手失误后15秒内形成射门",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.05、对手失误后15秒内形成射门、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "shot:a591a39d-bc4a-4f8a-b789-9e09b603a77c:",
@@ -16599,35 +16599,35 @@
         "player": "Cristiano Ronaldo dos Santos Aveiro",
         "event_type": "Shot",
         "detail": "Off T",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 1.09,
           "turnover_leading_to_shot": 25.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.05",
+          "对手失误后15秒内形成射门",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:07:30.928",
         "importance_score": 46.09,
+        "categories": [
+          "shot",
+          "turnover_shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "turnover_leading_to_shot",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 12,
-        "categories": [
-          "shot",
-          "turnover_shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.05、对手失误后15秒内形成射门、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.05",
-          "对手失误后15秒内形成射门",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.05、对手失误后15秒内形成射门、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:9166fb77-328a-4854-b21a-7803fc8bd7ea:",
@@ -16642,27 +16642,27 @@
         "player": "Bruno Miguel Borges Fernandes",
         "event_type": "Pass",
         "detail": "任意球",
-        "context_before_seconds": 5.0,
-        "data_notes": [
-          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
-        ],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0
         },
+        "reason_labels": [
+          "定位球机会"
+        ],
         "timestamp": "00:13:30.603",
         "importance_score": 4.0,
-        "reason_codes": [
-          "set_piece"
-        ],
-        "possession_id": 25,
         "categories": [
           "set_piece"
         ],
-        "summary": "建议优先回看：定位球机会。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会"
-        ]
+        "reason_codes": [
+          "set_piece"
+        ],
+        "context_before_seconds": 5.0,
+        "possession_id": 25,
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
+        ],
+        "summary": "建议优先回看：定位球机会。"
       },
       {
         "moment_id": "shot:7d690123-e372-423f-980c-5c0e281d38dc:",
@@ -16677,31 +16677,31 @@
         "player": "Nuno Mendes",
         "event_type": "Shot",
         "detail": "Off T",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 0.14,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.01",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:16:09.821",
         "importance_score": 20.14,
+        "categories": [
+          "shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 30,
-        "categories": [
-          "shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.01、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.01",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.01、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:2986035c-e88c-479c-a6b6-0d0ba44a8707:",
@@ -16716,27 +16716,27 @@
         "player": "Vitor Machado Ferreira",
         "event_type": "Pass",
         "detail": "角球",
-        "context_before_seconds": 5.0,
-        "data_notes": [
-          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
-        ],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0
         },
+        "reason_labels": [
+          "定位球机会"
+        ],
         "timestamp": "00:19:21.042",
         "importance_score": 4.0,
-        "reason_codes": [
-          "set_piece"
-        ],
-        "possession_id": 35,
         "categories": [
           "set_piece"
         ],
-        "summary": "建议优先回看：定位球机会。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会"
-        ]
+        "reason_codes": [
+          "set_piece"
+        ],
+        "context_before_seconds": 5.0,
+        "possession_id": 35,
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
+        ],
+        "summary": "建议优先回看：定位球机会。"
       },
       {
         "moment_id": "shot:67f08a7a-b659-4692-ab5c-e94c77e69e08:",
@@ -16751,31 +16751,31 @@
         "player": "Rúben Santos Gato Alves Dias",
         "event_type": "Shot",
         "detail": "Blocked",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 0.63,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.03",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:21:19.030",
         "importance_score": 20.63,
+        "categories": [
+          "shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 36,
-        "categories": [
-          "shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.03、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.03",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.03、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:7658870b-706f-4237-bb82-776ccc35f103:",
@@ -16790,27 +16790,27 @@
         "player": "Bernardo Mota Veiga de Carvalho e Silva",
         "event_type": "Pass",
         "detail": "角球",
-        "context_before_seconds": 5.0,
-        "data_notes": [
-          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
-        ],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0
         },
+        "reason_labels": [
+          "定位球机会"
+        ],
         "timestamp": "00:21:33.089",
         "importance_score": 4.0,
-        "reason_codes": [
-          "set_piece"
-        ],
-        "possession_id": 37,
         "categories": [
           "set_piece"
         ],
-        "summary": "建议优先回看：定位球机会。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会"
-        ]
+        "reason_codes": [
+          "set_piece"
+        ],
+        "context_before_seconds": 5.0,
+        "possession_id": 37,
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
+        ],
+        "summary": "建议优先回看：定位球机会。"
       },
       {
         "moment_id": "set_piece:3422371f-2ae4-4959-9fde-5e5ddb8aeaa5:",
@@ -16825,35 +16825,35 @@
         "player": "Vitor Machado Ferreira",
         "event_type": "Pass",
         "detail": "角球",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "progressive_pass": 12.0,
           "possession_ends_in_shot": 8.0,
           "set_piece": 4.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "传球明显向球门推进",
+          "该控球链最终形成射门",
+          "定位球机会",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:21:59.946",
         "importance_score": 34.0,
+        "categories": [
+          "progressive_pass",
+          "set_piece"
+        ],
         "reason_codes": [
           "progressive_pass",
           "possession_ends_in_shot",
           "set_piece",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 38,
-        "categories": [
-          "progressive_pass",
-          "set_piece"
-        ],
-        "summary": "建议优先回看：传球明显向球门推进、该控球链最终形成射门、定位球机会、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "传球明显向球门推进",
-          "该控球链最终形成射门",
-          "定位球机会",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：传球明显向球门推进、该控球链最终形成射门、定位球机会、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "shot:29fc3b39-63b0-4c69-844f-dab9a80a32c1:",
@@ -16868,31 +16868,31 @@
         "player": "João Pedro Cavaco Cancelo",
         "event_type": "Shot",
         "detail": "Blocked",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 0.57,
           "interaction_field_change": 8.02
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.03",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:22:56.051",
         "importance_score": 18.59,
+        "categories": [
+          "shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 38,
-        "categories": [
-          "shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.03、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.03",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.03、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "shot:19357d42-5a3c-4425-badd-301552f7aa9b:",
@@ -16907,31 +16907,31 @@
         "player": "Bruno Miguel Borges Fernandes",
         "event_type": "Shot",
         "detail": "Blocked",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 0.11,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.01",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:23:17.460",
         "importance_score": 20.11,
+        "categories": [
+          "shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 38,
-        "categories": [
-          "shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.01、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.01",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.01、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:e759f01d-0dc4-40a8-957f-dbee5c8ccfd3:",
@@ -16946,27 +16946,27 @@
         "player": "Vitor Machado Ferreira",
         "event_type": "Pass",
         "detail": "角球",
-        "context_before_seconds": 5.0,
-        "data_notes": [
-          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
-        ],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0
         },
+        "reason_labels": [
+          "定位球机会"
+        ],
         "timestamp": "00:23:53.179",
         "importance_score": 4.0,
-        "reason_codes": [
-          "set_piece"
-        ],
-        "possession_id": 39,
         "categories": [
           "set_piece"
         ],
-        "summary": "建议优先回看：定位球机会。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会"
-        ]
+        "reason_codes": [
+          "set_piece"
+        ],
+        "context_before_seconds": 5.0,
+        "possession_id": 39,
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
+        ],
+        "summary": "建议优先回看：定位球机会。"
       },
       {
         "moment_id": "set_piece:8699b72c-1831-45f2-a0d4-80560b019617:",
@@ -16981,28 +16981,28 @@
         "player": "Vitor Machado Ferreira",
         "event_type": "Pass",
         "detail": "角球",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "定位球机会",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:28:10.339",
         "importance_score": 14.0,
+        "categories": [
+          "set_piece"
+        ],
         "reason_codes": [
           "set_piece",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 46,
-        "categories": [
-          "set_piece"
-        ],
-        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "turnover_shot:bc44cab9-283f-4e16-918d-0f124a20961f:2fbc0aa3-fffc-4315-8cee-77a38efbed48",
@@ -17017,35 +17017,35 @@
         "player": "Cristiano Ronaldo dos Santos Aveiro",
         "event_type": "Shot",
         "detail": "Lukáš Provod失误后13.5秒被对手射门",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 9.83,
           "turnover_leading_to_shot": 25.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.49",
+          "对手失误后15秒内形成射门",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:31:14.711",
         "importance_score": 54.83,
+        "categories": [
+          "shot",
+          "turnover_shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "turnover_leading_to_shot",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 49,
-        "categories": [
-          "shot",
-          "turnover_shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.49、对手失误后15秒内形成射门、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.49",
-          "对手失误后15秒内形成射门",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.49、对手失误后15秒内形成射门、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "shot:bc44cab9-283f-4e16-918d-0f124a20961f:",
@@ -17060,35 +17060,35 @@
         "player": "Cristiano Ronaldo dos Santos Aveiro",
         "event_type": "Shot",
         "detail": "Saved",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 9.83,
           "turnover_leading_to_shot": 25.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.49",
+          "对手失误后15秒内形成射门",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:31:14.711",
         "importance_score": 54.83,
+        "categories": [
+          "shot",
+          "turnover_shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "turnover_leading_to_shot",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 49,
-        "categories": [
-          "shot",
-          "turnover_shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.49、对手失误后15秒内形成射门、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.49",
-          "对手失误后15秒内形成射门",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.49、对手失误后15秒内形成射门、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "shot:a3cbfb28-8e18-427b-b3d4-847b98fdadcd:",
@@ -17103,31 +17103,31 @@
         "player": "Vitor Machado Ferreira",
         "event_type": "Shot",
         "detail": "Saved",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 0.74,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.04",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:31:18.302",
         "importance_score": 20.74,
+        "categories": [
+          "shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 49,
-        "categories": [
-          "shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.04、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.04",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.04、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "turnover_shot:8c2f7824-4771-4abc-99bc-374dc7171694:834ad32b-b1a5-4204-a984-31bab685cd32",
@@ -17142,35 +17142,35 @@
         "player": "Vitor Machado Ferreira",
         "event_type": "Shot",
         "detail": "Jindřich Staněk失误后12.1秒被对手射门",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 3.05,
           "turnover_leading_to_shot": 25.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.15",
+          "对手失误后15秒内形成射门",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:32:36.847",
         "importance_score": 48.05,
+        "categories": [
+          "shot",
+          "turnover_shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "turnover_leading_to_shot",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 53,
-        "categories": [
-          "shot",
-          "turnover_shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.15、对手失误后15秒内形成射门、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.15",
-          "对手失误后15秒内形成射门",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.15、对手失误后15秒内形成射门、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "shot:8c2f7824-4771-4abc-99bc-374dc7171694:",
@@ -17185,35 +17185,35 @@
         "player": "Vitor Machado Ferreira",
         "event_type": "Shot",
         "detail": "Blocked",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 3.05,
           "turnover_leading_to_shot": 25.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.15",
+          "对手失误后15秒内形成射门",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:32:36.847",
         "importance_score": 48.05,
+        "categories": [
+          "shot",
+          "turnover_shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "turnover_leading_to_shot",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 53,
-        "categories": [
-          "shot",
-          "turnover_shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.15、对手失误后15秒内形成射门、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.15",
-          "对手失误后15秒内形成射门",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.15、对手失误后15秒内形成射门、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:9347e4b1-7683-4b93-9f70-a15f55076072:",
@@ -17228,27 +17228,27 @@
         "player": "Vitor Machado Ferreira",
         "event_type": "Pass",
         "detail": "角球",
-        "context_before_seconds": 5.0,
-        "data_notes": [
-          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
-        ],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0
         },
+        "reason_labels": [
+          "定位球机会"
+        ],
         "timestamp": "00:33:07.971",
         "importance_score": 4.0,
-        "reason_codes": [
-          "set_piece"
-        ],
-        "possession_id": 54,
         "categories": [
           "set_piece"
         ],
-        "summary": "建议优先回看：定位球机会。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会"
-        ]
+        "reason_codes": [
+          "set_piece"
+        ],
+        "context_before_seconds": 5.0,
+        "possession_id": 54,
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
+        ],
+        "summary": "建议优先回看：定位球机会。"
       },
       {
         "moment_id": "set_piece:f2f3612f-0411-40e7-a577-135b80f9c0bc:",
@@ -17263,35 +17263,35 @@
         "player": "Jindřich Staněk",
         "event_type": "Pass",
         "detail": "任意球",
-        "context_before_seconds": 5.0,
-        "data_notes": [
-          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
-        ],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "progressive_pass": 12.0,
           "final_third_entry": 10.0,
           "set_piece": 4.0
         },
+        "reason_labels": [
+          "传球明显向球门推进",
+          "传球进入进攻三区",
+          "定位球机会"
+        ],
         "timestamp": "00:39:01.830",
         "importance_score": 26.0,
-        "reason_codes": [
-          "progressive_pass",
-          "final_third_entry",
-          "set_piece"
-        ],
-        "possession_id": 60,
         "categories": [
           "progressive_pass",
           "final_third_entry",
           "set_piece"
         ],
-        "summary": "建议优先回看：传球明显向球门推进、传球进入进攻三区、定位球机会。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "传球明显向球门推进",
-          "传球进入进攻三区",
-          "定位球机会"
-        ]
+        "reason_codes": [
+          "progressive_pass",
+          "final_third_entry",
+          "set_piece"
+        ],
+        "context_before_seconds": 5.0,
+        "possession_id": 60,
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
+        ],
+        "summary": "建议优先回看：传球明显向球门推进、传球进入进攻三区、定位球机会。"
       },
       {
         "moment_id": "set_piece:b8cc1c85-3e1c-4ee2-a2ac-d00b0aec8a7a:",
@@ -17306,31 +17306,31 @@
         "player": "Kléper Laveran Lima Ferreira",
         "event_type": "Pass",
         "detail": "任意球",
-        "context_before_seconds": 5.0,
-        "data_notes": [
-          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
-        ],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "progressive_pass": 12.0,
           "set_piece": 4.0
         },
+        "reason_labels": [
+          "传球明显向球门推进",
+          "定位球机会"
+        ],
         "timestamp": "00:44:10.494",
         "importance_score": 16.0,
-        "reason_codes": [
-          "progressive_pass",
-          "set_piece"
-        ],
-        "possession_id": 66,
         "categories": [
           "progressive_pass",
           "set_piece"
         ],
-        "summary": "建议优先回看：传球明显向球门推进、定位球机会。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "传球明显向球门推进",
-          "定位球机会"
-        ]
+        "reason_codes": [
+          "progressive_pass",
+          "set_piece"
+        ],
+        "context_before_seconds": 5.0,
+        "possession_id": 66,
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
+        ],
+        "summary": "建议优先回看：传球明显向球门推进、定位球机会。"
       },
       {
         "moment_id": "set_piece:5cbec01e-995e-4af6-9818-5e68dfadfe8f:",
@@ -17345,30 +17345,30 @@
         "player": "Bruno Miguel Borges Fernandes",
         "event_type": "Pass",
         "detail": "角球",
-        "context_before_seconds": 5.0,
-        "data_notes": [
-          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
-        ],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "possession_ends_in_shot": 8.0,
           "set_piece": 4.0
         },
+        "reason_labels": [
+          "该控球链最终形成射门",
+          "定位球机会"
+        ],
         "timestamp": "00:44:49.774",
         "importance_score": 12.0,
+        "categories": [
+          "set_piece"
+        ],
         "reason_codes": [
           "possession_ends_in_shot",
           "set_piece"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 67,
-        "categories": [
-          "set_piece"
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
         ],
-        "summary": "建议优先回看：该控球链最终形成射门、定位球机会。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "该控球链最终形成射门",
-          "定位球机会"
-        ]
+        "summary": "建议优先回看：该控球链最终形成射门、定位球机会。"
       },
       {
         "moment_id": "shot:edbd0d6d-5f0e-4058-b9c3-3157cb6a0e5f:",
@@ -17383,31 +17383,31 @@
         "player": "Cristiano Ronaldo dos Santos Aveiro",
         "event_type": "Shot",
         "detail": "Saved",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 1.57,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.08",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:45:02.749",
         "importance_score": 21.57,
+        "categories": [
+          "shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 67,
-        "categories": [
-          "shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.08、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.08",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.08、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:a911c584-8b02-4b34-9de4-ede4fc01027d:",
@@ -17422,38 +17422,38 @@
         "player": "Bruno Miguel Borges Fernandes",
         "event_type": "Pass",
         "detail": "任意球",
-        "context_before_seconds": 5.0,
-        "data_notes": [
-          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
-        ],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "progressive_pass": 12.0,
           "final_third_entry": 10.0,
           "possession_ends_in_shot": 8.0,
           "set_piece": 4.0
         },
+        "reason_labels": [
+          "传球明显向球门推进",
+          "传球进入进攻三区",
+          "该控球链最终形成射门",
+          "定位球机会"
+        ],
         "timestamp": "00:00:46.541",
         "importance_score": 34.0,
+        "categories": [
+          "progressive_pass",
+          "final_third_entry",
+          "set_piece"
+        ],
         "reason_codes": [
           "progressive_pass",
           "final_third_entry",
           "possession_ends_in_shot",
           "set_piece"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 73,
-        "categories": [
-          "progressive_pass",
-          "final_third_entry",
-          "set_piece"
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
         ],
-        "summary": "建议优先回看：传球明显向球门推进、传球进入进攻三区、该控球链最终形成射门、定位球机会。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "传球明显向球门推进",
-          "传球进入进攻三区",
-          "该控球链最终形成射门",
-          "定位球机会"
-        ]
+        "summary": "建议优先回看：传球明显向球门推进、传球进入进攻三区、该控球链最终形成射门、定位球机会。"
       },
       {
         "moment_id": "shot:af56a21d-27af-4a50-9dae-4ae9a8ecfe62:",
@@ -17468,31 +17468,31 @@
         "player": "José Diogo Dalot Teixeira",
         "event_type": "Shot",
         "detail": "Off T",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 0.46,
           "interaction_field_change": 7.99
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.02",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:00:57.747",
         "importance_score": 18.45,
+        "categories": [
+          "shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 73,
-        "categories": [
-          "shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.02、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.02",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.02、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:cc22a87f-277e-456a-87f7-ab2b517b0517:",
@@ -17507,27 +17507,27 @@
         "player": "Bernardo Mota Veiga de Carvalho e Silva",
         "event_type": "Pass",
         "detail": "角球",
-        "context_before_seconds": 5.0,
-        "data_notes": [
-          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
-        ],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0
         },
+        "reason_labels": [
+          "定位球机会"
+        ],
         "timestamp": "00:02:52.398",
         "importance_score": 4.0,
-        "reason_codes": [
-          "set_piece"
-        ],
-        "possession_id": 78,
         "categories": [
           "set_piece"
         ],
-        "summary": "建议优先回看：定位球机会。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会"
-        ]
+        "reason_codes": [
+          "set_piece"
+        ],
+        "context_before_seconds": 5.0,
+        "possession_id": 78,
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
+        ],
+        "summary": "建议优先回看：定位球机会。"
       },
       {
         "moment_id": "set_piece:912e0791-37b8-4246-afb4-f3bd7e1a7657:",
@@ -17542,30 +17542,30 @@
         "player": "Vitor Machado Ferreira",
         "event_type": "Pass",
         "detail": "任意球",
-        "context_before_seconds": 5.0,
-        "data_notes": [
-          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
-        ],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "possession_ends_in_shot": 8.0,
           "set_piece": 4.0
         },
+        "reason_labels": [
+          "该控球链最终形成射门",
+          "定位球机会"
+        ],
         "timestamp": "00:06:13.946",
         "importance_score": 12.0,
+        "categories": [
+          "set_piece"
+        ],
         "reason_codes": [
           "possession_ends_in_shot",
           "set_piece"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 86,
-        "categories": [
-          "set_piece"
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
         ],
-        "summary": "建议优先回看：该控球链最终形成射门、定位球机会。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "该控球链最终形成射门",
-          "定位球机会"
-        ]
+        "summary": "建议优先回看：该控球链最终形成射门、定位球机会。"
       },
       {
         "moment_id": "shot:d7d776bd-b5da-423a-9443-5fa02b7c6fe5:",
@@ -17580,31 +17580,31 @@
         "player": "Bernardo Mota Veiga de Carvalho e Silva",
         "event_type": "Shot",
         "detail": "Off T",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 0.65,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.03",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:06:21.795",
         "importance_score": 20.65,
+        "categories": [
+          "shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 86,
-        "categories": [
-          "shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.03、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.03",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.03、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:ac106db1-4cf9-4314-a9c4-151af8fd37dc:",
@@ -17619,28 +17619,28 @@
         "player": "Ladislav Krejčí",
         "event_type": "Pass",
         "detail": "任意球",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "定位球机会",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:07:17.528",
         "importance_score": 14.0,
+        "categories": [
+          "set_piece"
+        ],
         "reason_codes": [
           "set_piece",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 88,
-        "categories": [
-          "set_piece"
-        ],
-        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "shot:0feb38b8-ed58-4a4d-a6c5-07df4cc7324a:",
@@ -17655,31 +17655,31 @@
         "player": "Cristiano Ronaldo dos Santos Aveiro",
         "event_type": "Shot",
         "detail": "Blocked",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 1.83,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.09",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:09:23.164",
         "importance_score": 21.83,
+        "categories": [
+          "shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 90,
-        "categories": [
-          "shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.09、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.09",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.09、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:200af123-ea5f-41ec-946c-e7f37ed5ca8f:",
@@ -17694,27 +17694,27 @@
         "player": "Bruno Miguel Borges Fernandes",
         "event_type": "Pass",
         "detail": "角球",
-        "context_before_seconds": 5.0,
-        "data_notes": [
-          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
-        ],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0
         },
+        "reason_labels": [
+          "定位球机会"
+        ],
         "timestamp": "00:09:55.447",
         "importance_score": 4.0,
-        "reason_codes": [
-          "set_piece"
-        ],
-        "possession_id": 91,
         "categories": [
           "set_piece"
         ],
-        "summary": "建议优先回看：定位球机会。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会"
-        ]
+        "reason_codes": [
+          "set_piece"
+        ],
+        "context_before_seconds": 5.0,
+        "possession_id": 91,
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
+        ],
+        "summary": "建议优先回看：定位球机会。"
       },
       {
         "moment_id": "shot:c08e5c6e-073a-4b44-944a-d06b91d51735:",
@@ -17729,31 +17729,31 @@
         "player": "Cristiano Ronaldo dos Santos Aveiro",
         "event_type": "Shot",
         "detail": "Saved",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 1.05,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.05",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:12:41.997",
         "importance_score": 21.05,
+        "categories": [
+          "shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 92,
-        "categories": [
-          "shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.05、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.05",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.05、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:64f126d2-b776-48ab-b63c-d7ab14d3e9ba:",
@@ -17768,30 +17768,30 @@
         "player": "Bernardo Mota Veiga de Carvalho e Silva",
         "event_type": "Pass",
         "detail": "角球",
-        "context_before_seconds": 5.0,
-        "data_notes": [
-          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
-        ],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "possession_ends_in_shot": 8.0,
           "set_piece": 4.0
         },
+        "reason_labels": [
+          "该控球链最终形成射门",
+          "定位球机会"
+        ],
         "timestamp": "00:13:44.344",
         "importance_score": 12.0,
+        "categories": [
+          "set_piece"
+        ],
         "reason_codes": [
           "possession_ends_in_shot",
           "set_piece"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 95,
-        "categories": [
-          "set_piece"
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
         ],
-        "summary": "建议优先回看：该控球链最终形成射门、定位球机会。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "该控球链最终形成射门",
-          "定位球机会"
-        ]
+        "summary": "建议优先回看：该控球链最终形成射门、定位球机会。"
       },
       {
         "moment_id": "shot:1dd7dddd-f471-475b-9e46-4555150a1f9d:",
@@ -17806,31 +17806,31 @@
         "player": "Rafael Alexandre Conceição Leão",
         "event_type": "Shot",
         "detail": "Blocked",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 0.17,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.01",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:14:09.501",
         "importance_score": 20.17,
+        "categories": [
+          "shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 95,
-        "categories": [
-          "shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.01、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.01",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.01、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "shot:bd5a6069-9a43-4ea0-b2cd-cddc98667ef0:",
@@ -17845,31 +17845,31 @@
         "player": "Mojmír Chytil",
         "event_type": "Shot",
         "detail": "Wayward",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 0.81,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.04",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:16:18.947",
         "importance_score": 20.81,
+        "categories": [
+          "shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 98,
-        "categories": [
-          "shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.04、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.04",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.04、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "goal:743de80e-6081-4bee-be14-71cb9eb6cca4:",
@@ -17884,31 +17884,31 @@
         "player": "Lukáš Provod",
         "event_type": "Shot",
         "detail": "Goal",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "goal": 50.0,
           "shot": 10.0,
           "shot_xg": 0.72
         },
+        "reason_labels": [
+          "进球事件",
+          "形成射门",
+          "数据源 xG 0.04"
+        ],
         "timestamp": "00:16:31.137",
         "importance_score": 60.72,
+        "categories": [
+          "goal"
+        ],
         "reason_codes": [
           "goal",
           "shot",
           "shot_xg"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 98,
-        "categories": [
-          "goal"
-        ],
-        "summary": "建议优先回看：进球事件、形成射门、数据源 xG 0.04。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "进球事件",
-          "形成射门",
-          "数据源 xG 0.04"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：进球事件、形成射门、数据源 xG 0.04。"
       },
       {
         "moment_id": "set_piece:63d37cee-f9fc-4b07-8273-51449485d97b:",
@@ -17923,28 +17923,28 @@
         "player": "Nuno Mendes",
         "event_type": "Pass",
         "detail": "任意球",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "定位球机会",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:18:42.389",
         "importance_score": 14.0,
+        "categories": [
+          "set_piece"
+        ],
         "reason_codes": [
           "set_piece",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 100,
-        "categories": [
-          "set_piece"
-        ],
-        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:6bcf1430-eb73-4eed-a882-644a2c698107:",
@@ -17959,27 +17959,27 @@
         "player": "Vladimír Coufal",
         "event_type": "Pass",
         "detail": "任意球",
-        "context_before_seconds": 5.0,
-        "data_notes": [
-          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
-        ],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0
         },
+        "reason_labels": [
+          "定位球机会"
+        ],
         "timestamp": "00:21:04.818",
         "importance_score": 4.0,
-        "reason_codes": [
-          "set_piece"
-        ],
-        "possession_id": 102,
         "categories": [
           "set_piece"
         ],
-        "summary": "建议优先回看：定位球机会。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会"
-        ]
+        "reason_codes": [
+          "set_piece"
+        ],
+        "context_before_seconds": 5.0,
+        "possession_id": 102,
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
+        ],
+        "summary": "建议优先回看：定位球机会。"
       },
       {
         "moment_id": "shot:c0efa37e-f2f0-4303-a73e-173f975daf77:",
@@ -17994,31 +17994,66 @@
         "player": "Nuno Mendes",
         "event_type": "Shot",
         "detail": "Saved",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 0.9,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.05",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:23:50.444",
         "importance_score": 20.9,
+        "categories": [
+          "shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 107,
-        "categories": [
-          "shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.05、可观测场面控制力变化明显。",
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.05、可观测场面控制力变化明显。"
+      },
+      {
+        "moment_id": "goal:8052f260-2e64-400a-af4e-b9f6e608e774:",
+        "event_id": "8052f260-2e64-400a-af4e-b9f6e608e774",
+        "category": "goal",
+        "category_label": "进球",
+        "elapsed_seconds": 4132.209,
+        "clock": "68:52",
+        "minute": 68,
+        "second": 52,
+        "team": "Portugal",
+        "player": NaN,
+        "event_type": "Own Goal For",
+        "detail": "对手乌龙球（数据源 Own Goal For）",
         "context_after_seconds": 5.0,
+        "score_breakdown": {
+          "goal": 50.0
+        },
         "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.05",
-          "可观测场面控制力变化明显"
-        ]
+          "进球事件"
+        ],
+        "timestamp": "00:23:52.209",
+        "importance_score": 50.0,
+        "categories": [
+          "goal"
+        ],
+        "reason_codes": [
+          "goal"
+        ],
+        "context_before_seconds": 5.0,
+        "possession_id": 107,
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
+        ],
+        "summary": "建议优先回看：进球事件。"
       },
       {
         "moment_id": "turnover_shot:56aed5d4-a614-46ed-90c7-63ffdc3dccc4:635b117e-8e61-40d5-9678-7eea4007aae5",
@@ -18033,35 +18068,35 @@
         "player": "Bernardo Mota Veiga de Carvalho e Silva",
         "event_type": "Shot",
         "detail": "Vladimír Coufal失误后1.8秒被对手射门",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 1.35,
           "turnover_leading_to_shot": 25.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.07",
+          "对手失误后15秒内形成射门",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:26:53.629",
         "importance_score": 46.35,
+        "categories": [
+          "shot",
+          "turnover_shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "turnover_leading_to_shot",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 110,
-        "categories": [
-          "shot",
-          "turnover_shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.07、对手失误后15秒内形成射门、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.07",
-          "对手失误后15秒内形成射门",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.07、对手失误后15秒内形成射门、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "shot:56aed5d4-a614-46ed-90c7-63ffdc3dccc4:",
@@ -18076,35 +18111,35 @@
         "player": "Bernardo Mota Veiga de Carvalho e Silva",
         "event_type": "Shot",
         "detail": "Saved",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 1.35,
           "turnover_leading_to_shot": 25.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.07",
+          "对手失误后15秒内形成射门",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:26:53.629",
         "importance_score": 46.35,
+        "categories": [
+          "shot",
+          "turnover_shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "turnover_leading_to_shot",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 110,
-        "categories": [
-          "shot",
-          "turnover_shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.07、对手失误后15秒内形成射门、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.07",
-          "对手失误后15秒内形成射门",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.07、对手失误后15秒内形成射门、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:636ff098-cb91-451f-9736-1ba4e26da004:",
@@ -18119,32 +18154,32 @@
         "player": "Tomáš Holeš",
         "event_type": "Pass",
         "detail": "任意球",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "progressive_pass": 12.0,
           "set_piece": 4.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "传球明显向球门推进",
+          "定位球机会",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:28:03.562",
         "importance_score": 26.0,
+        "categories": [
+          "progressive_pass",
+          "set_piece"
+        ],
         "reason_codes": [
           "progressive_pass",
           "set_piece",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 113,
-        "categories": [
-          "progressive_pass",
-          "set_piece"
-        ],
-        "summary": "建议优先回看：传球明显向球门推进、定位球机会、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "传球明显向球门推进",
-          "定位球机会",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：传球明显向球门推进、定位球机会、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:e9be1028-1f2f-4ff5-937e-83d760837fc1:",
@@ -18159,28 +18194,28 @@
         "player": "Ondřej Lingr",
         "event_type": "Pass",
         "detail": "任意球",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "定位球机会",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:29:33.466",
         "importance_score": 14.0,
+        "categories": [
+          "set_piece"
+        ],
         "reason_codes": [
           "set_piece",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 117,
-        "categories": [
-          "set_piece"
-        ],
-        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:1be0e78c-eb75-489b-b54c-1e32f613f28a:",
@@ -18195,28 +18230,28 @@
         "player": "Jindřich Staněk",
         "event_type": "Pass",
         "detail": "任意球",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "定位球机会",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:30:23.891",
         "importance_score": 14.0,
+        "categories": [
+          "set_piece"
+        ],
         "reason_codes": [
           "set_piece",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 119,
-        "categories": [
-          "set_piece"
-        ],
-        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "shot:5190d9cd-f2e8-4383-9c39-c0f1d4675e07:",
@@ -18231,31 +18266,31 @@
         "player": "Vitor Machado Ferreira",
         "event_type": "Shot",
         "detail": "Saved",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 0.64,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.03",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:32:33.360",
         "importance_score": 20.64,
+        "categories": [
+          "shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 123,
-        "categories": [
-          "shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.03、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.03",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.03、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:964b9e24-a94e-4497-a370-8463299cc083:",
@@ -18270,28 +18305,28 @@
         "player": "Bruno Miguel Borges Fernandes",
         "event_type": "Pass",
         "detail": "角球",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "定位球机会",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:33:10.255",
         "importance_score": 14.0,
+        "categories": [
+          "set_piece"
+        ],
         "reason_codes": [
           "set_piece",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 124,
-        "categories": [
-          "set_piece"
-        ],
-        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:ab41b946-6b3a-4f0c-a148-7bd5a11b5252:",
@@ -18306,30 +18341,30 @@
         "player": "Bruno Miguel Borges Fernandes",
         "event_type": "Pass",
         "detail": "角球",
-        "context_before_seconds": 5.0,
-        "data_notes": [
-          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
-        ],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "possession_ends_in_shot": 8.0,
           "set_piece": 4.0
         },
+        "reason_labels": [
+          "该控球链最终形成射门",
+          "定位球机会"
+        ],
         "timestamp": "00:35:02.386",
         "importance_score": 12.0,
+        "categories": [
+          "set_piece"
+        ],
         "reason_codes": [
           "possession_ends_in_shot",
           "set_piece"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 127,
-        "categories": [
-          "set_piece"
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
         ],
-        "summary": "建议优先回看：该控球链最终形成射门、定位球机会。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "该控球链最终形成射门",
-          "定位球机会"
-        ]
+        "summary": "建议优先回看：该控球链最终形成射门、定位球机会。"
       },
       {
         "moment_id": "shot:7e56fb78-a728-47ed-918c-6784f9821657:",
@@ -18344,31 +18379,31 @@
         "player": "Bruno Miguel Borges Fernandes",
         "event_type": "Shot",
         "detail": "Blocked",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 0.15,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.01",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:35:06.044",
         "importance_score": 20.15,
+        "categories": [
+          "shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 127,
-        "categories": [
-          "shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.01、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.01",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.01、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:b09d67d6-3f3e-4854-b74f-a055668a6432:",
@@ -18383,35 +18418,35 @@
         "player": "Jindřich Staněk",
         "event_type": "Pass",
         "detail": "任意球",
-        "context_before_seconds": 5.0,
-        "data_notes": [
-          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
-        ],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "progressive_pass": 12.0,
           "final_third_entry": 10.0,
           "set_piece": 4.0
         },
+        "reason_labels": [
+          "传球明显向球门推进",
+          "传球进入进攻三区",
+          "定位球机会"
+        ],
         "timestamp": "00:35:42.577",
         "importance_score": 26.0,
-        "reason_codes": [
-          "progressive_pass",
-          "final_third_entry",
-          "set_piece"
-        ],
-        "possession_id": 128,
         "categories": [
           "progressive_pass",
           "final_third_entry",
           "set_piece"
         ],
-        "summary": "建议优先回看：传球明显向球门推进、传球进入进攻三区、定位球机会。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "传球明显向球门推进",
-          "传球进入进攻三区",
-          "定位球机会"
-        ]
+        "reason_codes": [
+          "progressive_pass",
+          "final_third_entry",
+          "set_piece"
+        ],
+        "context_before_seconds": 5.0,
+        "possession_id": 128,
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
+        ],
+        "summary": "建议优先回看：传球明显向球门推进、传球进入进攻三区、定位球机会。"
       },
       {
         "moment_id": "shot:71418084-df83-4219-85ff-43994b26a609:",
@@ -18426,31 +18461,31 @@
         "player": "Petr Ševčík",
         "event_type": "Shot",
         "detail": "Blocked",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 2.25,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.11",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:35:56.674",
         "importance_score": 22.25,
+        "categories": [
+          "shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 129,
-        "categories": [
-          "shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.11、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.11",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.11、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "shot:d8b42cf5-b915-4dca-a908-32b1b8e9c33f:",
@@ -18465,31 +18500,31 @@
         "player": "Tomáš Souček",
         "event_type": "Shot",
         "detail": "Off T",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "shot": 10.0,
           "shot_xg": 1.31,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "形成射门",
+          "数据源 xG 0.07",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:35:58.691",
         "importance_score": 21.31,
+        "categories": [
+          "shot"
+        ],
         "reason_codes": [
           "shot",
           "shot_xg",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 129,
-        "categories": [
-          "shot"
-        ],
-        "summary": "建议优先回看：形成射门、数据源 xG 0.07、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "形成射门",
-          "数据源 xG 0.07",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：形成射门、数据源 xG 0.07、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:03d49874-be00-41f2-9dfa-18cd2306bbe8:",
@@ -18504,27 +18539,27 @@
         "player": "Jindřich Staněk",
         "event_type": "Pass",
         "detail": "任意球",
-        "context_before_seconds": 5.0,
-        "data_notes": [
-          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
-        ],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0
         },
+        "reason_labels": [
+          "定位球机会"
+        ],
         "timestamp": "00:39:53.744",
         "importance_score": 4.0,
-        "reason_codes": [
-          "set_piece"
-        ],
-        "possession_id": 137,
         "categories": [
           "set_piece"
         ],
-        "summary": "建议优先回看：定位球机会。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会"
-        ]
+        "reason_codes": [
+          "set_piece"
+        ],
+        "context_before_seconds": 5.0,
+        "possession_id": 137,
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
+        ],
+        "summary": "建议优先回看：定位球机会。"
       },
       {
         "moment_id": "set_piece:baa50a12-9a05-449d-bac3-9f0a846b5841:",
@@ -18539,28 +18574,28 @@
         "player": "Bruno Miguel Borges Fernandes",
         "event_type": "Pass",
         "detail": "任意球",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "定位球机会",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:40:41.197",
         "importance_score": 14.0,
+        "categories": [
+          "set_piece"
+        ],
         "reason_codes": [
           "set_piece",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 141,
-        "categories": [
-          "set_piece"
-        ],
-        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:d2ecc5e6-3d50-43ad-9067-f643e7c39cad:",
@@ -18575,28 +18610,28 @@
         "player": "Jindřich Staněk",
         "event_type": "Pass",
         "detail": "任意球",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "定位球机会",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:42:41.450",
         "importance_score": 14.0,
+        "categories": [
+          "set_piece"
+        ],
         "reason_codes": [
           "set_piece",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 142,
-        "categories": [
-          "set_piece"
-        ],
-        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "set_piece:c1e55eab-d236-4fd1-8476-02a6fbbb4ae1:",
@@ -18611,28 +18646,28 @@
         "player": "Rúben Santos Gato Alves Dias",
         "event_type": "Pass",
         "detail": "任意球",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "定位球机会",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:42:53.715",
         "importance_score": 14.0,
+        "categories": [
+          "set_piece"
+        ],
         "reason_codes": [
           "set_piece",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 144,
-        "categories": [
-          "set_piece"
-        ],
-        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。"
       },
       {
         "moment_id": "goal:65f09c85-eca7-4338-976d-176a04b217dd:",
@@ -18647,8 +18682,7 @@
         "player": "Francisco Fernandes Conceição",
         "event_type": "Shot",
         "detail": "Goal",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "goal": 50.0,
           "shot": 10.0,
@@ -18656,8 +18690,19 @@
           "turnover_leading_to_shot": 25.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "进球事件",
+          "形成射门",
+          "数据源 xG 0.59",
+          "对手失误后15秒内形成射门",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:46:11.418",
         "importance_score": 106.8,
+        "categories": [
+          "goal",
+          "turnover_shot"
+        ],
         "reason_codes": [
           "goal",
           "shot",
@@ -18665,20 +18710,10 @@
           "turnover_leading_to_shot",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 148,
-        "categories": [
-          "goal",
-          "turnover_shot"
-        ],
-        "summary": "建议优先回看：进球事件、形成射门、数据源 xG 0.59、对手失误后15秒内形成射门。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "进球事件",
-          "形成射门",
-          "数据源 xG 0.59",
-          "对手失误后15秒内形成射门",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：进球事件、形成射门、数据源 xG 0.59、对手失误后15秒内形成射门。"
       },
       {
         "moment_id": "turnover_shot:65f09c85-eca7-4338-976d-176a04b217dd:4e89ef06-54a4-46a7-a1af-60785fa01471",
@@ -18693,8 +18728,7 @@
         "player": "Francisco Fernandes Conceição",
         "event_type": "Shot",
         "detail": "Robin Hranáč失误后0.9秒被对手射门",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "goal": 50.0,
           "shot": 10.0,
@@ -18702,8 +18736,19 @@
           "turnover_leading_to_shot": 25.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "进球事件",
+          "形成射门",
+          "数据源 xG 0.59",
+          "对手失误后15秒内形成射门",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:46:11.418",
         "importance_score": 106.8,
+        "categories": [
+          "goal",
+          "turnover_shot"
+        ],
         "reason_codes": [
           "goal",
           "shot",
@@ -18711,20 +18756,10 @@
           "turnover_leading_to_shot",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 148,
-        "categories": [
-          "goal",
-          "turnover_shot"
-        ],
-        "summary": "建议优先回看：进球事件、形成射门、数据源 xG 0.59、对手失误后15秒内形成射门。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "进球事件",
-          "形成射门",
-          "数据源 xG 0.59",
-          "对手失误后15秒内形成射门",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：进球事件、形成射门、数据源 xG 0.59、对手失误后15秒内形成射门。"
       },
       {
         "moment_id": "set_piece:ed9e79a7-b9ce-438b-bfbe-16f79758d449:",
@@ -18739,30 +18774,31 @@
         "player": "Diogo Meireles Costa",
         "event_type": "Pass",
         "detail": "任意球",
-        "context_before_seconds": 5.0,
-        "data_notes": [],
+        "context_after_seconds": 5.0,
         "score_breakdown": {
           "set_piece": 4.0,
           "interaction_field_change": 10.0
         },
+        "reason_labels": [
+          "定位球机会",
+          "可观测场面控制力变化明显"
+        ],
         "timestamp": "00:49:04.074",
         "importance_score": 14.0,
+        "categories": [
+          "set_piece"
+        ],
         "reason_codes": [
           "set_piece",
           "interaction_field_change"
         ],
+        "context_before_seconds": 5.0,
         "possession_id": 150,
-        "categories": [
-          "set_piece"
-        ],
-        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。",
-        "context_after_seconds": 5.0,
-        "reason_labels": [
-          "定位球机会",
-          "可观测场面控制力变化明显"
-        ]
+        "data_notes": [],
+        "summary": "建议优先回看：定位球机会、可观测场面控制力变化明显。"
       }
     ],
+    "key_moment_count": 62,
     "key_moment_research_cards": [
       {
         "moment_id": "research:65f09c85-eca7-4338-976d-176a04b217dd",
@@ -18891,6 +18927,41 @@
         "possession_id": 49,
         "summary": "建议优先回看：形成射门、数据源 xG 0.49、对手失误后15秒内形成射门、可观测场面控制力变化明显。",
         "data_notes": []
+      },
+      {
+        "moment_id": "research:8052f260-2e64-400a-af4e-b9f6e608e774",
+        "event_id": "8052f260-2e64-400a-af4e-b9f6e608e774",
+        "timestamp": "00:23:52.209",
+        "elapsed_seconds": 4132.209,
+        "clock": "68:52",
+        "minute": 68,
+        "second": 52,
+        "event_type": "Own Goal For",
+        "team": "Portugal",
+        "player": null,
+        "importance_score": 50.0,
+        "score_breakdown": {
+          "goal": 50.0
+        },
+        "reason_codes": [
+          "goal"
+        ],
+        "reason_labels": [
+          "进球事件"
+        ],
+        "categories": [
+          "goal"
+        ],
+        "category": "goal",
+        "category_label": "进球",
+        "detail": "对手乌龙球（数据源 Own Goal For）",
+        "context_before_seconds": 5.0,
+        "context_after_seconds": 5.0,
+        "possession_id": 107,
+        "summary": "建议优先回看：进球事件。",
+        "data_notes": [
+          "场面控制力变化未计分：缺少该事件前后的可比较观测帧。"
+        ]
       },
       {
         "moment_id": "research:8c2f7824-4771-4abc-99bc-374dc7171694",
@@ -27254,6 +27325,7 @@
         ]
       }
     ],
+    "key_moment_research_card_count": 227,
     "brief_key_moments": [
       {
         "moment_id": "research:65f09c85-eca7-4338-976d-176a04b217dd",
@@ -27384,6 +27456,8 @@
         "data_notes": []
       }
     ],
+    "brief_key_moment_count": 3,
+    "goal_key_moment_count": 3,
     "key_moment_score_config": {
       "goal": 50.0,
       "shot": 10.0,

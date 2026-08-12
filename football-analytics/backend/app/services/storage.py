@@ -67,6 +67,10 @@ class AnalysisStorage:
         """Return the machine-readable Phase-2 evaluation summary."""
         return self.defensive_interaction_dir() / "phase2.json"
 
+    def defensive_interaction_ablation_path(self) -> Path:
+        """Return the Phase-2 leave-one-term-out evaluation table."""
+        return self.defensive_interaction_dir() / "ablation.csv"
+
     def revision_dir(self, analysis_id: str, revision: int) -> Path:
         """Return and create an immutable revision directory."""
         path = (

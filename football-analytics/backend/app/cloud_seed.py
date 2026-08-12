@@ -24,6 +24,12 @@ SEED_ANALYSES = (
         "match_id": 3930166,
         "dataset_id": "statsbomb-euro-2024-3930166",
     },
+    {
+        "analysis_id": "261d970b-f5f5-4c1d-9f59-e0bcc9365c58",
+        "source": "catalog:metrica-sample-game-3",
+        "match_id": None,
+        "dataset_id": "metrica-sample-game-3",
+    },
 )
 
 
@@ -40,17 +46,22 @@ def bootstrap_cloud_seed(settings: Settings, repository: AnalysisRepository) -> 
             continue
         result = json.loads(result_path.read_text(encoding="utf-8"))
         input_root = settings.cloud_seed_dir / "inputs" / analysis_id
-        inputs = {
-            "events": str(input_root / "events.json"),
-            "matches": str(input_root / "matches.json"),
-            "lineups": str(input_root / "lineups.json"),
-            "three_sixty": str(input_root / "three-sixty.json"),
-            "match_id": int(item["match_id"]),
-            "provenance": result.get("provenance", {}),
-        }
+        inputs = {"provenance": result.get("provenance", {})}
+        if item["match_id"] is not None:
+            inputs.update(
+                {
+                    "events": str(input_root / "events.json"),
+                    "matches": str(input_root / "matches.json"),
+                    "lineups": str(input_root / "lineups.json"),
+                    "three_sixty": str(input_root / "three-sixty.json"),
+                    "match_id": int(item["match_id"]),
+                }
+            )
         if item["dataset_id"]:
             inputs["dataset_id"] = str(item["dataset_id"])
             inputs["dataset_root"] = str(input_root)
+        if item["match_id"] is None:
+            inputs["read_only_seed"] = True
         segment_data = {
             key: value
             for key, value in (result.get("segment") or {}).items()

@@ -222,8 +222,8 @@ def deployment_capabilities() -> dict[str, object]:
         "cloud_storage_backend": settings.cloud_storage_backend,
         "durable_writes": settings.cloud_writes_enabled,
         "available_seed_analyses": [
-            "dd103238-f891-4d91-9978-8bb5dd9b12eb",
-            "6754b5ca-bb8c-41c9-8363-f0f5cb553dce",
+            str(item["analysis_id"])
+            for item in SEED_ANALYSES
         ],
         "limitations": (
             []

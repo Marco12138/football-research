@@ -283,6 +283,37 @@
           <ul id="defensive-limitations" class="compact-list"></ul>
         </aside>
       </div>
+      <div class="defensive-research-grid">
+        <section class="defensive-explanation-band" aria-labelledby="defensive-explanation-title">
+          <div class="defensive-band-heading">
+            <div><p class="eyebrow" data-i18n="defense.explanationEyebrow">{{ t('defense.explanationEyebrow') }}</p><h4 id="defensive-explanation-title" data-i18n="defense.explanationTitle">{{ t('defense.explanationTitle') }}</h4></div>
+            <strong id="defensive-dominant-force">--</strong>
+          </div>
+          <p id="defensive-diagnosis" class="section-note"></p>
+          <div class="table-scroll">
+            <table class="compact-data-table">
+              <thead><tr><th data-i18n="defense.term">{{ t('defense.term') }}</th><th data-i18n="defense.vectorMagnitude">{{ t('defense.vectorMagnitude') }}</th><th data-i18n="defense.stateCoefficient">{{ t('defense.stateCoefficient') }}</th></tr></thead>
+              <tbody id="defensive-force-table"></tbody>
+            </table>
+          </div>
+          <p class="defensive-opponents-label" data-i18n="defense.topOpponents">{{ t('defense.topOpponents') }}</p>
+          <div id="defensive-top-opponents" class="defensive-opponent-list"></div>
+        </section>
+        <section class="defensive-evidence-band" aria-labelledby="defensive-evidence-title">
+          <div class="defensive-band-heading">
+            <div><p class="eyebrow" data-i18n="defense.evidenceEyebrow">{{ t('defense.evidenceEyebrow') }}</p><h4 id="defensive-evidence-title" data-i18n="defense.evidenceTitle">{{ t('defense.evidenceTitle') }}</h4></div>
+            <span id="defensive-gate" class="status-pill neutral">--</span>
+          </div>
+          <div id="defensive-evaluation-summary" class="defensive-evaluation-summary"></div>
+          <div class="table-scroll">
+            <table class="compact-data-table">
+              <thead><tr><th data-i18n="defense.ablationScenario">{{ t('defense.ablationScenario') }}</th><th data-i18n="defense.rmse">{{ t('defense.rmse') }}</th><th data-i18n="defense.changeVsFull">{{ t('defense.changeVsFull') }}</th></tr></thead>
+              <tbody id="defensive-ablation-table"></tbody>
+            </table>
+          </div>
+          <p class="note" data-i18n="defense.evidenceBoundary">{{ t('defense.evidenceBoundary') }}</p>
+        </section>
+      </div>
     </section>
 
     <details class="secondary-panel">
@@ -394,4 +425,4 @@
   </section>
 </div>
 {% endblock %}
-{% block scripts %}<script src="/static/js/analysis.js?v=20260807-1"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/analysis.js?v=20260812-2"></script>{% endblock %}

@@ -49,6 +49,12 @@ def test_goal_scores_above_shot_and_total_equals_breakdown() -> None:
     assert metrics["brief_key_moments"] == metrics[
         "key_moment_research_cards"
     ][:3]
+    assert metrics["key_moment_count"] == len(metrics["key_moments"])
+    assert metrics["key_moment_research_card_count"] == len(
+        metrics["key_moment_research_cards"]
+    )
+    assert metrics["brief_key_moment_count"] == 2
+    assert metrics["goal_key_moment_count"] == 1
 
 
 def test_turnover_shot_and_possession_chain_receive_components() -> None:
@@ -188,6 +194,40 @@ def test_observed_interaction_change_adds_a_capped_score_component() -> None:
         sum(card["score_breakdown"].values()),
         2,
     )
+
+
+def test_own_goal_for_is_counted_once_as_a_goal_key_moment() -> None:
+    """Treat provider Own Goal For as the scoring event without duplication."""
+    metrics = calculate_basic_metrics(
+        _events(
+            [
+                _event(
+                    "own-against",
+                    1,
+                    20,
+                    "Away",
+                    "Defender",
+                    "Own Goal Against",
+                ),
+                _event(
+                    "own-for",
+                    2,
+                    20,
+                    "Home",
+                    None,
+                    "Own Goal For",
+                ),
+            ]
+        ),
+        MatchInfo(None, "Home", "Away"),
+    )
+
+    teams = {row["team"]: row for row in metrics["teams"]}
+    assert teams["Home"]["goals"] == 1
+    assert teams["Away"]["goals"] == 0
+    assert metrics["goal_key_moment_count"] == 1
+    assert metrics["key_moment_research_cards"][0]["event_id"] == "own-for"
+    assert metrics["key_moments"][0]["category"] == "goal"
 
 
 def _events(rows: list[dict]) -> pd.DataFrame:

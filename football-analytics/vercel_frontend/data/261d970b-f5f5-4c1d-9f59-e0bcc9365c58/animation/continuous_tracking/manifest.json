@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "analysis_id": "261d970b-f5f5-4c1d-9f59-e0bcc9365c58",
+  "revision": 1,
+  "data_mode": "continuous_tracking",
+  "total_frames": 81,
+  "observed_frames": 81,
+  "interpolated_frames": 0,
+  "start_time": 1093.0,
+  "end_time": 1101.0,
+  "estimated_fps": 10.0,
+  "teams": {
+    "home": "Home",
+    "away": "Away"
+  },
+  "capabilities": {
+    "positions": true,
+    "ball": true,
+    "scalar_field": true,
+    "vector_field": false,
+    "labels": true,
+    "trails": false
+  },
+  "unsupported": [
+    "The compact product sequence omits velocity vectors and trails."
+  ],
+  "model_parameters": {
+    "source": "defensive_forces_phase2_key_sequence",
+    "kinematics": null
+  },
+  "chunks": [
+    {
+      "chunk_id": "phase2-key-sequence",
+      "period": 1,
+      "start_time": 1093.0,
+      "end_time": 1101.0,
+      "frame_count": 81,
+      "uncompressed_bytes": 1908838,
+      "url": "/api/football/analyses/261d970b-f5f5-4c1d-9f59-e0bcc9365c58/animation/chunks/phase2-key-sequence?revision=1"
+    }
+  ],
+  "limitations": [
+    "All player and ball positions shown as observed come from Metrica tracking; missing ball frames are not interpolated.",
+    "Player identities are anonymous shirt-number channels.",
+    "Force arrows are fitted model components, not measured physical forces.",
+    "The 2 x 2 metre grid is computational resolution, not an influence radius."
+  ]
+}

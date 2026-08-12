@@ -58,6 +58,10 @@ def calculate_basic_metrics(
         team_shots = shots.loc[shots["team"].eq(team)]
         team_touches = touches.loc[touches["team"].eq(team)]
         team_progressive = progressive.loc[progressive["team"].eq(team)]
+        team_own_goals_for = events.loc[
+            events["team"].eq(team)
+            & events["event_type"].eq("Own Goal For")
+        ]
         team_entries = final_third_entries.loc[
             final_third_entries["team"].eq(team)
         ]
@@ -73,7 +77,10 @@ def calculate_basic_metrics(
                     len(team_completed), len(team_passes)
                 ),
                 "shots": int(len(team_shots)),
-                "goals": int(team_shots["shot_outcome"].eq("Goal").sum()),
+                "goals": int(
+                    team_shots["shot_outcome"].eq("Goal").sum()
+                    + len(team_own_goals_for)
+                ),
                 "xg": _team_xg(team_shots),
                 "progressive_passes": int(len(team_progressive)),
                 "final_third_entries": int(len(team_entries)),
@@ -121,8 +128,14 @@ def calculate_basic_metrics(
         "top_player_touches": player_touch_rows,
         "player_profiles": player_profiles,
         "key_moments": key_moments,
+        "key_moment_count": int(len(key_moments)),
         "key_moment_research_cards": research_cards,
+        "key_moment_research_card_count": int(len(research_cards)),
         "brief_key_moments": research_cards[:3],
+        "brief_key_moment_count": int(min(3, len(research_cards))),
+        "goal_key_moment_count": int(
+            sum("goal" in row.get("categories", []) for row in research_cards)
+        ),
         "key_moment_score_config": (
             key_moment_config or KeyMomentScoreConfig()
         ).to_dict(),
@@ -277,6 +290,17 @@ def _key_moments(
                 "goal" if is_goal else "shot",
                 "进球" if is_goal else "射门",
                 event.get("shot_outcome") or "结果未知",
+            )
+        )
+
+    own_goals_for = events.loc[events["event_type"].eq("Own Goal For")]
+    for _, event in own_goals_for.iterrows():
+        moments.append(
+            _moment_row(
+                event,
+                "goal",
+                "进球",
+                "对手乌龙球（数据源 Own Goal For）",
             )
         )
 

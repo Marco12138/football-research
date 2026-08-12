@@ -76,6 +76,7 @@ async function loadDefensiveInteraction(result) {
       (payload.limitations || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("");
     document.getElementById("defensive-status").textContent =
       t("defense.ready", {frames: payload.frame_count});
+    renderDefensiveEvaluation(payload);
     renderDefensiveFrame();
   } catch (error) {
     document.getElementById("defensive-status").textContent = error.message;
@@ -140,6 +141,7 @@ function renderDefensiveFrame() {
   document.getElementById("defensive-counter").textContent =
     `${defensiveState.frameIndex + 1} / ${payload.frames.length}`;
   document.getElementById("defensive-timeline").value = defensiveState.frameIndex;
+  renderDefensiveExplanation(frame, selected);
 }
 
 function drawDefensiveControl(context, canvas, field) {
@@ -238,6 +240,96 @@ function drawDefensivePrediction(context, canvas, frame) {
 function selectedDefensiveForce(frame) {
   const id = document.getElementById("defensive-player").value;
   return (frame.forces || []).find((row) => row.player_id === id) || null;
+}
+
+function renderDefensiveExplanation(frame, selected) {
+  const table = document.getElementById("defensive-force-table");
+  if (!table) return;
+  if (!selected) {
+    table.innerHTML = "";
+    document.getElementById("defensive-diagnosis").textContent = t("common.insufficientData");
+    document.getElementById("defensive-dominant-force").textContent = "--";
+    document.getElementById("defensive-top-opponents").innerHTML = "";
+    return;
+  }
+  const forceNames = defensiveState.payload?.model?.force_names || Object.keys(selected.components || {});
+  const coefficients = defensiveCoefficients(selected.position_group, frame.defensive_state, forceNames);
+  const rows = forceNames.map((name, index) => {
+    const vector = selected.components?.[name] || [0, 0];
+    return {
+      name,
+      magnitude: Math.hypot(Number(vector[0]) || 0, Number(vector[1]) || 0),
+      coefficient: coefficients[index],
+    };
+  });
+  const dominant = [...rows].sort((a, b) => b.magnitude - a.magnitude)[0];
+  table.innerHTML = rows.map((row) => `
+    <tr${row.name === dominant?.name ? ' class="is-dominant"' : ""}>
+      <td><span class="force-swatch force-${escapeHtml(row.name)}"></span>${escapeHtml(t(`defense.force.${row.name}`))}</td>
+      <td>${row.magnitude.toFixed(4)}</td>
+      <td>${row.coefficient === null ? t("common.insufficientData") : signedNumber(row.coefficient, 3)}</td>
+    </tr>
+  `).join("");
+  document.getElementById("defensive-dominant-force").textContent = dominant
+    ? t("defense.dominant", {term: t(`defense.force.${dominant.name}`)})
+    : "--";
+  document.getElementById("defensive-diagnosis").textContent = dominant
+    ? t("defense.diagnosis", {
+        player: selected.player_id,
+        term: t(`defense.force.${dominant.name}`),
+        state: defensiveStateLabel(frame.defensive_state),
+      })
+    : t("common.insufficientData");
+  const opponents = selected.top_opponents || [];
+  document.getElementById("defensive-top-opponents").innerHTML = opponents.length
+    ? opponents.map((row) => `<span>${escapeHtml(row.player_name || row.player_id || t("common.insufficientData"))}</span>`).join("")
+    : `<span>${escapeHtml(t("common.insufficientData"))}</span>`;
+}
+
+function defensiveCoefficients(group, state, forceNames) {
+  const fit = defensiveState.payload?.model?.primary_phase2_fit || {};
+  const values = fit.state_coefficients?.[`${group}|${state}`]
+    || fit.group_coefficients?.[group]
+    || [];
+  return forceNames.map((_, index) => Number.isFinite(Number(values[index])) ? Number(values[index]) : null);
+}
+
+function renderDefensiveEvaluation(payload) {
+  const evaluation = payload.evaluation || {};
+  const gate = evaluation.gate || {};
+  const gateNode = document.getElementById("defensive-gate");
+  gateNode.textContent = gate.gate_pass ? t("defense.gatePassed") : t("defense.gateNotPassed");
+  gateNode.className = `status-pill ${gate.gate_pass ? "completed" : "queued"}`;
+  const independent = (evaluation.independent_test_metrics || []).filter((row) =>
+    Number(row.horizon_seconds) === 1 && row.scope === "overall" && row.scope_value === "all",
+  );
+  const metric = (model) => independent.find((row) => row.model === model)?.position_rmse;
+  const cross = evaluation.cross_validation_one_second_mean_rmse || {};
+  document.getElementById("defensive-evaluation-summary").innerHTML = `
+    <span><b>${t("defense.game3")}</b>${formatRmse(metric("constant_velocity"))} → ${formatRmse(metric("phase2"))}</span>
+    <span><b>${t("defense.crossValidation")}</b>${formatRmse(cross.constant_velocity)} → ${formatRmse(cross.phase2)}</span>
+  `;
+  const ablations = evaluation.ablation || [];
+  const full = ablations.find((row) => row.ablation === "full_phase2")?.position_rmse;
+  document.getElementById("defensive-ablation-table").innerHTML = ablations.map((row) => {
+    const delta = Number.isFinite(Number(full)) ? Number(row.position_rmse) - Number(full) : null;
+    return `<tr${row.ablation === "full_phase2" ? ' class="is-baseline"' : ""}>
+      <td>${escapeHtml(t(`defense.ablation.${row.ablation}`))}</td>
+      <td>${formatRmse(row.position_rmse)}</td>
+      <td>${delta === null ? "--" : signedNumber(delta, 4)}</td>
+    </tr>`;
+  }).join("");
+}
+
+function signedNumber(value, digits) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return "--";
+  return `${number >= 0 ? "+" : ""}${number.toFixed(digits)}`;
+}
+
+function formatRmse(value) {
+  const number = Number(value);
+  return Number.isFinite(number) ? `${number.toFixed(4)} m` : "--";
 }
 
 function defensiveCanvasPoint(canvas, point) {

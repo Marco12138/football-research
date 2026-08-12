@@ -528,8 +528,15 @@ class AnalysisService:
             raise ValueError(
                 "Defensive Interaction artifact dataset does not match analysis."
             )
+        ablation = _defensive_ablation_rows(
+            self.storage.defensive_interaction_ablation_path()
+        )
+        sequence_frames = _enrich_defensive_sequence_frames(
+            sequence.get("frames", [])
+        )
         return {
             **sequence,
+            "frames": sequence_frames,
             "analysis_id": analysis_id,
             "revision": selected_revision,
             "available": True,
@@ -548,6 +555,7 @@ class AnalysisService:
                 "cross_validation_one_second_mean_rmse": report.get(
                     "cross_validation_one_second_mean_rmse", {}
                 ),
+                "ablation": ablation,
             },
             "links": {
                 "self": (
@@ -1840,6 +1848,11 @@ class AnalysisService:
             manifest["data_mode"],
             chunk_id,
         )
+        self._restore_cloud_revision_if_needed(
+            analysis_id,
+            int(manifest["revision"]),
+            required=path,
+        )
         if not path.exists():
             raise FileNotFoundError(
                 f"Animation chunk file is unavailable: {chunk_id}"
@@ -2237,9 +2250,18 @@ class AnalysisService:
         """Restore a revision from R2 after a stateless cold start."""
         if required.exists() or self.cloud is None:
             return
+        revision_root = self.storage.revision_dir(analysis_id, revision)
+        try:
+            relative = required.relative_to(revision_root).as_posix()
+        except ValueError:
+            relative = ""
+        if relative and self.cloud.get_file(
+            f"analyses/{analysis_id}/revisions/{revision}/{relative}",
+            required,
+        ):
+            return
         self.cloud.restore_prefix(
-            f"analyses/{analysis_id}/revisions/{revision}",
-            self.storage.revision_dir(analysis_id, revision),
+            f"analyses/{analysis_id}/revisions/{revision}", revision_root
         )
 
     def restore_cloud_inputs(self, analysis_id: str) -> int:
@@ -2685,6 +2707,73 @@ def _tracking_report(result: dict[str, Any]) -> str:
         ]
     )
     return "\n".join(lines)
+
+
+def _defensive_ablation_rows(path: Path) -> list[dict[str, Any]]:
+    """Read the Game-3 one-second Phase-2 ablation rows."""
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    selected = [
+        row
+        for row in rows
+        if row.get("test_game") == "sample-game-3"
+        and row.get("scope") == "overall"
+        and row.get("scope_value") == "all"
+        and float(row.get("horizon_seconds") or 0.0) == 1.0
+    ]
+    return [
+        {
+            "ablation": row.get("ablation"),
+            "removed_terms": [
+                item
+                for item in str(row.get("removed_terms") or "").split("+")
+                if item
+            ],
+            "state_gating": str(row.get("state_gating")).lower() == "true",
+            "position_rmse": float(row["position_rmse"]),
+            "position_mae": float(row["position_mae"]),
+            "sample_count": int(row["sample_count"]),
+            "improvement_vs_constant_velocity": float(
+                row["improvement_vs_constant_velocity"]
+            ),
+        }
+        for row in selected
+    ]
+
+
+def _enrich_defensive_sequence_frames(
+    frames: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Resolve indexed opponent evidence without inferring identities."""
+    enriched: list[dict[str, Any]] = []
+    for source_frame in frames:
+        frame = dict(source_frame)
+        defending_team = frame.get("defending_team")
+        opponents = [
+            player
+            for player in frame.get("players", [])
+            if player.get("team") != defending_team
+        ]
+        force_rows = []
+        for source_row in frame.get("forces", []):
+            row = dict(source_row)
+            row["top_opponents"] = [
+                {
+                    "index": index,
+                    "player_id": opponents[index].get("id"),
+                    "player_name": opponents[index].get("name"),
+                    "team": opponents[index].get("team"),
+                    "observed": bool(opponents[index].get("observed", True)),
+                }
+                for index in row.get("top_opponent_indices", [])
+                if isinstance(index, int) and 0 <= index < len(opponents)
+            ]
+            force_rows.append(row)
+        frame["forces"] = force_rows
+        enriched.append(frame)
+    return enriched
 
 
 def _evaluation_markdown(payload: dict[str, Any]) -> str:

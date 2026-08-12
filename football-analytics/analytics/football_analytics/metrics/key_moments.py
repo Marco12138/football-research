@@ -144,6 +144,7 @@ def _candidate_events(
     )
     mask = (
         events["event_type"].eq("Shot")
+        | events["event_type"].eq("Own Goal For")
         | set_piece
         | event_ids.isin(progressive_event_ids)
         | event_ids.isin(final_third_entry_event_ids)
@@ -166,7 +167,9 @@ def _score_event(
     event_type = _optional_text(event.get("event_type")) or "Unknown"
     shot_outcome = _optional_text(event.get("shot_outcome"))
     pass_type = _optional_text(event.get("pass_type"))
-    is_goal = event_type == "Shot" and shot_outcome == "Goal"
+    is_goal = (
+        event_type == "Shot" and shot_outcome == "Goal"
+    ) or event_type == "Own Goal For"
     is_shot = event_type == "Shot"
     is_progressive = event_id in progressive_event_ids
     is_entry = event_id in final_third_entry_event_ids
@@ -385,6 +388,8 @@ def _event_detail(
         return f"{player}失误后{seconds:.1f}秒被对手射门"
     if event.get("event_type") == "Shot":
         return _optional_text(event.get("shot_outcome")) or "结果未知"
+    if event.get("event_type") == "Own Goal For":
+        return "对手乌龙球（数据源 Own Goal For）"
     if event.get("pass_type") == "Corner":
         return "角球"
     if event.get("pass_type") == "Free Kick":

@@ -32319,7 +32319,11 @@
       "touch_proxy": "Count of Ball Receipt*, Carry, Dribble, Pass, and Shot events; not an official optical-tracking touch count.",
       "attack_zone": "Event x-coordinate split into 0-40, 40-80, and 80-120.",
       "pass_network": "Completed passer-recipient links; edges require at least two passes."
-    }
+    },
+    "key_moment_count": 78,
+    "key_moment_research_card_count": 309,
+    "brief_key_moment_count": 3,
+    "goal_key_moment_count": 2
   },
   "visualizations": [
     {
@@ -32391,7 +32395,7 @@
       "decay_exponent": 2.0,
       "max_speed": 8.0,
       "max_frames": 200,
-      "epsilon": 1e-09,
+      "epsilon": 1E-9,
       "model_version": "v2",
       "reaction_time": 0.4,
       "effective_speed": 6.0,

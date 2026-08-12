@@ -344,8 +344,11 @@ with StatsBomb or SkillCorner analyses.
 The response includes `analysis_id`, `revision`, the 81-frame observed key
 sequence, per-frame players and ball, a 2-metre pitch-control grid, six fitted
 defensive interaction components, observed and predicted endpoints, selected
-defender, model parameters, independent-test/CV gate evidence, provenance,
-and limitations. Every sequence frame has `is_observed=true` and
+defender, model parameters, independent-test/CV gate evidence, Game-3
+leave-one-term-out `evaluation.ablation` rows, provenance, and limitations.
+Each defender force row also includes `top_opponents`, resolved from the
+same observed frame without inferring identities across frames. Every sequence
+frame has `is_observed=true` and
 `is_interpolated=false`.
 
 The endpoint does not change the existing `/results`, animation, dense

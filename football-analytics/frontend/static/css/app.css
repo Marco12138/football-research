@@ -724,6 +724,44 @@ button:disabled { cursor: not-allowed; opacity: 0.58; }
 .legend-line.force-total { border-color: #8a949d; }
 .legend-line.force-actual { border-color: #45a76f; }
 .legend-line.force-model { border-color: #d8a31a; border-top-style: dashed; }
+.defensive-research-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
+  gap: 24px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.defensive-explanation-band,
+.defensive-evidence-band { min-width: 0; }
+.defensive-band-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+.defensive-band-heading h4 { margin: 2px 0 0; font-size: 16px; }
+.defensive-band-heading > strong { color: var(--blue-dark); font-size: 12px; text-align: right; }
+.table-scroll { max-width: 100%; overflow-x: auto; }
+.compact-data-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.compact-data-table th,
+.compact-data-table td { padding: 8px 7px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.compact-data-table th { color: var(--muted); font-size: 10px; text-transform: uppercase; }
+.compact-data-table tr.is-dominant td { background: #fff6d9; font-weight: 700; }
+.compact-data-table tr.is-baseline td { font-weight: 700; }
+.force-swatch { display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: #8a949d; }
+.force-ball_carrier { background: #d8a31a; }
+.force-threat_opponents { background: #d9534f; }
+.force-teammate_repulsion { background: #8555a8; }
+.force-goal_side { background: #2f8c7e; }
+.force-formation_recovery { background: #6d9434; }
+.defensive-opponents-label { margin: 14px 0 7px; color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+.defensive-opponent-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.defensive-opponent-list span { padding: 5px 8px; border: 1px solid var(--line); font-size: 11px; }
+.defensive-evaluation-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.defensive-evaluation-summary span { padding: 10px 0; border-top: 2px solid var(--blue-dark); font-size: 12px; }
+.defensive-evaluation-summary b { display: block; margin-bottom: 4px; color: var(--muted); font-size: 10px; }
 
 .replay-workspace {
   display: grid;
@@ -980,6 +1018,7 @@ select:disabled { background: #edf0f2; color: #7b8794; }
   .pitch-control-facts { width: 100%; margin-top: 12px; }
   .defensive-interaction-layout { display: block; }
   .defensive-interaction-facts { width: 100%; margin-top: 14px; }
+  .defensive-research-grid { grid-template-columns: 1fr; }
   .defensive-playback-controls { grid-template-columns: repeat(3, 1fr); }
   .defensive-timeline { grid-column: 1 / -1; }
   .moment-panel { min-height: 0; }
