@@ -38,7 +38,18 @@ STATSBOMB_MATCH_DATASETS = {
 
 SKILLCORNER_MATCH_DATASETS = {
     f"skillcorner-match-{match_id}": match_id
-    for match_id in (1886347, 2017461, 2015213, 2013725)
+    for match_id in (
+        1886347,
+        1899585,
+        1925299,
+        1953632,
+        1996435,
+        2006229,
+        2011166,
+        2013725,
+        2015213,
+        2017461,
+    )
 }
 
 

@@ -335,6 +335,30 @@ DATASET_CATALOG: tuple[DatasetDescriptor, ...] = (
         ),
     ),
     _skillcorner_match_descriptor(
+        1899585,
+        "SkillCorner Auckland FC vs Wellington Phoenix",
+    ),
+    _skillcorner_match_descriptor(
+        1925299,
+        "SkillCorner Brisbane Roar vs Perth Glory",
+    ),
+    _skillcorner_match_descriptor(
+        1953632,
+        "SkillCorner Central Coast Mariners vs Melbourne City",
+    ),
+    _skillcorner_match_descriptor(
+        1996435,
+        "SkillCorner Sydney FC vs Adelaide United",
+    ),
+    _skillcorner_match_descriptor(
+        2006229,
+        "SkillCorner Melbourne City vs Macarthur FC",
+    ),
+    _skillcorner_match_descriptor(
+        2011166,
+        "SkillCorner Wellington Phoenix vs Melbourne Victory",
+    ),
+    _skillcorner_match_descriptor(
         2017461,
         "SkillCorner Melbourne Victory vs Auckland",
     ),

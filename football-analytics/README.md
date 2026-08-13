@@ -207,17 +207,20 @@ Phase 2 以六类低容量向量项描述防守移动：速度衰减、持球人
 基线 0.7410 米，两项预设门槛均通过。该结论只适用于三场匿名 Metrica 样例，
 不构成职业球员评价。
 
-Game 3 的分析页提供 81 帧关键进球序列，可切换控制力、六类作用箭头和
+三场 Metrica 分析页均提供关键进球序列，可切换控制力、六类作用箭头和
 实测/预测终点，并随所选防守球员显示当前主导作用、位置/状态系数、三名主要
-牵制对象和六组消融结果。公网打包样例使用分析 ID
+牵制对象和六组消融结果。射门下拉框允许把本场任意已记录射门设为回放锚点，
+每个片段只使用该射门前的真实 tracking 帧。公网打包样例使用分析 ID
 `261d970b-f5f5-4c1d-9f59-e0bcc9365c58`，只分发约 2.3 MB 派生结果与紧凑回放，
 不重复分发大型原始 tracking 文件。完整定义、消融和边界见
 [docs/defensive-forces-phase2.md](docs/defensive-forces-phase2.md)。
 
-### SkillCorner 四场跟踪样例
+### SkillCorner 十场跟踪样例
 
-比赛 `1886347`、`2017461`、`2015213`、`2013725` 的开放广播 tracking
-已验证，其中首场为 Auckland FC vs Newcastle United Jets FC：
+固定开源版本中的 10 场 A-League 广播 tracking 已纳入独立来源层验证，
+比赛 ID 为 `1886347`、`1899585`、`1925299`、`1953632`、`1996435`、
+`2006229`、`2011166`、`2013725`、`2015213`、`2017461`。其中首场为
+Auckland FC vs Newcastle United Jets FC：
 
 - 10 Hz JSONL，59,061 个记录行；
 - 可读取球位置、5,079 条动态事件和 454 个比赛阶段区间；
@@ -225,8 +228,17 @@ Game 3 的分析页提供 81 帧关键进球序列，可切换控制力、六类
 - 页面仍明确显示官方限制：广播画面外位置可能为推断，球员身份准确率约
   97%，速度与加速度需要平滑和异常控制。
 - 事件密集窗口按 12,000 → 15,000 → 18,000 帧确定性扩展，不受全场
-  `max_frames=200` 限制；四场共 291 张 Shot/Pass 研究卡均可生成 v2 关键帧，
+  `max_frames=200` 限制；研究卡均可生成 v2 关键帧，
   每帧可见 20–22 人。
+- 防守交互 Phase 2 使用同样六力项，但按 SkillCorner 的 10 Hz 时标独立
+  选择尺度、拟合系数和执行整场留一验证；Metrica 样本不进入训练。
+
+SkillCorner 10 折整场留一的 1 秒平均 RMSE 从匀速基线 0.8194 米降至 Phase 2
+的 0.7879 米，改善 3.84%；预指定比赛改善 4.49%，两项预设门槛均通过。
+30 组可比较系数的符号一致率为 70.0%，六组消融排序的跨来源 Spearman 为
+0.943。球门侧保护与阵型恢复在两个来源中都是移除后误差增幅最大的组合，但
+系数符号并未全部复现，结果仍是跨来源初步证据而非因果结论。详见
+[docs/defensive-forces-phase2.md](docs/defensive-forces-phase2.md)。
 
 球员姓名遵循证据边界：SkillCorner 使用供应商 roster，StatsBomb 360
 只标注事件记录能够确认的执行者；Metrica 保持匿名编号。
@@ -652,11 +664,11 @@ curl \
   "http://127.0.0.1:8012/api/football/analyses/ANALYSIS_ID/keyframes/EVENT_ID/pitch-control?revision=1&model_version=v2&impute_missing=false"
 ```
 
-读取 Metrica Game 3 防守交互关键序列：
+读取 Metrica 防守交互关键序列；`anchor_frame` 可选择本场任意射门帧：
 
 ```bash
 curl \
-  "http://127.0.0.1:8012/api/football/analyses/ANALYSIS_ID/defensive-interaction?revision=1"
+  "http://127.0.0.1:8012/api/football/analyses/ANALYSIS_ID/defensive-interaction?revision=1&anchor_frame=2289"
 ```
 
 创建样例任务：
@@ -761,8 +773,9 @@ MVP 保留可读 JSON 以便科研复核，二进制格式和 Web Worker 只在�
 - 360 只覆盖事件时刻和摄像机可见区域，不能代表连续空间控制。
 - StatsBomb 样例缺少连续速度与朝向，相关权重不会产生实际效果。
 - 连续 tracking 样例只用于验证接口与计算，不代表完整职业比赛采集质量。
-- 防守交互 Phase 2 只在三场匿名 Metrica 样例内通过门槛，作用箭头不是物理力、
-  因果效应或球员能力分数。
+- 防守交互 Phase 2 的 Metrica 与 SkillCorner 结果按来源独立拟合和报告；
+  SkillCorner 含画面外供应商外推位置。作用箭头不是物理力、因果效应或球员
+  能力分数。
 - 速度估计依赖时间戳、坐标尺度和身份映射；平滑及阈值会影响向量结果。
 - 插值默认关闭；即使启用，也只用于短缺口展示并始终标记为插值帧。
 - 人工战术评价是审查记录，不等同于统计验证或模型有效性证明。

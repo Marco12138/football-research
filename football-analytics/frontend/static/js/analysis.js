@@ -8,6 +8,7 @@ let feedbackRows = [];
 const pitchControlState = {eventId: null, payload: null};
 const defensiveState = {
   payload: null,
+  revision: null,
   frameIndex: 0,
   playing: false,
   timer: null,
@@ -56,21 +57,29 @@ async function loadDefensiveInteraction(result) {
   const panel = document.getElementById("defensive-interaction-panel");
   if (!panel) return;
   const datasetId = result?.match?.match_id || result?.data_quality?.dataset_id;
-  if (datasetId !== "metrica-sample-game-3") {
+  if (!["metrica-sample-game-1", "metrica-sample-game-2", "metrica-sample-game-3"].includes(datasetId)) {
     panel.hidden = true;
     return;
   }
   panel.hidden = false;
+  defensiveState.revision = result.revision;
+  await fetchDefensiveInteraction();
+}
+
+async function fetchDefensiveInteraction(anchorFrame = null) {
   document.getElementById("defensive-status").textContent = t("defense.loading");
   try {
+    const anchorQuery = anchorFrame === null ? "" : `&anchor_frame=${encodeURIComponent(anchorFrame)}`;
     const payload = await apiFetch(
-      `/api/football/analyses/${analysisId}/defensive-interaction?revision=${result.revision}`,
+      `/api/football/analyses/${analysisId}/defensive-interaction?revision=${defensiveState.revision}${anchorQuery}`,
     );
+    stopDefensivePlayback();
     defensiveState.payload = payload;
     defensiveState.frameIndex = 0;
     const timeline = document.getElementById("defensive-timeline");
     timeline.max = Math.max(0, payload.frames.length - 1);
     timeline.value = 0;
+    populateDefensiveAnchors(payload);
     populateDefensivePlayers(payload);
     document.getElementById("defensive-limitations").innerHTML =
       (payload.limitations || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("");
@@ -81,6 +90,17 @@ async function loadDefensiveInteraction(result) {
   } catch (error) {
     document.getElementById("defensive-status").textContent = error.message;
   }
+}
+
+function populateDefensiveAnchors(payload) {
+  const select = document.getElementById("defensive-anchor");
+  const selected = String(payload.anchor_event?.frame_id || "");
+  select.innerHTML = (payload.shot_anchors || []).map((shot) => {
+    const goal = shot.is_goal ? ` · ${t("defense.goalTag")}` : "";
+    const player = shot.player ? ` · ${shot.player}` : "";
+    return `<option value="${shot.anchor_frame}">${formatMatchClock(shot.timestamp)} · ${escapeHtml(shot.team)}${escapeHtml(player)}${goal}</option>`;
+  }).join("");
+  if (selected) select.value = selected;
 }
 
 function populateDefensivePlayers(payload) {
@@ -253,13 +273,15 @@ function renderDefensiveExplanation(frame, selected) {
     return;
   }
   const forceNames = defensiveState.payload?.model?.force_names || Object.keys(selected.components || {});
-  const coefficients = defensiveCoefficients(selected.position_group, frame.defensive_state, forceNames);
+  const fallbackCoefficients = defensiveCoefficients(selected.position_group, frame.defensive_state, forceNames);
   const rows = forceNames.map((name, index) => {
     const vector = selected.components?.[name] || [0, 0];
     return {
       name,
       magnitude: Math.hypot(Number(vector[0]) || 0, Number(vector[1]) || 0),
-      coefficient: coefficients[index],
+      coefficient: Number.isFinite(Number(selected.coefficients?.[name]))
+        ? Number(selected.coefficients[name])
+        : fallbackCoefficients[index],
     };
   });
   const dominant = [...rows].sort((a, b) => b.magnitude - a.magnitude)[0];
@@ -300,14 +322,18 @@ function renderDefensiveEvaluation(payload) {
   const gateNode = document.getElementById("defensive-gate");
   gateNode.textContent = gate.gate_pass ? t("defense.gatePassed") : t("defense.gateNotPassed");
   gateNode.className = `status-pill ${gate.gate_pass ? "completed" : "queued"}`;
-  const independent = (evaluation.independent_test_metrics || []).filter((row) =>
-    Number(row.horizon_seconds) === 1 && row.scope === "overall" && row.scope_value === "all",
-  );
-  const metric = (model) => independent.find((row) => row.model === model)?.position_rmse;
+  const heldOut = evaluation.selected_match_held_out_metrics || [];
+  const metric = (model) => heldOut.find((row) => row.model === model)?.position_rmse;
   const cross = evaluation.cross_validation_one_second_mean_rmse || {};
+  const skillcorner = evaluation.skillcorner_replication || {};
+  const skillRmse = skillcorner.one_second_mean_rmse || {};
+  const replicationLine = skillcorner.available
+    ? `<span><b>${t("defense.skillcornerReplication", {matches: skillcorner.match_count})}</b>${formatRmse(skillRmse.constant_velocity)} → ${formatRmse(skillRmse.phase2)} · ${t("defense.signAgreement", {rate: formatPercent(skillcorner.coefficient_sign_agreement_rate)})}</span>`
+    : `<span><b>${t("defense.skillcornerReplicationPending")}</b></span>`;
   document.getElementById("defensive-evaluation-summary").innerHTML = `
-    <span><b>${t("defense.game3")}</b>${formatRmse(metric("constant_velocity"))} → ${formatRmse(metric("phase2"))}</span>
+    <span><b>${t("defense.selectedHeldOut")}</b>${formatRmse(metric("constant_velocity"))} → ${formatRmse(metric("phase2"))}</span>
     <span><b>${t("defense.crossValidation")}</b>${formatRmse(cross.constant_velocity)} → ${formatRmse(cross.phase2)}</span>
+    ${replicationLine}
   `;
   const ablations = evaluation.ablation || [];
   const full = ablations.find((row) => row.ablation === "full_phase2")?.position_rmse;
@@ -330,6 +356,11 @@ function signedNumber(value, digits) {
 function formatRmse(value) {
   const number = Number(value);
   return Number.isFinite(number) ? `${number.toFixed(4)} m` : "--";
+}
+
+function formatPercent(value) {
+  const number = Number(value);
+  return Number.isFinite(number) ? `${(number * 100).toFixed(1)}%` : "--";
 }
 
 function defensiveCanvasPoint(canvas, point) {
@@ -2356,6 +2387,9 @@ document.getElementById("defensive-timeline").addEventListener("input", (event) 
   setDefensiveFrame(event.currentTarget.value);
 });
 document.getElementById("defensive-player").addEventListener("change", renderDefensiveFrame);
+document.getElementById("defensive-anchor").addEventListener("change", (event) => {
+  fetchDefensiveInteraction(Number(event.currentTarget.value));
+});
 for (const id of ["defensive-layer-control", "defensive-layer-forces", "defensive-layer-trajectories"]) {
   document.getElementById(id).addEventListener("change", renderDefensiveFrame);
 }

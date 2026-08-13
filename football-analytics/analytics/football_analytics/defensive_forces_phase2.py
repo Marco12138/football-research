@@ -12,7 +12,7 @@ validated professional player-evaluation standard.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
@@ -28,6 +28,7 @@ from .defensive_forces import (
     PITCH_LENGTH,
     PITCH_WIDTH,
     POSITION_GROUPS,
+    SMOOTH_WINDOW,
     GameArrays,
     _decay,
     _unit,
@@ -106,11 +107,25 @@ class Phase2Samples:
     phase2_features: np.ndarray
     ball_features: np.ndarray
     nearest_opponent_features: np.ndarray
+    duration_seconds: float | None = None
+    target_observed: np.ndarray = field(
+        default_factory=lambda: np.empty(0, dtype=bool)
+    )
+    scene_observed_ratio: np.ndarray = field(
+        default_factory=lambda: np.empty(0, dtype=float)
+    )
 
     @property
     def size(self) -> int:
         """Return sample count."""
         return int(self.frame_indices.size)
+
+    @property
+    def prediction_duration(self) -> float:
+        """Return explicit source duration or the legacy 25 Hz duration."""
+        if self.duration_seconds is not None:
+            return float(self.duration_seconds)
+        return self.horizon_frames * DT
 
 
 def load_metrica_events(root: str | Path) -> pd.DataFrame:
@@ -241,9 +256,10 @@ def classify_defensive_state(
     own_goal_x: float,
     frame_index: int,
     last_turnover_frame: int | None,
+    transition_window_frames: int = TRANSITION_WINDOW_FRAMES,
 ) -> str:
     """Classify one defensive frame with explicit metre-space rules."""
-    if last_turnover_frame is not None and frame_index - last_turnover_frame <= TRANSITION_WINDOW_FRAMES:
+    if last_turnover_frame is not None and frame_index - last_turnover_frame <= transition_window_frames:
         return "defensive_transition"
     oriented_ball_x = float(ball[0]) if own_goal_x == 0 else PITCH_LENGTH - float(ball[0])
     if oriented_ball_x <= 22.0:
@@ -350,7 +366,9 @@ def build_phase2_samples(
     """Build leak-free within-game samples for one prediction horizon."""
     if horizon_frames <= 0:
         raise ValueError("horizon_frames must be positive")
-    vel = derive_velocities(game.xy)
+    smoothing_seconds = SMOOTH_WINDOW / FPS
+    smoothing_frames = max(1, int(round(smoothing_seconds * game.fps)))
+    vel = derive_velocities(game.xy, window=smoothing_frames, fps=game.fps)
     goals = defending_goal_sides(game, groups)
     last_change = _last_possession_changes(possession.team)
     rows: dict[str, list[Any]] = {
@@ -372,7 +390,11 @@ def build_phase2_samples(
         if own_goal_x is None:
             continue
         state = classify_defensive_state(
-            game.ball[frame_index], own_goal_x, frame_index, last_change[frame_index]
+            game.ball[frame_index],
+            own_goal_x,
+            frame_index,
+            last_change[frame_index],
+            max(1, int(round(3.0 * game.fps))),
         )
         team_mask = game.team_mask(defending)
         opponent_mask = ~team_mask
@@ -406,7 +428,7 @@ def build_phase2_samples(
             if phase2 is None or phase1 is None:
                 continue
             phase1_block = phase1.reshape(len(PHASE1_FORCE_NAMES), 2)
-            duration = horizon_frames * DT
+            duration = horizon_frames / game.fps
             target_dv = (truth - pos) / duration - velocity
             rows["frame"].append(frame_index)
             rows["player_index"].append(player_index)
@@ -422,9 +444,26 @@ def build_phase2_samples(
             rows["phase2"].append(phase2[0])
             rows["ball"].append(phase2[0][1])
             rows["nearest"].append(phase1_block[2])
+            if game.observed_mask is None:
+                rows.setdefault("target_observed", []).append(True)
+                rows.setdefault("scene_observed_ratio", []).append(1.0)
+            else:
+                rows.setdefault("target_observed", []).append(
+                    bool(
+                        game.observed_mask[frame_index, player_index]
+                        and game.observed_mask[frame_index + horizon_frames, player_index]
+                    )
+                )
+                visible = np.isfinite(game.xy[frame_index, :, 0])
+                denominator = int(np.sum(visible))
+                observed = game.observed_mask[frame_index] & visible
+                rows.setdefault("scene_observed_ratio", []).append(
+                    float(np.sum(observed) / denominator) if denominator else 0.0
+                )
     return Phase2Samples(
         game_id=game.game_id,
         horizon_frames=horizon_frames,
+        duration_seconds=horizon_frames / game.fps,
         frame_indices=np.asarray(rows["frame"], dtype=int),
         player_indices=np.asarray(rows["player_index"], dtype=int),
         player_ids=np.asarray(rows["player"], dtype=object),
@@ -439,6 +478,8 @@ def build_phase2_samples(
         phase2_features=np.asarray(rows["phase2"], dtype=float).reshape(-1, len(PHASE2_FORCE_NAMES), 2),
         ball_features=np.asarray(rows["ball"], dtype=float).reshape(-1, 2),
         nearest_opponent_features=np.asarray(rows["nearest"], dtype=float).reshape(-1, 2),
+        target_observed=np.asarray(rows.get("target_observed", []), dtype=bool),
+        scene_observed_ratio=np.asarray(rows.get("scene_observed_ratio", []), dtype=float),
     )
 
 
@@ -449,10 +490,14 @@ def concatenate_samples(samples: Sequence[Phase2Samples]) -> Phase2Samples:
     horizon = samples[0].horizon_frames
     if any(item.horizon_frames != horizon for item in samples):
         raise ValueError("Cannot combine different horizons")
+    duration = samples[0].prediction_duration
+    if any(abs(item.prediction_duration - duration) > 1e-9 for item in samples):
+        raise ValueError("Cannot combine samples with different prediction durations")
     concatenate = lambda name: np.concatenate([getattr(item, name) for item in samples], axis=0)
     return Phase2Samples(
         game_id="+".join(item.game_id for item in samples),
         horizon_frames=horizon,
+        duration_seconds=duration,
         frame_indices=concatenate("frame_indices"),
         player_indices=concatenate("player_indices"),
         player_ids=concatenate("player_ids"),
@@ -467,6 +512,36 @@ def concatenate_samples(samples: Sequence[Phase2Samples]) -> Phase2Samples:
         phase2_features=concatenate("phase2_features"),
         ball_features=concatenate("ball_features"),
         nearest_opponent_features=concatenate("nearest_opponent_features"),
+        target_observed=concatenate("target_observed"),
+        scene_observed_ratio=concatenate("scene_observed_ratio"),
+    )
+
+
+def subset_samples(samples: Phase2Samples, mask: np.ndarray) -> Phase2Samples:
+    """Return a deterministic row subset while preserving sample provenance."""
+    selected = np.asarray(mask, dtype=bool)
+    if selected.shape != (samples.size,):
+        raise ValueError("Sample mask must match the number of rows")
+    return Phase2Samples(
+        game_id=samples.game_id,
+        horizon_frames=samples.horizon_frames,
+        duration_seconds=samples.duration_seconds,
+        frame_indices=samples.frame_indices[selected],
+        player_indices=samples.player_indices[selected],
+        player_ids=samples.player_ids[selected],
+        groups=samples.groups[selected],
+        states=samples.states[selected],
+        possession_sources=samples.possession_sources[selected],
+        positions=samples.positions[selected],
+        velocities=samples.velocities[selected],
+        true_positions=samples.true_positions[selected],
+        target_dv=samples.target_dv[selected],
+        phase1_features=samples.phase1_features[selected],
+        phase2_features=samples.phase2_features[selected],
+        ball_features=samples.ball_features[selected],
+        nearest_opponent_features=samples.nearest_opponent_features[selected],
+        target_observed=samples.target_observed[selected],
+        scene_observed_ratio=samples.scene_observed_ratio[selected],
     )
 
 
@@ -500,7 +575,7 @@ def evaluate_model_suite(
     disable_state_gating: bool = False,
 ) -> list[dict[str, Any]]:
     """Return overall and group/state metrics for all six model variants."""
-    duration = samples.horizon_frames * DT
+    duration = samples.prediction_duration
     actual_displacement = samples.true_positions - samples.positions
     predictions: dict[str, np.ndarray] = {
         "stationary": samples.positions.copy(),

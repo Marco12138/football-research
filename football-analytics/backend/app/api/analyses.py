@@ -185,11 +185,13 @@ def get_defensive_interaction(
     analysis_id: str,
     request: Request,
     revision: int | None = Query(default=None, ge=1),
+    anchor_frame: int | None = Query(default=None, ge=0),
 ):
     """Return the Phase-2 Metrica defensive-interaction key sequence."""
     return _service(request).load_defensive_interaction(
         analysis_id,
         revision=revision,
+        anchor_frame=anchor_frame,
     )
 
 

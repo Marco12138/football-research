@@ -503,6 +503,7 @@ class AnalysisService:
         self,
         analysis_id: str,
         revision: int | None = None,
+        anchor_frame: int | None = None,
     ) -> dict[str, Any]:
         """Return the evidence-gated Metrica Phase-2 sequence and metrics."""
         record = self._get_or_raise(analysis_id)
@@ -511,13 +512,34 @@ class AnalysisService:
             raise RuntimeError("Analysis has no completed revision.")
         self.load_result(analysis_id, selected_revision)
         dataset_id = str(record.inputs_json.get("dataset_id") or "")
-        if dataset_id != "metrica-sample-game-3":
+        supported = {
+            "metrica-sample-game-1",
+            "metrica-sample-game-2",
+            "metrica-sample-game-3",
+        }
+        if dataset_id not in supported:
             raise ValueError(
-                "Defensive Interaction Phase 2 is available only for Metrica "
-                "metrica-sample-game-3; other providers are not pooled."
+                "Defensive Interaction Phase 2 is available only for the three "
+                "Metrica samples; other providers are not pooled."
             )
-        sequence_path = self.storage.defensive_interaction_sequence_path()
+        sequence_path = self.storage.defensive_interaction_sequence_path(
+            dataset_id, anchor_frame
+        )
         report_path = self.storage.defensive_interaction_report_path()
+        legacy_sequence = self.storage.defensive_interaction_sequence_path()
+        if (
+            not sequence_path.exists()
+            and dataset_id == "metrica-sample-game-3"
+            and anchor_frame is None
+            and legacy_sequence.exists()
+        ):
+            sequence_path = legacy_sequence
+        if not sequence_path.exists():
+            _build_metrica_defensive_sequence(
+                self.storage,
+                dataset_id,
+                anchor_frame,
+            )
         if not sequence_path.exists() or not report_path.exists():
             raise FileNotFoundError(
                 "Defensive Interaction Phase-2 artifacts are unavailable."
@@ -529,7 +551,15 @@ class AnalysisService:
                 "Defensive Interaction artifact dataset does not match analysis."
             )
         ablation = _defensive_ablation_rows(
-            self.storage.defensive_interaction_ablation_path()
+            self.storage.defensive_interaction_ablation_path(),
+            dataset_id.removeprefix("metrica-"),
+        )
+        held_out_metrics = _defensive_cv_rows(
+            self.storage.defensive_interaction_cross_validation_path(),
+            dataset_id.removeprefix("metrica-"),
+        )
+        skillcorner_replication = _skillcorner_replication_summary(
+            self.storage.defensive_interaction_skillcorner_report_path()
         )
         sequence_frames = _enrich_defensive_sequence_frames(
             sequence.get("frames", [])
@@ -552,15 +582,18 @@ class AnalysisService:
                 "independent_test_metrics": report.get(
                     "independent_test_metrics", []
                 ),
+                "selected_match_held_out_metrics": held_out_metrics,
                 "cross_validation_one_second_mean_rmse": report.get(
                     "cross_validation_one_second_mean_rmse", {}
                 ),
                 "ablation": ablation,
+                "skillcorner_replication": skillcorner_replication,
             },
             "links": {
                 "self": (
                     f"/api/football/analyses/{analysis_id}/"
                     "defensive-interaction"
+                    + (f"?anchor_frame={anchor_frame}" if anchor_frame is not None else "")
                 ),
                 "detail_page": f"/analyses/{analysis_id}",
             },
@@ -2709,8 +2742,11 @@ def _tracking_report(result: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def _defensive_ablation_rows(path: Path) -> list[dict[str, Any]]:
-    """Read the Game-3 one-second Phase-2 ablation rows."""
+def _defensive_ablation_rows(
+    path: Path,
+    test_game: str = "sample-game-3",
+) -> list[dict[str, Any]]:
+    """Read one held-out game's one-second Phase-2 ablation rows."""
     if not path.exists():
         return []
     with path.open(encoding="utf-8-sig", newline="") as handle:
@@ -2718,7 +2754,7 @@ def _defensive_ablation_rows(path: Path) -> list[dict[str, Any]]:
     selected = [
         row
         for row in rows
-        if row.get("test_game") == "sample-game-3"
+        if row.get("test_game") == test_game
         and row.get("scope") == "overall"
         and row.get("scope_value") == "all"
         and float(row.get("horizon_seconds") or 0.0) == 1.0
@@ -2741,6 +2777,64 @@ def _defensive_ablation_rows(path: Path) -> list[dict[str, Any]]:
         }
         for row in selected
     ]
+
+
+def _defensive_cv_rows(path: Path, test_game: str) -> list[dict[str, Any]]:
+    """Read overall one-second metrics for one held-out Metrica game."""
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    selected = [
+        row
+        for row in rows
+        if row.get("test_game") == test_game
+        and row.get("scope") == "overall"
+        and row.get("scope_value") == "all"
+        and float(row.get("horizon_seconds") or 0.0) == 1.0
+    ]
+    return [
+        {
+            "model": row.get("model"),
+            "position_rmse": float(row["position_rmse"]),
+            "position_mae": float(row["position_mae"]),
+            "sample_count": int(row["sample_count"]),
+            "improvement_vs_constant_velocity": float(
+                row["improvement_vs_constant_velocity"]
+            ),
+        }
+        for row in selected
+    ]
+
+
+def _skillcorner_replication_summary(path: Path) -> dict[str, Any]:
+    """Return a compact, source-isolated SkillCorner evidence summary."""
+    if not path.exists():
+        return {
+            "available": False,
+            "status": "not_run",
+            "reason": "SkillCorner independent replication has not been run.",
+        }
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    cross = payload.get("cross_source_replication") or {}
+    return {
+        "available": True,
+        "source_layer": payload.get("source_layer"),
+        "match_count": len(payload.get("match_ids") or []),
+        "gate": payload.get("gate") or {},
+        "one_second_mean_rmse": payload.get(
+            "cross_validation_one_second_mean_rmse", {}
+        ),
+        "detected_target_mean_rmse": payload.get(
+            "detected_target_one_second_mean_rmse", {}
+        ),
+        "coefficient_pairs": cross.get("coefficient_pairs"),
+        "coefficient_sign_agreement_rate": cross.get(
+            "coefficient_sign_agreement_rate"
+        ),
+        "ablation_rank_spearman": cross.get("ablation_rank_spearman"),
+        "source_pooled": False,
+    }
 
 
 def _enrich_defensive_sequence_frames(
@@ -2956,6 +3050,57 @@ def _interval_text(low: float | None, high: float | None) -> str:
 def _difference_text(value: float | None) -> str:
     """Format a nullable percentage-point difference."""
     return "数据不足" if value is None else f"{value * 100:+.1f} 个百分点"
+
+
+def _build_metrica_defensive_sequence(
+    storage: AnalysisStorage,
+    dataset_id: str,
+    anchor_frame: int | None,
+) -> Path:
+    """Build and cache one requested Metrica shot sequence from raw tracking."""
+    from types import SimpleNamespace
+
+    from football_analytics.defensive_forces import (
+        infer_position_groups,
+        load_game_arrays,
+    )
+    from football_analytics.defensive_forces_phase2 import (
+        infer_possession_event_first,
+        load_metrica_events,
+    )
+    from football_analytics.defensive_sequence import build_key_sequence
+
+    game_id = dataset_id.removeprefix("metrica-")
+    root = storage.settings.project_root / "data" / "downloads" / "metrica" / game_id
+    model_path = storage.defensive_interaction_model_path(dataset_id)
+    report_path = storage.defensive_interaction_report_path()
+    if not root.exists() or not model_path.exists() or not report_path.exists():
+        raise FileNotFoundError(
+            "Requested Metrica shot replay is not packaged and local raw tracking "
+            "or the held-out model is unavailable."
+        )
+    game = load_game_arrays(root)
+    events = load_metrica_events(root)
+    groups = infer_position_groups(game)
+    possession = infer_possession_event_first(game, events)
+    model = json.loads(model_path.read_text(encoding="utf-8"))
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    horizon = SimpleNamespace(horizon_frames=10, duration_seconds=0.4)
+    payload = build_key_sequence(
+        game,
+        events,
+        groups,
+        possession,
+        model,
+        horizon,
+        anchor_frame=anchor_frame,
+        dataset_id=dataset_id,
+        force_scales=report.get("selected_distance_scales_metres"),
+    )
+    path = storage.defensive_interaction_sequence_path(dataset_id, anchor_frame)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    return path
 
 
 def _artifact_reference(path: Path, project_root: Path) -> str:

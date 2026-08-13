@@ -25,13 +25,42 @@ from .defensive_forces_phase2 import (
 )
 
 
-def choose_key_shot(events: pd.DataFrame) -> pd.Series:
-    """Choose a goal when available, otherwise the first documented shot."""
+def choose_key_shot(
+    events: pd.DataFrame,
+    anchor_frame: int | None = None,
+) -> pd.Series:
+    """Choose an explicit shot frame, then a goal, then the first shot."""
     shots = events[events["Type"].astype(str).str.upper().eq("SHOT")]
     if shots.empty:
         raise ValueError("Metrica sample has no SHOT event for key sequence")
+    if anchor_frame is not None:
+        selected = shots[
+            pd.to_numeric(shots["Start Frame"], errors="coerce").eq(anchor_frame)
+        ]
+        if selected.empty:
+            raise ValueError(f"Metrica shot frame {anchor_frame} is unavailable")
+        return selected.iloc[0]
     goals = shots[shots["Subtype"].astype(str).str.upper().str.contains("GOAL", na=False)]
     return (goals if not goals.empty else shots).iloc[0]
+
+
+def list_shot_anchors(events: pd.DataFrame) -> list[dict[str, Any]]:
+    """Return every documented shot as a stable replay-anchor option."""
+    shots = events[events["Type"].astype(str).str.upper().eq("SHOT")]
+    return [
+        {
+            "anchor_frame": int(row["Start Frame"]),
+            "period": int(row["Period"]),
+            "timestamp": float(row["Start Time [s]"]),
+            "team": str(row.get("Team") or ""),
+            "player": None if pd.isna(row.get("From")) else str(row.get("From")),
+            "subtype": None if pd.isna(row.get("Subtype")) else str(row.get("Subtype")),
+            "is_goal": "GOAL" in str(row.get("Subtype") or "").upper(),
+        }
+        for _, row in shots.sort_values(
+            ["Period", "Start Frame"], kind="stable"
+        ).iterrows()
+    ]
 
 
 def build_key_sequence(
@@ -44,9 +73,13 @@ def build_key_sequence(
     *,
     before_seconds: float = 8.0,
     display_fps: float = 10.0,
+    anchor_frame: int | None = None,
+    dataset_id: str = "metrica-sample-game-3",
+    force_scales: Mapping[str, float] | None = None,
+    control_cell_metres: float = 2.0,
 ) -> dict[str, Any]:
     """Build observed players, ball, control field and force vectors per frame."""
-    shot = choose_key_shot(events)
+    shot = choose_key_shot(events, anchor_frame)
     shot_frame = int(shot["Start Frame"])
     shot_index_candidates = np.where(
         (game.period == int(shot["Period"])) & (game.frame == shot_frame)
@@ -54,14 +87,15 @@ def build_key_sequence(
     if not shot_index_candidates.size:
         raise ValueError(f"Shot frame {shot_frame} is absent from tracking")
     shot_index = int(shot_index_candidates[0])
-    start_index = max(0, shot_index - int(round(before_seconds / DT)))
-    count = max(2, int(round((shot_index - start_index) * DT * display_fps)) + 1)
+    dt = 1.0 / game.fps
+    start_index = max(0, shot_index - int(round(before_seconds / dt)))
+    count = max(2, int(round((shot_index - start_index) * dt * display_fps)) + 1)
     indices = np.unique(np.linspace(start_index, shot_index, count).round().astype(int))
-    velocity = derive_velocities(game.xy)
+    velocity = derive_velocities(game.xy, fps=game.fps)
     goals = defending_goal_sides(game, groups)
     last_change = _last_change_indices(possession.team)
     horizon_frames = int(horizon_samples.horizon_frames)
-    horizon_duration = horizon_frames * DT
+    horizon_duration = horizon_samples.duration_seconds
     state_coefficients = phase2_model.get("state_coefficients") or {}
     group_coefficients = phase2_model.get("group_coefficients") or {}
 
@@ -77,7 +111,11 @@ def build_key_sequence(
         )
         state = (
             classify_defensive_state(
-                game.ball[frame_index], own_goal_x, frame_index, last_change[frame_index]
+                game.ball[frame_index],
+                own_goal_x,
+                frame_index,
+                last_change[frame_index],
+                max(1, int(round(3.0 * game.fps))),
             )
             if defending and own_goal_x is not None and np.isfinite(game.ball[frame_index]).all()
             else "unknown"
@@ -122,6 +160,7 @@ def build_key_sequence(
                     game.xy[frame_index, opponent_mask],
                     game.ball[frame_index],
                     own_goal_x,
+                    force_scales,
                 )
                 if result is None:
                     continue
@@ -157,6 +196,10 @@ def build_key_sequence(
                         name: _display_vector(vector)
                         for name, vector in zip(PHASE2_FORCE_NAMES, components)
                     },
+                    "coefficients": {
+                        name: round(float(value), 8)
+                        for name, value in zip(PHASE2_FORCE_NAMES, coefficients)
+                    },
                     "top_opponent_indices": details["top_opponent_indices"],
                     "prediction_error_metres": round(error, 4) if error is not None else None,
                     "actual_end": actual_end,
@@ -174,7 +217,10 @@ def build_key_sequence(
                 selected_defender = min(candidates, key=lambda item: (item[0], item[1]))[1]
 
         ball_observed = bool(np.isfinite(game.ball[frame_index]).all())
-        control = pitch_control_grid(metre_players)
+        control = pitch_control_grid(
+            metre_players,
+            cell_metres=control_cell_metres,
+        )
         event_rows = events[
             (events["Period"] == int(game.period[frame_index]))
             & (events["Start Frame"] == int(game.frame[frame_index]))
@@ -225,12 +271,12 @@ def build_key_sequence(
     return {
         "schema_version": 1,
         "data_mode": "continuous_tracking",
-        "dataset_id": "metrica-sample-game-3",
+        "dataset_id": dataset_id,
         "source": "Metrica Sports Sample Data",
         "source_scope": "three anonymous Metrica sample games only",
         "native_pitch_metres": {"length": PITCH_LENGTH, "width": PITCH_WIDTH},
         "display_pitch": {"length": 120, "width": 80},
-        "model_fps": 25,
+        "model_fps": game.fps,
         "display_fps": display_fps,
         "frame_count": len(frames),
         "selected_defender_id": selected_defender,
@@ -242,6 +288,7 @@ def build_key_sequence(
             "frame_id": str(shot_frame),
             "timestamp": float(shot["Start Time [s]"]),
         },
+        "shot_anchors": list_shot_anchors(events),
         "events": [
             {
                 "frame_id": str(int(row["Start Frame"])),

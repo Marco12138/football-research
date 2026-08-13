@@ -16,6 +16,7 @@ def build_phase2_product_seed(
     report_path: Path,
     sequence_path: Path,
     output_dir: Path,
+    analysis_id: str = ANALYSIS_ID,
 ) -> Path:
     """Write a public product snapshot that points to verified Phase-2 evidence."""
     result = json.loads(result_path.read_text(encoding="utf-8"))
@@ -44,8 +45,8 @@ def build_phase2_product_seed(
         "sequence_end_seconds": sequence["frames"][-1]["timestamp"],
     }
     result["summary"] = [
-        "Phase 2 防守交互作用已产品化：81 个真实 tracking 帧、22 名匿名球员和六类可解释作用项可逐帧复核。",
-        "Game 3 的 1 秒位置 RMSE 从恒速基线 0.7713 米降至 Phase 2 的 0.7436 米；改善幅度较小，仅作三场样例内证据。",
+        f"Phase 2 防守交互作用已产品化：{sequence['frame_count']} 个真实 tracking 帧、匿名球员和六类可解释作用项可逐帧复核。",
+        "该比赛使用整场留出折系数；改善幅度与消融结果仅作三场 Metrica 样例内证据。",
         *(result.get("summary") or []),
     ]
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -55,11 +56,15 @@ def build_phase2_product_seed(
         encoding="utf-8",
     )
     shutil.copy2(report_path, output_dir / "report.md")
-    _write_compact_animation(sequence, output_dir)
+    _write_compact_animation(sequence, output_dir, analysis_id)
     return destination
 
 
-def _write_compact_animation(sequence: dict, output_dir: Path) -> None:
+def _write_compact_animation(
+    sequence: dict,
+    output_dir: Path,
+    analysis_id: str,
+) -> None:
     """Expose the observed 81-frame research sequence as standard playback."""
     animation_dir = output_dir / "animation" / "continuous_tracking"
     chunks_dir = animation_dir / "chunks"
@@ -139,7 +144,7 @@ def _write_compact_animation(sequence: dict, output_dir: Path) -> None:
         "data_mode": "continuous_tracking",
         "frames": frames,
         "schema_version": 2,
-        "analysis_id": ANALYSIS_ID,
+        "analysis_id": analysis_id,
         "revision": 1,
         "chunk_id": chunk_id,
     }
@@ -150,7 +155,7 @@ def _write_compact_animation(sequence: dict, output_dir: Path) -> None:
     )
     manifest = {
         "schema_version": 2,
-        "analysis_id": ANALYSIS_ID,
+        "analysis_id": analysis_id,
         "revision": 1,
         "data_mode": "continuous_tracking",
         "total_frames": len(frames),
@@ -184,7 +189,7 @@ def _write_compact_animation(sequence: dict, output_dir: Path) -> None:
                 "frame_count": len(frames),
                 "uncompressed_bytes": chunk_path.stat().st_size,
                 "url": (
-                    f"/api/football/analyses/{ANALYSIS_ID}/animation/chunks/"
+                    f"/api/football/analyses/{analysis_id}/animation/chunks/"
                     f"{chunk_id}?revision=1"
                 ),
             }
@@ -204,12 +209,14 @@ def main() -> None:
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--sequence", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--analysis-id", default=ANALYSIS_ID)
     args = parser.parse_args()
     destination = build_phase2_product_seed(
         args.result,
         args.report,
         args.sequence,
         args.output_dir,
+        args.analysis_id,
     )
     print(destination)
 

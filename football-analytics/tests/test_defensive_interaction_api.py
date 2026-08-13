@@ -117,3 +117,30 @@ def test_defensive_interaction_rejects_provider_pooling(tmp_path: Path) -> None:
         _service(tmp_path, "statsbomb-example").load_defensive_interaction(
             "analysis-1"
         )
+
+
+def test_defensive_interaction_supports_game_one_shot_anchor(tmp_path: Path) -> None:
+    """Game 1 can return a packaged explicitly selected shot sequence."""
+    service = _service(tmp_path, "metrica-sample-game-1")
+    path = service.storage.defensive_interaction_sequence_path(
+        "metrica-sample-game-1", 2289
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(
+            {
+                "dataset_id": "metrica-sample-game-1",
+                "frame_count": 1,
+                "anchor_event": {"frame_id": "2289"},
+                "shot_anchors": [{"anchor_frame": 2289, "is_goal": True}],
+                "frames": [],
+                "limitations": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    payload = service.load_defensive_interaction(
+        "analysis-1", anchor_frame=2289
+    )
+    assert payload["dataset_id"] == "metrica-sample-game-1"
+    assert payload["anchor_event"]["frame_id"] == "2289"

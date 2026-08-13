@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "source_layer": "skillcorner_only",
+  "scope": "10 SkillCorner A-League open matches",
+  "match_ids": [
+    1886347,
+    1899585,
+    1925299,
+    1953632,
+    1996435,
+    2006229,
+    2011166,
+    2013725,
+    2015213,
+    2017461
+  ],
+  "data_split": {
+    "primary": "train all except 2017461; test 2017461",
+    "cross_validation": "leave-one-match-out within SkillCorner only",
+    "random_frame_split_used": false,
+    "metrica_rows_used_for_training": false
+  },
+  "time_protocol": {
+    "fps": 10.0,
+    "horizon_seconds": [
+      0.2,
+      0.4,
+      1.0
+    ],
+    "sample_step_seconds": 1.0,
+    "frames_are_not_assumed_to_be_25hz": true
+  },
+  "games": {
+    "1886347": {
+      "match_id": 1886347,
+      "home_team": "Auckland FC",
+      "away_team": "Newcastle",
+      "frames": 59042,
+      "fps": 10.0,
+      "native_pitch_metres": [
+        104.0,
+        68.0
+      ],
+      "model_pitch_metres": [
+        105.0,
+        68.0
+      ],
+      "coordinate_transform": "centered native metres normalized to 105 x 68",
+      "roster_players": 36,
+      "event_rows": 5079,
+      "provider_detected_ratio": 0.592817,
+      "position_group_provenance": "skillcorner_roster",
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 31877,
+        "distance_fallback_frames": 6346,
+        "unknown_frames": 20819,
+        "provider_distance_agreement_frames": 18208,
+        "provider_distance_disagreement_frames": 2945,
+        "fallback_radius_metres": 2.5
+      }
+    },
+    "1899585": {
+      "match_id": 1899585,
+      "home_team": "Auckland FC",
+      "away_team": "Wellington P FC",
+      "frames": 60511,
+      "fps": 10.0,
+      "native_pitch_metres": [
+        104.0,
+        68.0
+      ],
+      "model_pitch_metres": [
+        105.0,
+        68.0
+      ],
+      "coordinate_transform": "centered native metres normalized to 105 x 68",
+      "roster_players": 36,
+      "event_rows": 4713,
+      "provider_detected_ratio": 0.551879,
+      "position_group_provenance": "skillcorner_roster",
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 30101,
+        "distance_fallback_frames": 5842,
+        "unknown_frames": 24568,
+        "provider_distance_agreement_frames": 16247,
+        "provider_distance_disagreement_frames": 3374,
+        "fallback_radius_metres": 2.5
+      }
+    },
+    "1925299": {
+      "match_id": 1925299,
+      "home_team": "Brisbane FC",
+      "away_team": "Perth Glory",
+      "frames": 61282,
+      "fps": 10.0,
+      "native_pitch_metres": [
+        105.0,
+        68.0
+      ],
+      "model_pitch_metres": [
+        105.0,
+        68.0
+      ],
+      "coordinate_transform": "centered native metres normalized to 105 x 68",
+      "roster_players": 36,
+      "event_rows": 5220,
+      "provider_detected_ratio": 0.578784,
+      "position_group_provenance": "skillcorner_roster",
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 35591,
+        "distance_fallback_frames": 5591,
+        "unknown_frames": 20100,
+        "provider_distance_agreement_frames": 19869,
+        "provider_distance_disagreement_frames": 3067,
+        "fallback_radius_metres": 2.5
+      }
+    },
+    "1953632": {
+      "match_id": 1953632,
+      "home_team": "CC Mariners",
+      "away_team": "Melbourne City",
+      "frames": 59231,
+      "fps": 10.0,
+      "native_pitch_metres": [
+        105.0,
+        68.0
+      ],
+      "model_pitch_metres": [
+        105.0,
+        68.0
+      ],
+      "coordinate_transform": "centered native metres normalized to 105 x 68",
+      "roster_players": 36,
+      "event_rows": 4823,
+      "provider_detected_ratio": 0.621138,
+      "position_group_provenance": "skillcorner_roster",
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 33147,
+        "distance_fallback_frames": 5125,
+        "unknown_frames": 20959,
+        "provider_distance_agreement_frames": 18547,
+        "provider_distance_disagreement_frames": 2282,
+        "fallback_radius_metres": 2.5
+      }
+    },
+    "1996435": {
+      "match_id": 1996435,
+      "home_team": "Sydney FC",
+      "away_team": "Adelaide United",
+      "frames": 57602,
+      "fps": 10.0,
+      "native_pitch_metres": [
+        105.0,
+        68.0
+      ],
+      "model_pitch_metres": [
+        105.0,
+        68.0
+      ],
+      "coordinate_transform": "centered native metres normalized to 105 x 68",
+      "roster_players": 36,
+      "event_rows": 5292,
+      "provider_detected_ratio": 0.65799,
+      "position_group_provenance": "skillcorner_roster",
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 32702,
+        "distance_fallback_frames": 5150,
+        "unknown_frames": 19750,
+        "provider_distance_agreement_frames": 18635,
+        "provider_distance_disagreement_frames": 3259,
+        "fallback_radius_metres": 2.5
+      }
+    },
+    "2006229": {
+      "match_id": 2006229,
+      "home_team": "Melbourne City",
+      "away_team": "Macarthur FC",
+      "frames": 59251,
+      "fps": 10.0,
+      "native_pitch_metres": [
+        105.0,
+        68.0
+      ],
+      "model_pitch_metres": [
+        105.0,
+        68.0
+      ],
+      "coordinate_transform": "centered native metres normalized to 105 x 68",
+      "roster_players": 36,
+      "event_rows": 4991,
+      "provider_detected_ratio": 0.629248,
+      "position_group_provenance": "skillcorner_roster",
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 31865,
+        "distance_fallback_frames": 5964,
+        "unknown_frames": 21422,
+        "provider_distance_agreement_frames": 18277,
+        "provider_distance_disagreement_frames": 2712,
+        "fallback_radius_metres": 2.5
+      }
+    },
+    "2011166": {
+      "match_id": 2011166,
+      "home_team": "Wellington P FC",
+      "away_team": "Melbourne V FC",
+      "frames": 59292,
+      "fps": 10.0,
+      "native_pitch_metres": [
+        105.0,
+        68.0
+      ],
+      "model_pitch_metres": [
+        105.0,
+        68.0
+      ],
+      "coordinate_transform": "centered native metres normalized to 105 x 68",
+      "roster_players": 36,
+      "event_rows": 3966,
+      "provider_detected_ratio": 0.52418,
+      "position_group_provenance": "skillcorner_roster",
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 27151,
+        "distance_fallback_frames": 5532,
+        "unknown_frames": 26609,
+        "provider_distance_agreement_frames": 14953,
+        "provider_distance_disagreement_frames": 3398,
+        "fallback_radius_metres": 2.5
+      }
+    },
+    "2013725": {
+      "match_id": 2013725,
+      "home_team": "Western United",
+      "away_team": "Sydney FC",
+      "frames": 56792,
+      "fps": 10.0,
+      "native_pitch_metres": [
+        106.0,
+        68.0
+      ],
+      "model_pitch_metres": [
+        105.0,
+        68.0
+      ],
+      "coordinate_transform": "centered native metres normalized to 105 x 68",
+      "roster_players": 36,
+      "event_rows": 4999,
+      "provider_detected_ratio": 0.539503,
+      "position_group_provenance": "skillcorner_roster",
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 31976,
+        "distance_fallback_frames": 6886,
+        "unknown_frames": 17930,
+        "provider_distance_agreement_frames": 16668,
+        "provider_distance_disagreement_frames": 3724,
+        "fallback_radius_metres": 2.5
+      }
+    },
+    "2015213": {
+      "match_id": 2015213,
+      "home_team": "Western United",
+      "away_team": "Auckland FC",
+      "frames": 59902,
+      "fps": 10.0,
+      "native_pitch_metres": [
+        106.0,
+        68.0
+      ],
+      "model_pitch_metres": [
+        105.0,
+        68.0
+      ],
+      "coordinate_transform": "centered native metres normalized to 105 x 68",
+      "roster_players": 36,
+      "event_rows": 4582,
+      "provider_detected_ratio": 0.525357,
+      "position_group_provenance": "skillcorner_roster",
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 30360,
+        "distance_fallback_frames": 8237,
+        "unknown_frames": 21305,
+        "provider_distance_agreement_frames": 16022,
+        "provider_distance_disagreement_frames": 3616,
+        "fallback_radius_metres": 2.5
+      }
+    },
+    "2017461": {
+      "match_id": 2017461,
+      "home_team": "Melbourne V FC",
+      "away_team": "Auckland FC",
+      "frames": 58452,
+      "fps": 10.0,
+      "native_pitch_metres": [
+        105.0,
+        68.0
+      ],
+      "model_pitch_metres": [
+        105.0,
+        68.0
+      ],
+      "coordinate_transform": "centered native metres normalized to 105 x 68",
+      "roster_players": 36,
+      "event_rows": 4188,
+      "provider_detected_ratio": 0.511555,
+      "position_group_provenance": "skillcorner_roster",
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 28351,
+        "distance_fallback_frames": 4748,
+        "unknown_frames": 25353,
+        "provider_distance_agreement_frames": 14956,
+        "provider_distance_disagreement_frames": 3656,
+        "fallback_radius_metres": 2.5
+      }
+    }
+  },
+  "selected_distance_scales_metres": {
+    "ball": 18.0,
+    "opponent": 13.0,
+    "teammate": 5.0,
+    "goal": 18.0,
+    "formation": 25.0
+  },
+  "scale_tuning": {
+    "source": "SkillCorner training matches only",
+    "candidates": [
+      {
+        "scales": {
+          "ball": 8.0,
+          "opponent": 6.0,
+          "teammate": 2.5,
+          "goal": 8.0,
+          "formation": 12.0
+        },
+        "training_rmse": 0.157588,
+        "sample_count": 83030
+      },
+      {
+        "scales": {
+          "ball": 12.0,
+          "opponent": 9.0,
+          "teammate": 3.5,
+          "goal": 12.0,
+          "formation": 18.0
+        },
+        "training_rmse": 0.157392,
+        "sample_count": 83030
+      },
+      {
+        "scales": {
+          "ball": 18.0,
+          "opponent": 13.0,
+          "teammate": 5.0,
+          "goal": 18.0,
+          "formation": 25.0
+        },
+        "training_rmse": 0.157232,
+        "sample_count": 83030
+      }
+    ]
+  },
+  "model": {
+    "force_names": [
+      "damping",
+      "ball_carrier",
+      "threat_opponents",
+      "teammate_repulsion",
+      "goal_side",
+      "formation_recovery"
+    ],
+    "same_six_term_structure_as_metrica": true,
+    "coefficients_fitted_inside_source": true
+  },
+  "primary_test_metrics": [
+    {
+      "position_rmse": 2.898855,
+      "position_mae": 2.450328,
+      "direction_angle_error_degrees": null,
+      "speed_mae": 2.450328,
+      "game_id": "skillcorner-2017461",
+      "horizon_seconds": 1.0,
+      "model": "stationary",
+      "scope": "overall",
+      "scope_value": "all",
+      "sample_count": 32040,
+      "improvement_vs_constant_velocity": -2.436324,
+      "fold": "train_9_matches__test_2017461",
+      "train_matches": "1886347+1899585+1925299+1953632+1996435+2006229+2011166+2013725+2015213",
+      "test_match": 2017461,
+      "quality_stratum": "all_provider_positions"
+    },
+    {
+      "position_rmse": 0.843592,
+      "position_mae": 0.660125,
+      "direction_angle_error_degrees": 15.220544,
+      "speed_mae": 0.40778,
+      "game_id": "skillcorner-2017461",
+      "horizon_seconds": 1.0,
+      "model": "constant_velocity",
+      "scope": "overall",
+      "scope_value": "all",
+      "sample_count": 32040,
+      "improvement_vs_constant_velocity": -0.0,
+      "fold": "train_9_matches__test_2017461",
+      "train_matches": "1886347+1899585+1925299+1953632+1996435+2006229+2011166+2013725+2015213",
+      "test_match": 2017461,
+      "quality_stratum": "all_provider_positions"
+    },
+    {
+      "position_rmse": 0.8373,
+      "position_mae": 0.655962,
+      "direction_angle_error_degrees": 15.329854,
+      "speed_mae": 0.408894,
+      "game_id": "skillcorner-2017461",
+      "horizon_seconds": 1.0,
+      "model": "ball_attraction",
+      "scope": "overall",
+      "scope_value": "all",
+      "sample_count": 32040,
+      "improvement_vs_constant_velocity": 0.007458,
+      "fold": "train_9_matches__test_2017461",
+      "train_matches": "1886347+1899585+1925299+1953632+1996435+2006229+2011166+2013725+2015213",
+      "test_match": 2017461,
+      "quality_stratum": "all_provider_positions"
+    },
+    {
+      "position_rmse": 0.840281,
+      "position_mae": 0.660048,
+      "direction_angle_error_degrees": 15.268693,
+      "speed_mae": 0.407958,
+      "game_id": "skillcorner-2017461",
+      "horizon_seconds": 1.0,
+      "model": "nearest_opponent",
+      "scope": "overall",
+      "scope_value": "all",
+      "sample_count": 32040,
+      "improvement_vs_constant_velocity": 0.003925,
+      "fold": "train_9_matches__test_2017461",
+      "train_matches": "1886347+1899585+1925299+1953632+1996435+2006229+2011166+2013725+2015213",
+      "test_match": 2017461,
+      "quality_stratum": "all_provider_positions"
+    },
+    {
+      "position_rmse": 0.821487,
+      "position_mae": 0.650168,
+      "direction_angle_error_degrees": 15.281845,
+      "speed_mae": 0.412001,
+      "game_id": "skillcorner-2017461",
+      "horizon_seconds": 1.0,
+      "model": "phase1",
+      "scope": "overall",
+      "scope_value": "all",
+      "sample_count": 32040,
+      "improvement_vs_constant_velocity": 0.026203,
+      "fold": "train_9_matches__test_2017461",
+      "train_matches": "1886347+1899585+1925299+1953632+1996435+2006229+2011166+2013725+2015213",
+      "test_match": 2017461,
+      "quality_stratum": "all_provider_positions"
+    },
+    {
+      "position_rmse": 0.805688,
+      "position_mae": 0.63769,
+      "direction_angle_error_degrees": 15.100425,
+      "speed_mae": 0.40101,
+      "game_id": "skillcorner-2017461",
+      "horizon_seconds": 1.0,
+      "model": "phase2",
+      "scope": "overall",
+      "scope_value": "all",
+      "sample_count": 32040,
+      "improvement_vs_constant_velocity": 0.044932,
+      "fold": "train_9_matches__test_2017461",
+      "train_matches": "1886347+1899585+1925299+1953632+1996435+2006229+2011166+2013725+2015213",
+      "test_match": 2017461,
+      "quality_stratum": "all_provider_positions"
+    }
+  ],
+  "cross_validation_one_second_mean_rmse": {
+    "ball_attraction": 0.812561,
+    "constant_velocity": 0.819379,
+    "nearest_opponent": 0.816414,
+    "phase1": 0.79903,
+    "phase2": 0.787883,
+    "stationary": 2.80693
+  },
+  "detected_target_one_second_mean_rmse": {
+    "ball_attraction": 0.920128,
+    "constant_velocity": 0.928799,
+    "nearest_opponent": 0.92395,
+    "phase1": 0.900401,
+    "phase2": 0.886849,
+    "stationary": 3.021306
+  },
+  "gate": {
+    "rule": "Phase 2 must beat constant velocity on the predeclared primary match and mean SkillCorner leave-one-match-out 1.0 s RMSE",
+    "primary_test_pass": true,
+    "cross_validation_pass": true,
+    "gate_pass": true,
+    "status": "passed"
+  },
+  "cross_source_replication": {
+    "available": true,
+    "coefficient_pairs": 30,
+    "coefficient_sign_agreement_rate": 0.7,
+    "ablation_rank_spearman": 0.942857142857143,
+    "comparison_rule": "source-specific fits; no pooled rows or coefficients"
+  },
+  "limitations": [
+    "SkillCorner is broadcast tracking and includes provider-extrapolated positions outside the detected camera view.",
+    "Detected-target results verify endpoint visibility only; surrounding scene players may still include provider extrapolation.",
+    "Position labels come from the SkillCorner roster taxonomy mapped to six broad project groups.",
+    "Coefficient signs and ablation order are descriptive replication evidence, not causal proof of physical forces.",
+    "Metrica and SkillCorner are never pooled for fitting or validation."
+  ],
+  "runtime_seconds": 265.86
+}

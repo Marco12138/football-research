@@ -59,9 +59,31 @@ class AnalysisStorage:
         """Return the versioned Phase-2 defensive-interaction artifacts."""
         return self.settings.project_root / "outputs" / "defensive_forces"
 
-    def defensive_interaction_sequence_path(self) -> Path:
-        """Return the observed key-sequence payload used by the web replay."""
-        return self.defensive_interaction_dir() / "key_sequence.json"
+    def defensive_interaction_sequence_path(
+        self,
+        dataset_id: str | None = None,
+        anchor_frame: int | None = None,
+    ) -> Path:
+        """Return one observed Metrica sequence, preserving the Game-3 alias."""
+        if dataset_id is None:
+            return self.defensive_interaction_dir() / "key_sequence.json"
+        game_id = dataset_id.removeprefix("metrica-")
+        if game_id not in {"sample-game-1", "sample-game-2", "sample-game-3"}:
+            raise ValueError("Unsupported Metrica defensive-interaction dataset")
+        name = "default.json" if anchor_frame is None else f"shot-{int(anchor_frame)}.json"
+        return self.defensive_interaction_dir() / "sequences" / game_id / name
+
+    def defensive_interaction_model_path(self, dataset_id: str) -> Path:
+        """Return the held-out fold model for one Metrica sample game."""
+        game_id = dataset_id.removeprefix("metrica-")
+        if game_id not in {"sample-game-1", "sample-game-2", "sample-game-3"}:
+            raise ValueError("Unsupported Metrica defensive-interaction dataset")
+        return (
+            self.defensive_interaction_dir()
+            / "sequences"
+            / game_id
+            / "held_out_model.json"
+        )
 
     def defensive_interaction_report_path(self) -> Path:
         """Return the machine-readable Phase-2 evaluation summary."""
@@ -70,6 +92,19 @@ class AnalysisStorage:
     def defensive_interaction_ablation_path(self) -> Path:
         """Return the Phase-2 leave-one-term-out evaluation table."""
         return self.defensive_interaction_dir() / "ablation.csv"
+
+    def defensive_interaction_cross_validation_path(self) -> Path:
+        """Return leave-one-game-out metrics for all three Metrica games."""
+        return self.defensive_interaction_dir() / "cross_validation.csv"
+
+    def defensive_interaction_skillcorner_report_path(self) -> Path:
+        """Return the independent SkillCorner replication report."""
+        return (
+            self.settings.project_root
+            / "outputs"
+            / "defensive_forces_skillcorner"
+            / "phase2_skillcorner.json"
+        )
 
     def revision_dir(self, analysis_id: str, revision: int) -> Path:
         """Return and create an immutable revision directory."""

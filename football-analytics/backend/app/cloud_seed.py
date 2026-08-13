@@ -25,6 +25,18 @@ SEED_ANALYSES = (
         "dataset_id": "statsbomb-euro-2024-3930166",
     },
     {
+        "analysis_id": "4d91e44e-9e3e-411d-a9cb-238c1498fc1e",
+        "source": "catalog:metrica-sample-game-1",
+        "match_id": None,
+        "dataset_id": "metrica-sample-game-1",
+    },
+    {
+        "analysis_id": "e352ad30-2657-4b45-bce0-1a29d8ff49fb",
+        "source": "catalog:metrica-sample-game-2",
+        "match_id": None,
+        "dataset_id": "metrica-sample-game-2",
+    },
+    {
         "analysis_id": "261d970b-f5f5-4c1d-9f59-e0bcc9365c58",
         "source": "catalog:metrica-sample-game-3",
         "match_id": None,

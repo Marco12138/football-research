@@ -21,6 +21,7 @@ from football_analytics.defensive_forces_phase2 import (
     pitch_control_grid,
     to_display_point,
 )
+from football_analytics.defensive_sequence import choose_key_shot, list_shot_anchors
 
 
 def _game(n: int = 80) -> GameArrays:
@@ -52,6 +53,8 @@ def test_metrica_metric_and_display_coordinates_are_separate() -> None:
     xy[:, 0, 0] = np.arange(30) * 0.4
     velocity = derive_velocities(xy, window=1)
     assert np.isclose(velocity[10, 0, 0], 10.0)
+    ten_hz = derive_velocities(xy, window=1, fps=10.0)
+    assert np.isclose(ten_hz[10, 0, 0], 4.0)
     result = phase2_force_features(
         np.array([20.0, 34.0]),
         np.zeros(2),
@@ -166,3 +169,17 @@ def test_tracking_pitch_control_is_normalized_per_cell() -> None:
     away = np.asarray(control["away"])
     assert home.shape == (34, 52)
     assert np.max(np.abs(home + away - 1.0)) < 1e-6
+
+
+def test_explicit_metrica_shot_anchor_is_stable() -> None:
+    """An explicit frame selects that shot while the index remains time ordered."""
+    events = pd.DataFrame(
+        [
+            {"Type": "SHOT", "Subtype": "ON TARGET-GOAL", "Period": 2, "Start Frame": 50, "Start Time [s]": 2.0, "Team": "Home", "From": "P9"},
+            {"Type": "SHOT", "Subtype": "SAVED", "Period": 1, "Start Frame": 20, "Start Time [s]": 0.8, "Team": "Away", "From": "P2"},
+        ]
+    )
+    assert int(choose_key_shot(events, 20)["Start Frame"]) == 20
+    anchors = list_shot_anchors(events)
+    assert [row["anchor_frame"] for row in anchors] == [20, 50]
+    assert anchors[1]["is_goal"] is True

@@ -93,7 +93,7 @@ POSITION_GROUPS = [
 
 @dataclass
 class GameArrays:
-    """Dense per-frame arrays for one Metrica sample game."""
+    """Dense per-frame arrays for one tracking match in normalized metre space."""
 
     game_id: str
     frame: np.ndarray  # (N,) int frame numbers
@@ -103,6 +103,8 @@ class GameArrays:
     teams: list[str]  # (P,) "Home"/"Away"
     xy: np.ndarray  # (N, P, 2) metres, NaN when absent
     ball: np.ndarray  # (N, 2) metres, NaN when absent
+    fps: float = FPS
+    observed_mask: np.ndarray | None = None  # (N, P), provider-observed positions
 
     def team_mask(self, team: str) -> np.ndarray:
         return np.array([t == team for t in self.teams])
@@ -277,6 +279,7 @@ def load_epts_game_arrays(root: Path) -> GameArrays:
         teams=teams,
         xy=xy,
         ball=np.array(ball_rows, dtype=float),
+        fps=fps,
     )
 
 
@@ -302,6 +305,7 @@ def _stack_game_arrays(game_id, per_team, ball) -> GameArrays:
         teams=teams,
         xy=xy,
         ball=ball,
+        fps=FPS,
     )
 
 
@@ -428,7 +432,10 @@ def orient_game(
 
 
 def derive_velocities(
-    xy: np.ndarray, window: int = SMOOTH_WINDOW
+    xy: np.ndarray,
+    window: int = SMOOTH_WINDOW,
+    *,
+    fps: float = FPS,
 ) -> np.ndarray:
     """Smoothed central-difference velocities for an (N, P, 2) array."""
     kernel = np.ones(window) / window
@@ -443,9 +450,10 @@ def derive_velocities(
     counts[counts == 0] = np.nan
     smoothed = sums / counts
     velocity = np.full_like(smoothed, np.nan)
-    velocity[1:-1] = (smoothed[2:] - smoothed[:-2]) / (2 * DT)
-    velocity[0] = (smoothed[1] - smoothed[0]) / DT
-    velocity[-1] = (smoothed[-1] - smoothed[-2]) / DT
+    dt = 1.0 / float(fps)
+    velocity[1:-1] = (smoothed[2:] - smoothed[:-2]) / (2 * dt)
+    velocity[0] = (smoothed[1] - smoothed[0]) / dt
+    velocity[-1] = (smoothed[-1] - smoothed[-2]) / dt
     return velocity
 
 

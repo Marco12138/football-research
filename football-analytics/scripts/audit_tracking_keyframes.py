@@ -35,6 +35,12 @@ from football_analytics.tracking import derive_kinematics, load_tracking_csv  # 
 
 DATASET_IDS = {
     "skillcorner-match-1886347",
+    "skillcorner-match-1899585",
+    "skillcorner-match-1925299",
+    "skillcorner-match-1953632",
+    "skillcorner-match-1996435",
+    "skillcorner-match-2006229",
+    "skillcorner-match-2011166",
     "skillcorner-match-2017461",
     "skillcorner-match-2015213",
     "skillcorner-match-2013725",

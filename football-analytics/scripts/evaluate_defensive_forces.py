@@ -196,17 +196,45 @@ def run_evaluation() -> dict[str, Any]:
     gate_pass = bool(independent_pass and cross_validation_pass)
 
     main_suite = fitted_suites[(primary_fold, 10)]
-    sequence = build_key_sequence(
-        games["sample-game-3"],
-        events["sample-game-3"],
-        groups["sample-game-3"],
-        possessions["sample-game-3"],
-        main_suite["phase2"],
-        samples[("sample-game-3", 10)],
-    )
-    sequence_path = OUTPUT / "key_sequence.json"
-    sequence_path.write_text(json.dumps(sequence, ensure_ascii=False), encoding="utf-8")
-    plot_key_sequence_frame(sequence, OUTPUT / "key_sequence.png")
+    sequence_index: list[dict[str, Any]] = []
+    for game_id in GAME_IDS:
+        train_games = tuple(value for value in GAME_IDS if value != game_id)
+        fold = f"train_{'+'.join(train_games)}__test_{game_id}"
+        held_out_suite = fitted_suites[(fold, 10)]
+        sequence = build_key_sequence(
+            games[game_id],
+            events[game_id],
+            groups[game_id],
+            possessions[game_id],
+            held_out_suite["phase2"],
+            samples[(game_id, 10)],
+            dataset_id=f"metrica-{game_id}",
+            force_scales=selected_scales,
+        )
+        sequence_dir = OUTPUT / "sequences" / game_id
+        sequence_dir.mkdir(parents=True, exist_ok=True)
+        sequence_path = sequence_dir / "default.json"
+        sequence_path.write_text(
+            json.dumps(sequence, ensure_ascii=False), encoding="utf-8"
+        )
+        (sequence_dir / "held_out_model.json").write_text(
+            json.dumps(held_out_suite["phase2"], ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        plot_key_sequence_frame(sequence, sequence_dir / "default.png")
+        sequence_index.append(
+            {
+                "dataset_id": f"metrica-{game_id}",
+                "anchor_frame": sequence["anchor_event"]["frame_id"],
+                "shot_count": len(sequence.get("shot_anchors") or []),
+                "path": str(sequence_path.relative_to(ROOT)),
+            }
+        )
+        if game_id == "sample-game-3":
+            (OUTPUT / "key_sequence.json").write_text(
+                json.dumps(sequence, ensure_ascii=False), encoding="utf-8"
+            )
+            plot_key_sequence_frame(sequence, OUTPUT / "key_sequence.png")
 
     _write_csv(OUTPUT / "cross_validation.csv", cv_rows)
     _write_csv(OUTPUT / "ablation.csv", ablation_rows)
@@ -258,6 +286,7 @@ def run_evaluation() -> dict[str, Any]:
             "statement": "Phase 1 failed every position group and remains a failed historical result.",
         },
         "ablation_rows": len(ablation_rows),
+        "key_sequences": sequence_index,
         "key_sequence": {
             "path": "outputs/defensive_forces/key_sequence.json",
             "png": "outputs/defensive_forces/key_sequence.png",

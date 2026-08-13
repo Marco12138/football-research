@@ -1,0 +1,13 @@
+ablation,delta_vs_full,mean_rmse,source_layer
+full_phase2,0.0,0.7105346666666666,metrica
+without_ball_carrier,0.0019216666666667104,0.7124563333333334,metrica
+without_goal_and_formation,0.011766666666666592,0.7223013333333332,metrica
+without_state_gating,0.00452499999999989,0.7150596666666665,metrica
+without_teammate_repulsion,0.0014743333333333553,0.712009,metrica
+without_threat_opponents,0.0004806666666667958,0.7110153333333334,metrica
+full_phase2,0.0,0.7878828999999999,skillcorner
+without_ball_carrier,0.0009023000000000225,0.7887852,skillcorner
+without_goal_and_formation,0.012522700000000109,0.8004056,skillcorner
+without_state_gating,0.005743100000000001,0.7936259999999999,skillcorner
+without_teammate_repulsion,0.0017815000000001024,0.7896644,skillcorner
+without_threat_opponents,0.000843500000000108,0.7887264,skillcorner

@@ -2,10 +2,11 @@
 
 ## 研究范围
 
-本实验只使用 Metrica Sports Sample Games 1、2、3。三场比赛均为 25 Hz
-连续 tracking，球队与球员为匿名编号。StatsBomb、SkillCorner 和其他数据源
-没有进入训练、验证或系数估计，因此结果只描述这三场匿名样例，不能直接推广为
-职业球员评价。
+第一层实验只使用 Metrica Sports Sample Games 1、2、3。三场比赛均为 25 Hz
+连续 tracking，球队与球员为匿名编号。第二层实验使用 10 场 SkillCorner
+A-League 开源广播 tracking，按独立来源重新选择尺度、拟合系数并留一验证。
+两个来源不合并样本、系数或误差，因此各自结论仍受各自数据边界约束，不能直接
+推广为职业球员评价。
 
 Phase 1 的失败结果继续保留在 `phase1.json`。Phase 2 不修改旧结果，而是修正
 坐标单位、控球识别和比赛状态表达后，建立新的低容量对照实验。
@@ -82,12 +83,50 @@ Game 3 的 1 秒独立测试中，完整 Phase 2 RMSE 为 0.7436 米。移除持
 和阵型恢复为 0.7550，关闭状态门控为 0.7470。完整模型在该折最优，其中球门侧
 保护与阵型恢复贡献最明显。完整三折数据见 `ablation.csv`。
 
+## SkillCorner 独立复现
+
+固定开源版本实际包含 10 场比赛，而非早期目录中已接入的 4 场。SkillCorner
+追踪频率为 10 Hz，原生球场长度在 104–106 米之间；每场先等比例归一到统一的
+`105 x 68` 米模型空间。预测时域按秒定义为 0.2、0.4、1.0 秒，不把 10 Hz 帧
+误当作 Metrica 的 25 Hz 帧。
+
+控球优先使用 `phases_of_play` 的球队区间，未覆盖帧才使用 2.5 米严格距离回退。
+位置组来自 SkillCorner roster。广播画面内 `is_detected=true` 与供应商画面外
+外推位置始终分开记录；总体结果使用供应商发布的完整广播追踪，另报告目标后卫
+当前与未来端点均被镜头检测的质量分层。
+
+10 折整场留一的 1 秒平均 RMSE 如下：
+
+| 口径 | 匀速 RMSE | Phase 1 RMSE | Phase 2 RMSE | Phase 2 相对匀速改善 |
+| --- | ---: | ---: | ---: | ---: |
+| 全部供应商位置 | 0.8194 m | 0.7990 m | 0.7879 m | 3.84% |
+| 目标后卫两端均实测 | 0.9288 m | 0.9004 m | 0.8868 m | 4.52% |
+
+预先指定比赛 `2017461` 的 Phase 2 RMSE 为 0.8057 米，匀速为 0.8436 米，
+改善 4.49%。预设门槛要求预指定比赛和 10 折平均同时优于匀速，两项均通过。
+实测端点子样本的绝对 RMSE 更高，反映该子样本的运动难度和选择构成不同，不能
+解释为镜头实测位置比外推位置质量更差。
+
+独立拟合后共有 30 个“位置组 x 力项”系数可比较，符号一致率为 70.0%。六组
+消融的跨来源排序 Spearman 相关为 0.943；两个来源中，移除球门侧保护与阵型
+恢复都造成最大误差上升。系数符号并非全部复现，特别是部分接近零的小系数会
+跨过零点，因此不能把单个系数方向表述为稳定战术规律。
+
+完整证据见：
+
+- `outputs/defensive_forces_skillcorner/phase2_skillcorner.json`
+- `outputs/defensive_forces_skillcorner/cross_validation.csv`
+- `outputs/defensive_forces_skillcorner/ablation.csv`
+- `outputs/defensive_forces_skillcorner/cross_source_signs.csv`
+- `outputs/defensive_forces_skillcorner/cross_source_ablation_ranking.csv`
+
 ## 关键序列
 
-Sample Game 3 中选取 18:21 的 Away `Player27` 进球前 8 秒，共输出 81 个
-10 Hz 展示帧。每帧仍来自 25 Hz tracking 的真实观测索引，不补插位置。页面
-同时显示 22 名观测球员、足球、2 米到达时间控制力网格、所选防守球员的六类
-作用分量，以及 0.4 秒后的实测与模型预测终点。
+Sample Game 3 默认选取 18:21 的 Away `Player27` 进球前 8 秒。现在 Sample
+Games 1/2/3 均使用对应整场留出折的模型，并提供完整射门下拉索引：Game 1 与
+Game 2 各 24 脚射门，用户可将任一射门帧设为片段锚点。每帧仍来自 25 Hz
+tracking 的真实观测索引，不补插位置。页面同时显示观测球员、足球、到达时间
+控制力网格、所选防守球员的六类作用分量，以及 0.4 秒后的实测与模型预测终点。
 
 ## 产物
 
@@ -96,15 +135,20 @@ Sample Game 3 中选取 18:21 的 Away `Player27` 进球前 8 秒，共输出 81
 - `outputs/defensive_forces/ablation.csv`
 - `outputs/defensive_forces/key_sequence.json`
 - `outputs/defensive_forces/key_sequence.png`
+- `outputs/defensive_forces/sequences/`
+- `outputs/defensive_forces_skillcorner/phase2_skillcorner.md`
 - `GET /api/football/analyses/{analysis_id}/defensive-interaction`
 
 ## 局限性
 
-1. 只有三场匿名样例，位置组也来自几何推断。
+1. Metrica 只有三场匿名样例，位置组也来自几何推断；SkillCorner 虽扩展到
+   10 场，但仍来自同一联赛和同一广播追踪供应商。
 2. 事件优先控球仍有 33% 至 42% 帧无法确定，并使用少量明确标记的距离回退。
 3. 作用箭头是回归特征分解，不是测得的物理力或因果机制。
 4. 预测使用当前观测环境，不是 22 人联合生成式仿真。
-5. 通过门槛只支持继续研究，不支持球员排名或职业级决策。
+5. SkillCorner 画面外位置包含供应商外推，实测端点分层也不能保证周围 21 人
+   全部为镜头实测。
+6. 通过门槛和较高消融排序一致性只支持继续研究，不支持球员排名或职业级决策。
 
-下一步应增加更多来源清楚的连续 tracking 比赛，固定外部测试集，并由教练对状态
-分类与主要威胁对象进行盲审。在外部验证前，不增加复杂残差模型。
+下一步应预注册系数符号和消融排序的判断阈值，并由教练对状态分类与主要威胁
+对象进行盲审。此后再考虑 EPV 或反事实模拟；在外部验证前不增加复杂残差模型。

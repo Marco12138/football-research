@@ -3292,6 +3292,26 @@
     "statement": "Phase 1 failed every position group and remains a failed historical result."
   },
   "ablation_rows": 18,
+  "key_sequences": [
+    {
+      "dataset_id": "metrica-sample-game-1",
+      "anchor_frame": "2289",
+      "shot_count": 24,
+      "path": "outputs/defensive_forces/sequences/sample-game-1/default.json"
+    },
+    {
+      "dataset_id": "metrica-sample-game-2",
+      "anchor_frame": "12202",
+      "shot_count": 24,
+      "path": "outputs/defensive_forces/sequences/sample-game-2/default.json"
+    },
+    {
+      "dataset_id": "metrica-sample-game-3",
+      "anchor_frame": "27525",
+      "shot_count": 20,
+      "path": "outputs/defensive_forces/sequences/sample-game-3/default.json"
+    }
+  ],
   "key_sequence": {
     "path": "outputs/defensive_forces/key_sequence.json",
     "png": "outputs/defensive_forces/key_sequence.png",
@@ -3312,5 +3332,5 @@
     "Force arrows are model components, not measured physical forces or causal effects.",
     "A passing gate would show only within-sample predictive improvement, not external validity."
   ],
-  "runtime_seconds": 65.91
+  "runtime_seconds": 67.64
 }
