@@ -144,3 +144,34 @@ def test_defensive_interaction_supports_game_one_shot_anchor(tmp_path: Path) -> 
     )
     assert payload["dataset_id"] == "metrica-sample-game-1"
     assert payload["anchor_event"]["frame_id"] == "2289"
+
+
+def test_packaged_tracking_animation_is_read_from_snapshot(tmp_path: Path) -> None:
+    """Serverless tracking replay must use the packaged revision-one files."""
+    service = _service(tmp_path, "metrica-sample-game-1")
+    snapshot = (
+        service.storage.settings.snapshot_dir
+        / "analysis-1"
+        / "animation"
+        / "continuous_tracking"
+    )
+    chunk = snapshot / "chunks" / "tracking-0000.json"
+    chunk.parent.mkdir(parents=True, exist_ok=True)
+    (snapshot / "manifest.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 2,
+                "data_mode": "continuous_tracking",
+                "total_frames": 1,
+                "chunks": [{"chunk_id": "tracking-0000"}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    chunk.write_text(json.dumps({"frames": [{"frame_id": 1}]}), encoding="utf-8")
+
+    manifest = service.load_animation_manifest("analysis-1", revision=1)
+    assert manifest["data_mode"] == "continuous_tracking"
+    assert service.storage.animation_chunk_path(
+        "analysis-1", 1, "continuous_tracking", "tracking-0000"
+    ) == chunk

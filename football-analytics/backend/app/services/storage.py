@@ -205,7 +205,13 @@ class AnalysisStorage:
         mode: str,
     ) -> Path:
         """Return a mode-specific animation manifest path."""
-        return self.animation_mode_dir(analysis_id, revision, mode) / "manifest.json"
+        if mode not in {"event_snapshot", "continuous_tracking"}:
+            raise ValueError("Unsupported animation data mode.")
+        return self._snapshot_or_runtime(
+            analysis_id,
+            revision,
+            f"animation/{mode}/manifest.json",
+        )
 
     def animation_chunk_path(
         self,
@@ -218,13 +224,13 @@ class AnalysisStorage:
         safe_id = Path(chunk_id).name
         if safe_id != chunk_id or not safe_id.replace("-", "").isalnum():
             raise ValueError("Invalid animation chunk ID.")
-        chunks = self.animation_mode_dir(
+        if mode not in {"event_snapshot", "continuous_tracking"}:
+            raise ValueError("Unsupported animation data mode.")
+        return self._snapshot_or_runtime(
             analysis_id,
             revision,
-            mode,
-        ) / "chunks"
-        chunks.mkdir(parents=True, exist_ok=True)
-        return chunks / f"{safe_id}.json"
+            f"animation/{mode}/chunks/{safe_id}.json",
+        )
 
     def animation_imputed_chunk_path(
         self,
