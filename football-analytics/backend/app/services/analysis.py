@@ -545,6 +545,20 @@ class AnalysisService:
                 "Defensive Interaction Phase-2 artifacts are unavailable."
             )
         sequence = json.loads(sequence_path.read_text(encoding="utf-8"))
+        raw_root = (
+            self.settings.project_root
+            / "data"
+            / "downloads"
+            / "metrica"
+            / dataset_id.removeprefix("metrica-")
+        )
+        if "marking_network" not in sequence and raw_root.exists():
+            sequence_path = _build_metrica_defensive_sequence(
+                self.storage,
+                dataset_id,
+                anchor_frame,
+            )
+            sequence = json.loads(sequence_path.read_text(encoding="utf-8"))
         report = json.loads(report_path.read_text(encoding="utf-8"))
         if sequence.get("dataset_id") != dataset_id:
             raise ValueError(
@@ -605,6 +619,62 @@ class AnalysisService:
                     + (f"?anchor_frame={anchor_frame}" if anchor_frame is not None else "")
                 ),
                 "detail_page": f"/analyses/{analysis_id}",
+            },
+        }
+
+    def load_marking_network(
+        self,
+        analysis_id: str,
+        revision: int | None = None,
+        anchor_frame: int | None = None,
+    ) -> dict[str, Any]:
+        """Return the additive marking-network view for one Metrica sequence."""
+        sequence = self.load_defensive_interaction(
+            analysis_id,
+            revision=revision,
+            anchor_frame=anchor_frame,
+        )
+        marking = sequence.get("marking_network")
+        if not marking:
+            return {
+                "analysis_id": analysis_id,
+                "revision": sequence["revision"],
+                "available": False,
+                "status": "data_insufficient",
+                "frames": [],
+                "limitations": [
+                    "The cached sequence predates marking-network generation and native tracking is unavailable for rebuilding."
+                ],
+            }
+        frames = [
+            {
+                "frame_id": frame.get("frame_id"),
+                "timestamp": frame.get("timestamp"),
+                "possession_team": frame.get("possession_team"),
+                "defending_team": frame.get("defending_team"),
+                "marking_network": frame.get("marking_network"),
+            }
+            for frame in sequence.get("frames", [])
+        ]
+        return {
+            "analysis_id": analysis_id,
+            "revision": sequence["revision"],
+            "available": True,
+            "status": "completed",
+            "dataset_id": sequence.get("dataset_id"),
+            "anchor_event": sequence.get("anchor_event"),
+            "selected_defender_id": sequence.get("selected_defender_id"),
+            "frame_count": len(frames),
+            "frames": frames,
+            "marking_network": marking,
+            "limitations": [
+                item
+                for item in sequence.get("limitations", [])
+                if "Marking-network" in item or "Low-speed" in item
+            ],
+            "links": {
+                "self": f"/api/football/analyses/{analysis_id}/marking-network",
+                "defensive_interaction": f"/api/football/analyses/{analysis_id}/defensive-interaction",
             },
         }
 
@@ -2627,6 +2697,9 @@ class AnalysisService:
             "defensive_interaction": (
                 f"/api/football/analyses/{analysis_id}/"
                 "defensive-interaction"
+            ),
+            "marking_network": (
+                f"/api/football/analyses/{analysis_id}/marking-network"
             ),
             "tracking_quality": (
                 f"/api/football/analyses/{analysis_id}/tracking/quality"

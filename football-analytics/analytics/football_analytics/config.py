@@ -321,6 +321,50 @@ class CausalValidationConfig:
 
 
 @dataclass(frozen=True)
+class MarkingNetworkConfig:
+    """Operational thresholds for the experimental marking-network proxy.
+
+    An edge requires spatial proximity and aligned movement directions. These
+    defaults are project hypotheses for sensitivity analysis, not provider
+    labels or validated tactical assignments.
+    """
+
+    distance_threshold_metres: float = 5.0
+    angle_threshold_degrees: float = 30.0
+    speed_floor_metres_per_second: float = 0.5
+    velocity_history_seconds: float = 0.2
+    max_player_speed: float = 12.0
+    maximum_switch_gap_seconds: float = 0.5
+    distance_sensitivity_metres: tuple[float, ...] = (3.0, 5.0, 7.0)
+    angle_sensitivity_degrees: tuple[float, ...] = (15.0, 30.0, 45.0)
+
+    def validate(self) -> None:
+        """Reject thresholds that would make marking edges ambiguous."""
+        if self.distance_threshold_metres <= 0:
+            raise ValueError("distance_threshold_metres must be positive")
+        if not 0 < self.angle_threshold_degrees <= 180:
+            raise ValueError("angle_threshold_degrees must be in (0, 180]")
+        if self.speed_floor_metres_per_second < 0:
+            raise ValueError("speed_floor_metres_per_second cannot be negative")
+        if self.velocity_history_seconds <= 0 or self.max_player_speed <= 0:
+            raise ValueError("Velocity settings must be positive")
+        if self.maximum_switch_gap_seconds <= 0:
+            raise ValueError("maximum_switch_gap_seconds must be positive")
+        if not self.distance_sensitivity_metres or any(
+            value <= 0 for value in self.distance_sensitivity_metres
+        ):
+            raise ValueError("Distance sensitivity values must be positive")
+        if not self.angle_sensitivity_degrees or any(
+            not 0 < value <= 180 for value in self.angle_sensitivity_degrees
+        ):
+            raise ValueError("Angle sensitivity values must be in (0, 180]")
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return marking-network settings in a JSON-compatible form."""
+        return asdict(self)
+
+
+@dataclass(frozen=True)
 class EventTrackingAlignmentConfig:
     """Transparent event-to-tracking alignment quality thresholds."""
 

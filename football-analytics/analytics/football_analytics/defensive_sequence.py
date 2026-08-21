@@ -12,7 +12,16 @@ from matplotlib.patches import Arc, Rectangle
 import numpy as np
 import pandas as pd
 
-from .defensive_forces import DT, PITCH_LENGTH, PITCH_WIDTH, POSITION_GROUPS, GameArrays, derive_velocities
+from .config import MarkingNetworkConfig
+from .defensive_forces import (
+    DT,
+    PITCH_LENGTH,
+    PITCH_WIDTH,
+    POSITION_GROUPS,
+    GameArrays,
+    derive_causal_velocities,
+    derive_velocities,
+)
 from .defensive_forces_phase2 import (
     PHASE2_FORCE_NAMES,
     Phase2Samples,
@@ -23,6 +32,7 @@ from .defensive_forces_phase2 import (
     pitch_control_grid,
     to_display_point,
 )
+from .marking_network import aggregate_marking_snapshots, compute_marking_snapshot
 
 
 def choose_key_shot(
@@ -92,6 +102,14 @@ def build_key_sequence(
     count = max(2, int(round((shot_index - start_index) * dt * display_fps)) + 1)
     indices = np.unique(np.linspace(start_index, shot_index, count).round().astype(int))
     velocity = derive_velocities(game.xy, fps=game.fps)
+    marking_config = MarkingNetworkConfig()
+    marking_velocity = derive_causal_velocities(
+        game.xy,
+        game.timestamp,
+        game.period,
+        history_seconds=marking_config.velocity_history_seconds,
+        max_speed=marking_config.max_player_speed,
+    )
     goals = defending_goal_sides(game, groups)
     last_change = _last_change_indices(possession.team)
     horizon_frames = int(horizon_samples.horizon_frames)
@@ -221,6 +239,13 @@ def build_key_sequence(
             metre_players,
             cell_metres=control_cell_metres,
         )
+        marking = compute_marking_snapshot(
+            game,
+            marking_velocity,
+            frame_index,
+            str(possessing) if possessing in {"Home", "Away"} else None,
+            marking_config,
+        )
         event_rows = events[
             (events["Period"] == int(game.period[frame_index]))
             & (events["Start Frame"] == int(game.frame[frame_index]))
@@ -259,6 +284,7 @@ def build_key_sequence(
                 "possession_source": str(possession.source[frame_index]),
                 "defensive_state": state,
                 "forces": force_rows,
+                "marking_network": marking,
                 "event": event,
             }
         )
@@ -268,8 +294,12 @@ def build_key_sequence(
         & (events["Start Frame"] >= int(game.frame[start_index]))
         & (events["Start Frame"] <= shot_frame)
     ]
+    marking_aggregate = aggregate_marking_snapshots(
+        [frame["marking_network"] for frame in frames],
+        maximum_switch_gap_seconds=marking_config.maximum_switch_gap_seconds,
+    )
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "data_mode": "continuous_tracking",
         "dataset_id": dataset_id,
         "source": "Metrica Sports Sample Data",
@@ -300,11 +330,23 @@ def build_key_sequence(
             }
             for _, row in window_events.iterrows()
         ],
+        "marking_network": {
+            "model_name": "proximity_direction_bipartite_proxy_v1",
+            "parameters": marking_config.to_dict(),
+            "provenance": {
+                "positions": "Metrica continuous tracking",
+                "velocities": "causal trailing-window fit using current and past positions only",
+                "identity": "provider-stable anonymous shirt-number channels",
+            },
+            **marking_aggregate,
+        },
         "frames": frames,
         "limitations": [
             "All player and ball positions shown as observed come from Metrica tracking; missing ball frames are not interpolated.",
             "Player identities are anonymous shirt-number channels.",
             "Force arrows are fitted model components, not measured physical forces.",
+            "Marking-network edges are threshold-based spatial-behavioural proxies, not observed assignments, intent, or causal proof.",
+            "Low-speed pairs are excluded because movement-direction alignment is not identifiable.",
             "The 2 x 2 metre grid is computational resolution, not an influence radius.",
         ],
     }

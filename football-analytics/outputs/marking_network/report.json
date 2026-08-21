@@ -1,0 +1,1414 @@
+{
+  "schema_version": 1,
+  "parameters": {
+    "distance_threshold_metres": 5.0,
+    "angle_threshold_degrees": 30.0,
+    "speed_floor_metres_per_second": 0.5,
+    "velocity_history_seconds": 0.2,
+    "max_player_speed": 12.0,
+    "maximum_switch_gap_seconds": 0.5,
+    "distance_sensitivity_metres": [
+      3.0,
+      5.0,
+      7.0
+    ],
+    "angle_sensitivity_degrees": [
+      15.0,
+      30.0,
+      45.0
+    ]
+  },
+  "source_summary": {
+    "Metrica": {
+      "game_count": 3,
+      "mean_edges_per_snapshot": 2.616145,
+      "snapshots_with_edge_rate": 0.913428,
+      "mean_normalized_entropy": 0.496674
+    },
+    "SkillCorner": {
+      "game_count": 10,
+      "mean_edges_per_snapshot": 2.1207069,
+      "snapshots_with_edge_rate": 0.7566079,
+      "mean_normalized_entropy": 0.5034609000000001
+    }
+  },
+  "matches": [
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-1",
+      "observed_only": false,
+      "sample_seconds": 1.0,
+      "snapshot_count": 3344,
+      "mean_available_players": 22.0,
+      "mean_edges_per_snapshot": 2.610048,
+      "snapshots_with_edge_rate": 0.906998,
+      "angle_unavailable_pairs": 1584,
+      "distinct_marking_pairs": 278,
+      "mean_normalized_entropy": 0.524115,
+      "total_primary_target_switches": 222,
+      "coordination_relation_count": 228
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-2",
+      "observed_only": false,
+      "sample_seconds": 1.0,
+      "snapshot_count": 3260,
+      "mean_available_players": 22.0,
+      "mean_edges_per_snapshot": 2.609816,
+      "snapshots_with_edge_rate": 0.910429,
+      "angle_unavailable_pairs": 1225,
+      "distinct_marking_pairs": 257,
+      "mean_normalized_entropy": 0.505462,
+      "total_primary_target_switches": 228,
+      "coordination_relation_count": 261
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-3",
+      "observed_only": false,
+      "sample_seconds": 1.0,
+      "snapshot_count": 3850,
+      "mean_available_players": 22.0,
+      "mean_edges_per_snapshot": 2.628571,
+      "snapshots_with_edge_rate": 0.922857,
+      "angle_unavailable_pairs": 1352,
+      "distinct_marking_pairs": 380,
+      "mean_normalized_entropy": 0.460445,
+      "total_primary_target_switches": 244,
+      "coordination_relation_count": 284
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1886347",
+      "observed_only": true,
+      "sample_seconds": 1.0,
+      "snapshot_count": 3823,
+      "mean_available_players": 13.6929,
+      "mean_edges_per_snapshot": 2.298195,
+      "snapshots_with_edge_rate": 0.771122,
+      "angle_unavailable_pairs": 2216,
+      "distinct_marking_pairs": 307,
+      "mean_normalized_entropy": 0.530711,
+      "total_primary_target_switches": 414,
+      "coordination_relation_count": 404
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1899585",
+      "observed_only": true,
+      "sample_seconds": 1.0,
+      "snapshot_count": 3596,
+      "mean_available_players": 12.6354,
+      "mean_edges_per_snapshot": 1.844549,
+      "snapshots_with_edge_rate": 0.713014,
+      "angle_unavailable_pairs": 2143,
+      "distinct_marking_pairs": 316,
+      "mean_normalized_entropy": 0.516611,
+      "total_primary_target_switches": 362,
+      "coordination_relation_count": 358
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1925299",
+      "observed_only": true,
+      "sample_seconds": 1.0,
+      "snapshot_count": 4118,
+      "mean_available_players": 13.1156,
+      "mean_edges_per_snapshot": 2.104177,
+      "snapshots_with_edge_rate": 0.770277,
+      "angle_unavailable_pairs": 1855,
+      "distinct_marking_pairs": 346,
+      "mean_normalized_entropy": 0.507579,
+      "total_primary_target_switches": 385,
+      "coordination_relation_count": 330
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1953632",
+      "observed_only": true,
+      "sample_seconds": 1.0,
+      "snapshot_count": 3830,
+      "mean_available_players": 14.3057,
+      "mean_edges_per_snapshot": 1.915144,
+      "snapshots_with_edge_rate": 0.747781,
+      "angle_unavailable_pairs": 1703,
+      "distinct_marking_pairs": 285,
+      "mean_normalized_entropy": 0.458399,
+      "total_primary_target_switches": 276,
+      "coordination_relation_count": 292
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1996435",
+      "observed_only": true,
+      "sample_seconds": 1.0,
+      "snapshot_count": 3780,
+      "mean_available_players": 15.104,
+      "mean_edges_per_snapshot": 2.449735,
+      "snapshots_with_edge_rate": 0.790741,
+      "angle_unavailable_pairs": 1818,
+      "distinct_marking_pairs": 329,
+      "mean_normalized_entropy": 0.538232,
+      "total_primary_target_switches": 455,
+      "coordination_relation_count": 381
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2006229",
+      "observed_only": true,
+      "sample_seconds": 1.0,
+      "snapshot_count": 3778,
+      "mean_available_players": 14.7562,
+      "mean_edges_per_snapshot": 2.199576,
+      "snapshots_with_edge_rate": 0.789042,
+      "angle_unavailable_pairs": 1510,
+      "distinct_marking_pairs": 338,
+      "mean_normalized_entropy": 0.488006,
+      "total_primary_target_switches": 302,
+      "coordination_relation_count": 314
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2011166",
+      "observed_only": true,
+      "sample_seconds": 1.0,
+      "snapshot_count": 3266,
+      "mean_available_players": 12.2036,
+      "mean_edges_per_snapshot": 2.319657,
+      "snapshots_with_edge_rate": 0.791182,
+      "angle_unavailable_pairs": 2021,
+      "distinct_marking_pairs": 351,
+      "mean_normalized_entropy": 0.518938,
+      "total_primary_target_switches": 404,
+      "coordination_relation_count": 414
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2013725",
+      "observed_only": true,
+      "sample_seconds": 1.0,
+      "snapshot_count": 3880,
+      "mean_available_players": 12.3688,
+      "mean_edges_per_snapshot": 1.872938,
+      "snapshots_with_edge_rate": 0.70567,
+      "angle_unavailable_pairs": 2027,
+      "distinct_marking_pairs": 301,
+      "mean_normalized_entropy": 0.504826,
+      "total_primary_target_switches": 364,
+      "coordination_relation_count": 378
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2015213",
+      "observed_only": true,
+      "sample_seconds": 1.0,
+      "snapshot_count": 3864,
+      "mean_available_players": 12.5443,
+      "mean_edges_per_snapshot": 1.966097,
+      "snapshots_with_edge_rate": 0.723344,
+      "angle_unavailable_pairs": 1430,
+      "distinct_marking_pairs": 308,
+      "mean_normalized_entropy": 0.454596,
+      "total_primary_target_switches": 335,
+      "coordination_relation_count": 294
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2017461",
+      "observed_only": true,
+      "sample_seconds": 1.0,
+      "snapshot_count": 3308,
+      "mean_available_players": 11.9598,
+      "mean_edges_per_snapshot": 2.237001,
+      "snapshots_with_edge_rate": 0.763906,
+      "angle_unavailable_pairs": 1307,
+      "distinct_marking_pairs": 339,
+      "mean_normalized_entropy": 0.516711,
+      "total_primary_target_switches": 430,
+      "coordination_relation_count": 333
+    }
+  ],
+  "sensitivity": [
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-1",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 663,
+      "mean_edges_per_snapshot": 0.702866,
+      "snapshots_with_edge_rate": 0.488688,
+      "mean_normalized_entropy": 0.422907
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-1",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 663,
+      "mean_edges_per_snapshot": 1.125189,
+      "snapshots_with_edge_rate": 0.651584,
+      "mean_normalized_entropy": 0.450558
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-1",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 663,
+      "mean_edges_per_snapshot": 1.334842,
+      "snapshots_with_edge_rate": 0.710407,
+      "mean_normalized_entropy": 0.458161
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-1",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 663,
+      "mean_edges_per_snapshot": 1.502262,
+      "snapshots_with_edge_rate": 0.754148,
+      "mean_normalized_entropy": 0.477828
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-1",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 663,
+      "mean_edges_per_snapshot": 2.556561,
+      "snapshots_with_edge_rate": 0.909502,
+      "mean_normalized_entropy": 0.495106
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-1",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 663,
+      "mean_edges_per_snapshot": 3.129713,
+      "snapshots_with_edge_rate": 0.942685,
+      "mean_normalized_entropy": 0.48079
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-1",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 663,
+      "mean_edges_per_snapshot": 2.500754,
+      "snapshots_with_edge_rate": 0.880845,
+      "mean_normalized_entropy": 0.508799
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-1",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 663,
+      "mean_edges_per_snapshot": 4.280543,
+      "snapshots_with_edge_rate": 0.966817,
+      "mean_normalized_entropy": 0.519113
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-1",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 663,
+      "mean_edges_per_snapshot": 5.366516,
+      "snapshots_with_edge_rate": 0.984917,
+      "mean_normalized_entropy": 0.527199
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-2",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 646,
+      "mean_edges_per_snapshot": 0.708978,
+      "snapshots_with_edge_rate": 0.490712,
+      "mean_normalized_entropy": 0.462149
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-2",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 646,
+      "mean_edges_per_snapshot": 1.160991,
+      "snapshots_with_edge_rate": 0.662539,
+      "mean_normalized_entropy": 0.470185
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-2",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 646,
+      "mean_edges_per_snapshot": 1.390093,
+      "snapshots_with_edge_rate": 0.732198,
+      "mean_normalized_entropy": 0.497525
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-2",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 646,
+      "mean_edges_per_snapshot": 1.589783,
+      "snapshots_with_edge_rate": 0.752322,
+      "mean_normalized_entropy": 0.455899
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-2",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 646,
+      "mean_edges_per_snapshot": 2.617647,
+      "snapshots_with_edge_rate": 0.902477,
+      "mean_normalized_entropy": 0.487674
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-2",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 646,
+      "mean_edges_per_snapshot": 3.213622,
+      "snapshots_with_edge_rate": 0.950464,
+      "mean_normalized_entropy": 0.479961
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-2",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 646,
+      "mean_edges_per_snapshot": 2.606811,
+      "snapshots_with_edge_rate": 0.885449,
+      "mean_normalized_entropy": 0.500983
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-2",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 646,
+      "mean_edges_per_snapshot": 4.366873,
+      "snapshots_with_edge_rate": 0.962848,
+      "mean_normalized_entropy": 0.529829
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-2",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 646,
+      "mean_edges_per_snapshot": 5.459752,
+      "snapshots_with_edge_rate": 0.987616,
+      "mean_normalized_entropy": 0.517436
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-3",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 780,
+      "mean_edges_per_snapshot": 0.814103,
+      "snapshots_with_edge_rate": 0.538462,
+      "mean_normalized_entropy": 0.374879
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-3",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 780,
+      "mean_edges_per_snapshot": 1.269231,
+      "snapshots_with_edge_rate": 0.721795,
+      "mean_normalized_entropy": 0.402911
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-3",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 780,
+      "mean_edges_per_snapshot": 1.502564,
+      "snapshots_with_edge_rate": 0.782051,
+      "mean_normalized_entropy": 0.420937
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-3",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 780,
+      "mean_edges_per_snapshot": 1.647436,
+      "snapshots_with_edge_rate": 0.767949,
+      "mean_normalized_entropy": 0.432015
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-3",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 780,
+      "mean_edges_per_snapshot": 2.641026,
+      "snapshots_with_edge_rate": 0.912821,
+      "mean_normalized_entropy": 0.450092
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-3",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 780,
+      "mean_edges_per_snapshot": 3.262821,
+      "snapshots_with_edge_rate": 0.952564,
+      "mean_normalized_entropy": 0.472366
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-3",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 780,
+      "mean_edges_per_snapshot": 2.538462,
+      "snapshots_with_edge_rate": 0.884615,
+      "mean_normalized_entropy": 0.459736
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-3",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 780,
+      "mean_edges_per_snapshot": 4.225641,
+      "snapshots_with_edge_rate": 0.975641,
+      "mean_normalized_entropy": 0.470062
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-3",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 780,
+      "mean_edges_per_snapshot": 5.302564,
+      "snapshots_with_edge_rate": 0.992308,
+      "mean_normalized_entropy": 0.490609
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1886347",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 769,
+      "mean_edges_per_snapshot": 0.659298,
+      "snapshots_with_edge_rate": 0.43303,
+      "mean_normalized_entropy": 0.410334
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1886347",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 769,
+      "mean_edges_per_snapshot": 1.031209,
+      "snapshots_with_edge_rate": 0.563069,
+      "mean_normalized_entropy": 0.467004
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1886347",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 769,
+      "mean_edges_per_snapshot": 1.278283,
+      "snapshots_with_edge_rate": 0.620286,
+      "mean_normalized_entropy": 0.495486
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1886347",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 769,
+      "mean_edges_per_snapshot": 1.362809,
+      "snapshots_with_edge_rate": 0.644993,
+      "mean_normalized_entropy": 0.452179
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1886347",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 769,
+      "mean_edges_per_snapshot": 2.250975,
+      "snapshots_with_edge_rate": 0.760728,
+      "mean_normalized_entropy": 0.500967
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1886347",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 769,
+      "mean_edges_per_snapshot": 2.780234,
+      "snapshots_with_edge_rate": 0.806242,
+      "mean_normalized_entropy": 0.535793
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1886347",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 769,
+      "mean_edges_per_snapshot": 2.089727,
+      "snapshots_with_edge_rate": 0.741222,
+      "mean_normalized_entropy": 0.490032
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1886347",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 769,
+      "mean_edges_per_snapshot": 3.504551,
+      "snapshots_with_edge_rate": 0.823147,
+      "mean_normalized_entropy": 0.529373
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1886347",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 769,
+      "mean_edges_per_snapshot": 4.374512,
+      "snapshots_with_edge_rate": 0.855657,
+      "mean_normalized_entropy": 0.550045
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1899585",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 716,
+      "mean_edges_per_snapshot": 0.481844,
+      "snapshots_with_edge_rate": 0.353352,
+      "mean_normalized_entropy": 0.450386
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1899585",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 716,
+      "mean_edges_per_snapshot": 0.804469,
+      "snapshots_with_edge_rate": 0.48324,
+      "mean_normalized_entropy": 0.491092
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1899585",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 716,
+      "mean_edges_per_snapshot": 0.986034,
+      "snapshots_with_edge_rate": 0.543296,
+      "mean_normalized_entropy": 0.473003
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1899585",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 716,
+      "mean_edges_per_snapshot": 1.044693,
+      "snapshots_with_edge_rate": 0.560056,
+      "mean_normalized_entropy": 0.470579
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1899585",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 716,
+      "mean_edges_per_snapshot": 1.811453,
+      "snapshots_with_edge_rate": 0.712291,
+      "mean_normalized_entropy": 0.509827
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1899585",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 716,
+      "mean_edges_per_snapshot": 2.293296,
+      "snapshots_with_edge_rate": 0.772346,
+      "mean_normalized_entropy": 0.506763
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1899585",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 716,
+      "mean_edges_per_snapshot": 1.621508,
+      "snapshots_with_edge_rate": 0.678771,
+      "mean_normalized_entropy": 0.494074
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1899585",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 716,
+      "mean_edges_per_snapshot": 2.833799,
+      "snapshots_with_edge_rate": 0.787709,
+      "mean_normalized_entropy": 0.528382
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1899585",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 716,
+      "mean_edges_per_snapshot": 3.638268,
+      "snapshots_with_edge_rate": 0.822626,
+      "mean_normalized_entropy": 0.550802
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1925299",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 828,
+      "mean_edges_per_snapshot": 0.567633,
+      "snapshots_with_edge_rate": 0.408213,
+      "mean_normalized_entropy": 0.411095
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1925299",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 828,
+      "mean_edges_per_snapshot": 0.913043,
+      "snapshots_with_edge_rate": 0.559179,
+      "mean_normalized_entropy": 0.433933
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1925299",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 828,
+      "mean_edges_per_snapshot": 1.114734,
+      "snapshots_with_edge_rate": 0.609903,
+      "mean_normalized_entropy": 0.445106
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1925299",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 828,
+      "mean_edges_per_snapshot": 1.221014,
+      "snapshots_with_edge_rate": 0.629227,
+      "mean_normalized_entropy": 0.446424
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1925299",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 828,
+      "mean_edges_per_snapshot": 2.076087,
+      "snapshots_with_edge_rate": 0.759662,
+      "mean_normalized_entropy": 0.484596
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1925299",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 828,
+      "mean_edges_per_snapshot": 2.602657,
+      "snapshots_with_edge_rate": 0.810386,
+      "mean_normalized_entropy": 0.494111
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1925299",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 828,
+      "mean_edges_per_snapshot": 1.979469,
+      "snapshots_with_edge_rate": 0.742754,
+      "mean_normalized_entropy": 0.475472
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1925299",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 828,
+      "mean_edges_per_snapshot": 3.43599,
+      "snapshots_with_edge_rate": 0.853865,
+      "mean_normalized_entropy": 0.509175
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1925299",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 828,
+      "mean_edges_per_snapshot": 4.341787,
+      "snapshots_with_edge_rate": 0.880435,
+      "mean_normalized_entropy": 0.524664
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1953632",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 776,
+      "mean_edges_per_snapshot": 0.555412,
+      "snapshots_with_edge_rate": 0.41366,
+      "mean_normalized_entropy": 0.370154
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1953632",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 776,
+      "mean_edges_per_snapshot": 0.865979,
+      "snapshots_with_edge_rate": 0.536082,
+      "mean_normalized_entropy": 0.406024
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1953632",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 776,
+      "mean_edges_per_snapshot": 1.032216,
+      "snapshots_with_edge_rate": 0.583763,
+      "mean_normalized_entropy": 0.421363
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1953632",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 776,
+      "mean_edges_per_snapshot": 1.159794,
+      "snapshots_with_edge_rate": 0.60567,
+      "mean_normalized_entropy": 0.413703
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1953632",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 776,
+      "mean_edges_per_snapshot": 1.903351,
+      "snapshots_with_edge_rate": 0.742268,
+      "mean_normalized_entropy": 0.449898
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1953632",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 776,
+      "mean_edges_per_snapshot": 2.320876,
+      "snapshots_with_edge_rate": 0.780928,
+      "mean_normalized_entropy": 0.459366
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1953632",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 776,
+      "mean_edges_per_snapshot": 1.875,
+      "snapshots_with_edge_rate": 0.720361,
+      "mean_normalized_entropy": 0.435704
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1953632",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 776,
+      "mean_edges_per_snapshot": 3.109536,
+      "snapshots_with_edge_rate": 0.81701,
+      "mean_normalized_entropy": 0.460941
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1953632",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 776,
+      "mean_edges_per_snapshot": 3.844072,
+      "snapshots_with_edge_rate": 0.837629,
+      "mean_normalized_entropy": 0.482203
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1996435",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 753,
+      "mean_edges_per_snapshot": 0.735724,
+      "snapshots_with_edge_rate": 0.478088,
+      "mean_normalized_entropy": 0.405142
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1996435",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 753,
+      "mean_edges_per_snapshot": 1.156707,
+      "snapshots_with_edge_rate": 0.600266,
+      "mean_normalized_entropy": 0.44501
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1996435",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 753,
+      "mean_edges_per_snapshot": 1.374502,
+      "snapshots_with_edge_rate": 0.653386,
+      "mean_normalized_entropy": 0.467425
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1996435",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 753,
+      "mean_edges_per_snapshot": 1.517928,
+      "snapshots_with_edge_rate": 0.675963,
+      "mean_normalized_entropy": 0.446579
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1996435",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 753,
+      "mean_edges_per_snapshot": 2.420983,
+      "snapshots_with_edge_rate": 0.768924,
+      "mean_normalized_entropy": 0.485133
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1996435",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 753,
+      "mean_edges_per_snapshot": 2.945551,
+      "snapshots_with_edge_rate": 0.807437,
+      "mean_normalized_entropy": 0.498271
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1996435",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 753,
+      "mean_edges_per_snapshot": 2.383798,
+      "snapshots_with_edge_rate": 0.756972,
+      "mean_normalized_entropy": 0.497545
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1996435",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 753,
+      "mean_edges_per_snapshot": 3.889774,
+      "snapshots_with_edge_rate": 0.839309,
+      "mean_normalized_entropy": 0.528169
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-1996435",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 753,
+      "mean_edges_per_snapshot": 4.816733,
+      "snapshots_with_edge_rate": 0.861886,
+      "mean_normalized_entropy": 0.552637
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2006229",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 755,
+      "mean_edges_per_snapshot": 0.687417,
+      "snapshots_with_edge_rate": 0.482119,
+      "mean_normalized_entropy": 0.358317
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2006229",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 755,
+      "mean_edges_per_snapshot": 1.047682,
+      "snapshots_with_edge_rate": 0.603974,
+      "mean_normalized_entropy": 0.416344
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2006229",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 755,
+      "mean_edges_per_snapshot": 1.213245,
+      "snapshots_with_edge_rate": 0.656954,
+      "mean_normalized_entropy": 0.429326
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2006229",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 755,
+      "mean_edges_per_snapshot": 1.388079,
+      "snapshots_with_edge_rate": 0.683444,
+      "mean_normalized_entropy": 0.433517
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2006229",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 755,
+      "mean_edges_per_snapshot": 2.198675,
+      "snapshots_with_edge_rate": 0.78543,
+      "mean_normalized_entropy": 0.467568
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2006229",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 755,
+      "mean_edges_per_snapshot": 2.682119,
+      "snapshots_with_edge_rate": 0.829139,
+      "mean_normalized_entropy": 0.482287
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2006229",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 755,
+      "mean_edges_per_snapshot": 2.088742,
+      "snapshots_with_edge_rate": 0.784106,
+      "mean_normalized_entropy": 0.455822
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2006229",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 755,
+      "mean_edges_per_snapshot": 3.474172,
+      "snapshots_with_edge_rate": 0.856954,
+      "mean_normalized_entropy": 0.488968
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2006229",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 755,
+      "mean_edges_per_snapshot": 4.333775,
+      "snapshots_with_edge_rate": 0.87947,
+      "mean_normalized_entropy": 0.501576
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2011166",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 644,
+      "mean_edges_per_snapshot": 0.779503,
+      "snapshots_with_edge_rate": 0.51087,
+      "mean_normalized_entropy": 0.418702
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2011166",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 644,
+      "mean_edges_per_snapshot": 1.203416,
+      "snapshots_with_edge_rate": 0.639752,
+      "mean_normalized_entropy": 0.447715
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2011166",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 644,
+      "mean_edges_per_snapshot": 1.439441,
+      "snapshots_with_edge_rate": 0.68323,
+      "mean_normalized_entropy": 0.454093
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2011166",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 644,
+      "mean_edges_per_snapshot": 1.462733,
+      "snapshots_with_edge_rate": 0.71118,
+      "mean_normalized_entropy": 0.469096
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2011166",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 644,
+      "mean_edges_per_snapshot": 2.364907,
+      "snapshots_with_edge_rate": 0.807453,
+      "mean_normalized_entropy": 0.484718
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2011166",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 644,
+      "mean_edges_per_snapshot": 2.895963,
+      "snapshots_with_edge_rate": 0.838509,
+      "mean_normalized_entropy": 0.505355
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2011166",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 644,
+      "mean_edges_per_snapshot": 2.212733,
+      "snapshots_with_edge_rate": 0.77795,
+      "mean_normalized_entropy": 0.505561
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2011166",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 644,
+      "mean_edges_per_snapshot": 3.658385,
+      "snapshots_with_edge_rate": 0.846273,
+      "mean_normalized_entropy": 0.531712
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2011166",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 644,
+      "mean_edges_per_snapshot": 4.582298,
+      "snapshots_with_edge_rate": 0.861801,
+      "mean_normalized_entropy": 0.549635
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2013725",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 780,
+      "mean_edges_per_snapshot": 0.45641,
+      "snapshots_with_edge_rate": 0.335897,
+      "mean_normalized_entropy": 0.396681
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2013725",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 780,
+      "mean_edges_per_snapshot": 0.770513,
+      "snapshots_with_edge_rate": 0.466667,
+      "mean_normalized_entropy": 0.46026
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2013725",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 780,
+      "mean_edges_per_snapshot": 0.94359,
+      "snapshots_with_edge_rate": 0.523077,
+      "mean_normalized_entropy": 0.476436
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2013725",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 780,
+      "mean_edges_per_snapshot": 1.062821,
+      "snapshots_with_edge_rate": 0.567949,
+      "mean_normalized_entropy": 0.460809
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2013725",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 780,
+      "mean_edges_per_snapshot": 1.796154,
+      "snapshots_with_edge_rate": 0.705128,
+      "mean_normalized_entropy": 0.501996
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2013725",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 780,
+      "mean_edges_per_snapshot": 2.239744,
+      "snapshots_with_edge_rate": 0.75641,
+      "mean_normalized_entropy": 0.51898
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2013725",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 780,
+      "mean_edges_per_snapshot": 1.760256,
+      "snapshots_with_edge_rate": 0.684615,
+      "mean_normalized_entropy": 0.483345
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2013725",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 780,
+      "mean_edges_per_snapshot": 3.003846,
+      "snapshots_with_edge_rate": 0.789744,
+      "mean_normalized_entropy": 0.513836
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2013725",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 780,
+      "mean_edges_per_snapshot": 3.791026,
+      "snapshots_with_edge_rate": 0.820513,
+      "mean_normalized_entropy": 0.522232
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2015213",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 771,
+      "mean_edges_per_snapshot": 0.548638,
+      "snapshots_with_edge_rate": 0.368353,
+      "mean_normalized_entropy": 0.378885
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2015213",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 771,
+      "mean_edges_per_snapshot": 0.883268,
+      "snapshots_with_edge_rate": 0.513619,
+      "mean_normalized_entropy": 0.405808
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2015213",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 771,
+      "mean_edges_per_snapshot": 1.083009,
+      "snapshots_with_edge_rate": 0.564202,
+      "mean_normalized_entropy": 0.421721
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2015213",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 771,
+      "mean_edges_per_snapshot": 1.261997,
+      "snapshots_with_edge_rate": 0.609598,
+      "mean_normalized_entropy": 0.433465
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2015213",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 771,
+      "mean_edges_per_snapshot": 2.042802,
+      "snapshots_with_edge_rate": 0.738003,
+      "mean_normalized_entropy": 0.45774
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2015213",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 771,
+      "mean_edges_per_snapshot": 2.501946,
+      "snapshots_with_edge_rate": 0.787289,
+      "mean_normalized_entropy": 0.465964
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2015213",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 771,
+      "mean_edges_per_snapshot": 1.989624,
+      "snapshots_with_edge_rate": 0.709468,
+      "mean_normalized_entropy": 0.455269
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2015213",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 771,
+      "mean_edges_per_snapshot": 3.24773,
+      "snapshots_with_edge_rate": 0.815824,
+      "mean_normalized_entropy": 0.476011
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2015213",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 771,
+      "mean_edges_per_snapshot": 4.023346,
+      "snapshots_with_edge_rate": 0.840467,
+      "mean_normalized_entropy": 0.488749
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2017461",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 659,
+      "mean_edges_per_snapshot": 0.660091,
+      "snapshots_with_edge_rate": 0.430956,
+      "mean_normalized_entropy": 0.393805
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2017461",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 659,
+      "mean_edges_per_snapshot": 1.06525,
+      "snapshots_with_edge_rate": 0.575114,
+      "mean_normalized_entropy": 0.451231
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2017461",
+      "distance_threshold_metres": 3.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 659,
+      "mean_edges_per_snapshot": 1.29742,
+      "snapshots_with_edge_rate": 0.628225,
+      "mean_normalized_entropy": 0.472932
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2017461",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 659,
+      "mean_edges_per_snapshot": 1.371775,
+      "snapshots_with_edge_rate": 0.646434,
+      "mean_normalized_entropy": 0.472391
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2017461",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 659,
+      "mean_edges_per_snapshot": 2.268589,
+      "snapshots_with_edge_rate": 0.751138,
+      "mean_normalized_entropy": 0.509258
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2017461",
+      "distance_threshold_metres": 5.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 659,
+      "mean_edges_per_snapshot": 2.7739,
+      "snapshots_with_edge_rate": 0.789074,
+      "mean_normalized_entropy": 0.498805
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2017461",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 15.0,
+      "snapshot_count": 659,
+      "mean_edges_per_snapshot": 2.132018,
+      "snapshots_with_edge_rate": 0.738998,
+      "mean_normalized_entropy": 0.495125
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2017461",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 30.0,
+      "snapshot_count": 659,
+      "mean_edges_per_snapshot": 3.61912,
+      "snapshots_with_edge_rate": 0.814871,
+      "mean_normalized_entropy": 0.505771
+    },
+    {
+      "source": "SkillCorner",
+      "game_id": "skillcorner-2017461",
+      "distance_threshold_metres": 7.0,
+      "angle_threshold_degrees": 45.0,
+      "snapshot_count": 659,
+      "mean_edges_per_snapshot": 4.540212,
+      "snapshots_with_edge_rate": 0.848255,
+      "mean_normalized_entropy": 0.529868
+    }
+  ],
+  "provenance": {
+    "metrica": "provider tracking; stable anonymous shirt-number channels",
+    "skillcorner": "provider broadcast reconstruction; is_detected=true positions only",
+    "velocity": "causal trailing-window fit"
+  },
+  "limitations": [
+    "No frame-level human marking labels are available.",
+    "Edges are threshold-based behavioural proxies, not tactical intent or causal proof.",
+    "Providers remain source-isolated."
+  ]
+}

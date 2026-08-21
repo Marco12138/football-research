@@ -250,7 +250,7 @@
         <div class="defensive-interaction-controls">
           <label><span data-i18n="defense.anchorShot">{{ t('defense.anchorShot') }}</span><select id="defensive-anchor"></select></label>
           <label><span data-i18n="defense.defender">{{ t('defense.defender') }}</span><select id="defensive-player"></select></label>
-          <label><span data-i18n="trajectory.mode">{{ t('trajectory.mode') }}</span><select id="defensive-view-mode"><option value="forces" data-i18n="trajectory.modeForces">{{ t('trajectory.modeForces') }}</option><option value="trajectory" data-i18n="trajectory.modeTrajectory">{{ t('trajectory.modeTrajectory') }}</option></select></label>
+          <label><span data-i18n="trajectory.mode">{{ t('trajectory.mode') }}</span><select id="defensive-view-mode"><option value="forces" data-i18n="trajectory.modeForces">{{ t('trajectory.modeForces') }}</option><option value="marking" data-i18n="marking.mode">{{ t('marking.mode') }}</option><option value="trajectory" data-i18n="trajectory.modeTrajectory">{{ t('trajectory.modeTrajectory') }}</option></select></label>
           <label><span data-i18n="replay.speed">{{ t('replay.speed') }}</span><select id="defensive-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
         </div>
       </div>
@@ -267,6 +267,7 @@
             <label class="inline-check"><input id="defensive-layer-control" type="checkbox" checked><span data-i18n="defense.layer.control">{{ t('defense.layer.control') }}</span></label>
             <label class="inline-check"><input id="defensive-layer-forces" type="checkbox" checked><span data-i18n="defense.layer.forces">{{ t('defense.layer.forces') }}</span></label>
             <label class="inline-check"><input id="defensive-layer-trajectories" type="checkbox" checked><span data-i18n="defense.layer.trajectories">{{ t('defense.layer.trajectories') }}</span></label>
+            <label class="inline-check"><input id="defensive-layer-marking" type="checkbox" checked><span data-i18n="marking.layer">{{ t('marking.layer') }}</span></label>
           </div>
           <div id="trajectory-controls" class="trajectory-controls" hidden>
             <label><span data-i18n="trajectory.entity">{{ t('trajectory.entity') }}</span><select id="trajectory-entity"><option value="player" data-i18n="trajectory.player">{{ t('trajectory.player') }}</option><option value="ball" data-i18n="trajectory.ball">{{ t('trajectory.ball') }}</option></select></label>
@@ -288,6 +289,7 @@
           <span id="defensive-state">--</span>
           <span id="defensive-possession">--</span>
           <span id="defensive-error">--</span>
+          <span id="defensive-marking-fact" hidden>--</span>
           <span id="defensive-counter">0 / 0</span>
           <div class="defensive-legend">
             <span><i class="legend-line force-total"></i><span data-i18n="defense.legend.total">{{ t('defense.legend.total') }}</span></span>
@@ -313,7 +315,7 @@
           <p id="defensive-diagnosis" class="section-note"></p>
           <div class="table-scroll">
             <table class="compact-data-table">
-              <thead><tr><th data-i18n="defense.term">{{ t('defense.term') }}</th><th data-i18n="defense.vectorMagnitude">{{ t('defense.vectorMagnitude') }}</th><th data-i18n="defense.stateCoefficient">{{ t('defense.stateCoefficient') }}</th></tr></thead>
+              <thead><tr><th id="defensive-table-heading-1" data-i18n="defense.term">{{ t('defense.term') }}</th><th id="defensive-table-heading-2" data-i18n="defense.vectorMagnitude">{{ t('defense.vectorMagnitude') }}</th><th id="defensive-table-heading-3" data-i18n="defense.stateCoefficient">{{ t('defense.stateCoefficient') }}</th></tr></thead>
               <tbody id="defensive-force-table"></tbody>
             </table>
           </div>

@@ -654,6 +654,7 @@ GET  /api/football/analyses/{analysis_id}/animation
 GET  /api/football/analyses/{analysis_id}/dense-segment
 GET  /api/football/analyses/{analysis_id}/keyframes/{event_id}/pitch-control
 GET  /api/football/analyses/{analysis_id}/defensive-interaction
+GET  /api/football/analyses/{analysis_id}/marking-network
 POST /api/football/analyses/{analysis_id}/tracking
 GET  /api/football/analyses/{analysis_id}/tracking/quality
 GET  /api/football/analyses/{analysis_id}/animation/manifest

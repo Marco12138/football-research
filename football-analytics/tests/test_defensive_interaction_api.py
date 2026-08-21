@@ -49,6 +49,18 @@ def _service(tmp_path: Path, dataset_id: str = "metrica-sample-game-3") -> Analy
                 "dataset_id": "metrica-sample-game-3",
                 "frame_count": 1,
                 "selected_defender_id": "Home-1",
+                "marking_network": {
+                    "parameters": {"distance_threshold_metres": 5.0},
+                    "player_metrics": [{
+                        "defender_id": "Home-1",
+                        "total_marking_seconds": 0.2,
+                        "normalized_target_entropy": 0.0,
+                        "primary_target_switches": 0,
+                    }],
+                    "pair_metrics": [],
+                    "coordination": [],
+                    "similarity": [],
+                },
                 "frames": [
                     {
                         "is_observed": True,
@@ -64,6 +76,17 @@ def _service(tmp_path: Path, dataset_id: str = "metrica-sample-game-3") -> Analy
                                 "top_opponent_indices": [0],
                             }
                         ],
+                        "marking_network": {
+                            "edge_count": 1,
+                            "angle_unavailable_pair_count": 0,
+                            "edges": [{
+                                "defender_id": "Home-1",
+                                "attacker_id": "Away-9",
+                                "distance_metres": 3.0,
+                                "angle_degrees": 10.0,
+                                "is_primary": True,
+                            }],
+                        },
                     }
                 ],
                 "limitations": ["anonymous sample players"],
@@ -117,6 +140,28 @@ def test_defensive_interaction_rejects_provider_pooling(tmp_path: Path) -> None:
         _service(tmp_path, "statsbomb-example").load_defensive_interaction(
             "analysis-1"
         )
+
+
+def test_marking_network_is_additive_and_revision_scoped(tmp_path: Path) -> None:
+    """The new contract reuses the Phase-2 sequence without changing old fields."""
+    payload = _service(tmp_path).load_marking_network("analysis-1")
+    assert payload["analysis_id"] == "analysis-1"
+    assert payload["revision"] == 1
+    assert payload["available"] is True
+    assert payload["frames"][0]["marking_network"]["edge_count"] == 1
+    assert payload["marking_network"]["parameters"]["distance_threshold_metres"] == 5.0
+
+
+def test_marking_network_returns_explicit_insufficient_status(tmp_path: Path) -> None:
+    """An old cache without native tracking must not invent network edges."""
+    service = _service(tmp_path)
+    path = service.storage.defensive_interaction_sequence_path()
+    sequence = json.loads(path.read_text(encoding="utf-8"))
+    sequence.pop("marking_network")
+    path.write_text(json.dumps(sequence), encoding="utf-8")
+    payload = service.load_marking_network("analysis-1")
+    assert payload["available"] is False
+    assert payload["status"] == "data_insufficient"
 
 
 def test_defensive_interaction_supports_game_one_shot_anchor(tmp_path: Path) -> None:

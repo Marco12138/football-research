@@ -216,6 +216,21 @@ def get_trajectory_comparison(
     )
 
 
+@router.get("/{analysis_id}/marking-network")
+def get_marking_network(
+    analysis_id: str,
+    request: Request,
+    revision: int | None = Query(default=None, ge=1),
+    anchor_frame: int | None = Query(default=None, ge=0),
+):
+    """Return threshold-based marking relations on the Phase-2 replay timeline."""
+    return _service(request).load_marking_network(
+        analysis_id,
+        revision=revision,
+        anchor_frame=anchor_frame,
+    )
+
+
 @router.get("/{analysis_id}/event-alignment")
 def get_event_tracking_alignment(
     analysis_id: str,

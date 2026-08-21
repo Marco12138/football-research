@@ -245,11 +245,16 @@ function renderDefensiveFrame() {
   }
   drawPitchLines(context, canvas.width, canvas.height);
   drawDefensivePlayers(context, canvas, frame);
-  const trajectoryMode = document.getElementById("defensive-view-mode").value === "trajectory";
-  if (!trajectoryMode && document.getElementById("defensive-layer-forces").checked) {
+  const viewMode = document.getElementById("defensive-view-mode").value;
+  const trajectoryMode = viewMode === "trajectory";
+  const markingMode = viewMode === "marking";
+  if (markingMode && document.getElementById("defensive-layer-marking").checked) {
+    drawMarkingNetwork(context, canvas, frame);
+  }
+  if (!trajectoryMode && !markingMode && document.getElementById("defensive-layer-forces").checked) {
     drawDefensiveForces(context, canvas, frame);
   }
-  if (!trajectoryMode && document.getElementById("defensive-layer-trajectories").checked) {
+  if (!trajectoryMode && !markingMode && document.getElementById("defensive-layer-trajectories").checked) {
     drawDefensivePrediction(context, canvas, frame);
   }
   if (trajectoryMode) drawTrajectoryComparison(context, canvas);
@@ -278,7 +283,68 @@ function renderDefensiveFrame() {
   document.getElementById("defensive-counter").textContent =
     `${defensiveState.frameIndex + 1} / ${payload.frames.length}`;
   document.getElementById("defensive-timeline").value = defensiveState.frameIndex;
-  renderDefensiveExplanation(frame, selected);
+  const markingFact = document.getElementById("defensive-marking-fact");
+  markingFact.hidden = !markingMode;
+  document.querySelector(".defensive-legend").hidden = markingMode || trajectoryMode;
+  if (markingMode) {
+    const network = frame.marking_network || {};
+    markingFact.textContent = t("marking.frameFact", {
+      edges: network.edge_count || 0,
+      excluded: network.angle_unavailable_pair_count || 0,
+    });
+    renderMarkingExplanation(frame);
+  } else {
+    renderDefensiveExplanation(frame, selected);
+  }
+}
+
+function drawMarkingNetwork(context, canvas, frame) {
+  const selectedId = document.getElementById("defensive-player").value;
+  const players = new Map((frame.players || []).map((player) => [player.id, player]));
+  context.save();
+  for (const edge of frame.marking_network?.edges || []) {
+    const defender = players.get(edge.defender_id);
+    const attacker = players.get(edge.attacker_id);
+    if (!defender || !attacker) continue;
+    const start = defensiveCanvasPoint(canvas, defender);
+    const end = defensiveCanvasPoint(canvas, attacker);
+    const selected = edge.defender_id === selectedId;
+    context.beginPath();
+    context.moveTo(start.x, start.y);
+    context.lineTo(end.x, end.y);
+    context.strokeStyle = selected ? "#ffd166" : "rgba(255,255,255,0.35)";
+    context.lineWidth = selected ? (edge.is_primary ? 4 : 2.4) : 1.2;
+    context.stroke();
+  }
+  context.restore();
+}
+
+function renderMarkingExplanation(frame) {
+  document.getElementById("defensive-table-heading-1").textContent = t("marking.metric");
+  document.getElementById("defensive-table-heading-2").textContent = t("marking.value");
+  document.getElementById("defensive-table-heading-3").textContent = "";
+  const selectedId = document.getElementById("defensive-player").value;
+  const edges = (frame.marking_network?.edges || []).filter((edge) => edge.defender_id === selectedId);
+  const primary = edges.find((edge) => edge.is_primary) || edges[0];
+  const aggregate = defensiveState.payload?.marking_network || {};
+  const metric = (aggregate.player_metrics || []).find((row) => row.defender_id === selectedId);
+  document.getElementById("defensive-force-table").innerHTML = primary ? `
+    <tr><td>${escapeHtml(t("marking.primaryTarget"))}</td><td colspan="2">${escapeHtml(primary.attacker_id)}</td></tr>
+    <tr><td>${escapeHtml(t("marking.distance"))}</td><td colspan="2">${Number(primary.distance_metres).toFixed(2)} m</td></tr>
+    <tr><td>${escapeHtml(t("marking.angle"))}</td><td colspan="2">${Number(primary.angle_degrees).toFixed(1)}°</td></tr>
+    <tr><td>${escapeHtml(t("marking.duration"))}</td><td colspan="2">${Number(metric?.total_marking_seconds || 0).toFixed(2)} s</td></tr>
+    <tr><td>${escapeHtml(t("marking.switches"))}</td><td colspan="2">${metric?.primary_target_switches || 0}</td></tr>
+    <tr><td>${escapeHtml(t("marking.entropy"))}</td><td colspan="2">${Number(metric?.normalized_target_entropy || 0).toFixed(3)}</td></tr>
+  ` : "";
+  document.getElementById("defensive-dominant-force").textContent = primary
+    ? t("marking.currentTarget", {player: primary.attacker_id})
+    : t("marking.noEdge");
+  document.getElementById("defensive-diagnosis").textContent = primary
+    ? t("marking.diagnosis", {defender: selectedId, attacker: primary.attacker_id})
+    : t("marking.noEdgeBoundary");
+  document.getElementById("defensive-top-opponents").innerHTML = edges.length
+    ? edges.map((edge) => `<span>${escapeHtml(edge.attacker_id)}</span>`).join("")
+    : `<span>${escapeHtml(t("common.insufficientData"))}</span>`;
 }
 
 function drawTrajectoryComparison(context, canvas) {
@@ -452,6 +518,9 @@ function selectedDefensiveForce(frame) {
 function renderDefensiveExplanation(frame, selected) {
   const table = document.getElementById("defensive-force-table");
   if (!table) return;
+  document.getElementById("defensive-table-heading-1").textContent = t("defense.term");
+  document.getElementById("defensive-table-heading-2").textContent = t("defense.vectorMagnitude");
+  document.getElementById("defensive-table-heading-3").textContent = t("defense.stateCoefficient");
   if (!selected) {
     table.innerHTML = "";
     document.getElementById("defensive-diagnosis").textContent = t("common.insufficientData");
@@ -2593,7 +2662,7 @@ document.getElementById("defensive-player").addEventListener("change", (event) =
 document.getElementById("defensive-anchor").addEventListener("change", (event) => {
   fetchDefensiveInteraction(Number(event.currentTarget.value));
 });
-for (const id of ["defensive-layer-control", "defensive-layer-forces", "defensive-layer-trajectories"]) {
+for (const id of ["defensive-layer-control", "defensive-layer-forces", "defensive-layer-trajectories", "defensive-layer-marking"]) {
   document.getElementById(id).addEventListener("change", renderDefensiveFrame);
 }
 document.getElementById("defensive-view-mode").addEventListener("change", (event) => {

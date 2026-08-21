@@ -148,9 +148,14 @@ def test_trajectory_controls_are_wired_to_existing_replay() -> None:
     script = (root / "frontend" / "static" / "js" / "analysis.js").read_text(encoding="utf-8")
     stylesheet = (root / "frontend" / "static" / "css" / "app.css").read_text(encoding="utf-8")
     assert 'id="defensive-view-mode"' in template
+    assert '<option value="marking"' in template
+    assert 'id="defensive-layer-marking"' in template
     assert 'id="trajectory-horizon"' in template
     assert 'id="trajectory-range-80"' in template
     assert "/trajectory-comparison?" in script
     assert 'document.getElementById("defensive-play")' in script
     assert 'document.getElementById("trajectory-horizon").value = "0.4"' in script
     assert ".trajectory-controls[hidden] { display: none; }" in stylesheet
+    assert "function drawMarkingNetwork" in script
+    assert "frame.marking_network" in script
+    assert "markingState" not in script
