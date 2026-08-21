@@ -2597,17 +2597,33 @@ document.getElementById("feedback-form").addEventListener("submit", async (event
   }
   const form = event.currentTarget;
   const hasClip = animationState.clipStart !== null && animationState.clipEnd !== null;
+  const markingReview = document.getElementById("defensive-view-mode")?.value === "marking"
+    && defensiveState.payload?.frames?.length
+    ? defensiveState.payload.frames[defensiveState.frameIndex]
+    : null;
+  const modelParameters = {...(manifest.model_parameters || {})};
+  if (markingReview) {
+    modelParameters.review_context = "marking_construct_validity";
+    modelParameters.marking_network = {
+      frame_id: markingReview.frame_id,
+      timestamp: markingReview.timestamp,
+      edge_count: markingReview.marking_network?.edge_count || 0,
+      edge_density: markingReview.marking_network?.edge_density ?? null,
+      possible_pair_count: markingReview.marking_network?.possible_pair_count || 0,
+      edges: markingReview.marking_network?.edges || [],
+    };
+  }
   const payload = {
     revision: manifest.revision,
-    frame_id: activeMomentEventId
+    frame_id: markingReview?.frame_id || activeMomentEventId
       || (frame.frame_id ? String(frame.frame_id) : null),
-    start_time: hasClip
+    start_time: markingReview ? Number(markingReview.timestamp) : hasClip
       ? animationState.clipStart
       : Number(frame.timestamp),
-    end_time: hasClip
+    end_time: markingReview ? Number(markingReview.timestamp) : hasClip
       ? animationState.clipEnd
       : Number(frame.timestamp),
-    model_parameters: manifest.model_parameters || {},
+    model_parameters: modelParameters,
     rating: form.elements.rating.value,
     notes: form.elements.notes.value || null,
   };

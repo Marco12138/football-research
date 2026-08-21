@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "parameters": {
     "distance_threshold_metres": 5.0,
     "angle_threshold_degrees": 30.0,
@@ -18,16 +18,29 @@
       45.0
     ]
   },
+  "validation_parameters": {
+    "event_alignment_window_seconds": 1.0,
+    "switch_permutation_replicates": 1000,
+    "random_seed": 20260821,
+    "minimum_human_reviews": 12,
+    "minimum_positive_review_rate": 0.7,
+    "minimum_threshold_rank_correlation": 0.7,
+    "maximum_entropy_absolute_change": 0.1,
+    "bootstrap_replicates": 2000,
+    "cross_layer_primary_hypothesis": "Phase-2 threat-opponent constraint is positively associated with marking-proxy duration within each provider."
+  },
   "source_summary": {
     "Metrica": {
       "game_count": 3,
       "mean_edges_per_snapshot": 2.616145,
+      "mean_edge_density": 0.02162103333333333,
       "snapshots_with_edge_rate": 0.913428,
       "mean_normalized_entropy": 0.496674
     },
     "SkillCorner": {
       "game_count": 10,
       "mean_edges_per_snapshot": 2.1207069,
+      "mean_edge_density": 0.045349877,
       "snapshots_with_edge_rate": 0.7566079,
       "mean_normalized_entropy": 0.5034609000000001
     }
@@ -40,7 +53,10 @@
       "sample_seconds": 1.0,
       "snapshot_count": 3344,
       "mean_available_players": 22.0,
+      "mean_possible_pairs": 121.0,
       "mean_edges_per_snapshot": 2.610048,
+      "mean_edge_density": 0.02157064,
+      "pooled_edge_density": 0.02157064,
       "snapshots_with_edge_rate": 0.906998,
       "angle_unavailable_pairs": 1584,
       "distinct_marking_pairs": 278,
@@ -55,7 +71,10 @@
       "sample_seconds": 1.0,
       "snapshot_count": 3260,
       "mean_available_players": 22.0,
+      "mean_possible_pairs": 121.0,
       "mean_edges_per_snapshot": 2.609816,
+      "mean_edge_density": 0.02156873,
+      "pooled_edge_density": 0.02156873,
       "snapshots_with_edge_rate": 0.910429,
       "angle_unavailable_pairs": 1225,
       "distinct_marking_pairs": 257,
@@ -70,7 +89,10 @@
       "sample_seconds": 1.0,
       "snapshot_count": 3850,
       "mean_available_players": 22.0,
+      "mean_possible_pairs": 121.0,
       "mean_edges_per_snapshot": 2.628571,
+      "mean_edge_density": 0.02172373,
+      "pooled_edge_density": 0.02172373,
       "snapshots_with_edge_rate": 0.922857,
       "angle_unavailable_pairs": 1352,
       "distinct_marking_pairs": 380,
@@ -85,7 +107,10 @@
       "sample_seconds": 1.0,
       "snapshot_count": 3823,
       "mean_available_players": 13.6929,
+      "mean_possible_pairs": 52.97175,
       "mean_edges_per_snapshot": 2.298195,
+      "mean_edge_density": 0.04462885,
+      "pooled_edge_density": 0.0433853,
       "snapshots_with_edge_rate": 0.771122,
       "angle_unavailable_pairs": 2216,
       "distinct_marking_pairs": 307,
@@ -100,7 +125,10 @@
       "sample_seconds": 1.0,
       "snapshot_count": 3596,
       "mean_available_players": 12.6354,
+      "mean_possible_pairs": 46.488042,
       "mean_edges_per_snapshot": 1.844549,
+      "mean_edge_density": 0.04110654,
+      "pooled_edge_density": 0.03967793,
       "snapshots_with_edge_rate": 0.713014,
       "angle_unavailable_pairs": 2143,
       "distinct_marking_pairs": 316,
@@ -115,7 +143,10 @@
       "sample_seconds": 1.0,
       "snapshot_count": 4118,
       "mean_available_players": 13.1156,
+      "mean_possible_pairs": 47.918407,
       "mean_edges_per_snapshot": 2.104177,
+      "mean_edge_density": 0.0452663,
+      "pooled_edge_density": 0.04391166,
       "snapshots_with_edge_rate": 0.770277,
       "angle_unavailable_pairs": 1855,
       "distinct_marking_pairs": 346,
@@ -130,7 +161,10 @@
       "sample_seconds": 1.0,
       "snapshot_count": 3830,
       "mean_available_players": 14.3057,
+      "mean_possible_pairs": 59.305222,
       "mean_edges_per_snapshot": 1.915144,
+      "mean_edge_density": 0.03476548,
+      "pooled_edge_density": 0.032293,
       "snapshots_with_edge_rate": 0.747781,
       "angle_unavailable_pairs": 1703,
       "distinct_marking_pairs": 285,
@@ -145,7 +179,10 @@
       "sample_seconds": 1.0,
       "snapshot_count": 3780,
       "mean_available_players": 15.104,
+      "mean_possible_pairs": 63.791799,
       "mean_edges_per_snapshot": 2.449735,
+      "mean_edge_density": 0.03940755,
+      "pooled_edge_density": 0.03840204,
       "snapshots_with_edge_rate": 0.790741,
       "angle_unavailable_pairs": 1818,
       "distinct_marking_pairs": 329,
@@ -160,7 +197,10 @@
       "sample_seconds": 1.0,
       "snapshot_count": 3778,
       "mean_available_players": 14.7562,
+      "mean_possible_pairs": 61.352567,
       "mean_edges_per_snapshot": 2.199576,
+      "mean_edge_density": 0.03824524,
+      "pooled_edge_density": 0.03585142,
       "snapshots_with_edge_rate": 0.789042,
       "angle_unavailable_pairs": 1510,
       "distinct_marking_pairs": 338,
@@ -175,7 +215,10 @@
       "sample_seconds": 1.0,
       "snapshot_count": 3266,
       "mean_available_players": 12.2036,
+      "mean_possible_pairs": 42.375995,
       "mean_edges_per_snapshot": 2.319657,
+      "mean_edge_density": 0.05855219,
+      "pooled_edge_density": 0.05473988,
       "snapshots_with_edge_rate": 0.791182,
       "angle_unavailable_pairs": 2021,
       "distinct_marking_pairs": 351,
@@ -190,7 +233,10 @@
       "sample_seconds": 1.0,
       "snapshot_count": 3880,
       "mean_available_players": 12.3688,
+      "mean_possible_pairs": 45.071134,
       "mean_edges_per_snapshot": 1.872938,
+      "mean_edge_density": 0.04643621,
+      "pooled_edge_density": 0.04155516,
       "snapshots_with_edge_rate": 0.70567,
       "angle_unavailable_pairs": 2027,
       "distinct_marking_pairs": 301,
@@ -205,7 +251,10 @@
       "sample_seconds": 1.0,
       "snapshot_count": 3864,
       "mean_available_players": 12.5443,
+      "mean_possible_pairs": 45.909679,
       "mean_edges_per_snapshot": 1.966097,
+      "mean_edge_density": 0.04643576,
+      "pooled_edge_density": 0.04282533,
       "snapshots_with_edge_rate": 0.723344,
       "angle_unavailable_pairs": 1430,
       "distinct_marking_pairs": 308,
@@ -220,7 +269,10 @@
       "sample_seconds": 1.0,
       "snapshot_count": 3308,
       "mean_available_players": 11.9598,
+      "mean_possible_pairs": 42.094015,
       "mean_edges_per_snapshot": 2.237001,
+      "mean_edge_density": 0.05865465,
+      "pooled_edge_density": 0.05314298,
       "snapshots_with_edge_rate": 0.763906,
       "angle_unavailable_pairs": 1307,
       "distinct_marking_pairs": 339,
@@ -237,6 +289,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 663,
       "mean_edges_per_snapshot": 0.702866,
+      "mean_edge_density": 0.00580881,
       "snapshots_with_edge_rate": 0.488688,
       "mean_normalized_entropy": 0.422907
     },
@@ -247,6 +300,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 663,
       "mean_edges_per_snapshot": 1.125189,
+      "mean_edge_density": 0.00929908,
       "snapshots_with_edge_rate": 0.651584,
       "mean_normalized_entropy": 0.450558
     },
@@ -257,6 +311,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 663,
       "mean_edges_per_snapshot": 1.334842,
+      "mean_edge_density": 0.01103175,
       "snapshots_with_edge_rate": 0.710407,
       "mean_normalized_entropy": 0.458161
     },
@@ -267,6 +322,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 663,
       "mean_edges_per_snapshot": 1.502262,
+      "mean_edge_density": 0.01241539,
       "snapshots_with_edge_rate": 0.754148,
       "mean_normalized_entropy": 0.477828
     },
@@ -277,6 +333,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 663,
       "mean_edges_per_snapshot": 2.556561,
+      "mean_edge_density": 0.0211286,
       "snapshots_with_edge_rate": 0.909502,
       "mean_normalized_entropy": 0.495106
     },
@@ -287,6 +344,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 663,
       "mean_edges_per_snapshot": 3.129713,
+      "mean_edge_density": 0.0258654,
       "snapshots_with_edge_rate": 0.942685,
       "mean_normalized_entropy": 0.48079
     },
@@ -297,6 +355,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 663,
       "mean_edges_per_snapshot": 2.500754,
+      "mean_edge_density": 0.02066739,
       "snapshots_with_edge_rate": 0.880845,
       "mean_normalized_entropy": 0.508799
     },
@@ -307,6 +366,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 663,
       "mean_edges_per_snapshot": 4.280543,
+      "mean_edge_density": 0.03537639,
       "snapshots_with_edge_rate": 0.966817,
       "mean_normalized_entropy": 0.519113
     },
@@ -317,6 +377,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 663,
       "mean_edges_per_snapshot": 5.366516,
+      "mean_edge_density": 0.04435137,
       "snapshots_with_edge_rate": 0.984917,
       "mean_normalized_entropy": 0.527199
     },
@@ -327,6 +388,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 646,
       "mean_edges_per_snapshot": 0.708978,
+      "mean_edge_density": 0.00585932,
       "snapshots_with_edge_rate": 0.490712,
       "mean_normalized_entropy": 0.462149
     },
@@ -337,6 +399,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 646,
       "mean_edges_per_snapshot": 1.160991,
+      "mean_edge_density": 0.00959496,
       "snapshots_with_edge_rate": 0.662539,
       "mean_normalized_entropy": 0.470185
     },
@@ -347,6 +410,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 646,
       "mean_edges_per_snapshot": 1.390093,
+      "mean_edge_density": 0.01148837,
       "snapshots_with_edge_rate": 0.732198,
       "mean_normalized_entropy": 0.497525
     },
@@ -357,6 +421,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 646,
       "mean_edges_per_snapshot": 1.589783,
+      "mean_edge_density": 0.01313871,
       "snapshots_with_edge_rate": 0.752322,
       "mean_normalized_entropy": 0.455899
     },
@@ -367,6 +432,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 646,
       "mean_edges_per_snapshot": 2.617647,
+      "mean_edge_density": 0.02163345,
       "snapshots_with_edge_rate": 0.902477,
       "mean_normalized_entropy": 0.487674
     },
@@ -377,6 +443,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 646,
       "mean_edges_per_snapshot": 3.213622,
+      "mean_edge_density": 0.02655886,
       "snapshots_with_edge_rate": 0.950464,
       "mean_normalized_entropy": 0.479961
     },
@@ -387,6 +454,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 646,
       "mean_edges_per_snapshot": 2.606811,
+      "mean_edge_density": 0.02154389,
       "snapshots_with_edge_rate": 0.885449,
       "mean_normalized_entropy": 0.500983
     },
@@ -397,6 +465,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 646,
       "mean_edges_per_snapshot": 4.366873,
+      "mean_edge_density": 0.03608986,
       "snapshots_with_edge_rate": 0.962848,
       "mean_normalized_entropy": 0.529829
     },
@@ -407,6 +476,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 646,
       "mean_edges_per_snapshot": 5.459752,
+      "mean_edge_density": 0.04512192,
       "snapshots_with_edge_rate": 0.987616,
       "mean_normalized_entropy": 0.517436
     },
@@ -417,6 +487,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 780,
       "mean_edges_per_snapshot": 0.814103,
+      "mean_edge_density": 0.00672812,
       "snapshots_with_edge_rate": 0.538462,
       "mean_normalized_entropy": 0.374879
     },
@@ -427,6 +498,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 780,
       "mean_edges_per_snapshot": 1.269231,
+      "mean_edge_density": 0.01048951,
       "snapshots_with_edge_rate": 0.721795,
       "mean_normalized_entropy": 0.402911
     },
@@ -437,6 +509,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 780,
       "mean_edges_per_snapshot": 1.502564,
+      "mean_edge_density": 0.01241789,
       "snapshots_with_edge_rate": 0.782051,
       "mean_normalized_entropy": 0.420937
     },
@@ -447,6 +520,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 780,
       "mean_edges_per_snapshot": 1.647436,
+      "mean_edge_density": 0.01361517,
       "snapshots_with_edge_rate": 0.767949,
       "mean_normalized_entropy": 0.432015
     },
@@ -457,6 +531,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 780,
       "mean_edges_per_snapshot": 2.641026,
+      "mean_edge_density": 0.02182666,
       "snapshots_with_edge_rate": 0.912821,
       "mean_normalized_entropy": 0.450092
     },
@@ -467,6 +542,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 780,
       "mean_edges_per_snapshot": 3.262821,
+      "mean_edge_density": 0.02696546,
       "snapshots_with_edge_rate": 0.952564,
       "mean_normalized_entropy": 0.472366
     },
@@ -477,6 +553,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 780,
       "mean_edges_per_snapshot": 2.538462,
+      "mean_edge_density": 0.02097902,
       "snapshots_with_edge_rate": 0.884615,
       "mean_normalized_entropy": 0.459736
     },
@@ -487,6 +564,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 780,
       "mean_edges_per_snapshot": 4.225641,
+      "mean_edge_density": 0.03492265,
       "snapshots_with_edge_rate": 0.975641,
       "mean_normalized_entropy": 0.470062
     },
@@ -497,6 +575,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 780,
       "mean_edges_per_snapshot": 5.302564,
+      "mean_edge_density": 0.04382284,
       "snapshots_with_edge_rate": 0.992308,
       "mean_normalized_entropy": 0.490609
     },
@@ -507,6 +586,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 769,
       "mean_edges_per_snapshot": 0.659298,
+      "mean_edge_density": 0.01283804,
       "snapshots_with_edge_rate": 0.43303,
       "mean_normalized_entropy": 0.410334
     },
@@ -517,6 +597,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 769,
       "mean_edges_per_snapshot": 1.031209,
+      "mean_edge_density": 0.01979801,
       "snapshots_with_edge_rate": 0.563069,
       "mean_normalized_entropy": 0.467004
     },
@@ -527,6 +608,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 769,
       "mean_edges_per_snapshot": 1.278283,
+      "mean_edge_density": 0.02444085,
       "snapshots_with_edge_rate": 0.620286,
       "mean_normalized_entropy": 0.495486
     },
@@ -537,6 +619,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 769,
       "mean_edges_per_snapshot": 1.362809,
+      "mean_edge_density": 0.02677664,
       "snapshots_with_edge_rate": 0.644993,
       "mean_normalized_entropy": 0.452179
     },
@@ -547,6 +630,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 769,
       "mean_edges_per_snapshot": 2.250975,
+      "mean_edge_density": 0.04383484,
       "snapshots_with_edge_rate": 0.760728,
       "mean_normalized_entropy": 0.500967
     },
@@ -557,6 +641,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 769,
       "mean_edges_per_snapshot": 2.780234,
+      "mean_edge_density": 0.05371963,
       "snapshots_with_edge_rate": 0.806242,
       "mean_normalized_entropy": 0.535793
     },
@@ -567,6 +652,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 769,
       "mean_edges_per_snapshot": 2.089727,
+      "mean_edge_density": 0.04096043,
       "snapshots_with_edge_rate": 0.741222,
       "mean_normalized_entropy": 0.490032
     },
@@ -577,6 +663,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 769,
       "mean_edges_per_snapshot": 3.504551,
+      "mean_edge_density": 0.06808618,
       "snapshots_with_edge_rate": 0.823147,
       "mean_normalized_entropy": 0.529373
     },
@@ -587,6 +674,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 769,
       "mean_edges_per_snapshot": 4.374512,
+      "mean_edge_density": 0.08456751,
       "snapshots_with_edge_rate": 0.855657,
       "mean_normalized_entropy": 0.550045
     },
@@ -597,6 +685,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 716,
       "mean_edges_per_snapshot": 0.481844,
+      "mean_edge_density": 0.01084254,
       "snapshots_with_edge_rate": 0.353352,
       "mean_normalized_entropy": 0.450386
     },
@@ -607,6 +696,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 716,
       "mean_edges_per_snapshot": 0.804469,
+      "mean_edge_density": 0.018066,
       "snapshots_with_edge_rate": 0.48324,
       "mean_normalized_entropy": 0.491092
     },
@@ -617,6 +707,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 716,
       "mean_edges_per_snapshot": 0.986034,
+      "mean_edge_density": 0.02211459,
       "snapshots_with_edge_rate": 0.543296,
       "mean_normalized_entropy": 0.473003
     },
@@ -627,6 +718,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 716,
       "mean_edges_per_snapshot": 1.044693,
+      "mean_edge_density": 0.02378836,
       "snapshots_with_edge_rate": 0.560056,
       "mean_normalized_entropy": 0.470579
     },
@@ -637,6 +729,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 716,
       "mean_edges_per_snapshot": 1.811453,
+      "mean_edge_density": 0.04098728,
       "snapshots_with_edge_rate": 0.712291,
       "mean_normalized_entropy": 0.509827
     },
@@ -647,6 +740,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 716,
       "mean_edges_per_snapshot": 2.293296,
+      "mean_edge_density": 0.05158261,
       "snapshots_with_edge_rate": 0.772346,
       "mean_normalized_entropy": 0.506763
     },
@@ -657,6 +751,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 716,
       "mean_edges_per_snapshot": 1.621508,
+      "mean_edge_density": 0.03691465,
       "snapshots_with_edge_rate": 0.678771,
       "mean_normalized_entropy": 0.494074
     },
@@ -667,6 +762,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 716,
       "mean_edges_per_snapshot": 2.833799,
+      "mean_edge_density": 0.06389492,
       "snapshots_with_edge_rate": 0.787709,
       "mean_normalized_entropy": 0.528382
     },
@@ -677,6 +773,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 716,
       "mean_edges_per_snapshot": 3.638268,
+      "mean_edge_density": 0.08150174,
       "snapshots_with_edge_rate": 0.822626,
       "mean_normalized_entropy": 0.550802
     },
@@ -687,6 +784,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 828,
       "mean_edges_per_snapshot": 0.567633,
+      "mean_edge_density": 0.0123976,
       "snapshots_with_edge_rate": 0.408213,
       "mean_normalized_entropy": 0.411095
     },
@@ -697,6 +795,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 828,
       "mean_edges_per_snapshot": 0.913043,
+      "mean_edge_density": 0.01954012,
       "snapshots_with_edge_rate": 0.559179,
       "mean_normalized_entropy": 0.433933
     },
@@ -707,6 +806,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 828,
       "mean_edges_per_snapshot": 1.114734,
+      "mean_edge_density": 0.02343313,
       "snapshots_with_edge_rate": 0.609903,
       "mean_normalized_entropy": 0.445106
     },
@@ -717,6 +817,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 828,
       "mean_edges_per_snapshot": 1.221014,
+      "mean_edge_density": 0.02635806,
       "snapshots_with_edge_rate": 0.629227,
       "mean_normalized_entropy": 0.446424
     },
@@ -727,6 +828,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 828,
       "mean_edges_per_snapshot": 2.076087,
+      "mean_edge_density": 0.04420525,
       "snapshots_with_edge_rate": 0.759662,
       "mean_normalized_entropy": 0.484596
     },
@@ -737,6 +839,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 828,
       "mean_edges_per_snapshot": 2.602657,
+      "mean_edge_density": 0.05461982,
       "snapshots_with_edge_rate": 0.810386,
       "mean_normalized_entropy": 0.494111
     },
@@ -747,6 +850,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 828,
       "mean_edges_per_snapshot": 1.979469,
+      "mean_edge_density": 0.04318481,
       "snapshots_with_edge_rate": 0.742754,
       "mean_normalized_entropy": 0.475472
     },
@@ -757,6 +861,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 828,
       "mean_edges_per_snapshot": 3.43599,
+      "mean_edge_density": 0.07353582,
       "snapshots_with_edge_rate": 0.853865,
       "mean_normalized_entropy": 0.509175
     },
@@ -767,6 +872,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 828,
       "mean_edges_per_snapshot": 4.341787,
+      "mean_edge_density": 0.09168591,
       "snapshots_with_edge_rate": 0.880435,
       "mean_normalized_entropy": 0.524664
     },
@@ -777,6 +883,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 776,
       "mean_edges_per_snapshot": 0.555412,
+      "mean_edge_density": 0.01018934,
       "snapshots_with_edge_rate": 0.41366,
       "mean_normalized_entropy": 0.370154
     },
@@ -787,6 +894,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 776,
       "mean_edges_per_snapshot": 0.865979,
+      "mean_edge_density": 0.01554986,
       "snapshots_with_edge_rate": 0.536082,
       "mean_normalized_entropy": 0.406024
     },
@@ -797,6 +905,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 776,
       "mean_edges_per_snapshot": 1.032216,
+      "mean_edge_density": 0.01871925,
       "snapshots_with_edge_rate": 0.583763,
       "mean_normalized_entropy": 0.421363
     },
@@ -807,6 +916,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 776,
       "mean_edges_per_snapshot": 1.159794,
+      "mean_edge_density": 0.02075356,
       "snapshots_with_edge_rate": 0.60567,
       "mean_normalized_entropy": 0.413703
     },
@@ -817,6 +927,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 776,
       "mean_edges_per_snapshot": 1.903351,
+      "mean_edge_density": 0.03393409,
       "snapshots_with_edge_rate": 0.742268,
       "mean_normalized_entropy": 0.449898
     },
@@ -827,6 +938,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 776,
       "mean_edges_per_snapshot": 2.320876,
+      "mean_edge_density": 0.04154973,
       "snapshots_with_edge_rate": 0.780928,
       "mean_normalized_entropy": 0.459366
     },
@@ -837,6 +949,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 776,
       "mean_edges_per_snapshot": 1.875,
+      "mean_edge_density": 0.03368713,
       "snapshots_with_edge_rate": 0.720361,
       "mean_normalized_entropy": 0.435704
     },
@@ -847,6 +960,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 776,
       "mean_edges_per_snapshot": 3.109536,
+      "mean_edge_density": 0.0556194,
       "snapshots_with_edge_rate": 0.81701,
       "mean_normalized_entropy": 0.460941
     },
@@ -857,6 +971,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 776,
       "mean_edges_per_snapshot": 3.844072,
+      "mean_edge_density": 0.06863589,
       "snapshots_with_edge_rate": 0.837629,
       "mean_normalized_entropy": 0.482203
     },
@@ -867,6 +982,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 753,
       "mean_edges_per_snapshot": 0.735724,
+      "mean_edge_density": 0.01220303,
       "snapshots_with_edge_rate": 0.478088,
       "mean_normalized_entropy": 0.405142
     },
@@ -877,6 +993,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 753,
       "mean_edges_per_snapshot": 1.156707,
+      "mean_edge_density": 0.01909693,
       "snapshots_with_edge_rate": 0.600266,
       "mean_normalized_entropy": 0.44501
     },
@@ -887,6 +1004,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 753,
       "mean_edges_per_snapshot": 1.374502,
+      "mean_edge_density": 0.02242724,
       "snapshots_with_edge_rate": 0.653386,
       "mean_normalized_entropy": 0.467425
     },
@@ -897,6 +1015,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 753,
       "mean_edges_per_snapshot": 1.517928,
+      "mean_edge_density": 0.02475515,
       "snapshots_with_edge_rate": 0.675963,
       "mean_normalized_entropy": 0.446579
     },
@@ -907,6 +1026,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 753,
       "mean_edges_per_snapshot": 2.420983,
+      "mean_edge_density": 0.03943049,
       "snapshots_with_edge_rate": 0.768924,
       "mean_normalized_entropy": 0.485133
     },
@@ -917,6 +1037,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 753,
       "mean_edges_per_snapshot": 2.945551,
+      "mean_edge_density": 0.0479703,
       "snapshots_with_edge_rate": 0.807437,
       "mean_normalized_entropy": 0.498271
     },
@@ -927,6 +1048,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 753,
       "mean_edges_per_snapshot": 2.383798,
+      "mean_edge_density": 0.03930602,
       "snapshots_with_edge_rate": 0.756972,
       "mean_normalized_entropy": 0.497545
     },
@@ -937,6 +1059,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 753,
       "mean_edges_per_snapshot": 3.889774,
+      "mean_edge_density": 0.06378827,
       "snapshots_with_edge_rate": 0.839309,
       "mean_normalized_entropy": 0.528169
     },
@@ -947,6 +1070,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 753,
       "mean_edges_per_snapshot": 4.816733,
+      "mean_edge_density": 0.07887095,
       "snapshots_with_edge_rate": 0.861886,
       "mean_normalized_entropy": 0.552637
     },
@@ -957,6 +1081,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 755,
       "mean_edges_per_snapshot": 0.687417,
+      "mean_edge_density": 0.01235044,
       "snapshots_with_edge_rate": 0.482119,
       "mean_normalized_entropy": 0.358317
     },
@@ -967,6 +1092,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 755,
       "mean_edges_per_snapshot": 1.047682,
+      "mean_edge_density": 0.01819544,
       "snapshots_with_edge_rate": 0.603974,
       "mean_normalized_entropy": 0.416344
     },
@@ -977,6 +1103,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 755,
       "mean_edges_per_snapshot": 1.213245,
+      "mean_edge_density": 0.02099109,
       "snapshots_with_edge_rate": 0.656954,
       "mean_normalized_entropy": 0.429326
     },
@@ -987,6 +1114,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 755,
       "mean_edges_per_snapshot": 1.388079,
+      "mean_edge_density": 0.02435013,
       "snapshots_with_edge_rate": 0.683444,
       "mean_normalized_entropy": 0.433517
     },
@@ -997,6 +1125,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 755,
       "mean_edges_per_snapshot": 2.198675,
+      "mean_edge_density": 0.0383169,
       "snapshots_with_edge_rate": 0.78543,
       "mean_normalized_entropy": 0.467568
     },
@@ -1007,6 +1136,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 755,
       "mean_edges_per_snapshot": 2.682119,
+      "mean_edge_density": 0.04620131,
       "snapshots_with_edge_rate": 0.829139,
       "mean_normalized_entropy": 0.482287
     },
@@ -1017,6 +1147,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 755,
       "mean_edges_per_snapshot": 2.088742,
+      "mean_edge_density": 0.03630304,
       "snapshots_with_edge_rate": 0.784106,
       "mean_normalized_entropy": 0.455822
     },
@@ -1027,6 +1158,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 755,
       "mean_edges_per_snapshot": 3.474172,
+      "mean_edge_density": 0.06030804,
       "snapshots_with_edge_rate": 0.856954,
       "mean_normalized_entropy": 0.488968
     },
@@ -1037,6 +1169,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 755,
       "mean_edges_per_snapshot": 4.333775,
+      "mean_edge_density": 0.07446514,
       "snapshots_with_edge_rate": 0.87947,
       "mean_normalized_entropy": 0.501576
     },
@@ -1047,6 +1180,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 644,
       "mean_edges_per_snapshot": 0.779503,
+      "mean_edge_density": 0.02059296,
       "snapshots_with_edge_rate": 0.51087,
       "mean_normalized_entropy": 0.418702
     },
@@ -1057,6 +1191,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 644,
       "mean_edges_per_snapshot": 1.203416,
+      "mean_edge_density": 0.03075607,
       "snapshots_with_edge_rate": 0.639752,
       "mean_normalized_entropy": 0.447715
     },
@@ -1067,6 +1202,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 644,
       "mean_edges_per_snapshot": 1.439441,
+      "mean_edge_density": 0.03629975,
       "snapshots_with_edge_rate": 0.68323,
       "mean_normalized_entropy": 0.454093
     },
@@ -1077,6 +1213,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 644,
       "mean_edges_per_snapshot": 1.462733,
+      "mean_edge_density": 0.03850177,
       "snapshots_with_edge_rate": 0.71118,
       "mean_normalized_entropy": 0.469096
     },
@@ -1087,6 +1224,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 644,
       "mean_edges_per_snapshot": 2.364907,
+      "mean_edge_density": 0.06038105,
       "snapshots_with_edge_rate": 0.807453,
       "mean_normalized_entropy": 0.484718
     },
@@ -1097,6 +1235,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 644,
       "mean_edges_per_snapshot": 2.895963,
+      "mean_edge_density": 0.07241687,
       "snapshots_with_edge_rate": 0.838509,
       "mean_normalized_entropy": 0.505355
     },
@@ -1107,6 +1246,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 644,
       "mean_edges_per_snapshot": 2.212733,
+      "mean_edge_density": 0.05771177,
       "snapshots_with_edge_rate": 0.77795,
       "mean_normalized_entropy": 0.505561
     },
@@ -1117,6 +1257,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 644,
       "mean_edges_per_snapshot": 3.658385,
+      "mean_edge_density": 0.09361781,
       "snapshots_with_edge_rate": 0.846273,
       "mean_normalized_entropy": 0.531712
     },
@@ -1127,6 +1268,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 644,
       "mean_edges_per_snapshot": 4.582298,
+      "mean_edge_density": 0.11523845,
       "snapshots_with_edge_rate": 0.861801,
       "mean_normalized_entropy": 0.549635
     },
@@ -1137,6 +1279,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 780,
       "mean_edges_per_snapshot": 0.45641,
+      "mean_edge_density": 0.01196539,
       "snapshots_with_edge_rate": 0.335897,
       "mean_normalized_entropy": 0.396681
     },
@@ -1147,6 +1290,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 780,
       "mean_edges_per_snapshot": 0.770513,
+      "mean_edge_density": 0.01928717,
       "snapshots_with_edge_rate": 0.466667,
       "mean_normalized_entropy": 0.46026
     },
@@ -1157,6 +1301,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 780,
       "mean_edges_per_snapshot": 0.94359,
+      "mean_edge_density": 0.02284482,
       "snapshots_with_edge_rate": 0.523077,
       "mean_normalized_entropy": 0.476436
     },
@@ -1167,6 +1312,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 780,
       "mean_edges_per_snapshot": 1.062821,
+      "mean_edge_density": 0.02687234,
       "snapshots_with_edge_rate": 0.567949,
       "mean_normalized_entropy": 0.460809
     },
@@ -1177,6 +1323,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 780,
       "mean_edges_per_snapshot": 1.796154,
+      "mean_edge_density": 0.0442046,
       "snapshots_with_edge_rate": 0.705128,
       "mean_normalized_entropy": 0.501996
     },
@@ -1187,6 +1334,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 780,
       "mean_edges_per_snapshot": 2.239744,
+      "mean_edge_density": 0.05422335,
       "snapshots_with_edge_rate": 0.75641,
       "mean_normalized_entropy": 0.51898
     },
@@ -1197,6 +1345,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 780,
       "mean_edges_per_snapshot": 1.760256,
+      "mean_edge_density": 0.0438046,
       "snapshots_with_edge_rate": 0.684615,
       "mean_normalized_entropy": 0.483345
     },
@@ -1207,6 +1356,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 780,
       "mean_edges_per_snapshot": 3.003846,
+      "mean_edge_density": 0.07448359,
       "snapshots_with_edge_rate": 0.789744,
       "mean_normalized_entropy": 0.513836
     },
@@ -1217,6 +1367,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 780,
       "mean_edges_per_snapshot": 3.791026,
+      "mean_edge_density": 0.09238466,
       "snapshots_with_edge_rate": 0.820513,
       "mean_normalized_entropy": 0.522232
     },
@@ -1227,6 +1378,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 771,
       "mean_edges_per_snapshot": 0.548638,
+      "mean_edge_density": 0.01353535,
       "snapshots_with_edge_rate": 0.368353,
       "mean_normalized_entropy": 0.378885
     },
@@ -1237,6 +1389,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 771,
       "mean_edges_per_snapshot": 0.883268,
+      "mean_edge_density": 0.02089305,
       "snapshots_with_edge_rate": 0.513619,
       "mean_normalized_entropy": 0.405808
     },
@@ -1247,6 +1400,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 771,
       "mean_edges_per_snapshot": 1.083009,
+      "mean_edge_density": 0.02525343,
       "snapshots_with_edge_rate": 0.564202,
       "mean_normalized_entropy": 0.421721
     },
@@ -1257,6 +1411,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 771,
       "mean_edges_per_snapshot": 1.261997,
+      "mean_edge_density": 0.03078568,
       "snapshots_with_edge_rate": 0.609598,
       "mean_normalized_entropy": 0.433465
     },
@@ -1267,6 +1422,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 771,
       "mean_edges_per_snapshot": 2.042802,
+      "mean_edge_density": 0.04893903,
       "snapshots_with_edge_rate": 0.738003,
       "mean_normalized_entropy": 0.45774
     },
@@ -1277,6 +1433,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 771,
       "mean_edges_per_snapshot": 2.501946,
+      "mean_edge_density": 0.0591189,
       "snapshots_with_edge_rate": 0.787289,
       "mean_normalized_entropy": 0.465964
     },
@@ -1287,6 +1444,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 771,
       "mean_edges_per_snapshot": 1.989624,
+      "mean_edge_density": 0.04797738,
       "snapshots_with_edge_rate": 0.709468,
       "mean_normalized_entropy": 0.455269
     },
@@ -1297,6 +1455,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 771,
       "mean_edges_per_snapshot": 3.24773,
+      "mean_edge_density": 0.07721114,
       "snapshots_with_edge_rate": 0.815824,
       "mean_normalized_entropy": 0.476011
     },
@@ -1307,6 +1466,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 771,
       "mean_edges_per_snapshot": 4.023346,
+      "mean_edge_density": 0.0945714,
       "snapshots_with_edge_rate": 0.840467,
       "mean_normalized_entropy": 0.488749
     },
@@ -1317,6 +1477,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 659,
       "mean_edges_per_snapshot": 0.660091,
+      "mean_edge_density": 0.01691739,
       "snapshots_with_edge_rate": 0.430956,
       "mean_normalized_entropy": 0.393805
     },
@@ -1327,6 +1488,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 659,
       "mean_edges_per_snapshot": 1.06525,
+      "mean_edge_density": 0.02662897,
       "snapshots_with_edge_rate": 0.575114,
       "mean_normalized_entropy": 0.451231
     },
@@ -1337,6 +1499,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 659,
       "mean_edges_per_snapshot": 1.29742,
+      "mean_edge_density": 0.03184222,
       "snapshots_with_edge_rate": 0.628225,
       "mean_normalized_entropy": 0.472932
     },
@@ -1347,6 +1510,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 659,
       "mean_edges_per_snapshot": 1.371775,
+      "mean_edge_density": 0.03670922,
       "snapshots_with_edge_rate": 0.646434,
       "mean_normalized_entropy": 0.472391
     },
@@ -1357,6 +1521,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 659,
       "mean_edges_per_snapshot": 2.268589,
+      "mean_edge_density": 0.05864103,
       "snapshots_with_edge_rate": 0.751138,
       "mean_normalized_entropy": 0.509258
     },
@@ -1367,6 +1532,7 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 659,
       "mean_edges_per_snapshot": 2.7739,
+      "mean_edge_density": 0.07017974,
       "snapshots_with_edge_rate": 0.789074,
       "mean_normalized_entropy": 0.498805
     },
@@ -1377,6 +1543,7 @@
       "angle_threshold_degrees": 15.0,
       "snapshot_count": 659,
       "mean_edges_per_snapshot": 2.132018,
+      "mean_edge_density": 0.05619589,
       "snapshots_with_edge_rate": 0.738998,
       "mean_normalized_entropy": 0.495125
     },
@@ -1387,6 +1554,7 @@
       "angle_threshold_degrees": 30.0,
       "snapshot_count": 659,
       "mean_edges_per_snapshot": 3.61912,
+      "mean_edge_density": 0.09284779,
       "snapshots_with_edge_rate": 0.814871,
       "mean_normalized_entropy": 0.505771
     },
@@ -1397,10 +1565,515 @@
       "angle_threshold_degrees": 45.0,
       "snapshot_count": 659,
       "mean_edges_per_snapshot": 4.540212,
+      "mean_edge_density": 0.11402482,
       "snapshots_with_edge_rate": 0.848255,
       "mean_normalized_entropy": 0.529868
     }
   ],
+  "visibility_normalization": {
+    "sources": {
+      "Metrica": {
+        "game_count": 3,
+        "mean_available_players": 22.0,
+        "mean_possible_pairs": 121.0,
+        "mean_edges_per_snapshot": 2.616145,
+        "mean_edge_density": 0.02162103333333333,
+        "mean_normalized_entropy": 0.496674
+      },
+      "SkillCorner": {
+        "game_count": 10,
+        "mean_available_players": 13.268629999999998,
+        "mean_possible_pairs": 50.727861000000004,
+        "mean_edges_per_snapshot": 2.1207069,
+        "mean_edge_density": 0.045349877,
+        "mean_normalized_entropy": 0.5034609000000001
+      }
+    },
+    "comparison": {
+      "available": true,
+      "raw_edge_relative_gap": -0.18937715608270944,
+      "edge_density_relative_gap": 1.0974888804266216,
+      "absolute_gap_reduction_rate": -4.795254840279148,
+      "mechanical_visibility_bias_reduced": false
+    },
+    "narrative": "SkillCorner 相对 Metrica 的平均绝对边数差异为 -18.9%；以当前快照下所有可能攻防配对数为分母后，边密度差异为 +109.7%。归一化后差异未缩小，不能用可见人数单独解释，仍需来源内验证。"
+  },
+  "threshold_stability": {
+    "Metrica": {
+      "combinations": [
+        {
+          "distance_threshold_metres": 3.0,
+          "angle_threshold_degrees": 15.0,
+          "match_count": 3,
+          "edge_density_rank_correlation": 1.0,
+          "maximum_entropy_absolute_change": 0.07521299999999997
+        },
+        {
+          "distance_threshold_metres": 3.0,
+          "angle_threshold_degrees": 30.0,
+          "match_count": 3,
+          "edge_density_rank_correlation": 1.0,
+          "maximum_entropy_absolute_change": 0.04718099999999997
+        },
+        {
+          "distance_threshold_metres": 3.0,
+          "angle_threshold_degrees": 45.0,
+          "match_count": 3,
+          "edge_density_rank_correlation": 1.0,
+          "maximum_entropy_absolute_change": 0.036945000000000006
+        },
+        {
+          "distance_threshold_metres": 5.0,
+          "angle_threshold_degrees": 15.0,
+          "match_count": 3,
+          "edge_density_rank_correlation": 1.0,
+          "maximum_entropy_absolute_change": 0.031775
+        },
+        {
+          "distance_threshold_metres": 5.0,
+          "angle_threshold_degrees": 30.0,
+          "match_count": 3,
+          "edge_density_rank_correlation": 1.0,
+          "maximum_entropy_absolute_change": 0.0
+        },
+        {
+          "distance_threshold_metres": 5.0,
+          "angle_threshold_degrees": 45.0,
+          "match_count": 3,
+          "edge_density_rank_correlation": 1.0,
+          "maximum_entropy_absolute_change": 0.022274000000000016
+        },
+        {
+          "distance_threshold_metres": 7.0,
+          "angle_threshold_degrees": 15.0,
+          "match_count": 3,
+          "edge_density_rank_correlation": 0.5,
+          "maximum_entropy_absolute_change": 0.01369300000000001
+        },
+        {
+          "distance_threshold_metres": 7.0,
+          "angle_threshold_degrees": 30.0,
+          "match_count": 3,
+          "edge_density_rank_correlation": -0.5,
+          "maximum_entropy_absolute_change": 0.042155
+        },
+        {
+          "distance_threshold_metres": 7.0,
+          "angle_threshold_degrees": 45.0,
+          "match_count": 3,
+          "edge_density_rank_correlation": -0.5,
+          "maximum_entropy_absolute_change": 0.040517000000000025
+        }
+      ],
+      "minimum_edge_density_rank_correlation": -0.5,
+      "maximum_entropy_absolute_change": 0.07521299999999997,
+      "rank_stability_passed": false,
+      "entropy_stability_passed": true,
+      "overall_stability_passed": false,
+      "interpretation": "Stable means match ordering and entropy remain within the predeclared gates; absolute edge level is expected to change mechanically with thresholds."
+    },
+    "SkillCorner": {
+      "combinations": [
+        {
+          "distance_threshold_metres": 3.0,
+          "angle_threshold_degrees": 15.0,
+          "match_count": 10,
+          "edge_density_rank_correlation": 0.8303030303030302,
+          "maximum_entropy_absolute_change": 0.11545299999999997
+        },
+        {
+          "distance_threshold_metres": 3.0,
+          "angle_threshold_degrees": 30.0,
+          "match_count": 10,
+          "edge_density_rank_correlation": 0.9272727272727272,
+          "maximum_entropy_absolute_change": 0.058026999999999995
+        },
+        {
+          "distance_threshold_metres": 3.0,
+          "angle_threshold_degrees": 45.0,
+          "match_count": 10,
+          "edge_density_rank_correlation": 0.9515151515151514,
+          "maximum_entropy_absolute_change": 0.039490000000000025
+        },
+        {
+          "distance_threshold_metres": 5.0,
+          "angle_threshold_degrees": 15.0,
+          "match_count": 10,
+          "edge_density_rank_correlation": 0.9272727272727272,
+          "maximum_entropy_absolute_change": 0.048788000000000054
+        },
+        {
+          "distance_threshold_metres": 5.0,
+          "angle_threshold_degrees": 30.0,
+          "match_count": 10,
+          "edge_density_rank_correlation": 0.9999999999999999,
+          "maximum_entropy_absolute_change": 0.0
+        },
+        {
+          "distance_threshold_metres": 5.0,
+          "angle_threshold_degrees": 45.0,
+          "match_count": 10,
+          "edge_density_rank_correlation": 0.9999999999999999,
+          "maximum_entropy_absolute_change": 0.03482599999999991
+        },
+        {
+          "distance_threshold_metres": 7.0,
+          "angle_threshold_degrees": 15.0,
+          "match_count": 10,
+          "edge_density_rank_correlation": 0.9757575757575757,
+          "maximum_entropy_absolute_change": 0.020843000000000056
+        },
+        {
+          "distance_threshold_metres": 7.0,
+          "angle_threshold_degrees": 30.0,
+          "match_count": 10,
+          "edge_density_rank_correlation": 0.9878787878787878,
+          "maximum_entropy_absolute_change": 0.04699399999999998
+        },
+        {
+          "distance_threshold_metres": 7.0,
+          "angle_threshold_degrees": 45.0,
+          "match_count": 10,
+          "edge_density_rank_correlation": 0.9878787878787878,
+          "maximum_entropy_absolute_change": 0.06750400000000006
+        }
+      ],
+      "minimum_edge_density_rank_correlation": 0.8303030303030302,
+      "maximum_entropy_absolute_change": 0.11545299999999997,
+      "rank_stability_passed": true,
+      "entropy_stability_passed": false,
+      "overall_stability_passed": false,
+      "interpretation": "Stable means match ordering and entropy remain within the predeclared gates; absolute edge level is expected to change mechanically with thresholds."
+    }
+  },
+  "threshold_stability_narrative": "Metrica：排序门槛未通过，熵稳定性门槛通过；SkillCorner：排序门槛通过，熵稳定性门槛未通过。绝对边水平对阈值敏感属定义结果，不作稳定性通过依据。",
+  "construct_validity": {
+    "review_count": 0,
+    "eligible_review_count": 0,
+    "positive_review_count": 0,
+    "positive_review_rate": null,
+    "minimum_reviews": 12,
+    "minimum_positive_rate": 0.7,
+    "gate_passed": false,
+    "status": "pending_or_failed",
+    "interpretation_boundary": "Human agreement supports construct validity review; it is not ground-truth tactical intent."
+  },
+  "construct_validity_candidates": [
+    {
+      "candidate_id": "sample-game-1:32:2151",
+      "source": "Metrica",
+      "game_id": "sample-game-1",
+      "frame_id": "2151",
+      "timestamp": 86.04,
+      "event_id": "sample-game-1:32:1:2143:SET PIECE",
+      "event_type": "SET PIECE",
+      "event_subtype": "CORNER KICK",
+      "event_alignment_status": "verified",
+      "event_to_snapshot_delta_seconds": 0.24,
+      "visible_player_count": 22,
+      "possible_pair_count": 121,
+      "edge_count": 4,
+      "edge_density": 0.03305785,
+      "predicted_edges_json": "[{\"defender_id\": \"Away-17\", \"attacker_id\": \"Home-3\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 0.7792, \"angle_degrees\": 25.1063, \"is_primary\": true}, {\"defender_id\": \"Away-19\", \"attacker_id\": \"Home-1\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 1.5916, \"angle_degrees\": 10.9556, \"is_primary\": true}, {\"defender_id\": \"Away-19\", \"attacker_id\": \"Home-3\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 4.8272, \"angle_degrees\": 21.1718, \"is_primary\": false}, {\"defender_id\": \"Away-21\", \"attacker_id\": \"Home-8\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 0.4397, \"angle_degrees\": 16.9532, \"is_primary\": true}]",
+      "recommended_question": "Do the proxy edges match the visible marking relationships?",
+      "review_status": "pending",
+      "feedback_binding_json": "{\"review_context\": \"marking_construct_validity\", \"candidate_id\": \"sample-game-1:32:2151\", \"event_id\": \"sample-game-1:32:1:2143:SET PIECE\", \"predicted_edge_count\": 4}"
+    },
+    {
+      "candidate_id": "sample-game-1:43:4401",
+      "source": "Metrica",
+      "game_id": "sample-game-1",
+      "frame_id": "4401",
+      "timestamp": 176.04,
+      "event_id": "sample-game-1:43:1:4386:SET PIECE",
+      "event_type": "SET PIECE",
+      "event_subtype": "THROW IN",
+      "event_alignment_status": "verified",
+      "event_to_snapshot_delta_seconds": 0.52,
+      "visible_player_count": 22,
+      "possible_pair_count": 121,
+      "edge_count": 4,
+      "edge_density": 0.03305785,
+      "predicted_edges_json": "[{\"defender_id\": \"Away-17\", \"attacker_id\": \"Home-9\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 2.4341, \"angle_degrees\": 29.32, \"is_primary\": true}, {\"defender_id\": \"Away-18\", \"attacker_id\": \"Home-8\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 2.8889, \"angle_degrees\": 9.7897, \"is_primary\": true}, {\"defender_id\": \"Away-22\", \"attacker_id\": \"Home-5\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 1.2201, \"angle_degrees\": 16.1465, \"is_primary\": true}, {\"defender_id\": \"Away-23\", \"attacker_id\": \"Home-7\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 0.0, \"angle_degrees\": 0.0, \"is_primary\": true}]",
+      "recommended_question": "Do the proxy edges match the visible marking relationships?",
+      "review_status": "pending",
+      "feedback_binding_json": "{\"review_context\": \"marking_construct_validity\", \"candidate_id\": \"sample-game-1:43:4401\", \"event_id\": \"sample-game-1:43:1:4386:SET PIECE\", \"predicted_edge_count\": 4}"
+    },
+    {
+      "candidate_id": "sample-game-1:124:8876",
+      "source": "Metrica",
+      "game_id": "sample-game-1",
+      "frame_id": "8876",
+      "timestamp": 355.04,
+      "event_id": "sample-game-1:124:1:8868:SET PIECE",
+      "event_type": "SET PIECE",
+      "event_subtype": "THROW IN",
+      "event_alignment_status": "verified",
+      "event_to_snapshot_delta_seconds": 0.24,
+      "visible_player_count": 22,
+      "possible_pair_count": 121,
+      "edge_count": 2,
+      "edge_density": 0.01652893,
+      "predicted_edges_json": "[{\"defender_id\": \"Home-3\", \"attacker_id\": \"Away-24\", \"defender_team\": \"Home\", \"attacker_team\": \"Away\", \"distance_metres\": 4.2214, \"angle_degrees\": 2.2071, \"is_primary\": true}, {\"defender_id\": \"Home-5\", \"attacker_id\": \"Away-22\", \"defender_team\": \"Home\", \"attacker_team\": \"Away\", \"distance_metres\": 3.4524, \"angle_degrees\": 26.7781, \"is_primary\": true}]",
+      "recommended_question": "Do the proxy edges match the visible marking relationships?",
+      "review_status": "pending",
+      "feedback_binding_json": "{\"review_context\": \"marking_construct_validity\", \"candidate_id\": \"sample-game-1:124:8876\", \"event_id\": \"sample-game-1:124:1:8868:SET PIECE\", \"predicted_edge_count\": 2}"
+    },
+    {
+      "candidate_id": "sample-game-1:129:9226",
+      "source": "Metrica",
+      "game_id": "sample-game-1",
+      "frame_id": "9226",
+      "timestamp": 369.04,
+      "event_id": "sample-game-1:129:1:9215:SET PIECE",
+      "event_type": "SET PIECE",
+      "event_subtype": "THROW IN",
+      "event_alignment_status": "verified",
+      "event_to_snapshot_delta_seconds": 0.36,
+      "visible_player_count": 22,
+      "possible_pair_count": 121,
+      "edge_count": 1,
+      "edge_density": 0.00826446,
+      "predicted_edges_json": "[{\"defender_id\": \"Home-10\", \"attacker_id\": \"Away-15\", \"defender_team\": \"Home\", \"attacker_team\": \"Away\", \"distance_metres\": 4.486, \"angle_degrees\": 13.0411, \"is_primary\": true}]",
+      "recommended_question": "Do the proxy edges match the visible marking relationships?",
+      "review_status": "pending",
+      "feedback_binding_json": "{\"review_context\": \"marking_construct_validity\", \"candidate_id\": \"sample-game-1:129:9226\", \"event_id\": \"sample-game-1:129:1:9215:SET PIECE\", \"predicted_edge_count\": 1}"
+    },
+    {
+      "candidate_id": "sample-game-2:141:8726",
+      "source": "Metrica",
+      "game_id": "sample-game-2",
+      "frame_id": "8726",
+      "timestamp": 349.04,
+      "event_id": "sample-game-2:141:1:8720:SET PIECE",
+      "event_type": "SET PIECE",
+      "event_subtype": "THROW IN",
+      "event_alignment_status": "verified",
+      "event_to_snapshot_delta_seconds": 0.16,
+      "visible_player_count": 22,
+      "possible_pair_count": 121,
+      "edge_count": 2,
+      "edge_density": 0.01652893,
+      "predicted_edges_json": "[{\"defender_id\": \"Away-20\", \"attacker_id\": \"Home-9\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 4.3856, \"angle_degrees\": 26.7745, \"is_primary\": true}, {\"defender_id\": \"Away-24\", \"attacker_id\": \"Home-4\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 4.5562, \"angle_degrees\": 24.6788, \"is_primary\": true}]",
+      "recommended_question": "Do the proxy edges match the visible marking relationships?",
+      "review_status": "pending",
+      "feedback_binding_json": "{\"review_context\": \"marking_construct_validity\", \"candidate_id\": \"sample-game-2:141:8726\", \"event_id\": \"sample-game-2:141:1:8720:SET PIECE\", \"predicted_edge_count\": 2}"
+    },
+    {
+      "candidate_id": "sample-game-2:168:10476",
+      "source": "Metrica",
+      "game_id": "sample-game-2",
+      "frame_id": "10476",
+      "timestamp": 419.04,
+      "event_id": "sample-game-2:168:1:10463:SET PIECE",
+      "event_type": "SET PIECE",
+      "event_subtype": "CORNER KICK",
+      "event_alignment_status": "verified",
+      "event_to_snapshot_delta_seconds": 0.44,
+      "visible_player_count": 22,
+      "possible_pair_count": 121,
+      "edge_count": 10,
+      "edge_density": 0.08264463,
+      "predicted_edges_json": "[{\"defender_id\": \"Away-15\", \"attacker_id\": \"Home-8\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 4.6582, \"angle_degrees\": 9.9815, \"is_primary\": true}, {\"defender_id\": \"Away-16\", \"attacker_id\": \"Home-10\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 4.1275, \"angle_degrees\": 16.3461, \"is_primary\": true}, {\"defender_id\": \"Away-17\", \"attacker_id\": \"Home-7\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 1.1752, \"angle_degrees\": 2.5166, \"is_primary\": true}, {\"defender_id\": \"Away-17\", \"attacker_id\": \"Home-10\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 4.6879, \"angle_degrees\": 23.329, \"is_primary\": false}, {\"defender_id\": \"Away-18\", \"attacker_id\": \"Home-10\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 0.396, \"angle_degrees\": 29.602, \"is_primary\": true}, {\"defender_id\": \"Away-18\", \"attacker_id\": \"Home-7\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 3.373, \"angle_degrees\": 8.7896, \"is_primary\": false}, {\"defender_id\": \"Away-20\", \"attacker_id\": \"Home-3\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 3.3325, \"angle_degrees\": 7.1565, \"is_primary\": true}, {\"defender_id\": \"Away-21\", \"attacker_id\": \"Home-10\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 2.9192, \"angle_degrees\": 25.1841, \"is_primary\": true}, {\"defender_id\": \"Away-21\", \"attacker_id\": \"Home-7\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 3.5811, \"angle_degrees\": 4.3717, \"is_primary\": false}, {\"defender_id\": \"Away-23\", \"attacker_id\": \"Home-7\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 0.4191, \"angle_degrees\": 23.9391, \"is_primary\": true}]",
+      "recommended_question": "Do the proxy edges match the visible marking relationships?",
+      "review_status": "pending",
+      "feedback_binding_json": "{\"review_context\": \"marking_construct_validity\", \"candidate_id\": \"sample-game-2:168:10476\", \"event_id\": \"sample-game-2:168:1:10463:SET PIECE\", \"predicted_edge_count\": 10}"
+    },
+    {
+      "candidate_id": "sample-game-2:172:10726",
+      "source": "Metrica",
+      "game_id": "sample-game-2",
+      "frame_id": "10726",
+      "timestamp": 429.04,
+      "event_id": "sample-game-2:172:1:10715:SET PIECE",
+      "event_type": "SET PIECE",
+      "event_subtype": "THROW IN",
+      "event_alignment_status": "verified",
+      "event_to_snapshot_delta_seconds": 0.36,
+      "visible_player_count": 22,
+      "possible_pair_count": 121,
+      "edge_count": 4,
+      "edge_density": 0.03305785,
+      "predicted_edges_json": "[{\"defender_id\": \"Away-19\", \"attacker_id\": \"Home-7\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 2.5624, \"angle_degrees\": 6.9046, \"is_primary\": true}, {\"defender_id\": \"Away-19\", \"attacker_id\": \"Home-8\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 4.9145, \"angle_degrees\": 13.3122, \"is_primary\": false}, {\"defender_id\": \"Away-21\", \"attacker_id\": \"Home-7\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 3.9915, \"angle_degrees\": 10.1595, \"is_primary\": true}, {\"defender_id\": \"Away-21\", \"attacker_id\": \"Home-8\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 4.1493, \"angle_degrees\": 10.0573, \"is_primary\": false}]",
+      "recommended_question": "Do the proxy edges match the visible marking relationships?",
+      "review_status": "pending",
+      "feedback_binding_json": "{\"review_context\": \"marking_construct_validity\", \"candidate_id\": \"sample-game-2:172:10726\", \"event_id\": \"sample-game-2:172:1:10715:SET PIECE\", \"predicted_edge_count\": 4}"
+    },
+    {
+      "candidate_id": "sample-game-2:217:14851",
+      "source": "Metrica",
+      "game_id": "sample-game-2",
+      "frame_id": "14851",
+      "timestamp": 594.04,
+      "event_id": "sample-game-2:217:1:14844:SET PIECE",
+      "event_type": "SET PIECE",
+      "event_subtype": "THROW IN",
+      "event_alignment_status": "verified",
+      "event_to_snapshot_delta_seconds": 0.2,
+      "visible_player_count": 22,
+      "possible_pair_count": 121,
+      "edge_count": 1,
+      "edge_density": 0.00826446,
+      "predicted_edges_json": "[{\"defender_id\": \"Away-16\", \"attacker_id\": \"Home-10\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 2.4561, \"angle_degrees\": 2.23, \"is_primary\": true}]",
+      "recommended_question": "Do the proxy edges match the visible marking relationships?",
+      "review_status": "pending",
+      "feedback_binding_json": "{\"review_context\": \"marking_construct_validity\", \"candidate_id\": \"sample-game-2:217:14851\", \"event_id\": \"sample-game-2:217:1:14844:SET PIECE\", \"predicted_edge_count\": 1}"
+    },
+    {
+      "candidate_id": "sample-game-3:19:1126",
+      "source": "Metrica",
+      "game_id": "sample-game-3",
+      "frame_id": "1126",
+      "timestamp": 45.04,
+      "event_id": "sample-game-3:19:1:1125:SET PIECE",
+      "event_type": "SET PIECE",
+      "event_subtype": "THROW IN",
+      "event_alignment_status": "verified",
+      "event_to_snapshot_delta_seconds": 0.0,
+      "visible_player_count": 22,
+      "possible_pair_count": 121,
+      "edge_count": 1,
+      "edge_density": 0.00826446,
+      "predicted_edges_json": "[{\"defender_id\": \"Home-Player3\", \"attacker_id\": \"Away-Player26\", \"defender_team\": \"Home\", \"attacker_team\": \"Away\", \"distance_metres\": 0.6203, \"angle_degrees\": 29.2703, \"is_primary\": true}]",
+      "recommended_question": "Do the proxy edges match the visible marking relationships?",
+      "review_status": "pending",
+      "feedback_binding_json": "{\"review_context\": \"marking_construct_validity\", \"candidate_id\": \"sample-game-3:19:1126\", \"event_id\": \"sample-game-3:19:1:1125:SET PIECE\", \"predicted_edge_count\": 1}"
+    },
+    {
+      "candidate_id": "sample-game-3:73:2851",
+      "source": "Metrica",
+      "game_id": "sample-game-3",
+      "frame_id": "2851",
+      "timestamp": 114.04,
+      "event_id": "sample-game-3:73:1:2845:SET PIECE",
+      "event_type": "SET PIECE",
+      "event_subtype": "THROW IN",
+      "event_alignment_status": "verified",
+      "event_to_snapshot_delta_seconds": 0.16,
+      "visible_player_count": 22,
+      "possible_pair_count": 121,
+      "edge_count": 3,
+      "edge_density": 0.02479339,
+      "predicted_edges_json": "[{\"defender_id\": \"Away-Player18\", \"attacker_id\": \"Home-Player9\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 1.5717, \"angle_degrees\": 26.6163, \"is_primary\": true}, {\"defender_id\": \"Away-Player23\", \"attacker_id\": \"Home-Player9\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 4.1552, \"angle_degrees\": 23.5008, \"is_primary\": true}, {\"defender_id\": \"Away-Player27\", \"attacker_id\": \"Home-Player2\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 4.2975, \"angle_degrees\": 21.0491, \"is_primary\": true}]",
+      "recommended_question": "Do the proxy edges match the visible marking relationships?",
+      "review_status": "pending",
+      "feedback_binding_json": "{\"review_context\": \"marking_construct_validity\", \"candidate_id\": \"sample-game-3:73:2851\", \"event_id\": \"sample-game-3:73:1:2845:SET PIECE\", \"predicted_edge_count\": 3}"
+    },
+    {
+      "candidate_id": "sample-game-3:111:4001",
+      "source": "Metrica",
+      "game_id": "sample-game-3",
+      "frame_id": "4001",
+      "timestamp": 160.04,
+      "event_id": "sample-game-3:111:1:3995:SET PIECE",
+      "event_type": "SET PIECE",
+      "event_subtype": "THROW IN",
+      "event_alignment_status": "verified",
+      "event_to_snapshot_delta_seconds": 0.16,
+      "visible_player_count": 22,
+      "possible_pair_count": 121,
+      "edge_count": 2,
+      "edge_density": 0.01652893,
+      "predicted_edges_json": "[{\"defender_id\": \"Home-Player1\", \"attacker_id\": \"Away-Player27\", \"defender_team\": \"Home\", \"attacker_team\": \"Away\", \"distance_metres\": 0.8902, \"angle_degrees\": 18.3608, \"is_primary\": true}, {\"defender_id\": \"Home-Player3\", \"attacker_id\": \"Away-Player26\", \"defender_team\": \"Home\", \"attacker_team\": \"Away\", \"distance_metres\": 0.0, \"angle_degrees\": 0.0, \"is_primary\": true}]",
+      "recommended_question": "Do the proxy edges match the visible marking relationships?",
+      "review_status": "pending",
+      "feedback_binding_json": "{\"review_context\": \"marking_construct_validity\", \"candidate_id\": \"sample-game-3:111:4001\", \"event_id\": \"sample-game-3:111:1:3995:SET PIECE\", \"predicted_edge_count\": 2}"
+    },
+    {
+      "candidate_id": "sample-game-3:135:6451",
+      "source": "Metrica",
+      "game_id": "sample-game-3",
+      "frame_id": "6451",
+      "timestamp": 258.04,
+      "event_id": "sample-game-3:135:1:6449:SET PIECE",
+      "event_type": "SET PIECE",
+      "event_subtype": "CORNER KICK",
+      "event_alignment_status": "verified",
+      "event_to_snapshot_delta_seconds": 0.0,
+      "visible_player_count": 22,
+      "possible_pair_count": 121,
+      "edge_count": 8,
+      "edge_density": 0.0661157,
+      "predicted_edges_json": "[{\"defender_id\": \"Away-Player19\", \"attacker_id\": \"Home-Player10\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 1.4553, \"angle_degrees\": 5.3689, \"is_primary\": true}, {\"defender_id\": \"Away-Player19\", \"attacker_id\": \"Home-Player2\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 4.507, \"angle_degrees\": 3.1068, \"is_primary\": false}, {\"defender_id\": \"Away-Player21\", \"attacker_id\": \"Home-Player10\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 3.6364, \"angle_degrees\": 26.606, \"is_primary\": true}, {\"defender_id\": \"Away-Player23\", \"attacker_id\": \"Home-Player8\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 2.5066, \"angle_degrees\": 8.9339, \"is_primary\": true}, {\"defender_id\": \"Away-Player23\", \"attacker_id\": \"Home-Player3\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 4.9196, \"angle_degrees\": 18.2805, \"is_primary\": false}, {\"defender_id\": \"Away-Player24\", \"attacker_id\": \"Home-Player2\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 1.9446, \"angle_degrees\": 6.7484, \"is_primary\": true}, {\"defender_id\": \"Away-Player24\", \"attacker_id\": \"Home-Player10\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 3.1778, \"angle_degrees\": 1.7272, \"is_primary\": false}, {\"defender_id\": \"Away-Player26\", \"attacker_id\": \"Home-Player5\", \"defender_team\": \"Away\", \"attacker_team\": \"Home\", \"distance_metres\": 3.3923, \"angle_degrees\": 26.6431, \"is_primary\": true}]",
+      "recommended_question": "Do the proxy edges match the visible marking relationships?",
+      "review_status": "pending",
+      "feedback_binding_json": "{\"review_context\": \"marking_construct_validity\", \"candidate_id\": \"sample-game-3:135:6451\", \"event_id\": \"sample-game-3:135:1:6449:SET PIECE\", \"predicted_edge_count\": 8}"
+    }
+  ],
+  "construct_validity_narrative": "已生成 12 个定位球、射门、对抗或球权恢复候选场景。当前有效人工复核 0 条，门槛状态为 `pending_or_failed`。未人工标注的候选不计为支持证据。",
+  "target_switch_alignment": [
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-1",
+      "switch_count": 222,
+      "eligible_event_count": 1422,
+      "window_seconds": 1.0,
+      "observed_near_event_rate": 0.527027027027027,
+      "random_time_rate_mean": 0.3508198198198198,
+      "random_time_rate_95_interval": [
+        0.2882882882882883,
+        0.4144144144144144
+      ],
+      "observed_to_random_lift": 1.5022726689093757,
+      "permutation_p_value": 0.000999000999000999,
+      "interpretation_boundary": "Temporal coincidence supports construct review but does not show that the event caused the target switch."
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-2",
+      "switch_count": 228,
+      "eligible_event_count": 1522,
+      "window_seconds": 1.0,
+      "observed_near_event_rate": 0.5964912280701754,
+      "random_time_rate_mean": 0.3860570175438597,
+      "random_time_rate_95_interval": [
+        0.32456140350877194,
+        0.4473684210526316
+      ],
+      "observed_to_random_lift": 1.5450858317901408,
+      "permutation_p_value": 0.000999000999000999,
+      "interpretation_boundary": "Temporal coincidence supports construct review but does not show that the event caused the target switch."
+    },
+    {
+      "source": "Metrica",
+      "game_id": "sample-game-3",
+      "switch_count": 244,
+      "eligible_event_count": 3025,
+      "window_seconds": 1.0,
+      "observed_near_event_rate": 0.7008196721311475,
+      "random_time_rate_mean": 0.5516434426229508,
+      "random_time_rate_95_interval": [
+        0.48770491803278687,
+        0.6147540983606558
+      ],
+      "observed_to_random_lift": 1.2704214678939976,
+      "permutation_p_value": 0.000999000999000999,
+      "interpretation_boundary": "Temporal coincidence supports construct review but does not show that the event caused the target switch."
+    }
+  ],
+  "switch_alignment_narrative": "Metrica 三场共识别 694 次主要目标切换；其中 61.1% 位于经对齐审计的比赛事件前后 1.0 秒内。该结果只检查时间对应，不表示事件导致目标切换。",
+  "cross_layer_preregistration": {
+    "status": "blocked_by_construct_validity_gate",
+    "primary_hypothesis": "Phase-2 threat-opponent constraint is positively associated with marking-proxy duration within each provider.",
+    "primary_outcome": "pair-level cumulative marking-proxy duration",
+    "primary_predictor": "Phase-2 threat-opponent constraint strength",
+    "analysis_unit": "defender-opponent pair within match and provider",
+    "provider_policy": "Metrica and SkillCorner are estimated and reported separately",
+    "inference_plan": "bootstrap match-level confidence intervals; no pooled-provider coefficient",
+    "multiple_comparison_policy": "Only the duration hypothesis is confirmatory; coordination and target entropy are exploratory.",
+    "gate": {
+      "review_count": 0,
+      "eligible_review_count": 0,
+      "positive_review_count": 0,
+      "positive_review_rate": null,
+      "minimum_reviews": 12,
+      "minimum_positive_rate": 0.7,
+      "gate_passed": false,
+      "status": "pending_or_failed",
+      "interpretation_boundary": "Human agreement supports construct validity review; it is not ground-truth tactical intent."
+    },
+    "interpretation_boundary": "Association would not identify coaching instruction or causal intent."
+  },
   "provenance": {
     "metrica": "provider tracking; stable anonymous shirt-number channels",
     "skillcorner": "provider broadcast reconstruction; is_detected=true positions only",
@@ -1409,6 +2082,7 @@
   "limitations": [
     "No frame-level human marking labels are available.",
     "Edges are threshold-based behavioural proxies, not tactical intent or causal proof.",
-    "Providers remain source-isolated."
+    "Providers remain source-isolated.",
+    "Cross-layer confirmatory analysis remains blocked until the human construct-validity gate passes."
   ]
 }

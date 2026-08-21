@@ -64,6 +64,7 @@ def compute_marking_snapshot(
         available.append(index)
     defenders = [index for index in available if game.teams[index] == defending_team]
     attackers = [index for index in available if game.teams[index] == attacking_team]
+    possible_pairs = len(defenders) * len(attackers)
     edges: list[dict[str, Any]] = []
     low_speed_pairs = 0
     eligible_pairs = 0
@@ -124,9 +125,14 @@ def compute_marking_snapshot(
         "available_player_count": len(available),
         "defender_count": len(defenders),
         "attacker_count": len(attackers),
+        "possible_pair_count": possible_pairs,
         "eligible_proximity_pair_count": eligible_pairs,
+        "proximity_pair_rate": (
+            round(eligible_pairs / possible_pairs, 8) if possible_pairs else None
+        ),
         "angle_unavailable_pair_count": low_speed_pairs,
         "edge_count": len(edges),
+        "edge_density": round(len(edges) / possible_pairs, 8) if possible_pairs else None,
         "edges": edges,
         "parameters": settings.to_dict(),
     }
@@ -256,9 +262,12 @@ def _empty_snapshot(
         "available_player_count": 0,
         "defender_count": 0,
         "attacker_count": 0,
+        "possible_pair_count": 0,
         "eligible_proximity_pair_count": 0,
+        "proximity_pair_rate": None,
         "angle_unavailable_pair_count": 0,
         "edge_count": 0,
+        "edge_density": None,
         "edges": [],
         "parameters": settings.to_dict(),
         "status": "possession_unavailable",

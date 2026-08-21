@@ -668,6 +668,7 @@ POST /api/football/datasets/{dataset_id}/download
 POST /api/football/datasets/{dataset_id}/analyses
 GET  /api/football/world-cup-2026
 GET  /api/football/evaluation/latest
+GET  /api/football/evaluation/marking-network-validity
 ```
 
 读取一个高密度事件片段：
@@ -824,6 +825,15 @@ Metrica 三个留出折的相对改善为 4.14%–4.92%，配对 10 秒时间块
 3. 将足球触球重置从使用未来事件的回顾性上界，改造成在线条件预测问题。
 4. 补全跨来源经验范围标定后，再启动“实际传球选择 vs 可用选项”实验。
 5. 在此之前不把交互模型用于球员排名、意图推断或战术因果结论。
+
+### 盯人网络验证门槛
+
+盯人网络的可见性归一化、117 组阈值敏感性、12 个人工复核候选与
+694 次目标切换事件对齐已记录在
+[docs/marking-network-framework.md](docs/marking-network-framework.md)。当前边密度归一化
+没有消除跨源差异，两个来源也都有一项阈值稳定性门槛未通过。
+人工构念效度评价仍为 0 条，因此 Phase 2 与盯防网络的确认性跨层分析
+保持锁定，不报告提前相关结论。
 
 ## 测试
 

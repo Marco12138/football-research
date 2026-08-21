@@ -1,0 +1,695 @@
+source,game_id,switch_id,frame_id,timestamp,defender_id,defender_team,previous_target_id,new_target_id,gap_seconds,near_event,nearest_event_id,nearest_event_type,nearest_event_subtype,nearest_event_delta_seconds
+Metrica,sample-game-1,Home-2:301:Away-18->Away-21,301,12.04,Home-2,Home,Away-18,Away-21,1.0,True,sample-game-1:7:1:279:PASS,PASS,,0.88
+Metrica,sample-game-1,Away-21:601:Home-6->Home-10,601,24.04,Away-21,Away,Home-6,Home-10,1.0,True,sample-game-1:19:1:618:RECOVERY,RECOVERY,INTERCEPTION,0.76
+Metrica,sample-game-1,Home-9:676:Away-17->Away-15,676,27.04,Home-9,Home,Away-17,Away-15,1.0,False,sample-game-1:19:1:618:RECOVERY,RECOVERY,INTERCEPTION,2.24
+Metrica,sample-game-1,Home-2:1051:Away-23->Away-24,1051,42.04,Home-2,Home,Away-23,Away-24,1.0,False,sample-game-1:24:1:1110:BALL LOST,BALL LOST,INTERCEPTION,2.4
+Metrica,sample-game-1,Away-19:2176:Home-1->Home-2,2176,87.04,Away-19,Away,Home-1,Home-2,1.0,False,sample-game-1:32:1:2143:SET PIECE,SET PIECE,CORNER KICK,1.24
+Metrica,sample-game-1,Away-15:2251:Home-9->Home-8,2251,90.04,Away-15,Away,Home-9,Home-8,1.0,True,sample-game-1:34:1:2263:PASS,PASS,CROSS,0.52
+Metrica,sample-game-1,Away-19:2301:Home-1->Home-2,2301,92.04,Away-19,Away,Home-1,Home-2,1.0,True,sample-game-1:35:1:2289:SHOT,SHOT,HEAD-ON TARGET-GOAL,0.48
+Metrica,sample-game-1,Away-20:2301:Home-2->Home-1,2301,92.04,Away-20,Away,Home-2,Home-1,1.0,True,sample-game-1:35:1:2289:SHOT,SHOT,HEAD-ON TARGET-GOAL,0.48
+Metrica,sample-game-1,Away-18:5751:Home-1->Home-2,5751,230.04,Away-18,Away,Home-1,Home-2,1.0,True,sample-game-1:79:1:5761:PASS,PASS,,0.4
+Metrica,sample-game-1,Away-19:5751:Home-7->Home-3,5751,230.04,Away-19,Away,Home-7,Home-3,1.0,True,sample-game-1:79:1:5761:PASS,PASS,,0.4
+Metrica,sample-game-1,Away-24:5751:Home-7->Home-3,5751,230.04,Away-24,Away,Home-7,Home-3,1.0,True,sample-game-1:79:1:5761:PASS,PASS,,0.4
+Metrica,sample-game-1,Home-4:7276:Away-18->Away-21,7276,291.04,Home-4,Home,Away-18,Away-21,1.0,True,sample-game-1:98:1:7266:PASS,PASS,,0.36
+Metrica,sample-game-1,Away-23:7501:Home-7->Home-3,7501,300.04,Away-23,Away,Home-7,Home-3,1.0,True,sample-game-1:104:1:7519:RECOVERY,RECOVERY,,0.72
+Metrica,sample-game-1,Away-21:9451:Home-9->Home-6,9451,378.04,Away-21,Away,Home-9,Home-6,1.0,False,sample-game-1:134:1:9390:PASS,PASS,,2.44
+Metrica,sample-game-1,Away-20:9601:Home-8->Home-5,9601,384.04,Away-20,Away,Home-8,Home-5,1.0,True,sample-game-1:135:1:9599:PASS,PASS,DEEP BALL,0.08
+Metrica,sample-game-1,Away-17:10501:Home-3->Home-8,10501,420.04,Away-17,Away,Home-3,Home-8,1.0,True,sample-game-1:142:1:10493:PASS,PASS,,0.28
+Metrica,sample-game-1,Away-17:10526:Home-8->Home-3,10526,421.04,Away-17,Away,Home-8,Home-3,1.0,False,sample-game-1:143:1:10551:PASS,PASS,,1.04
+Metrica,sample-game-1,Away-16:10601:Home-3->Home-2,10601,424.04,Away-16,Away,Home-3,Home-2,1.0,True,sample-game-1:144:1:10613:BALL LOST,BALL LOST,INTERCEPTION,0.48
+Metrica,sample-game-1,Away-19:10601:Home-8->Home-3,10601,424.04,Away-19,Away,Home-8,Home-3,1.0,True,sample-game-1:144:1:10613:BALL LOST,BALL LOST,INTERCEPTION,0.48
+Metrica,sample-game-1,Away-20:10626:Home-9->Home-1,10626,425.04,Away-20,Away,Home-9,Home-1,1.0,True,sample-game-1:144:1:10613:BALL LOST,BALL LOST,INTERCEPTION,0.52
+Metrica,sample-game-1,Away-16:10751:Home-3->Home-9,10751,430.04,Away-16,Away,Home-3,Home-9,1.0,True,sample-game-1:151:1:10742:BALL LOST,BALL LOST,HEAD-INTERCEPTION,0.36
+Metrica,sample-game-1,Home-10:12001:Away-16->Away-20,12001,480.04,Home-10,Home,Away-16,Away-20,1.0,True,sample-game-1:163:1:11987:BALL LOST,BALL LOST,CROSS-INTERCEPTION,0.52
+Metrica,sample-game-1,Home-9:13901:Away-15->Away-18,13901,556.04,Home-9,Home,Away-15,Away-18,1.0,False,sample-game-1:180:1:13843:BALL LOST,BALL LOST,THEFT,2.28
+Metrica,sample-game-1,Away-18:14676:Home-9->Home-8,14676,587.04,Away-18,Away,Home-9,Home-8,1.0,False,sample-game-1:187:1:14637:PASS,PASS,,1.56
+Metrica,sample-game-1,Away-19:15376:Home-5->Home-9,15376,615.04,Away-19,Away,Home-5,Home-9,1.0,True,sample-game-1:207:1:15363:PASS,PASS,,0.52
+Metrica,sample-game-1,Away-16:17301:Home-2->Home-1,17301,692.04,Away-16,Away,Home-2,Home-1,1.0,True,sample-game-1:233:1:17316:RECOVERY,RECOVERY,INTERCEPTION,0.68
+Metrica,sample-game-1,Away-22:18251:Home-9->Home-1,18251,730.04,Away-22,Away,Home-9,Home-1,1.0,True,sample-game-1:239:1:18252:PASS,PASS,HEAD,0.08
+Metrica,sample-game-1,Away-15:18276:Home-9->Home-8,18276,731.04,Away-15,Away,Home-9,Home-8,1.0,True,sample-game-1:240:1:18270:SHOT,SHOT,HEAD-OFF TARGET-OUT,0.2
+Metrica,sample-game-1,Away-22:18276:Home-1->Home-8,18276,731.04,Away-22,Away,Home-1,Home-8,1.0,True,sample-game-1:240:1:18270:SHOT,SHOT,HEAD-OFF TARGET-OUT,0.2
+Metrica,sample-game-1,Away-21:19526:Home-1->Home-3,19526,781.04,Away-21,Away,Home-1,Home-3,1.0,True,sample-game-1:258:1:19529:PASS,PASS,,0.16
+Metrica,sample-game-1,Away-19:20426:Home-7->Home-4,20426,817.04,Away-19,Away,Home-7,Home-4,1.0,False,sample-game-1:272:1:20471:PASS,PASS,,1.84
+Metrica,sample-game-1,Home-5:20801:Away-17->Away-22,20801,832.04,Home-5,Home,Away-17,Away-22,1.0,False,sample-game-1:277:1:20834:PASS,PASS,,1.32
+Metrica,sample-game-1,Away-23:22626:Home-3->Home-4,22626,905.04,Away-23,Away,Home-3,Home-4,1.0,False,sample-game-1:296:1:22660:RECOVERY,RECOVERY,INTERCEPTION,1.56
+Metrica,sample-game-1,Home-6:23226:Away-19->Away-21,23226,929.04,Home-6,Home,Away-19,Away-21,1.0,False,sample-game-1:312:1:23193:PASS,PASS,,1.32
+Metrica,sample-game-1,Home-4:23801:Away-23->Away-18,23801,952.04,Home-4,Home,Away-23,Away-18,1.0,False,sample-game-1:323:1:23846:BALL LOST,BALL LOST,INTERCEPTION,1.8
+Metrica,sample-game-1,Home-4:23826:Away-18->Away-23,23826,953.04,Home-4,Home,Away-18,Away-23,1.0,True,sample-game-1:323:1:23846:BALL LOST,BALL LOST,INTERCEPTION,0.8
+Metrica,sample-game-1,Home-7:23951:Away-23->Away-24,23951,958.04,Home-7,Home,Away-23,Away-24,1.0,True,sample-game-1:329:1:23958:PASS,PASS,,0.32
+Metrica,sample-game-1,Home-9:24276:Away-20->Away-19,24276,971.04,Home-9,Home,Away-20,Away-19,1.0,True,sample-game-1:338:1:24266:PASS,PASS,,0.4
+Metrica,sample-game-1,Away-19:26576:Home-1->Home-3,26576,1063.04,Away-19,Away,Home-1,Home-3,1.0,True,sample-game-1:362:1:26590:PASS,PASS,,0.56
+Metrica,sample-game-1,Away-17:26601:Home-1->Home-3,26601,1064.04,Away-17,Away,Home-1,Home-3,1.0,True,sample-game-1:363:1:26608:SHOT,SHOT,HEAD-OFF TARGET-OUT,0.32
+Metrica,sample-game-1,Away-20:26601:Home-3->Home-9,26601,1064.04,Away-20,Away,Home-3,Home-9,1.0,True,sample-game-1:363:1:26608:SHOT,SHOT,HEAD-OFF TARGET-OUT,0.32
+Metrica,sample-game-1,Home-2:27276:Away-23->Away-24,27276,1091.04,Home-2,Home,Away-23,Away-24,1.0,False,sample-game-1:364:1:27247:RECOVERY,RECOVERY,,1.08
+Metrica,sample-game-1,Home-7:27676:Away-21->Away-23,27676,1107.04,Home-7,Home,Away-21,Away-23,1.0,True,sample-game-1:375:1:27657:PASS,PASS,,0.76
+Metrica,sample-game-1,Away-19:27876:Home-7->Home-5,27876,1115.04,Away-19,Away,Home-7,Home-5,1.0,False,sample-game-1:381:1:27839:PASS,PASS,,1.48
+Metrica,sample-game-1,Away-20:27926:Home-7->Home-5,27926,1117.04,Away-20,Away,Home-7,Home-5,1.0,True,sample-game-1:382:1:27942:PASS,PASS,,0.64
+Metrica,sample-game-1,Home-9:28151:Away-16->Away-25,28151,1126.04,Home-9,Home,Away-16,Away-25,1.0,False,sample-game-1:384:1:28106:RECOVERY,RECOVERY,,1.76
+Metrica,sample-game-1,Home-9:28176:Away-25->Away-16,28176,1127.04,Home-9,Home,Away-25,Away-16,1.0,False,sample-game-1:384:1:28106:RECOVERY,RECOVERY,,2.76
+Metrica,sample-game-1,Home-9:28326:Away-16->Away-20,28326,1133.04,Home-9,Home,Away-16,Away-20,1.0,True,sample-game-1:385:1:28339:PASS,PASS,,0.56
+Metrica,sample-game-1,Home-10:28826:Away-17->Away-20,28826,1153.04,Home-10,Home,Away-17,Away-20,1.0,False,sample-game-1:391:1:28858:PASS,PASS,,1.32
+Metrica,sample-game-1,Home-1:31876:Away-23->Away-21,31876,1275.04,Home-1,Home,Away-23,Away-21,1.0,False,sample-game-1:433:1:31820:RECOVERY,RECOVERY,,2.2
+Metrica,sample-game-1,Home-5:34201:Away-21->Away-20,34201,1368.04,Home-5,Home,Away-21,Away-20,1.0,False,sample-game-1:456:1:34233:PASS,PASS,,1.32
+Metrica,sample-game-1,Home-5:34226:Away-20->Away-21,34226,1369.04,Home-5,Home,Away-20,Away-21,1.0,True,sample-game-1:456:1:34233:PASS,PASS,,0.32
+Metrica,sample-game-1,Away-21:34701:Home-2->Home-1,34701,1388.04,Away-21,Away,Home-2,Home-1,1.0,False,sample-game-1:461:1:34645:RECOVERY,RECOVERY,INTERCEPTION,2.24
+Metrica,sample-game-1,Away-21:34826:Home-2->Home-1,34826,1393.04,Away-21,Away,Home-2,Home-1,1.0,True,sample-game-1:463:1:34821:PASS,PASS,,0.16
+Metrica,sample-game-1,Home-2:37001:Away-24->Away-23,37001,1480.04,Home-2,Home,Away-24,Away-23,1.0,False,sample-game-1:492:1:37027:PASS,PASS,,1.04
+Metrica,sample-game-1,Home-7:37301:Away-19->Away-20,37301,1492.04,Home-7,Home,Away-19,Away-20,1.0,False,sample-game-1:500:1:37382:BALL LOST,BALL LOST,INTERCEPTION,3.04
+Metrica,sample-game-1,Home-6:38301:Away-21->Away-19,38301,1532.04,Home-6,Home,Away-21,Away-19,1.0,True,sample-game-1:511:1:38313:RECOVERY,RECOVERY,THEFT,0.52
+Metrica,sample-game-1,Away-19:38351:Home-6->Home-9,38351,1534.04,Away-19,Away,Home-6,Home-9,1.0,True,sample-game-1:515:1:38373:PASS,PASS,,0.92
+Metrica,sample-game-1,Away-20:38351:Home-10->Home-9,38351,1534.04,Away-20,Away,Home-10,Home-9,1.0,True,sample-game-1:515:1:38373:PASS,PASS,,0.92
+Metrica,sample-game-1,Home-10:39476:Away-17->Away-20,39476,1579.04,Home-10,Home,Away-17,Away-20,1.0,False,sample-game-1:517:1:38457:RECOVERY,RECOVERY,INTERCEPTION,40.56
+Metrica,sample-game-1,Home-10:39501:Away-20->Away-17,39501,1580.04,Home-10,Home,Away-20,Away-17,1.0,False,sample-game-1:517:1:38457:RECOVERY,RECOVERY,INTERCEPTION,41.56
+Metrica,sample-game-1,Home-10:39551:Away-17->Away-20,39551,1582.04,Home-10,Home,Away-17,Away-20,1.0,False,sample-game-1:517:1:38457:RECOVERY,RECOVERY,INTERCEPTION,43.56
+Metrica,sample-game-1,Home-10:39601:Away-20->Away-17,39601,1584.04,Home-10,Home,Away-20,Away-17,1.0,False,sample-game-1:517:1:38457:RECOVERY,RECOVERY,INTERCEPTION,45.56
+Metrica,sample-game-1,Home-9:42376:Away-20->Away-16,42376,1695.04,Home-9,Home,Away-20,Away-16,1.0,False,sample-game-1:521:1:42476:SET PIECE,SET PIECE,FREE KICK,4.0
+Metrica,sample-game-1,Away-22:43201:Home-7->Home-10,43201,1728.04,Away-22,Away,Home-7,Home-10,1.0,True,sample-game-1:533:1:43214:PASS,PASS,,0.52
+Metrica,sample-game-1,Away-20:43226:Home-10->Home-6,43226,1729.04,Away-20,Away,Home-10,Home-6,1.0,True,sample-game-1:533:1:43214:PASS,PASS,,0.48
+Metrica,sample-game-1,Home-7:43476:Away-21->Away-22,43476,1739.04,Home-7,Home,Away-21,Away-22,1.0,True,sample-game-1:541:1:43469:PASS,PASS,,0.24
+Metrica,sample-game-1,Home-7:48276:Away-23->Away-24,48276,1931.04,Home-7,Home,Away-23,Away-24,1.0,True,sample-game-1:597:1:48282:RECOVERY,RECOVERY,INTERCEPTION,0.24
+Metrica,sample-game-1,Home-7:48451:Away-23->Away-24,48451,1938.04,Home-7,Home,Away-23,Away-24,1.0,False,sample-game-1:602:1:48478:PASS,PASS,,1.08
+Metrica,sample-game-1,Away-21:51551:Home-12->Home-7,51551,2062.04,Away-21,Away,Home-12,Home-7,1.0,True,sample-game-1:634:1:51543:PASS,PASS,,0.28
+Metrica,sample-game-1,Home-12:54426:Away-24->Away-22,54426,2177.04,Home-12,Home,Away-24,Away-22,1.0,False,sample-game-1:677:1:54381:RECOVERY,RECOVERY,THEFT,1.72
+Metrica,sample-game-1,Away-23:54676:Home-8->Home-10,54676,2187.04,Away-23,Away,Home-8,Home-10,1.0,False,sample-game-1:690:1:54647:PASS,PASS,,1.16
+Metrica,sample-game-1,Away-24:54826:Home-2->Home-3,54826,2193.04,Away-24,Away,Home-2,Home-3,1.0,True,sample-game-1:691:1:54839:PASS,PASS,,0.56
+Metrica,sample-game-1,Home-9:55226:Away-16->Away-25,55226,2209.04,Home-9,Home,Away-16,Away-25,1.0,False,sample-game-1:698:1:55187:RECOVERY,RECOVERY,INTERCEPTION,1.56
+Metrica,sample-game-1,Home-9:55251:Away-25->Away-16,55251,2210.04,Home-9,Home,Away-25,Away-16,1.0,False,sample-game-1:698:1:55187:RECOVERY,RECOVERY,INTERCEPTION,2.56
+Metrica,sample-game-1,Away-17:56551:Home-9->Home-2,56551,2262.04,Away-17,Away,Home-9,Home-2,1.0,False,sample-game-1:713:1:56494:PASS,PASS,,2.24
+Metrica,sample-game-1,Away-17:56701:Home-9->Home-2,56701,2268.04,Away-17,Away,Home-9,Home-2,1.0,False,sample-game-1:715:1:56734:PASS,PASS,,1.32
+Metrica,sample-game-1,Away-16:57576:Home-2->Home-3,57576,2303.04,Away-16,Away,Home-2,Home-3,1.0,True,sample-game-1:725:1:57569:BALL LOST,BALL LOST,INTERCEPTION,0.28
+Metrica,sample-game-1,Away-21:57576:Home-8->Home-12,57576,2303.04,Away-21,Away,Home-8,Home-12,1.0,True,sample-game-1:725:1:57569:BALL LOST,BALL LOST,INTERCEPTION,0.28
+Metrica,sample-game-1,Away-23:59501:Home-11->Home-2,59501,2380.04,Away-23,Away,Home-11,Home-2,1.0,True,sample-game-1:744:1:59511:PASS,PASS,,0.4
+Metrica,sample-game-1,Home-12:62751:Away-24->Away-19,62751,2510.04,Home-12,Home,Away-24,Away-19,1.0,True,sample-game-1:774:1:62753:RECOVERY,RECOVERY,,0.08
+Metrica,sample-game-1,Home-9:62751:Away-16->Away-15,62751,2510.04,Home-9,Home,Away-16,Away-15,1.0,True,sample-game-1:774:1:62753:RECOVERY,RECOVERY,,0.08
+Metrica,sample-game-1,Home-8:64026:Away-17->Away-23,64026,2561.04,Home-8,Home,Away-17,Away-23,1.0,False,sample-game-1:792:1:63994:RECOVERY,RECOVERY,INTERCEPTION,1.12
+Metrica,sample-game-1,Home-8:64051:Away-23->Away-17,64051,2562.04,Home-8,Home,Away-23,Away-17,1.0,True,sample-game-1:795:1:64061:PASS,PASS,,0.44
+Metrica,sample-game-1,Home-9:64101:Away-20->Away-19,64101,2564.04,Home-9,Home,Away-20,Away-19,1.0,False,sample-game-1:795:1:64061:PASS,PASS,,1.56
+Metrica,sample-game-1,Home-2:64926:Away-24->Away-19,64926,2597.04,Home-2,Home,Away-24,Away-19,1.0,False,sample-game-1:806:1:64971:BALL LOST,BALL LOST,INTERCEPTION,1.8
+Metrica,sample-game-1,Home-2:64951:Away-19->Away-24,64951,2598.04,Home-2,Home,Away-19,Away-24,1.0,True,sample-game-1:806:1:64971:BALL LOST,BALL LOST,INTERCEPTION,0.8
+Metrica,sample-game-1,Away-19:65301:Home-8->Home-12,65301,2612.04,Away-19,Away,Home-8,Home-12,1.0,False,sample-game-1:817:1:65374:PASS,PASS,,2.96
+Metrica,sample-game-1,Home-9:65751:Away-20->Away-15,65751,2630.04,Home-9,Home,Away-20,Away-15,1.0,False,sample-game-1:824:1:65722:BALL LOST,BALL LOST,CLEARANCE,1.12
+Metrica,sample-game-1,Away-22:67451:Home-9->Home-5,67451,2698.04,Away-22,Away,Home-9,Home-5,1.0,True,sample-game-1:845:1:67459:PASS,PASS,,0.32
+Metrica,sample-game-1,Home-9:68401:Away-16->Away-20,68401,2736.04,Home-9,Home,Away-16,Away-20,1.0,True,sample-game-1:866:1:68406:BALL LOST,BALL LOST,INTERCEPTION,0.24
+Metrica,sample-game-1,Away-22:69201:Home-5->Home-9,69201,2768.04,Away-22,Away,Home-5,Home-9,1.0,True,sample-game-1:880:1:69225:PASS,PASS,,0.96
+Metrica,sample-game-1,Away-22:69251:Home-9->Home-5,69251,2770.04,Away-22,Away,Home-9,Home-5,1.0,True,sample-game-1:881:1:69260:BALL LOST,BALL LOST,CROSS-INTERCEPTION,0.36
+Metrica,sample-game-1,Home-5:69351:Away-22->Away-25,69351,2774.04,Home-5,Home,Away-22,Away-25,1.0,True,sample-game-1:884:1:69357:PASS,PASS,,0.28
+Metrica,sample-game-1,Home-5:69376:Away-25->Away-22,69376,2775.04,Home-5,Home,Away-25,Away-22,1.0,True,sample-game-1:884:1:69357:PASS,PASS,,0.72
+Metrica,sample-game-1,Home-5:69401:Away-22->Away-25,69401,2776.04,Home-5,Home,Away-22,Away-25,1.0,False,sample-game-1:884:1:69357:PASS,PASS,,1.72
+Metrica,sample-game-1,Home-5:69426:Away-25->Away-21,69426,2777.04,Home-5,Home,Away-25,Away-21,1.0,False,sample-game-1:884:1:69357:PASS,PASS,,2.72
+Metrica,sample-game-1,Home-9:69426:Away-16->Away-22,69426,2777.04,Home-9,Home,Away-16,Away-22,1.0,False,sample-game-1:884:1:69357:PASS,PASS,,2.72
+Metrica,sample-game-1,Home-9:69501:Away-22->Away-16,69501,2780.04,Home-9,Home,Away-22,Away-16,1.0,True,sample-game-1:885:1:69495:PASS,PASS,,0.2
+Metrica,sample-game-1,Home-8:69701:Away-15->Away-19,69701,2788.04,Home-8,Home,Away-15,Away-19,1.0,True,sample-game-1:888:1:69687:PASS,PASS,,0.56
+Metrica,sample-game-1,Away-20:77051:Home-3->Home-2,77051,3082.04,Away-20,Away,Home-3,Home-2,1.0,True,sample-game-1:962:2:77048:SHOT,SHOT,HEAD-WOODWORK-OUT,0.08
+Metrica,sample-game-1,Away-22:77051:Home-9->Home-2,77051,3082.04,Away-22,Away,Home-9,Home-2,1.0,True,sample-game-1:962:2:77048:SHOT,SHOT,HEAD-WOODWORK-OUT,0.08
+Metrica,sample-game-1,Home-2:79051:Away-23->Away-24,79051,3162.04,Home-2,Home,Away-23,Away-24,1.0,False,sample-game-1:984:2:79101:PASS,PASS,,2.0
+Metrica,sample-game-1,Home-2:79076:Away-24->Away-23,79076,3163.04,Home-2,Home,Away-24,Away-23,1.0,True,sample-game-1:984:2:79101:PASS,PASS,,1.0
+Metrica,sample-game-1,Away-17:80676:Home-8->Home-9,80676,3227.04,Away-17,Away,Home-8,Home-9,1.0,False,sample-game-1:1011:2:80703:PASS,PASS,,1.12
+Metrica,sample-game-1,Away-17:80701:Home-9->Home-8,80701,3228.04,Away-17,Away,Home-9,Home-8,1.0,True,sample-game-1:1011:2:80703:PASS,PASS,,0.12
+Metrica,sample-game-1,Away-19:82426:Home-9->Home-3,82426,3297.04,Away-19,Away,Home-9,Home-3,1.0,False,sample-game-1:1026:2:82394:SET PIECE,SET PIECE,CORNER KICK,1.2
+Metrica,sample-game-1,Away-20:82501:Home-3->Home-8,82501,3300.04,Away-20,Away,Home-3,Home-8,1.0,True,sample-game-1:1029:2:82477:BALL LOST,BALL LOST,INTERCEPTION,0.92
+Metrica,sample-game-1,Home-8:83226:Away-21->Away-19,83226,3329.04,Home-8,Home,Away-21,Away-19,1.0,True,sample-game-1:1038:2:83215:PASS,PASS,,0.44
+Metrica,sample-game-1,Home-7:83851:Away-18->Away-23,83851,3354.04,Home-7,Home,Away-18,Away-23,1.0,True,sample-game-1:1047:2:83862:PASS,PASS,,0.48
+Metrica,sample-game-1,Home-5:87451:Away-15->Away-20,87451,3498.04,Home-5,Home,Away-15,Away-20,1.0,True,sample-game-1:1093:2:87470:RECOVERY,RECOVERY,INTERCEPTION,0.72
+Metrica,sample-game-1,Home-6:87451:Away-17->Away-15,87451,3498.04,Home-6,Home,Away-17,Away-15,1.0,True,sample-game-1:1093:2:87470:RECOVERY,RECOVERY,INTERCEPTION,0.72
+Metrica,sample-game-1,Away-17:89751:Home-8->Home-9,89751,3590.04,Away-17,Away,Home-8,Home-9,1.0,True,sample-game-1:1107:2:89726:PASS,PASS,,1.0
+Metrica,sample-game-1,Away-17:89801:Home-9->Home-8,89801,3592.04,Away-17,Away,Home-9,Home-8,1.0,True,sample-game-1:1108:2:89802:BALL LOST,BALL LOST,CROSS-INTERCEPTION,0.08
+Metrica,sample-game-1,Away-18:92051:Home-5->Home-6,92051,3682.04,Away-18,Away,Home-5,Home-6,1.0,False,sample-game-1:1122:2:91995:PASS,PASS,,2.24
+Metrica,sample-game-1,Home-8:94451:Away-19->Away-17,94451,3778.04,Home-8,Home,Away-19,Away-17,1.0,False,sample-game-1:1159:2:94502:PASS,PASS,,2.04
+Metrica,sample-game-1,Away-24:94976:Home-4->Home-2,94976,3799.04,Away-24,Away,Home-4,Home-2,1.0,False,sample-game-1:1166:2:95006:BALL LOST,BALL LOST,,1.24
+Metrica,sample-game-1,Home-9:95601:Away-21->Away-20,95601,3824.04,Home-9,Home,Away-21,Away-20,1.0,True,sample-game-1:1172:2:95597:PASS,PASS,,0.12
+Metrica,sample-game-1,Home-2:95951:Away-18->Away-23,95951,3838.04,Home-2,Home,Away-18,Away-23,1.0,True,sample-game-1:1176:2:95940:BALL LOST,BALL LOST,INTERCEPTION,0.44
+Metrica,sample-game-1,Away-24:96026:Home-4->Home-11,96026,3841.04,Away-24,Away,Home-4,Home-11,1.0,False,sample-game-1:1179:2:95974:RECOVERY,RECOVERY,THEFT,2.0
+Metrica,sample-game-1,Away-24:96051:Home-11->Home-4,96051,3842.04,Away-24,Away,Home-11,Home-4,1.0,False,sample-game-1:1179:2:95974:RECOVERY,RECOVERY,THEFT,3.0
+Metrica,sample-game-1,Away-17:97301:Home-12->Home-4,97301,3892.04,Away-17,Away,Home-12,Home-4,1.0,False,sample-game-1:1187:2:97234:SET PIECE,SET PIECE,FREE KICK,2.6
+Metrica,sample-game-1,Away-20:97301:Home-12->Home-4,97301,3892.04,Away-20,Away,Home-12,Home-4,1.0,False,sample-game-1:1187:2:97234:SET PIECE,SET PIECE,FREE KICK,2.6
+Metrica,sample-game-1,Away-17:98751:Home-9->Home-8,98751,3950.04,Away-17,Away,Home-9,Home-8,1.0,False,sample-game-1:1204:2:98782:BALL LOST,BALL LOST,CROSS-INTERCEPTION,1.28
+Metrica,sample-game-1,Away-20:98751:Home-7->Home-5,98751,3950.04,Away-20,Away,Home-7,Home-5,1.0,False,sample-game-1:1204:2:98782:BALL LOST,BALL LOST,CROSS-INTERCEPTION,1.28
+Metrica,sample-game-1,Away-20:98776:Home-5->Home-7,98776,3951.04,Away-20,Away,Home-5,Home-7,1.0,True,sample-game-1:1204:2:98782:BALL LOST,BALL LOST,CROSS-INTERCEPTION,0.28
+Metrica,sample-game-1,Away-22:98776:Home-7->Home-5,98776,3951.04,Away-22,Away,Home-7,Home-5,1.0,True,sample-game-1:1204:2:98782:BALL LOST,BALL LOST,CROSS-INTERCEPTION,0.28
+Metrica,sample-game-1,Home-5:100726:Away-18->Away-23,100726,4029.04,Home-5,Home,Away-18,Away-23,1.0,False,sample-game-1:1215:2:100653:SET PIECE,SET PIECE,KICK OFF,2.84
+Metrica,sample-game-1,Home-5:100751:Away-23->Away-18,100751,4030.04,Home-5,Home,Away-23,Away-18,1.0,False,sample-game-1:1217:2:100798:PASS,PASS,,1.88
+Metrica,sample-game-1,Home-2:101101:Away-24->Away-23,101101,4044.04,Home-2,Home,Away-24,Away-23,1.0,True,sample-game-1:1221:2:101098:BALL LOST,BALL LOST,INTERCEPTION,0.12
+Metrica,sample-game-1,Home-2:101326:Away-18->Away-23,101326,4053.04,Home-2,Home,Away-18,Away-23,1.0,False,sample-game-1:1226:2:101352:PASS,PASS,,1.08
+Metrica,sample-game-1,Home-12:102551:Away-20->Away-17,102551,4102.04,Home-12,Home,Away-20,Away-17,1.0,True,sample-game-1:1234:2:102562:RECOVERY,RECOVERY,INTERCEPTION,0.44
+Metrica,sample-game-1,Home-4:102551:Away-16->Away-17,102551,4102.04,Home-4,Home,Away-16,Away-17,1.0,True,sample-game-1:1234:2:102562:RECOVERY,RECOVERY,INTERCEPTION,0.44
+Metrica,sample-game-1,Away-17:102626:Home-4->Home-3,102626,4105.04,Away-17,Away,Home-4,Home-3,1.0,False,sample-game-1:1234:2:102562:RECOVERY,RECOVERY,INTERCEPTION,2.56
+Metrica,sample-game-1,Away-23:102651:Home-6->Home-9,102651,4106.04,Away-23,Away,Home-6,Home-9,1.0,False,sample-game-1:1235:2:102715:PASS,PASS,,2.6
+Metrica,sample-game-1,Home-8:103951:Away-15->Away-17,103951,4158.04,Home-8,Home,Away-15,Away-17,1.0,True,sample-game-1:1257:2:103957:BALL LOST,BALL LOST,CLEARANCE,0.24
+Metrica,sample-game-1,Home-9:103951:Away-20->Away-16,103951,4158.04,Home-9,Home,Away-20,Away-16,1.0,True,sample-game-1:1257:2:103957:BALL LOST,BALL LOST,CLEARANCE,0.24
+Metrica,sample-game-1,Home-9:104001:Away-16->Away-15,104001,4160.04,Home-9,Home,Away-16,Away-15,1.0,True,sample-game-1:1258:2:104003:RECOVERY,RECOVERY,,0.08
+Metrica,sample-game-1,Home-10:104251:Away-21->Away-16,104251,4170.04,Home-10,Home,Away-21,Away-16,1.0,True,sample-game-1:1263:2:104247:BALL LOST,BALL LOST,INTERCEPTION,0.0
+Metrica,sample-game-1,Home-3:104251:Away-24->Away-23,104251,4170.04,Home-3,Home,Away-24,Away-23,1.0,True,sample-game-1:1263:2:104247:BALL LOST,BALL LOST,INTERCEPTION,0.0
+Metrica,sample-game-1,Away-18:105051:Home-6->Home-12,105051,4202.04,Away-18,Away,Home-6,Home-12,1.0,False,sample-game-1:1275:2:105103:PASS,PASS,,2.08
+Metrica,sample-game-1,Away-17:105526:Home-9->Home-10,105526,4221.04,Away-17,Away,Home-9,Home-10,1.0,False,sample-game-1:1281:2:105477:PASS,PASS,,1.96
+Metrica,sample-game-1,Away-17:105551:Home-10->Home-9,105551,4222.04,Away-17,Away,Home-10,Home-9,1.0,False,sample-game-1:1284:2:105620:BALL LOST,BALL LOST,INTERCEPTION,2.8
+Metrica,sample-game-1,Away-17:105601:Home-9->Home-10,105601,4224.04,Away-17,Away,Home-9,Home-10,1.0,True,sample-game-1:1284:2:105620:BALL LOST,BALL LOST,INTERCEPTION,0.8
+Metrica,sample-game-1,Home-9:107851:Away-20->Away-16,107851,4314.04,Home-9,Home,Away-20,Away-16,1.0,True,sample-game-1:1313:2:107849:RECOVERY,RECOVERY,INTERCEPTION,0.04
+Metrica,sample-game-1,Away-18:108151:Home-12->Home-6,108151,4326.04,Away-18,Away,Home-12,Home-6,1.0,True,sample-game-1:1320:2:108161:PASS,PASS,,0.44
+Metrica,sample-game-1,Home-5:108301:Away-20->Away-27,108301,4332.04,Home-5,Home,Away-20,Away-27,1.0,True,sample-game-1:1327:2:108326:PASS,PASS,,1.0
+Metrica,sample-game-1,Home-8:108526:Away-26->Away-23,108526,4341.04,Home-8,Home,Away-26,Away-23,1.0,False,sample-game-1:1328:2:108488:PASS,PASS,,1.48
+Metrica,sample-game-1,Home-3:108576:Away-26->Away-23,108576,4343.04,Home-3,Home,Away-26,Away-23,1.0,False,sample-game-1:1329:2:108611:SHOT,SHOT,ON TARGET-SAVED,1.4
+Metrica,sample-game-1,Away-23:108676:Home-3->Home-2,108676,4347.04,Away-23,Away,Home-3,Home-2,1.0,False,sample-game-1:1331:2:108710:PASS,PASS,,1.36
+Metrica,sample-game-1,Away-17:108951:Home-8->Home-9,108951,4358.04,Away-17,Away,Home-8,Home-9,1.0,False,sample-game-1:1333:2:109010:PASS,PASS,,2.4
+Metrica,sample-game-1,Away-26:108976:Home-6->Home-3,108976,4359.04,Away-26,Away,Home-6,Home-3,1.0,False,sample-game-1:1333:2:109010:PASS,PASS,,1.4
+Metrica,sample-game-1,Away-16:109026:Home-10->Home-8,109026,4361.04,Away-16,Away,Home-10,Home-8,1.0,True,sample-game-1:1333:2:109010:PASS,PASS,,0.6
+Metrica,sample-game-1,Away-19:109926:Home-12->Home-6,109926,4397.04,Away-19,Away,Home-12,Home-6,1.0,False,sample-game-1:1352:2:109886:PASS,PASS,,1.6
+Metrica,sample-game-1,Away-18:110001:Home-8->Home-9,110001,4400.04,Away-18,Away,Home-8,Home-9,1.0,False,sample-game-1:1352:2:109886:PASS,PASS,,4.6
+Metrica,sample-game-1,Home-5:114076:Away-19->Away-23,114076,4563.04,Home-5,Home,Away-19,Away-23,1.0,False,sample-game-1:1373:2:114107:BALL LOST,BALL LOST,INTERCEPTION,1.32
+Metrica,sample-game-1,Away-26:114701:Home-8->Home-7,114701,4588.04,Away-26,Away,Home-8,Home-7,1.0,True,sample-game-1:1380:2:114676:BALL LOST,BALL LOST,CLEARANCE,1.0
+Metrica,sample-game-1,Away-15:114726:Home-2->Home-12,114726,4589.04,Away-15,Away,Home-2,Home-12,1.0,False,sample-game-1:1382:2:114770:RECOVERY,RECOVERY,INTERCEPTION,1.68
+Metrica,sample-game-1,Away-26:114726:Home-7->Home-2,114726,4589.04,Away-26,Away,Home-7,Home-2,1.0,False,sample-game-1:1382:2:114770:RECOVERY,RECOVERY,INTERCEPTION,1.68
+Metrica,sample-game-1,Away-18:114776:Home-10->Home-9,114776,4591.04,Away-18,Away,Home-10,Home-9,1.0,True,sample-game-1:1383:2:114777:PASS,PASS,,0.12
+Metrica,sample-game-1,Away-23:114776:Home-5->Home-7,114776,4591.04,Away-23,Away,Home-5,Home-7,1.0,True,sample-game-1:1383:2:114777:PASS,PASS,,0.12
+Metrica,sample-game-1,Home-13:114826:Away-27->Away-20,114826,4593.04,Home-13,Home,Away-27,Away-20,1.0,False,sample-game-1:1384:2:114858:PASS,PASS,,1.32
+Metrica,sample-game-1,Home-8:114826:Away-27->Away-18,114826,4593.04,Home-8,Home,Away-27,Away-18,1.0,False,sample-game-1:1384:2:114858:PASS,PASS,,1.32
+Metrica,sample-game-1,Home-9:114826:Away-18->Away-16,114826,4593.04,Home-9,Home,Away-18,Away-16,1.0,False,sample-game-1:1384:2:114858:PASS,PASS,,1.32
+Metrica,sample-game-1,Home-2:114926:Away-26->Away-15,114926,4597.04,Home-2,Home,Away-26,Away-15,1.0,True,sample-game-1:1385:2:114951:BALL LOST,BALL LOST,INTERCEPTION,1.0
+Metrica,sample-game-1,Home-3:114926:Away-26->Away-15,114926,4597.04,Home-3,Home,Away-26,Away-15,1.0,True,sample-game-1:1385:2:114951:BALL LOST,BALL LOST,INTERCEPTION,1.0
+Metrica,sample-game-1,Home-2:114976:Away-15->Away-26,114976,4599.04,Home-2,Home,Away-15,Away-26,1.0,True,sample-game-1:1385:2:114951:BALL LOST,BALL LOST,INTERCEPTION,1.0
+Metrica,sample-game-1,Home-2:115076:Away-26->Away-15,115076,4603.04,Home-2,Home,Away-26,Away-15,1.0,False,sample-game-1:1389:2:115046:RECOVERY,RECOVERY,INTERCEPTION,1.12
+Metrica,sample-game-1,Home-2:115101:Away-15->Away-26,115101,4604.04,Home-2,Home,Away-15,Away-26,1.0,False,sample-game-1:1390:2:115127:BALL LOST,BALL LOST,INTERCEPTION,1.08
+Metrica,sample-game-1,Away-19:115576:Home-9->Home-12,115576,4623.04,Away-19,Away,Home-9,Home-12,1.0,False,sample-game-1:1397:2:115400:RECOVERY,RECOVERY,INTERCEPTION,6.96
+Metrica,sample-game-1,Away-17:115826:Home-8->Home-10,115826,4633.04,Away-17,Away,Home-8,Home-10,1.0,True,sample-game-1:1398:2:115814:BALL LOST,BALL LOST,INTERCEPTION,0.48
+Metrica,sample-game-1,Home-10:116551:Away-21->Away-16,116551,4662.04,Home-10,Home,Away-21,Away-16,1.0,False,sample-game-1:1416:2:116601:RECOVERY,RECOVERY,THEFT,2.0
+Metrica,sample-game-1,Home-13:116551:Away-20->Away-16,116551,4662.04,Home-13,Home,Away-20,Away-16,1.0,False,sample-game-1:1416:2:116601:RECOVERY,RECOVERY,THEFT,2.0
+Metrica,sample-game-1,Home-3:119851:Away-23->Away-26,119851,4794.04,Home-3,Home,Away-23,Away-26,1.0,True,sample-game-1:1463:2:119860:PASS,PASS,,0.36
+Metrica,sample-game-1,Home-3:120126:Away-23->Away-26,120126,4805.04,Home-3,Home,Away-23,Away-26,1.0,False,sample-game-1:1466:2:120073:PASS,PASS,,2.12
+Metrica,sample-game-1,Away-23:121926:Home-3->Home-2,121926,4877.04,Away-23,Away,Home-3,Home-2,1.0,False,sample-game-1:1474:2:121953:BALL LOST,BALL LOST,INTERCEPTION,1.12
+Metrica,sample-game-1,Away-28:122801:Home-14->Home-9,122801,4912.04,Away-28,Away,Home-14,Home-9,1.0,True,sample-game-1:1492:2:122824:PASS,PASS,,0.92
+Metrica,sample-game-1,Home-13:122976:Away-15->Away-17,122976,4919.04,Home-13,Home,Away-15,Away-17,1.0,False,sample-game-1:1495:2:122927:RECOVERY,RECOVERY,,1.84
+Metrica,sample-game-1,Away-17:123176:Home-8->Home-4,123176,4927.04,Away-17,Away,Home-8,Home-4,1.0,True,sample-game-1:1499:2:123181:BALL LOST,BALL LOST,INTERCEPTION,0.24
+Metrica,sample-game-1,Away-18:123401:Home-13->Home-4,123401,4936.04,Away-18,Away,Home-13,Home-4,1.0,True,sample-game-1:1506:2:123409:PASS,PASS,,0.32
+Metrica,sample-game-1,Away-18:123476:Home-4->Home-12,123476,4939.04,Away-18,Away,Home-4,Home-12,1.0,False,sample-game-1:1509:2:123446:PASS,PASS,,1.32
+Metrica,sample-game-1,Away-23:123826:Home-2->Home-9,123826,4953.04,Away-23,Away,Home-2,Home-9,1.0,True,sample-game-1:1512:2:123805:PASS,PASS,,0.84
+Metrica,sample-game-1,Home-5:124076:Away-21->Away-20,124076,4963.04,Home-5,Home,Away-21,Away-20,1.0,False,sample-game-1:1516:2:124051:BALL LOST,BALL LOST,INTERCEPTION,1.2
+Metrica,sample-game-1,Home-12:124726:Away-26->Away-23,124726,4989.04,Home-12,Home,Away-26,Away-23,1.0,True,sample-game-1:1525:2:124721:PASS,PASS,,0.16
+Metrica,sample-game-1,Away-26:124951:Home-2->Home-3,124951,4998.04,Away-26,Away,Home-2,Home-3,1.0,False,sample-game-1:1527:2:124787:RECOVERY,RECOVERY,,6.48
+Metrica,sample-game-1,Away-26:124976:Home-3->Home-2,124976,4999.04,Away-26,Away,Home-3,Home-2,1.0,False,sample-game-1:1527:2:124787:RECOVERY,RECOVERY,,7.48
+Metrica,sample-game-1,Away-26:125051:Home-2->Home-3,125051,5002.04,Away-26,Away,Home-2,Home-3,1.0,False,sample-game-1:1527:2:124787:RECOVERY,RECOVERY,,10.48
+Metrica,sample-game-1,Away-17:125376:Home-8->Home-13,125376,5015.04,Away-17,Away,Home-8,Home-13,1.0,False,sample-game-1:1529:2:125558:PASS,PASS,GOAL KICK,7.28
+Metrica,sample-game-1,Away-23:125601:Home-2->Home-3,125601,5024.04,Away-23,Away,Home-2,Home-3,1.0,False,sample-game-1:1529:2:125558:PASS,PASS,GOAL KICK,1.72
+Metrica,sample-game-1,Home-2:127451:Away-26->Away-17,127451,5098.04,Home-2,Home,Away-26,Away-17,1.0,False,sample-game-1:1553:2:127508:PASS,PASS,,2.28
+Metrica,sample-game-1,Home-3:129701:Away-23->Away-18,129701,5188.04,Home-3,Home,Away-23,Away-18,1.0,True,sample-game-1:1587:2:129722:PASS,PASS,,0.88
+Metrica,sample-game-1,Home-3:129726:Away-18->Away-23,129726,5189.04,Home-3,Home,Away-18,Away-23,1.0,True,sample-game-1:1587:2:129722:PASS,PASS,,0.12
+Metrica,sample-game-1,Home-12:129751:Away-28->Away-18,129751,5190.04,Home-12,Home,Away-28,Away-18,1.0,True,sample-game-1:1588:2:129764:BALL LOST,BALL LOST,INTERCEPTION,0.52
+Metrica,sample-game-1,Home-3:129751:Away-23->Away-28,129751,5190.04,Home-3,Home,Away-23,Away-28,1.0,True,sample-game-1:1588:2:129764:BALL LOST,BALL LOST,INTERCEPTION,0.52
+Metrica,sample-game-1,Home-12:129776:Away-18->Away-28,129776,5191.04,Home-12,Home,Away-18,Away-28,1.0,True,sample-game-1:1590:2:129778:RECOVERY,RECOVERY,INTERCEPTION,0.08
+Metrica,sample-game-1,Home-3:130076:Away-23->Away-18,130076,5203.04,Home-3,Home,Away-23,Away-18,1.0,False,sample-game-1:1597:2:129973:PASS,PASS,,4.08
+Metrica,sample-game-1,Home-5:130076:Away-18->Away-23,130076,5203.04,Home-5,Home,Away-18,Away-23,1.0,False,sample-game-1:1597:2:129973:PASS,PASS,,4.08
+Metrica,sample-game-1,Home-2:130126:Away-26->Away-18,130126,5205.04,Home-2,Home,Away-26,Away-18,1.0,False,sample-game-1:1598:2:130177:PASS,PASS,,2.08
+Metrica,sample-game-1,Home-14:130201:Away-27->Away-18,130201,5208.04,Home-14,Home,Away-27,Away-18,1.0,True,sample-game-1:1599:2:130208:PASS,PASS,,0.08
+Metrica,sample-game-1,Home-7:130201:Away-27->Away-18,130201,5208.04,Home-7,Home,Away-27,Away-18,1.0,True,sample-game-1:1599:2:130208:PASS,PASS,,0.08
+Metrica,sample-game-1,Home-2:130226:Away-18->Away-23,130226,5209.04,Home-2,Home,Away-18,Away-23,1.0,True,sample-game-1:1599:2:130208:PASS,PASS,,0.92
+Metrica,sample-game-1,Home-2:130251:Away-23->Away-26,130251,5210.04,Home-2,Home,Away-23,Away-26,1.0,True,sample-game-1:1600:2:130265:PASS,PASS,,0.56
+Metrica,sample-game-1,Home-3:130301:Away-26->Away-28,130301,5212.04,Home-3,Home,Away-26,Away-28,1.0,False,sample-game-1:1601:2:130330:BALL LOST,BALL LOST,INTERCEPTION,1.2
+Metrica,sample-game-1,Home-7:130326:Away-18->Away-23,130326,5213.04,Home-7,Home,Away-18,Away-23,1.0,True,sample-game-1:1601:2:130330:BALL LOST,BALL LOST,INTERCEPTION,0.2
+Metrica,sample-game-1,Home-2:130351:Away-23->Away-26,130351,5214.04,Home-2,Home,Away-23,Away-26,1.0,True,sample-game-1:1602:2:130361:RECOVERY,RECOVERY,INTERCEPTION,0.4
+Metrica,sample-game-1,Away-21:131051:Home-9->Home-13,131051,5242.04,Away-21,Away,Home-9,Home-13,1.0,True,sample-game-1:1609:2:131067:PASS,PASS,,0.64
+Metrica,sample-game-1,Away-28:132501:Home-12->Home-5,132501,5300.04,Away-28,Away,Home-12,Home-5,1.0,False,sample-game-1:1630:2:132450:PASS,PASS,,2.04
+Metrica,sample-game-1,Away-15:132626:Home-9->Home-13,132626,5305.04,Away-15,Away,Home-9,Home-13,1.0,True,sample-game-1:1631:2:132607:PASS,PASS,,0.72
+Metrica,sample-game-1,Away-17:132626:Home-8->Home-9,132626,5305.04,Away-17,Away,Home-8,Home-9,1.0,True,sample-game-1:1631:2:132607:PASS,PASS,,0.72
+Metrica,sample-game-1,Away-15:132651:Home-13->Home-9,132651,5306.04,Away-15,Away,Home-13,Home-9,1.0,False,sample-game-1:1631:2:132607:PASS,PASS,,1.72
+Metrica,sample-game-1,Away-15:132676:Home-9->Home-13,132676,5307.04,Away-15,Away,Home-9,Home-13,1.0,False,sample-game-1:1635:2:132743:BALL LOST,BALL LOST,INTERCEPTION,2.64
+Metrica,sample-game-1,Home-12:133926:Away-26->Away-21,133926,5357.04,Home-12,Home,Away-26,Away-21,1.0,False,sample-game-1:1646:2:133892:PASS,PASS,,1.36
+Metrica,sample-game-1,Home-12:133951:Away-21->Away-26,133951,5358.04,Home-12,Home,Away-21,Away-26,1.0,False,sample-game-1:1646:2:133892:PASS,PASS,,2.36
+Metrica,sample-game-1,Away-18:135626:Home-2->Home-3,135626,5425.04,Away-18,Away,Home-2,Home-3,1.0,False,sample-game-1:1663:2:135585:PASS,PASS,,1.64
+Metrica,sample-game-1,Home-14:136151:Away-27->Away-28,136151,5446.04,Home-14,Home,Away-27,Away-28,1.0,False,sample-game-1:1667:2:136210:PASS,PASS,,2.4
+Metrica,sample-game-1,Away-18:136651:Home-12->Home-14,136651,5466.04,Away-18,Away,Home-12,Home-14,1.0,True,sample-game-1:1674:2:136627:PASS,PASS,,0.96
+Metrica,sample-game-1,Away-26:138976:Home-12->Home-2,138976,5559.04,Away-26,Away,Home-12,Home-2,1.0,True,sample-game-1:1693:2:138986:PASS,PASS,,0.44
+Metrica,sample-game-1,Home-4:141351:Away-15->Away-17,141351,5654.04,Home-4,Home,Away-15,Away-17,1.0,False,sample-game-1:1723:2:141436:PASS,PASS,,3.44
+Metrica,sample-game-1,Away-17:141601:Home-4->Home-3,141601,5664.04,Away-17,Away,Home-4,Home-3,1.0,False,sample-game-1:1725:2:141552:RECOVERY,RECOVERY,,1.88
+Metrica,sample-game-1,Home-2:142751:Away-23->Away-28,142751,5710.04,Home-2,Home,Away-23,Away-28,1.0,False,sample-game-1:1732:2:142715:PASS,PASS,,1.4
+Metrica,sample-game-1,Away-26:143001:Home-3->Home-4,143001,5720.04,Away-26,Away,Home-3,Home-4,1.0,True,sample-game-1:1736:2:143013:RECOVERY,RECOVERY,INTERCEPTION,0.56
+Metrica,sample-game-1,Away-28:143351:Home-12->Home-9,143351,5734.04,Away-28,Away,Home-12,Home-9,1.0,True,sample-game-1:1741:2:143361:PASS,PASS,,0.36
+Metrica,sample-game-2,Away-22:1476:Home-1->Home-2,1476,59.04,Away-22,Away,Home-1,Home-2,1.0,True,sample-game-2:29:1:1467:PASS,PASS,,0.36
+Metrica,sample-game-2,Away-22:1526:Home-2->Home-1,1526,61.04,Away-22,Away,Home-2,Home-1,1.0,False,sample-game-2:30:1:1489:PASS,PASS,,1.44
+Metrica,sample-game-2,Home-6:1751:Away-24->Away-23,1751,70.04,Home-6,Home,Away-24,Away-23,1.0,False,sample-game-2:39:1:1721:RECOVERY,RECOVERY,,1.12
+Metrica,sample-game-2,Away-24:1901:Home-3->Home-7,1901,76.04,Away-24,Away,Home-3,Home-7,1.0,True,sample-game-2:45:1:1915:RECOVERY,RECOVERY,,0.72
+Metrica,sample-game-2,Home-8:1976:Away-15->Away-21,1976,79.04,Home-8,Home,Away-15,Away-21,1.0,False,sample-game-2:46:1:1936:PASS,PASS,,1.6
+Metrica,sample-game-2,Away-19:2501:Home-8->Home-4,2501,100.04,Away-19,Away,Home-8,Home-4,1.0,True,sample-game-2:55:1:2511:PASS,PASS,,0.44
+Metrica,sample-game-2,Away-21:4026:Home-4->Home-7,4026,161.04,Away-21,Away,Home-4,Home-7,1.0,True,sample-game-2:76:1:4030:PASS,PASS,,0.16
+Metrica,sample-game-2,Away-24:4176:Home-6->Home-4,4176,167.04,Away-24,Away,Home-6,Home-4,1.0,False,sample-game-2:78:1:4132:PASS,PASS,,1.72
+Metrica,sample-game-2,Away-19:4276:Home-8->Home-7,4276,171.04,Away-19,Away,Home-8,Home-7,1.0,True,sample-game-2:80:1:4261:PASS,PASS,,0.56
+Metrica,sample-game-2,Away-22:6576:Home-9->Home-1,6576,263.04,Away-22,Away,Home-9,Home-1,1.0,False,sample-game-2:116:1:6602:BALL LOST,BALL LOST,INTERCEPTION,1.08
+Metrica,sample-game-2,Away-16:7051:Home-10->Home-7,7051,282.04,Away-16,Away,Home-10,Home-7,1.0,False,sample-game-2:125:1:6898:PASS,PASS,,6.08
+Metrica,sample-game-2,Away-16:8276:Home-10->Home-7,8276,331.04,Away-16,Away,Home-10,Home-7,1.0,False,sample-game-2:132:1:8315:BALL LOST,BALL LOST,INTERCEPTION,1.56
+Metrica,sample-game-2,Away-23:9101:Home-6->Home-2,9101,364.04,Away-23,Away,Home-6,Home-2,1.0,False,sample-game-2:146:1:9126:PASS,PASS,,1.04
+Metrica,sample-game-2,Away-24:9626:Home-3->Home-6,9626,385.04,Away-24,Away,Home-3,Home-6,1.0,True,sample-game-2:160:1:9612:PASS,PASS,,0.56
+Metrica,sample-game-2,Away-17:9826:Home-10->Home-7,9826,393.04,Away-17,Away,Home-10,Home-7,1.0,False,sample-game-2:162:1:9760:PASS,PASS,,2.64
+Metrica,sample-game-2,Away-16:9851:Home-7->Home-10,9851,394.04,Away-16,Away,Home-7,Home-10,1.0,False,sample-game-2:163:1:9905:BALL LOST,BALL LOST,INTERCEPTION,2.16
+Metrica,sample-game-2,Away-17:9876:Home-7->Home-10,9876,395.04,Away-17,Away,Home-7,Home-10,1.0,False,sample-game-2:163:1:9905:BALL LOST,BALL LOST,INTERCEPTION,1.16
+Metrica,sample-game-2,Away-21:9876:Home-10->Home-9,9876,395.04,Away-21,Away,Home-10,Home-9,1.0,False,sample-game-2:163:1:9905:BALL LOST,BALL LOST,INTERCEPTION,1.16
+Metrica,sample-game-2,Away-16:10501:Home-10->Home-3,10501,420.04,Away-16,Away,Home-10,Home-3,1.0,True,sample-game-2:170:1:10506:RECOVERY,RECOVERY,INTERCEPTION,0.32
+Metrica,sample-game-2,Home-10:10551:Away-23->Away-17,10551,422.04,Home-10,Home,Away-23,Away-17,1.0,False,sample-game-2:170:1:10506:RECOVERY,RECOVERY,INTERCEPTION,1.68
+Metrica,sample-game-2,Home-8:10576:Away-23->Away-15,10576,423.04,Home-8,Home,Away-23,Away-15,1.0,False,sample-game-2:170:1:10506:RECOVERY,RECOVERY,INTERCEPTION,2.68
+Metrica,sample-game-2,Away-21:10776:Home-7->Home-5,10776,431.04,Away-21,Away,Home-7,Home-5,1.0,False,sample-game-2:172:1:10715:SET PIECE,SET PIECE,THROW IN,2.36
+Metrica,sample-game-2,Away-24:11276:Home-6->Home-4,11276,451.04,Away-24,Away,Home-6,Home-4,1.0,True,sample-game-2:181:1:11275:PASS,PASS,,0.0
+Metrica,sample-game-2,Away-22:11701:Home-7->Home-10,11701,468.04,Away-22,Away,Home-7,Home-10,1.0,True,sample-game-2:192:1:11685:PASS,PASS,,0.64
+Metrica,sample-game-2,Away-17:11776:Home-10->Home-9,11776,471.04,Away-17,Away,Home-10,Home-9,1.0,False,sample-game-2:194:1:11810:PASS,PASS,,1.4
+Metrica,sample-game-2,Away-20:11801:Home-5->Home-7,11801,472.04,Away-20,Away,Home-5,Home-7,1.0,True,sample-game-2:194:1:11810:PASS,PASS,,0.4
+Metrica,sample-game-2,Away-20:11826:Home-7->Home-9,11826,473.04,Away-20,Away,Home-7,Home-9,1.0,True,sample-game-2:194:1:11810:PASS,PASS,,0.6
+Metrica,sample-game-2,Away-20:11851:Home-9->Home-5,11851,474.04,Away-20,Away,Home-9,Home-5,1.0,False,sample-game-2:194:1:11810:PASS,PASS,,1.6
+Metrica,sample-game-2,Away-21:11901:Home-9->Home-5,11901,476.04,Away-21,Away,Home-9,Home-5,1.0,False,sample-game-2:195:1:11958:PASS,PASS,,2.28
+Metrica,sample-game-2,Away-17:11976:Home-10->Home-5,11976,479.04,Away-17,Away,Home-10,Home-5,1.0,True,sample-game-2:196:1:11976:PASS,PASS,,0.0
+Metrica,sample-game-2,Away-16:12051:Home-8->Home-7,12051,482.04,Away-16,Away,Home-8,Home-7,1.0,True,sample-game-2:197:1:12069:PASS,PASS,,0.72
+Metrica,sample-game-2,Away-17:12051:Home-5->Home-7,12051,482.04,Away-17,Away,Home-5,Home-7,1.0,True,sample-game-2:197:1:12069:PASS,PASS,,0.72
+Metrica,sample-game-2,Away-16:12076:Home-7->Home-5,12076,483.04,Away-16,Away,Home-7,Home-5,1.0,True,sample-game-2:197:1:12069:PASS,PASS,,0.28
+Metrica,sample-game-2,Away-17:12126:Home-7->Home-10,12126,485.04,Away-17,Away,Home-7,Home-10,1.0,False,sample-game-2:198:1:12180:PASS,PASS,CROSS,2.16
+Metrica,sample-game-2,Away-17:12151:Home-10->Home-5,12151,486.04,Away-17,Away,Home-10,Home-5,1.0,False,sample-game-2:198:1:12180:PASS,PASS,CROSS,1.16
+Metrica,sample-game-2,Away-21:12176:Home-5->Home-8,12176,487.04,Away-21,Away,Home-5,Home-8,1.0,True,sample-game-2:198:1:12180:PASS,PASS,CROSS,0.16
+Metrica,sample-game-2,Away-15:12201:Home-8->Home-10,12201,488.04,Away-15,Away,Home-8,Home-10,1.0,True,sample-game-2:199:1:12202:SHOT,SHOT,ON TARGET-GOAL,0.08
+Metrica,sample-game-2,Home-10:13951:Away-21->Away-20,13951,558.04,Home-10,Home,Away-21,Away-20,1.0,False,sample-game-2:202:1:14032:PASS,PASS,,3.24
+Metrica,sample-game-2,Away-23:15201:Home-2->Home-5,15201,608.04,Away-23,Away,Home-2,Home-5,1.0,True,sample-game-2:227:1:15194:PASS,PASS,,0.24
+Metrica,sample-game-2,Away-23:16276:Home-3->Home-7,16276,651.04,Away-23,Away,Home-3,Home-7,1.0,True,sample-game-2:251:1:16267:RECOVERY,RECOVERY,INTERCEPTION,0.56
+Metrica,sample-game-2,Away-17:16351:Home-9->Home-10,16351,654.04,Away-17,Away,Home-9,Home-10,1.0,False,sample-game-2:252:1:16388:PASS,PASS,,1.48
+Metrica,sample-game-2,Home-6:17476:Away-22->Away-20,17476,699.04,Home-6,Home,Away-22,Away-20,1.0,False,sample-game-2:274:1:17428:PASS,PASS,,1.92
+Metrica,sample-game-2,Home-5:17651:Away-23->Away-24,17651,706.04,Home-5,Home,Away-23,Away-24,1.0,True,sample-game-2:277:1:17634:PASS,PASS,,0.64
+Metrica,sample-game-2,Home-2:17751:Away-23->Away-24,17751,710.04,Home-2,Home,Away-23,Away-24,1.0,True,sample-game-2:279:1:17745:PASS,PASS,,0.2
+Metrica,sample-game-2,Home-2:18051:Away-23->Away-24,18051,722.04,Home-2,Home,Away-23,Away-24,1.0,False,sample-game-2:284:1:18091:PASS,PASS,,1.64
+Metrica,sample-game-2,Home-2:18101:Away-24->Away-23,18101,724.04,Home-2,Home,Away-24,Away-23,1.0,True,sample-game-2:284:1:18091:PASS,PASS,,0.36
+Metrica,sample-game-2,Home-2:18126:Away-23->Away-24,18126,725.04,Home-2,Home,Away-23,Away-24,1.0,True,sample-game-2:285:1:18127:PASS,PASS,,0.04
+Metrica,sample-game-2,Away-23:18276:Home-2->Home-3,18276,731.04,Away-23,Away,Home-2,Home-3,1.0,True,sample-game-2:290:1:18268:PASS,PASS,,0.28
+Metrica,sample-game-2,Away-23:18326:Home-3->Home-6,18326,733.04,Away-23,Away,Home-3,Home-6,1.0,True,sample-game-2:291:1:18306:BALL LOST,BALL LOST,INTERCEPTION,0.76
+Metrica,sample-game-2,Away-23:18426:Home-6->Home-2,18426,737.04,Away-23,Away,Home-6,Home-2,1.0,True,sample-game-2:295:1:18415:PASS,PASS,,0.4
+Metrica,sample-game-2,Home-1:19526:Away-21->Away-24,19526,781.04,Home-1,Home,Away-21,Away-24,1.0,True,sample-game-2:303:1:19529:RECOVERY,RECOVERY,INTERCEPTION,0.2
+Metrica,sample-game-2,Away-23:19726:Home-1->Home-2,19726,789.04,Away-23,Away,Home-1,Home-2,1.0,True,sample-game-2:309:1:19720:BALL LOST,BALL LOST,HEAD-INTERCEPTION,0.2
+Metrica,sample-game-2,Away-21:19751:Home-6->Home-5,19751,790.04,Away-21,Away,Home-6,Home-5,1.0,False,sample-game-2:310:1:19777:RECOVERY,RECOVERY,INTERCEPTION,1.08
+Metrica,sample-game-2,Away-17:19776:Home-7->Home-3,19776,791.04,Away-17,Away,Home-7,Home-3,1.0,True,sample-game-2:310:1:19777:RECOVERY,RECOVERY,INTERCEPTION,0.08
+Metrica,sample-game-2,Away-23:19776:Home-2->Home-1,19776,791.04,Away-23,Away,Home-2,Home-1,1.0,True,sample-game-2:310:1:19777:RECOVERY,RECOVERY,INTERCEPTION,0.08
+Metrica,sample-game-2,Away-24:19776:Home-1->Home-2,19776,791.04,Away-24,Away,Home-1,Home-2,1.0,True,sample-game-2:310:1:19777:RECOVERY,RECOVERY,INTERCEPTION,0.08
+Metrica,sample-game-2,Home-2:19851:Away-23->Away-24,19851,794.04,Home-2,Home,Away-23,Away-24,1.0,True,sample-game-2:313:1:19874:BALL LOST,BALL LOST,THEFT,0.96
+Metrica,sample-game-2,Away-23:19951:Home-5->Home-1,19951,798.04,Away-23,Away,Home-5,Home-1,1.0,True,sample-game-2:316:1:19931:PASS,PASS,,0.8
+Metrica,sample-game-2,Home-2:24226:Away-23->Away-24,24226,969.04,Home-2,Home,Away-23,Away-24,1.0,True,sample-game-2:381:1:24224:PASS,PASS,,0.08
+Metrica,sample-game-2,Home-2:24251:Away-24->Away-23,24251,970.04,Home-2,Home,Away-24,Away-23,1.0,False,sample-game-2:381:1:24224:PASS,PASS,,1.08
+Metrica,sample-game-2,Home-8:24526:Away-19->Away-15,24526,981.04,Home-8,Home,Away-19,Away-15,1.0,True,sample-game-2:387:1:24535:PASS,PASS,,0.36
+Metrica,sample-game-2,Away-23:25051:Home-1->Home-2,25051,1002.04,Away-23,Away,Home-1,Home-2,1.0,True,sample-game-2:396:1:25024:RECOVERY,RECOVERY,,1.0
+Metrica,sample-game-2,Away-23:25076:Home-2->Home-1,25076,1003.04,Away-23,Away,Home-2,Home-1,1.0,False,sample-game-2:397:1:25120:PASS,PASS,,1.76
+Metrica,sample-game-2,Away-16:26176:Home-10->Home-7,26176,1047.04,Away-16,Away,Home-10,Home-7,1.0,False,sample-game-2:413:1:26213:BALL LOST,BALL LOST,INTERCEPTION,1.48
+Metrica,sample-game-2,Away-16:26201:Home-7->Home-10,26201,1048.04,Away-16,Away,Home-7,Home-10,1.0,True,sample-game-2:413:1:26213:BALL LOST,BALL LOST,INTERCEPTION,0.48
+Metrica,sample-game-2,Home-10:27176:Away-25->Away-21,27176,1087.04,Home-10,Home,Away-25,Away-21,1.0,True,sample-game-2:428:1:27178:RECOVERY,RECOVERY,INTERCEPTION,0.12
+Metrica,sample-game-2,Home-10:28226:Away-16->Away-21,28226,1129.04,Home-10,Home,Away-16,Away-21,1.0,True,sample-game-2:441:1:28237:BALL LOST,BALL LOST,INTERCEPTION,0.56
+Metrica,sample-game-2,Away-24:28476:Home-3->Home-6,28476,1139.04,Away-24,Away,Home-3,Home-6,1.0,True,sample-game-2:455:1:28487:PASS,PASS,,0.48
+Metrica,sample-game-2,Away-21:28826:Home-10->Home-7,28826,1153.04,Away-21,Away,Home-10,Home-7,1.0,True,sample-game-2:462:1:28812:PASS,PASS,,0.56
+Metrica,sample-game-2,Away-15:31051:Home-8->Home-4,31051,1242.04,Away-15,Away,Home-8,Home-4,1.0,False,sample-game-2:485:1:30991:RECOVERY,RECOVERY,THEFT,2.4
+Metrica,sample-game-2,Away-15:31076:Home-4->Home-8,31076,1243.04,Away-15,Away,Home-4,Home-8,1.0,False,sample-game-2:485:1:30991:RECOVERY,RECOVERY,THEFT,3.4
+Metrica,sample-game-2,Away-21:31076:Home-10->Home-8,31076,1243.04,Away-21,Away,Home-10,Home-8,1.0,False,sample-game-2:485:1:30991:RECOVERY,RECOVERY,THEFT,3.4
+Metrica,sample-game-2,Away-15:31126:Home-8->Home-4,31126,1245.04,Away-15,Away,Home-8,Home-4,1.0,False,sample-game-2:489:1:31199:PASS,PASS,,2.96
+Metrica,sample-game-2,Home-7:33026:Away-23->Away-17,33026,1321.04,Home-7,Home,Away-23,Away-17,1.0,True,sample-game-2:508:1:33049:RECOVERY,RECOVERY,,1.0
+Metrica,sample-game-2,Home-1:36301:Away-22->Away-24,36301,1452.04,Home-1,Home,Away-22,Away-24,1.0,False,sample-game-2:552:1:36344:PASS,PASS,,1.76
+Metrica,sample-game-2,Away-23:36476:Home-3->Home-7,36476,1459.04,Away-23,Away,Home-3,Home-7,1.0,True,sample-game-2:556:1:36476:PASS,PASS,,0.04
+Metrica,sample-game-2,Away-20:37326:Home-5->Home-9,37326,1493.04,Away-20,Away,Home-5,Home-9,1.0,False,sample-game-2:562:1:37376:RECOVERY,RECOVERY,INTERCEPTION,1.96
+Metrica,sample-game-2,Home-9:37401:Away-21->Away-20,37401,1496.04,Home-9,Home,Away-21,Away-20,1.0,False,sample-game-2:562:1:37376:RECOVERY,RECOVERY,INTERCEPTION,1.04
+Metrica,sample-game-2,Away-21:38326:Home-7->Home-10,38326,1533.04,Away-21,Away,Home-7,Home-10,1.0,True,sample-game-2:569:1:38318:BALL LOST,BALL LOST,HEAD,0.28
+Metrica,sample-game-2,Away-15:38351:Home-10->Home-8,38351,1534.04,Away-15,Away,Home-10,Home-8,1.0,True,sample-game-2:571:1:38374:RECOVERY,RECOVERY,INTERCEPTION,0.96
+Metrica,sample-game-2,Away-23:38351:Home-3->Home-4,38351,1534.04,Away-23,Away,Home-3,Home-4,1.0,True,sample-game-2:571:1:38374:RECOVERY,RECOVERY,INTERCEPTION,0.96
+Metrica,sample-game-2,Home-10:38426:Away-15->Away-16,38426,1537.04,Home-10,Home,Away-15,Away-16,1.0,False,sample-game-2:573:1:38451:PASS,PASS,,1.04
+Metrica,sample-game-2,Away-20:40351:Home-6->Home-5,40351,1614.04,Away-20,Away,Home-6,Home-5,1.0,False,sample-game-2:601:1:40439:PASS,PASS,,3.56
+Metrica,sample-game-2,Home-5:42176:Away-20->Away-18,42176,1687.04,Home-5,Home,Away-20,Away-18,1.0,False,sample-game-2:628:1:42219:PASS,PASS,,1.76
+Metrica,sample-game-2,Away-19:42901:Home-7->Home-4,42901,1716.04,Away-19,Away,Home-7,Home-4,1.0,False,sample-game-2:642:1:42863:RECOVERY,RECOVERY,INTERCEPTION,1.44
+Metrica,sample-game-2,Home-1:45726:Away-18->Away-22,45726,1829.04,Home-1,Home,Away-18,Away-22,1.0,True,sample-game-2:680:1:45744:PASS,PASS,,0.76
+Metrica,sample-game-2,Home-10:46551:Away-21->Away-16,46551,1862.04,Home-10,Home,Away-21,Away-16,1.0,True,sample-game-2:701:1:46534:PASS,PASS,,0.68
+Metrica,sample-game-2,Home-10:46601:Away-16->Away-15,46601,1864.04,Home-10,Home,Away-16,Away-15,1.0,False,sample-game-2:702:1:46574:PASS,PASS,,1.04
+Metrica,sample-game-2,Home-10:48001:Away-21->Away-17,48001,1920.04,Home-10,Home,Away-21,Away-17,1.0,False,sample-game-2:723:1:48055:RECOVERY,RECOVERY,INTERCEPTION,2.12
+Metrica,sample-game-2,Home-10:48026:Away-17->Away-21,48026,1921.04,Home-10,Home,Away-17,Away-21,1.0,False,sample-game-2:723:1:48055:RECOVERY,RECOVERY,INTERCEPTION,1.12
+Metrica,sample-game-2,Home-7:50076:Away-23->Away-24,50076,2003.04,Home-7,Home,Away-23,Away-24,1.0,True,sample-game-2:757:1:50086:PASS,PASS,,0.4
+Metrica,sample-game-2,Home-3:50126:Away-24->Away-23,50126,2005.04,Home-3,Home,Away-24,Away-23,1.0,True,sample-game-2:758:1:50146:PASS,PASS,,0.8
+Metrica,sample-game-2,Home-7:50126:Away-24->Away-23,50126,2005.04,Home-7,Home,Away-24,Away-23,1.0,True,sample-game-2:758:1:50146:PASS,PASS,,0.8
+Metrica,sample-game-2,Home-3:50151:Away-23->Away-24,50151,2006.04,Home-3,Home,Away-23,Away-24,1.0,True,sample-game-2:758:1:50146:PASS,PASS,,0.2
+Metrica,sample-game-2,Away-24:51126:Home-6->Home-7,51126,2045.04,Away-24,Away,Home-6,Home-7,1.0,True,sample-game-2:786:1:51142:PASS,PASS,,0.68
+Metrica,sample-game-2,Away-24:51326:Home-7->Home-6,51326,2053.04,Away-24,Away,Home-7,Home-6,1.0,True,sample-game-2:796:1:51337:PASS,PASS,,0.44
+Metrica,sample-game-2,Away-16:51501:Home-10->Home-9,51501,2060.04,Away-16,Away,Home-10,Home-9,1.0,True,sample-game-2:798:1:51510:PASS,PASS,,0.36
+Metrica,sample-game-2,Home-10:51576:Away-16->Away-20,51576,2063.04,Home-10,Home,Away-16,Away-20,1.0,True,sample-game-2:802:1:51550:RECOVERY,RECOVERY,THEFT,0.92
+Metrica,sample-game-2,Home-10:51601:Away-20->Away-21,51601,2064.04,Home-10,Home,Away-20,Away-21,1.0,True,sample-game-2:803:1:51608:PASS,PASS,,0.28
+Metrica,sample-game-2,Home-10:51626:Away-21->Away-20,51626,2065.04,Home-10,Home,Away-21,Away-20,1.0,True,sample-game-2:803:1:51608:PASS,PASS,,0.72
+Metrica,sample-game-2,Away-19:55501:Home-4->Home-7,55501,2220.04,Away-19,Away,Home-4,Home-7,1.0,True,sample-game-2:845:1:55501:PASS,PASS,,0.0
+Metrica,sample-game-2,Away-19:55526:Home-7->Home-4,55526,2221.04,Away-19,Away,Home-7,Home-4,1.0,True,sample-game-2:845:1:55501:PASS,PASS,,1.0
+Metrica,sample-game-2,Away-15:56076:Home-10->Home-7,56076,2243.04,Away-15,Away,Home-10,Home-7,1.0,True,sample-game-2:853:1:56079:SHOT,SHOT,HEAD-OFF TARGET-OUT,0.16
+Metrica,sample-game-2,Home-5:56201:Away-21->Away-17,56201,2248.04,Home-5,Home,Away-21,Away-17,1.0,False,sample-game-2:854:1:56132:RECOVERY,RECOVERY,,2.72
+Metrica,sample-game-2,Home-5:56226:Away-17->Away-20,56226,2249.04,Home-5,Home,Away-17,Away-20,1.0,False,sample-game-2:854:1:56132:RECOVERY,RECOVERY,,3.72
+Metrica,sample-game-2,Home-7:56951:Away-19->Away-23,56951,2278.04,Home-7,Home,Away-19,Away-23,1.0,True,sample-game-2:855:1:56958:PASS,PASS,GOAL KICK,0.32
+Metrica,sample-game-2,Away-23:58326:Home-4->Home-5,58326,2333.04,Away-23,Away,Home-4,Home-5,1.0,True,sample-game-2:877:1:58310:PASS,PASS,,0.64
+Metrica,sample-game-2,Away-19:58351:Home-5->Home-4,58351,2334.04,Away-19,Away,Home-5,Home-4,1.0,True,sample-game-2:878:1:58369:PASS,PASS,,0.72
+Metrica,sample-game-2,Home-7:58701:Away-19->Away-16,58701,2348.04,Home-7,Home,Away-19,Away-16,1.0,True,sample-game-2:883:1:58680:BALL LOST,BALL LOST,INTERCEPTION,1.0
+Metrica,sample-game-2,Away-24:58776:Home-6->Home-8,58776,2351.04,Away-24,Away,Home-6,Home-8,1.0,False,sample-game-2:887:1:58803:PASS,PASS,,1.12
+Metrica,sample-game-2,Away-24:58826:Home-8->Home-6,58826,2353.04,Away-24,Away,Home-8,Home-6,1.0,True,sample-game-2:887:1:58803:PASS,PASS,,0.88
+Metrica,sample-game-2,Away-22:59676:Home-9->Home-6,59676,2387.04,Away-22,Away,Home-9,Home-6,1.0,False,sample-game-2:899:1:59647:PASS,PASS,,1.12
+Metrica,sample-game-2,Away-22:59701:Home-6->Home-8,59701,2388.04,Away-22,Away,Home-6,Home-8,1.0,False,sample-game-2:900:1:59749:PASS,PASS,,1.96
+Metrica,sample-game-2,Away-18:59926:Home-8->Home-1,59926,2397.04,Away-18,Away,Home-8,Home-1,1.0,True,sample-game-2:905:1:59944:BALL LOST,BALL LOST,CROSS-INTERCEPTION,0.72
+Metrica,sample-game-2,Away-16:59976:Home-10->Home-7,59976,2399.04,Away-16,Away,Home-10,Home-7,1.0,True,sample-game-2:908:1:59980:RECOVERY,RECOVERY,INTERCEPTION,0.24
+Metrica,sample-game-2,Away-16:60001:Home-7->Home-10,60001,2400.04,Away-16,Away,Home-7,Home-10,1.0,True,sample-game-2:908:1:59980:RECOVERY,RECOVERY,INTERCEPTION,0.76
+Metrica,sample-game-2,Home-6:61051:Away-24->Away-21,61051,2442.04,Home-6,Home,Away-24,Away-21,1.0,True,sample-game-2:919:1:61043:PASS,PASS,HEAD,0.44
+Metrica,sample-game-2,Away-23:61726:Home-6->Home-4,61726,2469.04,Away-23,Away,Home-6,Home-4,1.0,False,sample-game-2:933:1:61699:RECOVERY,RECOVERY,INTERCEPTION,1.08
+Metrica,sample-game-2,Away-21:64301:Home-5->Home-10,64301,2572.04,Away-21,Away,Home-5,Home-10,1.0,False,sample-game-2:969:1:64240:RECOVERY,RECOVERY,,2.48
+Metrica,sample-game-2,Away-21:64351:Home-10->Home-5,64351,2574.04,Away-21,Away,Home-10,Home-5,1.0,False,sample-game-2:971:1:64388:BALL LOST,BALL LOST,INTERCEPTION,1.52
+Metrica,sample-game-2,Away-24:65401:Home-6->Home-8,65401,2616.04,Away-24,Away,Home-6,Home-8,1.0,True,sample-game-2:989:1:65391:PASS,PASS,,0.36
+Metrica,sample-game-2,Away-24:65426:Home-8->Home-6,65426,2617.04,Away-24,Away,Home-8,Home-6,1.0,False,sample-game-2:989:1:65391:PASS,PASS,,1.36
+Metrica,sample-game-2,Away-20:65451:Home-8->Home-5,65451,2618.04,Away-20,Away,Home-8,Home-5,1.0,False,sample-game-2:990:1:65484:PASS,PASS,,1.32
+Metrica,sample-game-2,Away-21:66526:Home-5->Home-9,66526,2661.04,Away-21,Away,Home-5,Home-9,1.0,True,sample-game-2:1018:1:66543:BALL LOST,BALL LOST,,0.68
+Metrica,sample-game-2,Away-17:66576:Home-9->Home-8,66576,2663.04,Away-17,Away,Home-9,Home-8,1.0,False,sample-game-2:1018:1:66543:BALL LOST,BALL LOST,,1.32
+Metrica,sample-game-2,Away-21:66576:Home-9->Home-8,66576,2663.04,Away-21,Away,Home-9,Home-8,1.0,False,sample-game-2:1018:1:66543:BALL LOST,BALL LOST,,1.32
+Metrica,sample-game-2,Home-9:66751:Away-21->Away-17,66751,2670.04,Home-9,Home,Away-21,Away-17,1.0,True,sample-game-2:1022:1:66772:RECOVERY,RECOVERY,INTERCEPTION,0.88
+Metrica,sample-game-2,Away-19:68551:Home-10->Home-8,68551,2742.04,Away-19,Away,Home-10,Home-8,1.0,False,sample-game-2:1040:2:68614:RECOVERY,RECOVERY,INTERCEPTION,2.48
+Metrica,sample-game-2,Home-5:71876:Away-18->Away-23,71876,2875.04,Home-5,Home,Away-18,Away-23,1.0,True,sample-game-2:1081:2:71866:PASS,PASS,,0.36
+Metrica,sample-game-2,Home-4:72701:Away-24->Away-19,72701,2908.04,Home-4,Home,Away-24,Away-19,1.0,True,sample-game-2:1093:2:72716:PASS,PASS,,0.64
+Metrica,sample-game-2,Home-5:72851:Away-20->Away-23,72851,2914.04,Home-5,Home,Away-20,Away-23,1.0,True,sample-game-2:1096:2:72855:RECOVERY,RECOVERY,INTERCEPTION,0.24
+Metrica,sample-game-2,Home-8:73326:Away-15->Away-19,73326,2933.04,Home-8,Home,Away-15,Away-19,1.0,False,sample-game-2:1103:2:73386:PASS,PASS,,2.44
+Metrica,sample-game-2,Home-8:73376:Away-19->Away-15,73376,2935.04,Home-8,Home,Away-19,Away-15,1.0,True,sample-game-2:1103:2:73386:PASS,PASS,,0.44
+Metrica,sample-game-2,Home-7:73401:Away-19->Away-21,73401,2936.04,Home-7,Home,Away-19,Away-21,1.0,True,sample-game-2:1103:2:73386:PASS,PASS,,0.56
+Metrica,sample-game-2,Away-21:73701:Home-7->Home-5,73701,2948.04,Away-21,Away,Home-7,Home-5,1.0,True,sample-game-2:1111:2:73692:PASS,PASS,,0.32
+Metrica,sample-game-2,Away-21:76501:Home-10->Home-5,76501,3060.04,Away-21,Away,Home-10,Home-5,1.0,True,sample-game-2:1128:2:76522:RECOVERY,RECOVERY,INTERCEPTION,0.92
+Metrica,sample-game-2,Home-5:76576:Away-21->Away-18,76576,3063.04,Home-5,Home,Away-21,Away-18,1.0,False,sample-game-2:1128:2:76522:RECOVERY,RECOVERY,INTERCEPTION,2.08
+Metrica,sample-game-2,Away-20:77376:Home-8->Home-9,77376,3095.04,Away-20,Away,Home-8,Home-9,1.0,False,sample-game-2:1146:2:77326:PASS,PASS,,1.96
+Metrica,sample-game-2,Away-15:77401:Home-10->Home-8,77401,3096.04,Away-15,Away,Home-10,Home-8,1.0,False,sample-game-2:1147:2:77467:PASS,PASS,,2.68
+Metrica,sample-game-2,Away-20:79001:Home-6->Home-9,79001,3160.04,Away-20,Away,Home-6,Home-9,1.0,False,sample-game-2:1179:2:78972:PASS,PASS,,1.16
+Metrica,sample-game-2,Home-10:82576:Away-21->Away-17,82576,3303.04,Home-10,Home,Away-21,Away-17,1.0,True,sample-game-2:1235:2:82594:BALL LOST,BALL LOST,HEAD,0.76
+Metrica,sample-game-2,Home-3:82576:Away-16->Away-21,82576,3303.04,Home-3,Home,Away-16,Away-21,1.0,True,sample-game-2:1235:2:82594:BALL LOST,BALL LOST,HEAD,0.76
+Metrica,sample-game-2,Home-6:82576:Away-16->Away-21,82576,3303.04,Home-6,Home,Away-16,Away-21,1.0,True,sample-game-2:1235:2:82594:BALL LOST,BALL LOST,HEAD,0.76
+Metrica,sample-game-2,Home-10:82601:Away-17->Away-16,82601,3304.04,Home-10,Home,Away-17,Away-16,1.0,True,sample-game-2:1235:2:82594:BALL LOST,BALL LOST,HEAD,0.24
+Metrica,sample-game-2,Home-3:82601:Away-21->Away-16,82601,3304.04,Home-3,Home,Away-21,Away-16,1.0,True,sample-game-2:1235:2:82594:BALL LOST,BALL LOST,HEAD,0.24
+Metrica,sample-game-2,Home-6:82676:Away-21->Away-20,82676,3307.04,Home-6,Home,Away-21,Away-20,1.0,True,sample-game-2:1236:2:82687:RECOVERY,RECOVERY,,0.52
+Metrica,sample-game-2,Away-16:82951:Home-10->Home-3,82951,3318.04,Away-16,Away,Home-10,Home-3,1.0,False,sample-game-2:1240:2:82859:PASS,PASS,,3.68
+Metrica,sample-game-2,Home-10:83626:Away-16->Away-15,83626,3345.04,Home-10,Home,Away-16,Away-15,1.0,True,sample-game-2:1255:2:83615:PASS,PASS,,0.4
+Metrica,sample-game-2,Home-10:83651:Away-15->Away-24,83651,3346.04,Home-10,Home,Away-15,Away-24,1.0,False,sample-game-2:1255:2:83615:PASS,PASS,,1.4
+Metrica,sample-game-2,Home-8:83676:Away-19->Away-24,83676,3347.04,Home-8,Home,Away-19,Away-24,1.0,False,sample-game-2:1255:2:83615:PASS,PASS,,2.4
+Metrica,sample-game-2,Home-4:86126:Away-16->Away-23,86126,3445.04,Home-4,Home,Away-16,Away-23,1.0,True,sample-game-2:1275:2:86140:PASS,PASS,,0.6
+Metrica,sample-game-2,Home-4:86151:Away-23->Away-16,86151,3446.04,Home-4,Home,Away-23,Away-16,1.0,True,sample-game-2:1276:2:86157:RECOVERY,RECOVERY,INTERCEPTION,0.24
+Metrica,sample-game-2,Home-5:90001:Away-23->Away-26,90001,3600.04,Home-5,Home,Away-23,Away-26,1.0,False,sample-game-2:1332:2:89973:PASS,PASS,,1.12
+Metrica,sample-game-2,Home-5:90126:Away-26->Away-23,90126,3605.04,Home-5,Home,Away-26,Away-23,1.0,True,sample-game-2:1335:2:90135:PASS,PASS,,0.36
+Metrica,sample-game-2,Away-21:91001:Home-10->Home-5,91001,3640.04,Away-21,Away,Home-10,Home-5,1.0,True,sample-game-2:1346:2:91025:BALL LOST,BALL LOST,HEAD-INTERCEPTION,1.0
+Metrica,sample-game-2,Away-24:91001:Home-10->Home-3,91001,3640.04,Away-24,Away,Home-10,Home-3,1.0,True,sample-game-2:1346:2:91025:BALL LOST,BALL LOST,HEAD-INTERCEPTION,1.0
+Metrica,sample-game-2,Away-21:91076:Home-5->Home-10,91076,3643.04,Away-21,Away,Home-5,Home-10,1.0,False,sample-game-2:1347:2:91043:RECOVERY,RECOVERY,INTERCEPTION,1.24
+Metrica,sample-game-2,Away-26:91076:Home-2->Home-6,91076,3643.04,Away-26,Away,Home-2,Home-6,1.0,False,sample-game-2:1347:2:91043:RECOVERY,RECOVERY,INTERCEPTION,1.24
+Metrica,sample-game-2,Away-16:91101:Home-4->Home-9,91101,3644.04,Away-16,Away,Home-4,Home-9,1.0,False,sample-game-2:1347:2:91043:RECOVERY,RECOVERY,INTERCEPTION,2.24
+Metrica,sample-game-2,Away-17:91101:Home-4->Home-6,91101,3644.04,Away-17,Away,Home-4,Home-6,1.0,False,sample-game-2:1347:2:91043:RECOVERY,RECOVERY,INTERCEPTION,2.24
+Metrica,sample-game-2,Away-16:91126:Home-9->Home-4,91126,3645.04,Away-16,Away,Home-9,Home-4,1.0,False,sample-game-2:1352:2:91203:RECOVERY,RECOVERY,THEFT,3.08
+Metrica,sample-game-2,Away-16:91151:Home-4->Home-9,91151,3646.04,Away-16,Away,Home-4,Home-9,1.0,False,sample-game-2:1352:2:91203:RECOVERY,RECOVERY,THEFT,2.08
+Metrica,sample-game-2,Home-10:91251:Away-19->Away-17,91251,3650.04,Home-10,Home,Away-19,Away-17,1.0,True,sample-game-2:1355:2:91245:PASS,PASS,,0.2
+Metrica,sample-game-2,Away-15:92076:Home-9->Home-10,92076,3683.04,Away-15,Away,Home-9,Home-10,1.0,True,sample-game-2:1366:2:92088:PASS,PASS,,0.52
+Metrica,sample-game-2,Away-18:92601:Home-1->Home-9,92601,3704.04,Away-18,Away,Home-1,Home-9,1.0,True,sample-game-2:1377:2:92622:PASS,PASS,,0.88
+Metrica,sample-game-2,Away-21:93101:Home-9->Home-7,93101,3724.04,Away-21,Away,Home-9,Home-7,1.0,True,sample-game-2:1384:2:93108:PASS,PASS,,0.32
+Metrica,sample-game-2,Away-16:93576:Home-10->Home-9,93576,3743.04,Away-16,Away,Home-10,Home-9,1.0,True,sample-game-2:1397:2:93559:PASS,PASS,,0.68
+Metrica,sample-game-2,Home-5:93726:Away-17->Away-26,93726,3749.04,Home-5,Home,Away-17,Away-26,1.0,False,sample-game-2:1401:2:93688:RECOVERY,RECOVERY,INTERCEPTION,1.44
+Metrica,sample-game-2,Away-17:94451:Home-7->Home-10,94451,3778.04,Away-17,Away,Home-7,Home-10,1.0,True,sample-game-2:1418:2:94446:PASS,PASS,,0.2
+Metrica,sample-game-2,Away-19:94601:Home-9->Home-8,94601,3784.04,Away-19,Away,Home-9,Home-8,1.0,True,sample-game-2:1429:2:94619:RECOVERY,RECOVERY,INTERCEPTION,0.88
+Metrica,sample-game-2,Away-20:96126:Home-8->Home-5,96126,3845.04,Away-20,Away,Home-8,Home-5,1.0,True,sample-game-2:1440:2:96126:PASS,PASS,,0.0
+Metrica,sample-game-2,Away-15:98701:Home-3->Home-2,98701,3948.04,Away-15,Away,Home-3,Home-2,1.0,True,sample-game-2:1472:2:98706:RECOVERY,RECOVERY,INTERCEPTION,0.24
+Metrica,sample-game-2,Away-19:98701:Home-3->Home-6,98701,3948.04,Away-19,Away,Home-3,Home-6,1.0,True,sample-game-2:1472:2:98706:RECOVERY,RECOVERY,INTERCEPTION,0.24
+Metrica,sample-game-2,Away-21:98701:Home-3->Home-6,98701,3948.04,Away-21,Away,Home-3,Home-6,1.0,True,sample-game-2:1472:2:98706:RECOVERY,RECOVERY,INTERCEPTION,0.24
+Metrica,sample-game-2,Home-7:98751:Away-21->Away-16,98751,3950.04,Home-7,Home,Away-21,Away-16,1.0,True,sample-game-2:1475:2:98744:PASS,PASS,,0.28
+Metrica,sample-game-2,Home-7:98776:Away-16->Away-15,98776,3951.04,Home-7,Home,Away-16,Away-15,1.0,True,sample-game-2:1476:2:98765:BALL LOST,BALL LOST,,0.44
+Metrica,sample-game-2,Away-18:100426:Home-12->Home-10,100426,4017.04,Away-18,Away,Home-12,Home-10,1.0,True,sample-game-2:1503:2:100434:PASS,PASS,,0.32
+Metrica,sample-game-2,Away-19:100426:Home-6->Home-12,100426,4017.04,Away-19,Away,Home-6,Home-12,1.0,True,sample-game-2:1503:2:100434:PASS,PASS,,0.32
+Metrica,sample-game-2,Away-23:101226:Home-5->Home-2,101226,4049.04,Away-23,Away,Home-5,Home-2,1.0,False,sample-game-2:1521:2:101273:PASS,PASS,,1.88
+Metrica,sample-game-2,Home-3:101676:Away-26->Away-24,101676,4067.04,Home-3,Home,Away-26,Away-24,1.0,True,sample-game-2:1524:2:101655:PASS,PASS,,0.84
+Metrica,sample-game-2,Away-19:102001:Home-12->Home-6,102001,4080.04,Away-19,Away,Home-12,Home-6,1.0,True,sample-game-2:1535:2:102021:BALL LOST,BALL LOST,INTERCEPTION,0.84
+Metrica,sample-game-2,Home-9:102126:Away-24->Away-21,102126,4085.04,Home-9,Home,Away-24,Away-21,1.0,True,sample-game-2:1537:2:102118:PASS,PASS,,0.32
+Metrica,sample-game-2,Home-10:103326:Away-15->Away-16,103326,4133.04,Home-10,Home,Away-15,Away-16,1.0,True,sample-game-2:1560:2:103312:PASS,PASS,,0.56
+Metrica,sample-game-2,Home-6:103551:Away-19->Away-20,103551,4142.04,Home-6,Home,Away-19,Away-20,1.0,True,sample-game-2:1562:2:103553:BALL LOST,BALL LOST,,0.12
+Metrica,sample-game-2,Away-21:103701:Home-8->Home-6,103701,4148.04,Away-21,Away,Home-8,Home-6,1.0,False,sample-game-2:1565:2:103670:PASS,PASS,,1.24
+Metrica,sample-game-2,Away-24:103701:Home-6->Home-8,103701,4148.04,Away-24,Away,Home-6,Home-8,1.0,False,sample-game-2:1565:2:103670:PASS,PASS,,1.24
+Metrica,sample-game-2,Away-21:103926:Home-8->Home-5,103926,4157.04,Away-21,Away,Home-8,Home-5,1.0,True,sample-game-2:1566:2:103913:BALL LOST,BALL LOST,CROSS-INTERCEPTION,0.52
+Metrica,sample-game-2,Away-23:106726:Home-13->Home-2,106726,4269.04,Away-23,Away,Home-13,Home-2,1.0,True,sample-game-2:1601:2:106746:PASS,PASS,,0.8
+Metrica,sample-game-2,Home-13:108426:Away-26->Away-20,108426,4337.04,Home-13,Home,Away-26,Away-20,1.0,False,sample-game-2:1630:2:108390:SET PIECE,SET PIECE,FREE KICK,1.36
+Metrica,sample-game-2,Home-9:108451:Away-21->Away-19,108451,4338.04,Home-9,Home,Away-21,Away-19,1.0,False,sample-game-2:1630:2:108390:SET PIECE,SET PIECE,FREE KICK,2.36
+Metrica,sample-game-2,Away-23:109276:Home-2->Home-1,109276,4371.04,Away-23,Away,Home-2,Home-1,1.0,False,sample-game-2:1635:2:109320:PASS,PASS,,1.8
+Metrica,sample-game-2,Away-21:109476:Home-9->Home-12,109476,4379.04,Away-21,Away,Home-9,Home-12,1.0,True,sample-game-2:1641:2:109462:PASS,PASS,,0.68
+Metrica,sample-game-2,Away-21:109526:Home-12->Home-5,109526,4381.04,Away-21,Away,Home-12,Home-5,1.0,False,sample-game-2:1641:2:109462:PASS,PASS,,2.68
+Metrica,sample-game-2,Away-26:109526:Home-5->Home-9,109526,4381.04,Away-26,Away,Home-5,Home-9,1.0,False,sample-game-2:1641:2:109462:PASS,PASS,,2.68
+Metrica,sample-game-2,Away-16:110976:Home-6->Home-10,110976,4439.04,Away-16,Away,Home-6,Home-10,1.0,True,sample-game-2:1649:2:110986:RECOVERY,RECOVERY,INTERCEPTION,0.44
+Metrica,sample-game-2,Away-18:110976:Home-6->Home-10,110976,4439.04,Away-18,Away,Home-6,Home-10,1.0,True,sample-game-2:1649:2:110986:RECOVERY,RECOVERY,INTERCEPTION,0.44
+Metrica,sample-game-2,Away-21:110976:Home-6->Home-10,110976,4439.04,Away-21,Away,Home-6,Home-10,1.0,True,sample-game-2:1649:2:110986:RECOVERY,RECOVERY,INTERCEPTION,0.44
+Metrica,sample-game-2,Away-26:111751:Home-13->Home-11,111751,4470.04,Away-26,Away,Home-13,Home-11,1.0,True,sample-game-2:1667:2:111758:SHOT,SHOT,BLOCKED,0.28
+Metrica,sample-game-2,Away-16:117026:Home-10->Home-9,117026,4681.04,Away-16,Away,Home-10,Home-9,1.0,True,sample-game-2:1678:2:117024:PASS,PASS,,0.08
+Metrica,sample-game-2,Home-6:120401:Away-17->Away-19,120401,4816.04,Home-6,Home,Away-17,Away-19,1.0,True,sample-game-2:1708:2:120418:RECOVERY,RECOVERY,INTERCEPTION,0.68
+Metrica,sample-game-2,Home-7:120401:Away-17->Away-21,120401,4816.04,Home-7,Home,Away-17,Away-21,1.0,True,sample-game-2:1708:2:120418:RECOVERY,RECOVERY,INTERCEPTION,0.68
+Metrica,sample-game-2,Away-17:120626:Home-3->Home-10,120626,4825.04,Away-17,Away,Home-3,Home-10,1.0,True,sample-game-2:1712:2:120640:RECOVERY,RECOVERY,INTERCEPTION,0.64
+Metrica,sample-game-2,Away-26:120626:Home-5->Home-6,120626,4825.04,Away-26,Away,Home-5,Home-6,1.0,True,sample-game-2:1712:2:120640:RECOVERY,RECOVERY,INTERCEPTION,0.64
+Metrica,sample-game-2,Away-21:120876:Home-5->Home-3,120876,4835.04,Away-21,Away,Home-5,Home-3,1.0,True,sample-game-2:1721:2:120895:PASS,PASS,,0.76
+Metrica,sample-game-2,Away-21:120901:Home-3->Home-5,120901,4836.04,Away-21,Away,Home-3,Home-5,1.0,True,sample-game-2:1721:2:120895:PASS,PASS,,0.24
+Metrica,sample-game-2,Away-23:123901:Home-1->Home-2,123901,4956.04,Away-23,Away,Home-1,Home-2,1.0,True,sample-game-2:1746:2:123907:PASS,PASS,,0.24
+Metrica,sample-game-2,Away-21:124001:Home-5->Home-13,124001,4960.04,Away-21,Away,Home-5,Home-13,1.0,True,sample-game-2:1749:2:123990:PASS,PASS,,0.4
+Metrica,sample-game-2,Away-20:127326:Home-1->Home-3,127326,5093.04,Away-20,Away,Home-1,Home-3,1.0,False,sample-game-2:1787:2:127376:RECOVERY,RECOVERY,INTERCEPTION,2.0
+Metrica,sample-game-2,Away-26:127326:Home-2->Home-13,127326,5093.04,Away-26,Away,Home-2,Home-13,1.0,False,sample-game-2:1787:2:127376:RECOVERY,RECOVERY,INTERCEPTION,2.0
+Metrica,sample-game-2,Away-19:128126:Home-14->Home-5,128126,5125.04,Away-19,Away,Home-14,Home-5,1.0,True,sample-game-2:1798:2:128125:PASS,PASS,,0.0
+Metrica,sample-game-2,Away-17:129051:Home-12->Home-9,129051,5162.04,Away-17,Away,Home-12,Home-9,1.0,True,sample-game-2:1811:2:129037:PASS,PASS,,0.56
+Metrica,sample-game-2,Away-18:129076:Home-12->Home-9,129076,5163.04,Away-18,Away,Home-12,Home-9,1.0,False,sample-game-2:1811:2:129037:PASS,PASS,,1.56
+Metrica,sample-game-2,Home-14:129901:Away-18->Away-19,129901,5196.04,Home-14,Home,Away-18,Away-19,1.0,False,sample-game-2:1823:2:129860:BALL LOST,BALL LOST,THEFT,1.44
+Metrica,sample-game-2,Home-3:130901:Away-24->Away-26,130901,5236.04,Home-3,Home,Away-24,Away-26,1.0,True,sample-game-2:1838:2:130896:PASS,PASS,,0.2
+Metrica,sample-game-2,Away-26:134126:Home-6->Home-2,134126,5365.04,Away-26,Away,Home-6,Home-2,1.0,False,sample-game-2:1864:2:134158:BALL LOST,BALL LOST,INTERCEPTION,1.28
+Metrica,sample-game-2,Away-23:134151:Home-13->Home-12,134151,5366.04,Away-23,Away,Home-13,Home-12,1.0,True,sample-game-2:1864:2:134158:BALL LOST,BALL LOST,INTERCEPTION,0.28
+Metrica,sample-game-2,Away-20:134176:Home-5->Home-12,134176,5367.04,Away-20,Away,Home-5,Home-12,1.0,True,sample-game-2:1865:2:134184:RECOVERY,RECOVERY,INTERCEPTION,0.4
+Metrica,sample-game-2,Home-12:134226:Away-20->Away-23,134226,5369.04,Home-12,Home,Away-20,Away-23,1.0,True,sample-game-2:1867:2:134243:PASS,PASS,,0.68
+Metrica,sample-game-2,Home-5:134576:Away-20->Away-26,134576,5383.04,Home-5,Home,Away-20,Away-26,1.0,False,sample-game-2:1874:2:134529:PASS,PASS,,1.84
+Metrica,sample-game-2,Home-3:134876:Away-20->Away-26,134876,5395.04,Home-3,Home,Away-20,Away-26,1.0,False,sample-game-2:1881:2:134902:BALL LOST,BALL LOST,INTERCEPTION,1.04
+Metrica,sample-game-2,Home-7:135051:Away-19->Away-18,135051,5402.04,Home-7,Home,Away-19,Away-18,1.0,True,sample-game-2:1886:2:135072:PASS,PASS,,0.88
+Metrica,sample-game-2,Away-24:135501:Home-1->Home-3,135501,5420.04,Away-24,Away,Home-1,Home-3,1.0,True,sample-game-2:1893:2:135519:RECOVERY,RECOVERY,INTERCEPTION,0.76
+Metrica,sample-game-2,Home-11:136076:Away-26->Away-19,136076,5443.04,Home-11,Home,Away-26,Away-19,1.0,False,sample-game-2:1902:2:136020:PASS,PASS,CROSS,2.2
+Metrica,sample-game-2,Home-1:136076:Away-26->Away-24,136076,5443.04,Home-1,Home,Away-26,Away-24,1.0,False,sample-game-2:1902:2:136020:PASS,PASS,CROSS,2.2
+Metrica,sample-game-2,Home-3:136076:Away-26->Away-19,136076,5443.04,Home-3,Home,Away-26,Away-19,1.0,False,sample-game-2:1902:2:136020:PASS,PASS,CROSS,2.2
+Metrica,sample-game-2,Home-9:136076:Away-17->Away-21,136076,5443.04,Home-9,Home,Away-17,Away-21,1.0,False,sample-game-2:1902:2:136020:PASS,PASS,CROSS,2.2
+Metrica,sample-game-2,Home-7:140051:Away-18->Away-20,140051,5602.04,Home-7,Home,Away-18,Away-20,1.0,False,sample-game-2:1930:2:140010:PASS,PASS,,1.64
+Metrica,sample-game-2,Away-24:140251:Home-1->Home-12,140251,5610.04,Away-24,Away,Home-1,Home-12,1.0,False,sample-game-2:1934:2:140211:RECOVERY,RECOVERY,,1.52
+Metrica,sample-game-3,Away-Player27:1351:Home-Player1->Home-Player2,1351,54.04,Away-Player27,Away,Home-Player1,Home-Player2,1.0,True,sample-game-3:36:1:1368:CARRY,CARRY,,0.68
+Metrica,sample-game-3,Away-Player18:2876:Home-Player9->Home-Player7,2876,115.04,Away-Player18,Away,Home-Player9,Home-Player7,1.0,True,sample-game-3:75:1:2876:CARRY,CARRY,,0.0
+Metrica,sample-game-3,Home-Player4:3026:Away-Player18->Away-Player26,3026,121.04,Home-Player4,Home,Away-Player18,Away-Player26,1.0,True,sample-game-3:82:1:3038:CARRY,CARRY,,0.52
+Metrica,sample-game-3,Home-Player7:3101:Away-Player23->Away-Player24,3101,124.04,Home-Player7,Home,Away-Player23,Away-Player24,1.0,True,sample-game-3:84:1:3100:CARRY,CARRY,,0.04
+Metrica,sample-game-3,Home-Player7:3151:Away-Player24->Away-Player23,3151,126.04,Home-Player7,Home,Away-Player24,Away-Player23,1.0,True,sample-game-3:87:1:3165:PASS,PASS,,0.56
+Metrica,sample-game-3,Home-Player8:3376:Away-Player22->Away-Player24,3376,135.04,Home-Player8,Home,Away-Player22,Away-Player24,1.0,True,sample-game-3:94:1:3398:CARRY,CARRY,,0.92
+Metrica,sample-game-3,Away-Player27:4451:Home-Player1->Home-Player2,4451,178.04,Away-Player27,Away,Home-Player1,Home-Player2,1.0,True,sample-game-3:126:1:4452:CARRY,CARRY,,0.04
+Metrica,sample-game-3,Away-Player21:6476:Home-Player10->Home-Player3,6476,259.04,Away-Player21,Away,Home-Player10,Home-Player3,1.0,True,sample-game-3:138:1:6486:RECOVERY,RECOVERY,INTERCEPTION,0.44
+Metrica,sample-game-3,Home-Player10:6526:Away-Player19->Away-Player27,6526,261.04,Home-Player10,Home,Away-Player19,Away-Player27,1.0,True,sample-game-3:142:1:6514:CARRY,CARRY,,0.44
+Metrica,sample-game-3,Home-Player2:6551:Away-Player24->Away-Player27,6551,262.04,Home-Player2,Home,Away-Player24,Away-Player27,1.0,False,sample-game-3:142:1:6514:CARRY,CARRY,,1.44
+Metrica,sample-game-3,Home-Player8:6551:Away-Player23->Away-Player18,6551,262.04,Home-Player8,Home,Away-Player23,Away-Player18,1.0,False,sample-game-3:142:1:6514:CARRY,CARRY,,1.44
+Metrica,sample-game-3,Home-Player8:6576:Away-Player18->Away-Player23,6576,263.04,Home-Player8,Home,Away-Player18,Away-Player23,1.0,False,sample-game-3:142:1:6514:CARRY,CARRY,,2.44
+Metrica,sample-game-3,Home-Player5:6626:Away-Player24->Away-Player27,6626,265.04,Home-Player5,Home,Away-Player24,Away-Player27,1.0,False,sample-game-3:144:1:6675:RECOVERY,RECOVERY,,2.0
+Metrica,sample-game-3,Away-Player20:6701:Home-Player10->Home-Player5,6701,268.04,Away-Player20,Away,Home-Player10,Home-Player5,1.0,True,sample-game-3:146:1:6710:PASS,PASS,,0.36
+Metrica,sample-game-3,Away-Player19:6726:Home-Player3->Home-Player9,6726,269.04,Away-Player19,Away,Home-Player3,Home-Player9,1.0,True,sample-game-3:146:1:6710:PASS,PASS,,0.64
+Metrica,sample-game-3,Away-Player20:6726:Home-Player5->Home-Player10,6726,269.04,Away-Player20,Away,Home-Player5,Home-Player10,1.0,True,sample-game-3:146:1:6710:PASS,PASS,,0.64
+Metrica,sample-game-3,Away-Player23:7251:Home-Player5->Home-Player7,7251,290.04,Away-Player23,Away,Home-Player5,Home-Player7,1.0,True,sample-game-3:159:1:7261:CARRY,CARRY,,0.44
+Metrica,sample-game-3,Home-Player4:8201:Away-Player27->Away-Player26,8201,328.04,Home-Player4,Home,Away-Player27,Away-Player26,1.0,True,sample-game-3:171:1:8210:RECOVERY,RECOVERY,INTERCEPTION,0.36
+Metrica,sample-game-3,Home-Player7:8201:Away-Player24->Away-Player23,8201,328.04,Home-Player7,Home,Away-Player24,Away-Player23,1.0,True,sample-game-3:171:1:8210:RECOVERY,RECOVERY,INTERCEPTION,0.36
+Metrica,sample-game-3,Home-Player10:8276:Away-Player19->Away-Player20,8276,331.04,Home-Player10,Home,Away-Player19,Away-Player20,1.0,True,sample-game-3:177:1:8294:RECOVERY,RECOVERY,INTERCEPTION,0.72
+Metrica,sample-game-3,Home-Player7:8426:Away-Player23->Away-Player20,8426,337.04,Home-Player7,Home,Away-Player23,Away-Player20,1.0,False,sample-game-3:182:1:8393:RECOVERY,RECOVERY,,1.12
+Metrica,sample-game-3,Home-Player10:10051:Away-Player22->Away-Player19,10051,402.04,Home-Player10,Home,Away-Player22,Away-Player19,1.0,False,sample-game-3:227:1:10016:BALL LOST,BALL LOST,CLEARANCE,1.4
+Metrica,sample-game-3,Home-Player9:10076:Away-Player18->Away-Player22,10076,403.04,Home-Player9,Home,Away-Player18,Away-Player22,1.0,True,sample-game-3:228:1:10091:RECOVERY,RECOVERY,,0.6
+Metrica,sample-game-3,Away-Player25:10776:Home-Player1->Home-Player7,10776,431.04,Away-Player25,Away,Home-Player1,Home-Player7,1.0,True,sample-game-3:246:1:10772:CARRY,CARRY,,0.12
+Metrica,sample-game-3,Home-Player1:11126:Away-Player25->Away-Player21,11126,445.04,Home-Player1,Home,Away-Player25,Away-Player21,1.0,True,sample-game-3:263:1:11130:CARRY,CARRY,,0.16
+Metrica,sample-game-3,Home-Player1:11151:Away-Player21->Away-Player25,11151,446.04,Home-Player1,Home,Away-Player21,Away-Player25,1.0,True,sample-game-3:265:1:11153:CARRY,CARRY,,0.08
+Metrica,sample-game-3,Away-Player22:12176:Home-Player8->Home-Player6,12176,487.04,Away-Player22,Away,Home-Player8,Home-Player6,1.0,True,sample-game-3:292:1:12167:PASS,PASS,,0.36
+Metrica,sample-game-3,Away-Player23:12201:Home-Player6->Home-Player7,12201,488.04,Away-Player23,Away,Home-Player6,Home-Player7,1.0,True,sample-game-3:294:1:12199:CARRY,CARRY,,0.08
+Metrica,sample-game-3,Away-Player27:13426:Home-Player2->Home-Player1,13426,537.04,Away-Player27,Away,Home-Player2,Home-Player1,1.0,True,sample-game-3:341:1:13430:CARRY,CARRY,,0.16
+Metrica,sample-game-3,Home-Player1:14501:Away-Player21->Away-Player25,14501,580.04,Home-Player1,Home,Away-Player21,Away-Player25,1.0,True,sample-game-3:372:1:14508:CARRY,CARRY,,0.32
+Metrica,sample-game-3,Home-Player1:15576:Away-Player25->Away-Player26,15576,623.04,Home-Player1,Home,Away-Player25,Away-Player26,1.0,True,sample-game-3:398:1:15567:CARRY,CARRY,,0.32
+Metrica,sample-game-3,Away-Player22:16126:Home-Player8->Home-Player6,16126,645.04,Away-Player22,Away,Home-Player8,Home-Player6,1.0,False,sample-game-3:416:1:16154:CARRY,CARRY,,1.16
+Metrica,sample-game-3,Away-Player25:16201:Home-Player1->Home-Player7,16201,648.04,Away-Player25,Away,Home-Player1,Home-Player7,1.0,False,sample-game-3:417:1:16235:BALL LOST,BALL LOST,,1.36
+Metrica,sample-game-3,Away-Player25:16226:Home-Player7->Home-Player1,16226,649.04,Away-Player25,Away,Home-Player7,Home-Player1,1.0,True,sample-game-3:417:1:16235:BALL LOST,BALL LOST,,0.36
+Metrica,sample-game-3,Away-Player25:16251:Home-Player1->Home-Player7,16251,650.04,Away-Player25,Away,Home-Player1,Home-Player7,1.0,True,sample-game-3:417:1:16235:BALL LOST,BALL LOST,,0.64
+Metrica,sample-game-3,Away-Player18:18076:Home-Player9->Home-Player4,18076,723.04,Away-Player18,Away,Home-Player9,Home-Player4,1.0,False,sample-game-3:471:1:18112:PASS,PASS,,1.44
+Metrica,sample-game-3,Away-Player27:20601:Home-Player3->Home-Player4,20601,824.04,Away-Player27,Away,Home-Player3,Home-Player4,1.0,False,sample-game-3:554:1:20628:PASS,PASS,,1.08
+Metrica,sample-game-3,Away-Player27:20626:Home-Player4->Home-Player8,20626,825.04,Away-Player27,Away,Home-Player4,Home-Player8,1.0,True,sample-game-3:554:1:20628:PASS,PASS,,0.08
+Metrica,sample-game-3,Away-Player26:20651:Home-Player2->Home-Player8,20651,826.04,Away-Player26,Away,Home-Player2,Home-Player8,1.0,True,sample-game-3:554:1:20628:PASS,PASS,,0.92
+Metrica,sample-game-3,Away-Player26:20751:Home-Player8->Home-Player2,20751,830.04,Away-Player26,Away,Home-Player8,Home-Player2,1.0,False,sample-game-3:556:1:20810:PASS,PASS,,2.4
+Metrica,sample-game-3,Away-Player23:20976:Home-Player7->Home-Player8,20976,839.04,Away-Player23,Away,Home-Player7,Home-Player8,1.0,True,sample-game-3:560:1:20977:PASS,PASS,,0.08
+Metrica,sample-game-3,Home-Player8:21301:Away-Player23->Away-Player24,21301,852.04,Home-Player8,Home,Away-Player23,Away-Player24,1.0,True,sample-game-3:572:1:21303:CARRY,CARRY,,0.08
+Metrica,sample-game-3,Home-Player9:21351:Away-Player18->Away-Player19,21351,854.04,Home-Player9,Home,Away-Player18,Away-Player19,1.0,True,sample-game-3:574:1:21356:RECOVERY,RECOVERY,INTERCEPTION,0.16
+Metrica,sample-game-3,Away-Player19:22826:Home-Player10->Home-Player2,22826,913.04,Away-Player19,Away,Home-Player10,Home-Player2,1.0,True,sample-game-3:593:1:22833:CARRY,CARRY,,0.32
+Metrica,sample-game-3,Away-Player24:22826:Home-Player10->Home-Player3,22826,913.04,Away-Player24,Away,Home-Player10,Home-Player3,1.0,True,sample-game-3:593:1:22833:CARRY,CARRY,,0.32
+Metrica,sample-game-3,Away-Player23:22976:Home-Player8->Home-Player2,22976,919.04,Away-Player23,Away,Home-Player8,Home-Player2,1.0,False,sample-game-3:596:1:22870:RECOVERY,RECOVERY,,4.16
+Metrica,sample-game-3,Away-Player23:23001:Home-Player2->Home-Player8,23001,920.04,Away-Player23,Away,Home-Player2,Home-Player8,1.0,False,sample-game-3:596:1:22870:RECOVERY,RECOVERY,,5.16
+Metrica,sample-game-3,Away-Player23:23451:Home-Player8->Home-Player2,23451,938.04,Away-Player23,Away,Home-Player8,Home-Player2,1.0,False,sample-game-3:610:1:23477:BALL LOST,BALL LOST,INTERCEPTION,1.12
+Metrica,sample-game-3,Away-Player20:23726:Home-Player10->Home-Player1,23726,949.04,Away-Player20,Away,Home-Player10,Home-Player1,1.0,False,sample-game-3:618:1:23635:CARRY,CARRY,,3.64
+Metrica,sample-game-3,Home-Player4:27201:Away-Player26->Away-Player25,27201,1088.04,Home-Player4,Home,Away-Player26,Away-Player25,1.0,True,sample-game-3:697:1:27206:CARRY,CARRY,,0.24
+Metrica,sample-game-3,Home-Player3:27501:Away-Player26->Away-Player27,27501,1100.04,Home-Player3,Home,Away-Player26,Away-Player27,1.0,True,sample-game-3:707:1:27492:CARRY,CARRY,,0.32
+Metrica,sample-game-3,Home-Player6:29876:Away-Player23->Away-Player25,29876,1195.04,Home-Player6,Home,Away-Player23,Away-Player25,1.0,False,sample-game-3:736:1:29902:CARRY,CARRY,,1.04
+Metrica,sample-game-3,Away-Player21:33601:Home-Player3->Home-Player10,33601,1344.04,Away-Player21,Away,Home-Player3,Home-Player10,1.0,False,sample-game-3:837:1:33551:CARRY,CARRY,,1.96
+Metrica,sample-game-3,Away-Player21:33626:Home-Player10->Home-Player3,33626,1345.04,Away-Player21,Away,Home-Player10,Home-Player3,1.0,False,sample-game-3:839:1:33691:RECOVERY,RECOVERY,,2.76
+Metrica,sample-game-3,Away-Player27:33626:Home-Player3->Home-Player2,33626,1345.04,Away-Player27,Away,Home-Player3,Home-Player2,1.0,False,sample-game-3:839:1:33691:RECOVERY,RECOVERY,,2.76
+Metrica,sample-game-3,Away-Player21:33651:Home-Player3->Home-Player10,33651,1346.04,Away-Player21,Away,Home-Player3,Home-Player10,1.0,False,sample-game-3:839:1:33691:RECOVERY,RECOVERY,,1.76
+Metrica,sample-game-3,Away-Player23:33651:Home-Player2->Home-Player8,33651,1346.04,Away-Player23,Away,Home-Player2,Home-Player8,1.0,False,sample-game-3:839:1:33691:RECOVERY,RECOVERY,,1.76
+Metrica,sample-game-3,Away-Player27:33651:Home-Player2->Home-Player3,33651,1346.04,Away-Player27,Away,Home-Player2,Home-Player3,1.0,False,sample-game-3:839:1:33691:RECOVERY,RECOVERY,,1.76
+Metrica,sample-game-3,Away-Player23:33676:Home-Player8->Home-Player3,33676,1347.04,Away-Player23,Away,Home-Player8,Home-Player3,1.0,True,sample-game-3:839:1:33691:RECOVERY,RECOVERY,,0.76
+Metrica,sample-game-3,Home-Player6:34976:Away-Player27->Away-Player25,34976,1399.04,Home-Player6,Home,Away-Player27,Away-Player25,1.0,True,sample-game-3:876:1:34993:PASS,PASS,,0.72
+Metrica,sample-game-3,Home-Player1:36826:Away-Player25->Away-Player27,36826,1473.04,Home-Player1,Home,Away-Player25,Away-Player27,1.0,True,sample-game-3:930:1:36818:CARRY,CARRY,,0.32
+Metrica,sample-game-3,Home-Player6:36851:Away-Player25->Away-Player22,36851,1474.04,Home-Player6,Home,Away-Player25,Away-Player22,1.0,False,sample-game-3:930:1:36818:CARRY,CARRY,,1.32
+Metrica,sample-game-3,Away-Player23:38351:Home-Player9->Home-Player4,38351,1534.04,Away-Player23,Away,Home-Player9,Home-Player4,1.0,False,sample-game-3:976:1:38322:PASS,PASS,,1.16
+Metrica,sample-game-3,Away-Player23:38376:Home-Player4->Home-Player9,38376,1535.04,Away-Player23,Away,Home-Player4,Home-Player9,1.0,True,sample-game-3:978:1:38384:CARRY,CARRY,,0.32
+Metrica,sample-game-3,Away-Player25:38626:Home-Player6->Home-Player7,38626,1545.04,Away-Player25,Away,Home-Player6,Home-Player7,1.0,True,sample-game-3:986:1:38626:CARRY,CARRY,,0.04
+Metrica,sample-game-3,Home-Player10:39676:Away-Player19->Away-Player24,39676,1587.04,Home-Player10,Home,Away-Player19,Away-Player24,1.0,True,sample-game-3:1020:1:39678:CARRY,CARRY,,0.12
+Metrica,sample-game-3,Home-Player5:39676:Away-Player20->Away-Player25,39676,1587.04,Home-Player5,Home,Away-Player20,Away-Player25,1.0,True,sample-game-3:1020:1:39678:CARRY,CARRY,,0.12
+Metrica,sample-game-3,Home-Player7:39801:Away-Player24->Away-Player20,39801,1592.04,Home-Player7,Home,Away-Player24,Away-Player20,1.0,True,sample-game-3:1024:1:39806:CARRY,CARRY,,0.24
+Metrica,sample-game-3,Home-Player8:42026:Away-Player22->Away-Player26,42026,1681.04,Home-Player8,Home,Away-Player22,Away-Player26,1.0,False,sample-game-3:1096:1:41977:CARRY,CARRY,,1.92
+Metrica,sample-game-3,Home-Player7:42776:Away-Player23->Away-Player24,42776,1711.04,Home-Player7,Home,Away-Player23,Away-Player24,1.0,True,sample-game-3:1130:1:42756:CARRY,CARRY,,0.8
+Metrica,sample-game-3,Home-Player2:42826:Away-Player26->Away-Player27,42826,1713.04,Home-Player2,Home,Away-Player26,Away-Player27,1.0,False,sample-game-3:1131:1:42865:PASS,PASS,,1.6
+Metrica,sample-game-3,Home-Player2:42926:Away-Player27->Away-Player26,42926,1717.04,Home-Player2,Home,Away-Player27,Away-Player26,1.0,True,sample-game-3:1132:1:42920:CARRY,CARRY,,0.2
+Metrica,sample-game-3,Away-Player20:44476:Home-Player10->Home-Player5,44476,1779.04,Away-Player20,Away,Home-Player10,Home-Player5,1.0,True,sample-game-3:1174:1:44488:PASS,PASS,,0.48
+Metrica,sample-game-3,Home-Player10:44751:Away-Player20->Away-Player23,44751,1790.04,Home-Player10,Home,Away-Player20,Away-Player23,1.0,True,sample-game-3:1188:1:44748:CARRY,CARRY,,0.12
+Metrica,sample-game-3,Home-Player1:44926:Away-Player27->Away-Player25,44926,1797.04,Home-Player1,Home,Away-Player27,Away-Player25,1.0,False,sample-game-3:1192:1:44893:CARRY,CARRY,,1.28
+Metrica,sample-game-3,Away-Player25:47376:Home-Player5->Home-Player7,47376,1895.04,Away-Player25,Away,Home-Player5,Home-Player7,1.0,False,sample-game-3:1214:1:47196:RECOVERY,RECOVERY,,7.12
+Metrica,sample-game-3,Home-Player3:48151:Away-Player26->Away-Player27,48151,1926.04,Home-Player3,Home,Away-Player26,Away-Player27,1.0,True,sample-game-3:1227:1:48162:CARRY,CARRY,,0.44
+Metrica,sample-game-3,Home-Player7:48801:Away-Player24->Away-Player20,48801,1952.04,Home-Player7,Home,Away-Player24,Away-Player20,1.0,False,sample-game-3:1240:1:48849:RECOVERY,RECOVERY,,1.92
+Metrica,sample-game-3,Home-Player8:48826:Away-Player25->Away-Player24,48826,1953.04,Home-Player8,Home,Away-Player25,Away-Player24,1.0,True,sample-game-3:1240:1:48849:RECOVERY,RECOVERY,,0.92
+Metrica,sample-game-3,Home-Player7:50551:Away-Player23->Away-Player24,50551,2022.04,Home-Player7,Home,Away-Player23,Away-Player24,1.0,False,sample-game-3:1280:1:50498:CARRY,CARRY,,2.12
+Metrica,sample-game-3,Home-Player7:50576:Away-Player24->Away-Player23,50576,2023.04,Home-Player7,Home,Away-Player24,Away-Player23,1.0,False,sample-game-3:1281:1:50630:PASS,PASS,,2.2
+Metrica,sample-game-3,Away-Player26:51051:Home-Player6->Home-Player7,51051,2042.04,Away-Player26,Away,Home-Player6,Home-Player7,1.0,True,sample-game-3:1296:1:51060:PASS,PASS,,0.4
+Metrica,sample-game-3,Away-Player19:52351:Home-Player9->Home-Player5,52351,2094.04,Away-Player19,Away,Home-Player9,Home-Player5,1.0,True,sample-game-3:1343:1:52363:CARRY,CARRY,,0.52
+Metrica,sample-game-3,Away-Player19:52376:Home-Player5->Home-Player10,52376,2095.04,Away-Player19,Away,Home-Player5,Home-Player10,1.0,True,sample-game-3:1343:1:52363:CARRY,CARRY,,0.48
+Metrica,sample-game-3,Away-Player23:52376:Home-Player10->Home-Player5,52376,2095.04,Away-Player23,Away,Home-Player10,Home-Player5,1.0,True,sample-game-3:1343:1:52363:CARRY,CARRY,,0.48
+Metrica,sample-game-3,Home-Player1:53476:Away-Player25->Away-Player27,53476,2139.04,Home-Player1,Home,Away-Player25,Away-Player27,1.0,False,sample-game-3:1350:1:53443:SET PIECE,SET PIECE,"FREE KICK, INDIRECT",1.24
+Metrica,sample-game-3,Home-Player6:54226:Away-Player20->Away-Player24,54226,2169.04,Home-Player6,Home,Away-Player20,Away-Player24,1.0,True,sample-game-3:1389:1:54222:PASS,PASS,,0.12
+Metrica,sample-game-3,Home-Player8:56576:Away-Player23->Away-Player27,56576,2263.04,Home-Player8,Home,Away-Player23,Away-Player27,1.0,True,sample-game-3:1453:1:56575:CARRY,CARRY,,0.0
+Metrica,sample-game-3,Home-Player2:56601:Away-Player27->Away-Player26,56601,2264.04,Home-Player2,Home,Away-Player27,Away-Player26,1.0,True,sample-game-3:1453:1:56575:CARRY,CARRY,,1.0
+Metrica,sample-game-3,Away-Player24:57901:Home-Player5->Home-Player8,57901,2316.04,Away-Player24,Away,Home-Player5,Home-Player8,1.0,True,sample-game-3:1486:1:57897:PASS,PASS,,0.16
+Metrica,sample-game-3,Home-Player5:59526:Away-Player25->Away-Player21,59526,2381.04,Home-Player5,Home,Away-Player25,Away-Player21,1.0,True,sample-game-3:1529:1:59514:CARRY,CARRY,,0.44
+Metrica,sample-game-3,Home-Player3:59651:Away-Player27->Away-Player26,59651,2386.04,Home-Player3,Home,Away-Player27,Away-Player26,1.0,True,sample-game-3:1534:1:59649:SHOT,SHOT,"ON TARGET, SAVED",0.04
+Metrica,sample-game-3,Home-Player9:60376:Away-Player18->Away-Player19,60376,2415.04,Home-Player9,Home,Away-Player18,Away-Player19,1.0,True,sample-game-3:1549:1:60396:CARRY,CARRY,,0.84
+Metrica,sample-game-3,Home-Player9:60501:Away-Player18->Away-Player24,60501,2420.04,Home-Player9,Home,Away-Player18,Away-Player24,1.0,True,sample-game-3:1551:1:60488:CARRY,CARRY,,0.48
+Metrica,sample-game-3,Away-Player23:61576:Home-Player8->Home-Player7,61576,2463.04,Away-Player23,Away,Home-Player8,Home-Player7,1.0,True,sample-game-3:1587:1:61572:BALL LOST,BALL LOST,INTERCEPTION,0.16
+Metrica,sample-game-3,Home-Player3:64001:Away-Player26->Away-Player27,64001,2560.04,Home-Player3,Home,Away-Player26,Away-Player27,1.0,True,sample-game-3:1633:1:63990:BALL LOST,BALL LOST,CROSS,0.4
+Metrica,sample-game-3,Home-Player10:64176:Away-Player23->Away-Player20,64176,2567.04,Home-Player10,Home,Away-Player23,Away-Player20,1.0,True,sample-game-3:1642:1:64175:CARRY,CARRY,,0.04
+Metrica,sample-game-3,Home-Player9:64826:Away-Player18->Away-Player23,64826,2593.04,Home-Player9,Home,Away-Player18,Away-Player23,1.0,True,sample-game-3:1661:1:64832:CARRY,CARRY,,0.24
+Metrica,sample-game-3,Away-Player22:65326:Home-Player3->Home-Player4,65326,2613.04,Away-Player22,Away,Home-Player3,Home-Player4,1.0,True,sample-game-3:1678:1:65339:CARRY,CARRY,,0.56
+Metrica,sample-game-3,Away-Player25:65376:Home-Player4->Home-Player1,65376,2615.04,Away-Player25,Away,Home-Player4,Home-Player1,1.0,True,sample-game-3:1682:1:65377:CARRY,CARRY,,0.08
+Metrica,sample-game-3,Away-Player26:65426:Home-Player9->Home-Player3,65426,2617.04,Away-Player26,Away,Home-Player9,Home-Player3,1.0,True,sample-game-3:1684:1:65437:RECOVERY,RECOVERY,,0.52
+Metrica,sample-game-3,Away-Player19:67251:Home-Player5->Home-Player7,67251,2690.04,Away-Player19,Away,Home-Player5,Home-Player7,1.0,True,sample-game-3:1750:1:67242:CARRY,CARRY,,0.32
+Metrica,sample-game-3,Home-Player7:70451:Away-Player23->Away-Player19,70451,2818.04,Home-Player7,Home,Away-Player23,Away-Player19,1.0,True,sample-game-3:1779:2:70468:CARRY,CARRY,,0.72
+Metrica,sample-game-3,Away-Player25:71176:Home-Player1->Home-Player5,71176,2847.04,Away-Player25,Away,Home-Player1,Home-Player5,1.0,False,sample-game-3:1793:2:71202:RECOVERY,RECOVERY,THEFT,1.16
+Metrica,sample-game-3,Away-Player20:71601:Home-Player13->Home-Player10,71601,2864.04,Away-Player20,Away,Home-Player13,Home-Player10,1.0,True,sample-game-3:1813:2:71590:CARRY,CARRY,,0.44
+Metrica,sample-game-3,Home-Player6:72926:Away-Player26->Away-Player25,72926,2917.04,Home-Player6,Home,Away-Player26,Away-Player25,1.0,True,sample-game-3:1851:2:72917:PASS,PASS,,0.36
+Metrica,sample-game-3,Away-Player21:73226:Home-Player5->Home-Player7,73226,2929.04,Away-Player21,Away,Home-Player5,Home-Player7,1.0,False,sample-game-3:1860:2:73190:PASS,PASS,,1.4
+Metrica,sample-game-3,Away-Player20:73551:Home-Player10->Home-Player5,73551,2942.04,Away-Player20,Away,Home-Player10,Home-Player5,1.0,False,sample-game-3:1875:2:73584:CARRY,CARRY,,1.36
+Metrica,sample-game-3,Away-Player21:73551:Home-Player5->Home-Player10,73551,2942.04,Away-Player21,Away,Home-Player5,Home-Player10,1.0,False,sample-game-3:1875:2:73584:CARRY,CARRY,,1.36
+Metrica,sample-game-3,Away-Player20:73576:Home-Player5->Home-Player10,73576,2943.04,Away-Player20,Away,Home-Player5,Home-Player10,1.0,True,sample-game-3:1875:2:73584:CARRY,CARRY,,0.36
+Metrica,sample-game-3,Away-Player21:73601:Home-Player10->Home-Player5,73601,2944.04,Away-Player21,Away,Home-Player10,Home-Player5,1.0,True,sample-game-3:1876:2:73605:PASS,PASS,,0.16
+Metrica,sample-game-3,Away-Player27:76076:Home-Player13->Home-Player12,76076,3043.04,Away-Player27,Away,Home-Player13,Home-Player12,1.0,True,sample-game-3:1949:2:76098:CARRY,CARRY,,0.92
+Metrica,sample-game-3,Away-Player26:76126:Home-Player4->Home-Player11,76126,3045.04,Away-Player26,Away,Home-Player4,Home-Player11,1.0,False,sample-game-3:1949:2:76098:CARRY,CARRY,,1.08
+Metrica,sample-game-3,Away-Player26:76226:Home-Player11->Home-Player3,76226,3049.04,Away-Player26,Away,Home-Player11,Home-Player3,1.0,False,sample-game-3:1952:2:76294:PASS,PASS,,2.76
+Metrica,sample-game-3,Away-Player19:77576:Home-Player7->Home-Player10,77576,3103.04,Away-Player19,Away,Home-Player7,Home-Player10,1.0,True,sample-game-3:1990:2:77553:CARRY,CARRY,,0.92
+Metrica,sample-game-3,Away-Player24:77801:Home-Player7->Home-Player10,77801,3112.04,Away-Player24,Away,Home-Player7,Home-Player10,1.0,True,sample-game-3:1996:2:77791:CARRY,CARRY,,0.4
+Metrica,sample-game-3,Home-Player10:79301:Away-Player20->Away-Player19,79301,3172.04,Home-Player10,Home,Away-Player20,Away-Player19,1.0,False,sample-game-3:2007:2:79263:RECOVERY,RECOVERY,INTERCEPTION,1.32
+Metrica,sample-game-3,Home-Player5:79326:Away-Player26->Away-Player24,79326,3173.04,Home-Player5,Home,Away-Player26,Away-Player24,1.0,False,sample-game-3:2013:2:79361:CARRY,CARRY,,1.4
+Metrica,sample-game-3,Away-Player23:79526:Home-Player12->Home-Player7,79526,3181.04,Away-Player23,Away,Home-Player12,Home-Player7,1.0,True,sample-game-3:2021:2:79537:RECOVERY,RECOVERY,INTERCEPTION,0.44
+Metrica,sample-game-3,Home-Player5:79876:Away-Player21->Away-Player25,79876,3195.04,Home-Player5,Home,Away-Player21,Away-Player25,1.0,True,sample-game-3:2039:2:79891:CARRY,CARRY,,0.64
+Metrica,sample-game-3,Away-Player23:80351:Home-Player13->Home-Player5,80351,3214.04,Away-Player23,Away,Home-Player13,Home-Player5,1.0,True,sample-game-3:2057:2:80359:RECOVERY,RECOVERY,,0.36
+Metrica,sample-game-3,Home-Player13:80601:Away-Player25->Away-Player23,80601,3224.04,Home-Player13,Home,Away-Player25,Away-Player23,1.0,False,sample-game-3:2066:2:80573:BALL LOST,BALL LOST,INTERCEPTION,1.12
+Metrica,sample-game-3,Home-Player12:80751:Away-Player22->Away-Player26,80751,3230.04,Home-Player12,Home,Away-Player22,Away-Player26,1.0,True,sample-game-3:2077:2:80761:CARRY,CARRY,,0.44
+Metrica,sample-game-3,Home-Player9:80751:Away-Player22->Away-Player26,80751,3230.04,Home-Player9,Home,Away-Player22,Away-Player26,1.0,True,sample-game-3:2077:2:80761:CARRY,CARRY,,0.44
+Metrica,sample-game-3,Away-Player24:82376:Home-Player5->Home-Player10,82376,3295.04,Away-Player24,Away,Home-Player5,Home-Player10,1.0,False,sample-game-3:2088:2:82323:BALL LOST,BALL LOST,,2.08
+Metrica,sample-game-3,Home-Player12:83051:Away-Player26->Away-Player27,83051,3322.04,Home-Player12,Home,Away-Player26,Away-Player27,1.0,True,sample-game-3:2120:2:83030:CARRY,CARRY,,0.84
+Metrica,sample-game-3,Home-Player3:85226:Away-Player26->Away-Player27,85226,3409.04,Home-Player3,Home,Away-Player26,Away-Player27,1.0,True,sample-game-3:2198:2:85233:PASS,PASS,,0.28
+Metrica,sample-game-3,Away-Player23:85501:Home-Player9->Home-Player6,85501,3420.04,Away-Player23,Away,Home-Player9,Home-Player6,1.0,True,sample-game-3:2214:2:85491:CARRY,CARRY,,0.36
+Metrica,sample-game-3,Away-Player26:85501:Home-Player1->Home-Player6,85501,3420.04,Away-Player26,Away,Home-Player1,Home-Player6,1.0,True,sample-game-3:2214:2:85491:CARRY,CARRY,,0.36
+Metrica,sample-game-3,Away-Player23:85526:Home-Player6->Home-Player13,85526,3421.04,Away-Player23,Away,Home-Player6,Home-Player13,1.0,True,sample-game-3:2216:2:85530:CARRY,CARRY,,0.16
+Metrica,sample-game-3,Away-Player21:85601:Home-Player1->Home-Player5,85601,3424.04,Away-Player21,Away,Home-Player1,Home-Player5,1.0,True,sample-game-3:2217:2:85592:PASS,PASS,,0.32
+Metrica,sample-game-3,Away-Player29:85651:Home-Player4->Home-Player7,85651,3426.04,Away-Player29,Away,Home-Player4,Home-Player7,1.0,True,sample-game-3:2218:2:85645:CARRY,CARRY,,0.24
+Metrica,sample-game-3,Home-Player13:85976:Away-Player23->Away-Player24,85976,3439.04,Home-Player13,Home,Away-Player23,Away-Player24,1.0,False,sample-game-3:2233:2:86006:CARRY,CARRY,,1.24
+Metrica,sample-game-3,Home-Player13:86001:Away-Player24->Away-Player23,86001,3440.04,Home-Player13,Home,Away-Player24,Away-Player23,1.0,True,sample-game-3:2233:2:86006:CARRY,CARRY,,0.24
+Metrica,sample-game-3,Away-Player25:87001:Home-Player12->Home-Player1,87001,3480.04,Away-Player25,Away,Home-Player12,Home-Player1,1.0,True,sample-game-3:2259:2:87000:PASS,PASS,,0.04
+Metrica,sample-game-3,Away-Player29:87726:Home-Player10->Home-Player13,87726,3509.04,Away-Player29,Away,Home-Player10,Home-Player13,1.0,True,sample-game-3:2272:2:87704:PASS,PASS,,0.84
+Metrica,sample-game-3,Away-Player23:87801:Home-Player9->Home-Player13,87801,3512.04,Away-Player23,Away,Home-Player9,Home-Player13,1.0,True,sample-game-3:2275:2:87812:CARRY,CARRY,,0.48
+Metrica,sample-game-3,Away-Player24:87851:Home-Player12->Home-Player7,87851,3514.04,Away-Player24,Away,Home-Player12,Home-Player7,1.0,True,sample-game-3:2277:2:87860:RECOVERY,RECOVERY,INTERCEPTION,0.4
+Metrica,sample-game-3,Home-Player7:87901:Away-Player21->Away-Player24,87901,3516.04,Home-Player7,Home,Away-Player21,Away-Player24,1.0,True,sample-game-3:2280:2:87891:CARRY,CARRY,,0.4
+Metrica,sample-game-3,Home-Player13:87951:Away-Player29->Away-Player23,87951,3518.04,Home-Player13,Home,Away-Player29,Away-Player23,1.0,True,sample-game-3:2286:2:87960:CARRY,CARRY,,0.4
+Metrica,sample-game-3,Home-Player7:87951:Away-Player24->Away-Player21,87951,3518.04,Home-Player7,Home,Away-Player24,Away-Player21,1.0,True,sample-game-3:2286:2:87960:CARRY,CARRY,,0.4
+Metrica,sample-game-3,Home-Player7:87976:Away-Player21->Away-Player20,87976,3519.04,Home-Player7,Home,Away-Player21,Away-Player20,1.0,True,sample-game-3:2286:2:87960:CARRY,CARRY,,0.6
+Metrica,sample-game-3,Home-Player12:88001:Away-Player20->Away-Player24,88001,3520.04,Home-Player12,Home,Away-Player20,Away-Player24,1.0,False,sample-game-3:2287:2:88029:PASS,PASS,,1.16
+Metrica,sample-game-3,Home-Player10:88026:Away-Player19->Away-Player20,88026,3521.04,Home-Player10,Home,Away-Player19,Away-Player20,1.0,True,sample-game-3:2287:2:88029:PASS,PASS,,0.16
+Metrica,sample-game-3,Away-Player23:88776:Home-Player4->Home-Player3,88776,3551.04,Away-Player23,Away,Home-Player4,Home-Player3,1.0,True,sample-game-3:2311:2:88789:CARRY,CARRY,,0.52
+Metrica,sample-game-3,Away-Player20:90876:Home-Player10->Home-Player5,90876,3635.04,Away-Player20,Away,Home-Player10,Home-Player5,1.0,True,sample-game-3:2328:2:90877:CARRY,CARRY,,0.04
+Metrica,sample-game-3,Away-Player24:90976:Home-Player10->Home-Player1,90976,3639.04,Away-Player24,Away,Home-Player10,Home-Player1,1.0,True,sample-game-3:2332:2:90964:CARRY,CARRY,,0.48
+Metrica,sample-game-3,Home-Player10:91076:Away-Player23->Away-Player24,91076,3643.04,Home-Player10,Home,Away-Player23,Away-Player24,1.0,False,sample-game-3:2336:2:91009:RECOVERY,RECOVERY,SAVED,2.64
+Metrica,sample-game-3,Home-Player1:91126:Away-Player20->Away-Player25,91126,3645.04,Home-Player1,Home,Away-Player20,Away-Player25,1.0,False,sample-game-3:2336:2:91009:RECOVERY,RECOVERY,SAVED,4.64
+Metrica,sample-game-3,Home-Player10:91176:Away-Player24->Away-Player19,91176,3647.04,Home-Player10,Home,Away-Player24,Away-Player19,1.0,False,sample-game-3:2336:2:91009:RECOVERY,RECOVERY,SAVED,6.64
+Metrica,sample-game-3,Home-Player10:91201:Away-Player19->Away-Player24,91201,3648.04,Home-Player10,Home,Away-Player19,Away-Player24,1.0,False,sample-game-3:2336:2:91009:RECOVERY,RECOVERY,SAVED,7.64
+Metrica,sample-game-3,Away-Player24:95551:Home-Player7->Home-Player6,95551,3822.04,Away-Player24,Away,Home-Player7,Home-Player6,1.0,True,sample-game-3:2403:2:95559:CARRY,CARRY,,0.36
+Metrica,sample-game-3,Away-Player24:95576:Home-Player6->Home-Player7,95576,3823.04,Away-Player24,Away,Home-Player6,Home-Player7,1.0,True,sample-game-3:2403:2:95559:CARRY,CARRY,,0.64
+Metrica,sample-game-3,Away-Player20:95626:Home-Player10->Home-Player7,95626,3825.04,Away-Player20,Away,Home-Player10,Home-Player7,1.0,True,sample-game-3:2404:2:95607:PASS,PASS,,0.76
+Metrica,sample-game-3,Away-Player24:95651:Home-Player6->Home-Player10,95651,3826.04,Away-Player24,Away,Home-Player6,Home-Player10,1.0,True,sample-game-3:2407:2:95665:CARRY,CARRY,,0.56
+Metrica,sample-game-3,Home-Player5:97651:Away-Player31->Away-Player30,97651,3906.04,Home-Player5,Home,Away-Player31,Away-Player30,1.0,True,sample-game-3:2485:2:97632:PASS,PASS,,0.72
+Metrica,sample-game-3,Away-Player24:99376:Home-Player6->Home-Player10,99376,3975.04,Away-Player24,Away,Home-Player6,Home-Player10,1.0,True,sample-game-3:2507:2:99379:RECOVERY,RECOVERY,INTERCEPTION,0.16
+Metrica,sample-game-3,Away-Player22:100701:Home-Player5->Home-Player7,100701,4028.04,Away-Player22,Away,Home-Player5,Home-Player7,1.0,False,sample-game-3:2539:2:100674:PASS,PASS,,1.04
+Metrica,sample-game-3,Away-Player31:101326:Home-Player13->Home-Player5,101326,4053.04,Away-Player31,Away,Home-Player13,Home-Player5,1.0,True,sample-game-3:2568:2:101312:CARRY,CARRY,,0.52
+Metrica,sample-game-3,Home-Player14:101551:Away-Player19->Away-Player29,101551,4062.04,Home-Player14,Home,Away-Player19,Away-Player29,1.0,True,sample-game-3:2578:2:101534:PASS,PASS,,0.64
+Metrica,sample-game-3,Home-Player14:101576:Away-Player29->Away-Player19,101576,4063.04,Home-Player14,Home,Away-Player29,Away-Player19,1.0,True,sample-game-3:2579:2:101589:CARRY,CARRY,,0.56
+Metrica,sample-game-3,Away-Player30:103176:Home-Player14->Home-Player15,103176,4127.04,Away-Player30,Away,Home-Player14,Home-Player15,1.0,True,sample-game-3:2593:2:103171:PASS,PASS,,0.16
+Metrica,sample-game-3,Home-Player10:103251:Away-Player30->Away-Player19,103251,4130.04,Home-Player10,Home,Away-Player30,Away-Player19,1.0,True,sample-game-3:2599:2:103235:CARRY,CARRY,,0.6
+Metrica,sample-game-3,Home-Player15:103276:Away-Player29->Away-Player30,103276,4131.04,Home-Player15,Home,Away-Player29,Away-Player30,1.0,True,sample-game-3:2601:2:103277:RECOVERY,RECOVERY,INTERCEPTION,0.0
+Metrica,sample-game-3,Away-Player22:103826:Home-Player6->Home-Player16,103826,4153.04,Away-Player22,Away,Home-Player6,Home-Player16,1.0,True,sample-game-3:2622:2:103843:CARRY,CARRY,,0.68
+Metrica,sample-game-3,Away-Player30:103826:Home-Player6->Home-Player5,103826,4153.04,Away-Player30,Away,Home-Player6,Home-Player5,1.0,True,sample-game-3:2622:2:103843:CARRY,CARRY,,0.68
+Metrica,sample-game-3,Away-Player31:103926:Home-Player14->Home-Player1,103926,4157.04,Away-Player31,Away,Home-Player14,Home-Player1,1.0,True,sample-game-3:2625:2:103926:PASS,PASS,,0.04
+Metrica,sample-game-3,Away-Player31:105026:Home-Player14->Home-Player12,105026,4201.04,Away-Player31,Away,Home-Player14,Home-Player12,1.0,True,sample-game-3:2656:2:105010:CARRY,CARRY,,0.6
+Metrica,sample-game-3,Away-Player20:106151:Home-Player10->Home-Player14,106151,4246.04,Away-Player20,Away,Home-Player10,Home-Player14,1.0,True,sample-game-3:2665:2:106151:CARRY,CARRY,,0.04
+Metrica,sample-game-3,Away-Player29:106351:Home-Player13->Home-Player6,106351,4254.04,Away-Player29,Away,Home-Player13,Home-Player6,1.0,True,sample-game-3:2673:2:106338:CARRY,CARRY,,0.72
+Metrica,sample-game-3,Away-Player19:106426:Home-Player10->Home-Player5,106426,4257.04,Away-Player19,Away,Home-Player10,Home-Player5,1.0,False,sample-game-3:2676:2:106395:PASS,PASS,,1.24
+Metrica,sample-game-3,Away-Player24:106951:Home-Player6->Home-Player10,106951,4278.04,Away-Player24,Away,Home-Player6,Home-Player10,1.0,True,sample-game-3:2694:2:106961:BALL LOST,BALL LOST,INTERCEPTION,0.44
+Metrica,sample-game-3,Away-Player19:107051:Home-Player14->Home-Player10,107051,4282.04,Away-Player19,Away,Home-Player14,Home-Player10,1.0,True,sample-game-3:2701:2:107061:CARRY,CARRY,,0.44
+Metrica,sample-game-3,Away-Player30:107376:Home-Player16->Home-Player10,107376,4295.04,Away-Player30,Away,Home-Player16,Home-Player10,1.0,True,sample-game-3:2718:2:107386:PASS,PASS,,0.4
+Metrica,sample-game-3,Away-Player20:108026:Home-Player14->Home-Player10,108026,4321.04,Away-Player20,Away,Home-Player14,Home-Player10,1.0,True,sample-game-3:2744:2:108042:CARRY,CARRY,,0.64
+Metrica,sample-game-3,Away-Player20:109201:Home-Player5->Home-Player14,109201,4368.04,Away-Player20,Away,Home-Player5,Home-Player14,1.0,True,sample-game-3:2771:2:109192:BALL LOST,BALL LOST,,0.32
+Metrica,sample-game-3,Away-Player20:110926:Home-Player10->Home-Player14,110926,4437.04,Away-Player20,Away,Home-Player10,Home-Player14,1.0,True,sample-game-3:2793:2:110908:PASS,PASS,,0.68
+Metrica,sample-game-3,Away-Player33:111176:Home-Player10->Home-Player5,111176,4447.04,Away-Player33,Away,Home-Player10,Home-Player5,1.0,True,sample-game-3:2799:2:111172:PASS,PASS,,0.12
+Metrica,sample-game-3,Away-Player34:111301:Home-Player13->Home-Player15,111301,4452.04,Away-Player34,Away,Home-Player13,Home-Player15,1.0,True,sample-game-3:2804:2:111303:CARRY,CARRY,,0.12
+Metrica,sample-game-3,Away-Player22:111326:Home-Player5->Home-Player15,111326,4453.04,Away-Player22,Away,Home-Player5,Home-Player15,1.0,True,sample-game-3:2804:2:111303:CARRY,CARRY,,0.88
+Metrica,sample-game-3,Away-Player33:111626:Home-Player10->Home-Player14,111626,4465.04,Away-Player33,Away,Home-Player10,Home-Player14,1.0,True,sample-game-3:2817:2:111643:BALL LOST,BALL LOST,CROSS,0.72
+Metrica,sample-game-3,Away-Player34:111626:Home-Player5->Home-Player10,111626,4465.04,Away-Player34,Away,Home-Player5,Home-Player10,1.0,True,sample-game-3:2817:2:111643:BALL LOST,BALL LOST,CROSS,0.72
+Metrica,sample-game-3,Away-Player34:112051:Home-Player10->Home-Player14,112051,4482.04,Away-Player34,Away,Home-Player10,Home-Player14,1.0,True,sample-game-3:2827:2:112066:RECOVERY,RECOVERY,,0.56
+Metrica,sample-game-3,Home-Player14:112101:Away-Player33->Away-Player34,112101,4484.04,Home-Player14,Home,Away-Player33,Away-Player34,1.0,True,sample-game-3:2830:2:112106:CARRY,CARRY,,0.24
+Metrica,sample-game-3,Home-Player14:112176:Away-Player34->Away-Player29,112176,4487.04,Home-Player14,Home,Away-Player34,Away-Player29,1.0,False,sample-game-3:2830:2:112106:CARRY,CARRY,,2.76
+Metrica,sample-game-3,Home-Player13:112201:Away-Player29->Away-Player34,112201,4488.04,Home-Player13,Home,Away-Player29,Away-Player34,1.0,False,sample-game-3:2835:2:112252:PASS,PASS,,2.08
+Metrica,sample-game-3,Home-Player12:114426:Away-Player31->Away-Player32,114426,4577.04,Home-Player12,Home,Away-Player31,Away-Player32,1.0,True,sample-game-3:2896:2:114425:PASS,PASS,,0.0
+Metrica,sample-game-3,Home-Player10:114476:Away-Player34->Away-Player33,114476,4579.04,Home-Player10,Home,Away-Player34,Away-Player33,1.0,True,sample-game-3:2898:2:114473:PASS,PASS,"THROUGH BALL, DEEP BALL",0.08
+Metrica,sample-game-3,Away-Player33:115301:Home-Player10->Home-Player5,115301,4612.04,Away-Player33,Away,Home-Player10,Home-Player5,1.0,False,sample-game-3:2917:2:115225:CARRY,CARRY,,3.0
+Metrica,sample-game-3,Away-Player32:115626:Home-Player6->Home-Player16,115626,4625.04,Away-Player32,Away,Home-Player6,Home-Player16,1.0,True,sample-game-3:2925:2:115618:CARRY,CARRY,,0.28
+Metrica,sample-game-3,Home-Player10:117426:Away-Player20->Away-Player33,117426,4697.04,Home-Player10,Home,Away-Player20,Away-Player33,1.0,True,sample-game-3:2967:2:117420:CARRY,CARRY,,0.24
+Metrica,sample-game-3,Away-Player30:117976:Home-Player15->Home-Player10,117976,4719.04,Away-Player30,Away,Home-Player15,Home-Player10,1.0,True,sample-game-3:2979:2:117953:CARRY,CARRY,,0.92
+Metrica,sample-game-3,Home-Player10:118051:Away-Player30->Away-Player33,118051,4722.04,Home-Player10,Home,Away-Player30,Away-Player33,1.0,False,sample-game-3:2983:2:118019:RECOVERY,RECOVERY,INTERCEPTION,1.16
+Metrica,sample-game-3,Home-Player10:118826:Away-Player33->Away-Player34,118826,4753.04,Home-Player10,Home,Away-Player33,Away-Player34,1.0,True,sample-game-3:3013:2:118825:CARRY,CARRY,,0.04
+Metrica,sample-game-3,Home-Player16:118826:Away-Player30->Away-Player33,118826,4753.04,Home-Player16,Home,Away-Player30,Away-Player33,1.0,True,sample-game-3:3013:2:118825:CARRY,CARRY,,0.04
+Metrica,sample-game-3,Home-Player16:118851:Away-Player33->Away-Player30,118851,4754.04,Home-Player16,Home,Away-Player33,Away-Player30,1.0,False,sample-game-3:3013:2:118825:CARRY,CARRY,,1.04
+Metrica,sample-game-3,Home-Player16:118926:Away-Player30->Away-Player24,118926,4757.04,Home-Player16,Home,Away-Player30,Away-Player24,1.0,True,sample-game-3:3016:2:118917:PASS,PASS,,0.36
+Metrica,sample-game-3,Home-Player12:119301:Away-Player32->Away-Player22,119301,4772.04,Home-Player12,Home,Away-Player32,Away-Player22,1.0,True,sample-game-3:3032:2:119299:PASS,PASS,,0.04
+Metrica,sample-game-3,Home-Player12:119401:Away-Player22->Away-Player32,119401,4776.04,Home-Player12,Home,Away-Player22,Away-Player32,1.0,False,sample-game-3:3034:2:119439:PASS,PASS,,1.56
+Metrica,sample-game-3,Away-Player34:121751:Home-Player16->Home-Player13,121751,4870.04,Away-Player34,Away,Home-Player16,Home-Player13,1.0,False,sample-game-3:3093:2:121707:PASS,PASS,,1.72
+Metrica,sample-game-3,Home-Player15:122801:Away-Player22->Away-Player29,122801,4912.04,Home-Player15,Home,Away-Player22,Away-Player29,1.0,True,sample-game-3:3107:2:122785:CARRY,CARRY,,0.64
+Metrica,sample-game-3,Home-Player13:123801:Away-Player34->Away-Player22,123801,4952.04,Home-Player13,Home,Away-Player34,Away-Player22,1.0,False,sample-game-3:3126:2:123839:RECOVERY,RECOVERY,,1.52
+Metrica,sample-game-3,Away-Player30:124101:Home-Player14->Home-Player5,124101,4964.04,Away-Player30,Away,Home-Player14,Home-Player5,1.0,False,sample-game-3:3138:2:124073:BALL LOST,BALL LOST,,1.08
+Metrica,sample-game-3,Away-Player30:124776:Home-Player16->Home-Player14,124776,4991.04,Away-Player30,Away,Home-Player16,Home-Player14,1.0,True,sample-game-3:3150:2:124799:BALL LOST,BALL LOST,INTERCEPTION,0.92
+Metrica,sample-game-3,Home-Player3:125726:Away-Player30->Away-Player24,125726,5029.04,Home-Player3,Home,Away-Player30,Away-Player24,1.0,False,sample-game-3:3159:2:125684:BALL LOST,BALL LOST,CLEARANCE,1.64
+Metrica,sample-game-3,Away-Player30:125826:Home-Player3->Home-Player12,125826,5033.04,Away-Player30,Away,Home-Player3,Home-Player12,1.0,True,sample-game-3:3162:2:125832:PASS,PASS,,0.28
+Metrica,sample-game-3,Away-Player20:126426:Home-Player14->Home-Player10,126426,5057.04,Away-Player20,Away,Home-Player14,Home-Player10,1.0,False,sample-game-3:3177:2:126400:CARRY,CARRY,,1.04
+Metrica,sample-game-3,Away-Player30:128126:Home-Player16->Home-Player13,128126,5125.04,Away-Player30,Away,Home-Player16,Home-Player13,1.0,True,sample-game-3:3213:2:128130:RECOVERY,RECOVERY,INTERCEPTION,0.24
+Metrica,sample-game-3,Home-Player6:128226:Away-Player30->Away-Player22,128226,5129.04,Home-Player6,Home,Away-Player30,Away-Player22,1.0,True,sample-game-3:3223:2:128227:CARRY,CARRY,,0.04
+Metrica,sample-game-3,Away-Player22:128551:Home-Player12->Home-Player16,128551,5142.04,Away-Player22,Away,Home-Player12,Home-Player16,1.0,False,sample-game-3:3234:2:128622:PASS,PASS,,2.84
+Metrica,sample-game-3,Away-Player34:129251:Home-Player5->Home-Player10,129251,5170.04,Away-Player34,Away,Home-Player5,Home-Player10,1.0,True,sample-game-3:3251:2:129274:CARRY,CARRY,,0.96
+Metrica,sample-game-3,Home-Player3:130401:Away-Player30->Away-Player20,130401,5216.04,Home-Player3,Home,Away-Player30,Away-Player20,1.0,True,sample-game-3:3263:2:130385:CARRY,CARRY,,0.64
+Metrica,sample-game-3,Home-Player13:130426:Away-Player32->Away-Player30,130426,5217.04,Home-Player13,Home,Away-Player32,Away-Player30,1.0,True,sample-game-3:3267:2:130440:RECOVERY,RECOVERY,INTERCEPTION,0.64
+Metrica,sample-game-3,Away-Player22:130476:Home-Player16->Home-Player6,130476,5219.04,Away-Player22,Away,Home-Player16,Home-Player6,1.0,True,sample-game-3:3270:2:130467:CARRY,CARRY,,0.36
+Metrica,sample-game-3,Away-Player33:130476:Home-Player3->Home-Player13,130476,5219.04,Away-Player33,Away,Home-Player3,Home-Player13,1.0,True,sample-game-3:3270:2:130467:CARRY,CARRY,,0.36
+Metrica,sample-game-3,Away-Player30:130501:Home-Player13->Home-Player3,130501,5220.04,Away-Player30,Away,Home-Player13,Home-Player3,1.0,True,sample-game-3:3272:2:130497:CARRY,CARRY,,0.12
+Metrica,sample-game-3,Away-Player30:130551:Home-Player3->Home-Player16,130551,5222.04,Away-Player30,Away,Home-Player3,Home-Player16,1.0,True,sample-game-3:3273:2:130540:PASS,PASS,,0.44
+Metrica,sample-game-3,Away-Player24:130701:Home-Player5->Home-Player6,130701,5228.04,Away-Player24,Away,Home-Player5,Home-Player6,1.0,True,sample-game-3:3279:2:130695:PASS,PASS,,0.2
+Metrica,sample-game-3,Away-Player35:131301:Home-Player10->Home-Player6,131301,5252.04,Away-Player35,Away,Home-Player10,Home-Player6,1.0,False,sample-game-3:3318:2:131365:RECOVERY,RECOVERY,INTERCEPTION,2.52
+Metrica,sample-game-3,Home-Player5:132401:Away-Player33->Away-Player34,132401,5296.04,Home-Player5,Home,Away-Player33,Away-Player34,1.0,False,sample-game-3:3336:2:132347:RECOVERY,RECOVERY,,2.08
+Metrica,sample-game-3,Away-Player30:132701:Home-Player10->Home-Player5,132701,5308.04,Away-Player30,Away,Home-Player10,Home-Player5,1.0,True,sample-game-3:3356:2:132718:PASS,PASS,CROSS,0.68
+Metrica,sample-game-3,Away-Player30:132726:Home-Player5->Home-Player10,132726,5309.04,Away-Player30,Away,Home-Player5,Home-Player10,1.0,True,sample-game-3:3356:2:132718:PASS,PASS,CROSS,0.32
+Metrica,sample-game-3,Home-Player10:132851:Away-Player20->Away-Player30,132851,5314.04,Home-Player10,Home,Away-Player20,Away-Player30,1.0,False,sample-game-3:3359:2:132791:RECOVERY,RECOVERY,,2.32
+Metrica,sample-game-3,Home-Player10:132876:Away-Player30->Away-Player20,132876,5315.04,Home-Player10,Home,Away-Player30,Away-Player20,1.0,False,sample-game-3:3359:2:132791:RECOVERY,RECOVERY,,3.32
+Metrica,sample-game-3,Home-Player12:134276:Away-Player31->Away-Player32,134276,5371.04,Home-Player12,Home,Away-Player31,Away-Player32,1.0,True,sample-game-3:3399:2:134266:CARRY,CARRY,,0.4
+Metrica,sample-game-3,Home-Player17:135426:Away-Player32->Away-Player22,135426,5417.04,Home-Player17,Home,Away-Player32,Away-Player22,1.0,False,sample-game-3:3409:2:135386:CARRY,CARRY,,1.56
+Metrica,sample-game-3,Home-Player17:135751:Away-Player31->Away-Player32,135751,5430.04,Home-Player17,Home,Away-Player31,Away-Player32,1.0,True,sample-game-3:3422:2:135732:BALL LOST,BALL LOST,INTERCEPTION,0.72
+Metrica,sample-game-3,Home-Player17:135776:Away-Player32->Away-Player31,135776,5431.04,Home-Player17,Home,Away-Player32,Away-Player31,1.0,True,sample-game-3:3423:2:135779:RECOVERY,RECOVERY,INTERCEPTION,0.12
+Metrica,sample-game-3,Away-Player20:136851:Home-Player10->Home-Player5,136851,5474.04,Away-Player20,Away,Home-Player10,Home-Player5,1.0,True,sample-game-3:3466:2:136826:CARRY,CARRY,,1.0
+Metrica,sample-game-3,Away-Player20:137126:Home-Player5->Home-Player10,137126,5485.04,Away-Player20,Away,Home-Player5,Home-Player10,1.0,False,sample-game-3:3474:2:137086:CARRY,CARRY,,1.6
+Metrica,sample-game-3,Away-Player22:138426:Home-Player17->Home-Player6,138426,5537.04,Away-Player22,Away,Home-Player17,Home-Player6,1.0,False,sample-game-3:3482:2:138383:RECOVERY,RECOVERY,INTERCEPTION,1.64
+Metrica,sample-game-3,Home-Player16:139951:Away-Player22->Away-Player29,139951,5598.04,Home-Player16,Home,Away-Player22,Away-Player29,1.0,True,sample-game-3:3530:2:139958:CARRY,CARRY,,0.28
+Metrica,sample-game-3,Home-Player5:140001:Away-Player22->Away-Player30,140001,5600.04,Home-Player5,Home,Away-Player22,Away-Player30,1.0,True,sample-game-3:3532:2:139989:CARRY,CARRY,,0.48
+Metrica,sample-game-3,Home-Player17:141901:Away-Player35->Away-Player29,141901,5676.04,Home-Player17,Home,Away-Player35,Away-Player29,1.0,True,sample-game-3:3575:2:141922:RECOVERY,RECOVERY,,0.8
+Metrica,sample-game-3,Away-Player29:141951:Home-Player3->Home-Player17,141951,5678.04,Away-Player29,Away,Home-Player3,Home-Player17,1.0,False,sample-game-3:3575:2:141922:RECOVERY,RECOVERY,,1.2
+Metrica,sample-game-3,Away-Player35:141951:Home-Player13->Home-Player15,141951,5678.04,Away-Player35,Away,Home-Player13,Home-Player15,1.0,False,sample-game-3:3575:2:141922:RECOVERY,RECOVERY,,1.2
+Metrica,sample-game-3,Away-Player29:141976:Home-Player17->Home-Player15,141976,5679.04,Away-Player29,Away,Home-Player17,Home-Player15,1.0,True,sample-game-3:3578:2:141986:RECOVERY,RECOVERY,,0.52
+Metrica,sample-game-3,Home-Player10:142101:Away-Player20->Away-Player34,142101,5684.04,Home-Player10,Home,Away-Player20,Away-Player34,1.0,False,sample-game-3:3582:2:142157:PASS,PASS,,2.24
+Metrica,sample-game-3,Home-Player10:142126:Away-Player34->Away-Player20,142126,5685.04,Home-Player10,Home,Away-Player34,Away-Player20,1.0,False,sample-game-3:3582:2:142157:PASS,PASS,,1.24
+Metrica,sample-game-3,Home-Player14:142226:Away-Player35->Away-Player32,142226,5689.04,Home-Player14,Home,Away-Player35,Away-Player32,1.0,True,sample-game-3:3585:2:142248:CARRY,CARRY,,0.88
+Metrica,sample-game-3,Home-Player17:142426:Away-Player34->Away-Player20,142426,5697.04,Home-Player17,Home,Away-Player34,Away-Player20,1.0,True,sample-game-3:3589:2:142441:RECOVERY,RECOVERY,INTERCEPTION,0.68
+Metrica,sample-game-3,Home-Player6:142426:Away-Player35->Away-Player32,142426,5697.04,Home-Player6,Home,Away-Player35,Away-Player32,1.0,True,sample-game-3:3589:2:142441:RECOVERY,RECOVERY,INTERCEPTION,0.68
+Metrica,sample-game-3,Away-Player20:142476:Home-Player17->Home-Player3,142476,5699.04,Away-Player20,Away,Home-Player17,Home-Player3,1.0,True,sample-game-3:3592:2:142474:CARRY,CARRY,,0.04
+Metrica,sample-game-3,Home-Player6:142676:Away-Player32->Away-Player31,142676,5707.04,Home-Player6,Home,Away-Player32,Away-Player31,1.0,True,sample-game-3:3601:2:142650:CARRY,CARRY,,1.0

@@ -291,3 +291,36 @@ def test_latest_evaluation_api_404_then_returns_summary(tmp_path) -> None:
     assert response.status_code == 200
     assert response.json()["summary"] == payload["summary"]
     assert "analyses" not in response.json()
+
+
+def test_marking_validation_api_returns_compact_research_gates() -> None:
+    """Expose source-normalized evidence without inventing a passed human gate."""
+    path = analysis_service.settings.project_root / "outputs" / "marking_network" / "report.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    previous = path.read_text(encoding="utf-8") if path.exists() else None
+    payload = {
+        "schema_version": 2,
+        "parameters": {"distance_threshold_metres": 5.0},
+        "validation_parameters": {"minimum_human_reviews": 12},
+        "source_summary": {"Metrica": {"game_count": 3}},
+        "visibility_normalization": {"comparison": {"available": True}},
+        "threshold_stability": {"Metrica": {"overall_stability_passed": False}},
+        "construct_validity": {"gate_passed": False},
+        "construct_validity_candidates": [{"candidate_id": "g1:1"}],
+        "target_switch_alignment": [],
+        "cross_layer_preregistration": {"status": "blocked_by_construct_validity_gate"},
+        "limitations": ["Proxy edges are not tactical intent."],
+    }
+    try:
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        response = client.get("/api/football/evaluation/marking-network-validity")
+        assert response.status_code == 200
+        body = response.json()
+        assert body["construct_validity"]["gate_passed"] is False
+        assert body["cross_layer_preregistration"]["status"] == "blocked_by_construct_validity_gate"
+        assert body["artifacts"]["candidates"].endswith("construct_validity_candidates.csv")
+    finally:
+        if previous is None:
+            path.unlink(missing_ok=True)
+        else:
+            path.write_text(previous, encoding="utf-8")

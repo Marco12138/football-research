@@ -12,3 +12,9 @@ router = APIRouter(prefix="/api/football/evaluation", tags=["football evaluation
 def latest_evaluation(request: Request):
     """Return the latest compact v1/v2 comparison summary."""
     return request.app.state.analysis_service.load_latest_evaluation()
+
+
+@router.get("/marking-network-validity")
+def marking_network_validity(request: Request):
+    """Return visibility, threshold and construct-validity gate evidence."""
+    return request.app.state.analysis_service.load_marking_validation()

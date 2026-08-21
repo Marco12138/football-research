@@ -365,6 +365,49 @@ class MarkingNetworkConfig:
 
 
 @dataclass(frozen=True)
+class MarkingValidationConfig:
+    """Predeclared gates for validating marking-network proxy measures.
+
+    These thresholds govern descriptive robustness and construct-review
+    readiness. They are research gates, not tuned football-performance scores.
+    """
+
+    event_alignment_window_seconds: float = 1.0
+    switch_permutation_replicates: int = 1000
+    random_seed: int = 20260821
+    minimum_human_reviews: int = 12
+    minimum_positive_review_rate: float = 0.70
+    minimum_threshold_rank_correlation: float = 0.70
+    maximum_entropy_absolute_change: float = 0.10
+    bootstrap_replicates: int = 2000
+    cross_layer_primary_hypothesis: str = (
+        "Phase-2 threat-opponent constraint is positively associated with "
+        "marking-proxy duration within each provider."
+    )
+
+    def validate(self) -> None:
+        """Reject settings that would make validation gates ambiguous."""
+        if self.event_alignment_window_seconds <= 0:
+            raise ValueError("event_alignment_window_seconds must be positive")
+        if self.switch_permutation_replicates < 200:
+            raise ValueError("switch_permutation_replicates must be at least 200")
+        if self.minimum_human_reviews < 1:
+            raise ValueError("minimum_human_reviews must be positive")
+        if not 0 <= self.minimum_positive_review_rate <= 1:
+            raise ValueError("minimum_positive_review_rate must be in [0, 1]")
+        if not -1 <= self.minimum_threshold_rank_correlation <= 1:
+            raise ValueError("minimum_threshold_rank_correlation must be in [-1, 1]")
+        if self.maximum_entropy_absolute_change < 0:
+            raise ValueError("maximum_entropy_absolute_change cannot be negative")
+        if self.bootstrap_replicates < 200:
+            raise ValueError("bootstrap_replicates must be at least 200")
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return validation settings in a JSON-compatible representation."""
+        return asdict(self)
+
+
+@dataclass(frozen=True)
 class EventTrackingAlignmentConfig:
     """Transparent event-to-tracking alignment quality thresholds."""
 

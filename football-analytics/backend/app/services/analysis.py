@@ -1790,6 +1790,32 @@ class AnalysisService:
             "artifacts": payload.get("artifacts", {}),
         }
 
+    def load_marking_validation(self) -> dict[str, Any]:
+        """Return the latest source-isolated marking-proxy validation report."""
+        path = self.settings.project_root / "outputs" / "marking_network" / "report.json"
+        if not path.exists():
+            raise FileNotFoundError("No marking-network validation report is available.")
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        return {
+            "schema_version": payload.get("schema_version"),
+            "parameters": payload.get("parameters", {}),
+            "validation_parameters": payload.get("validation_parameters", {}),
+            "source_summary": payload.get("source_summary", {}),
+            "visibility_normalization": payload.get("visibility_normalization", {}),
+            "threshold_stability": payload.get("threshold_stability", {}),
+            "construct_validity": payload.get("construct_validity", {}),
+            "construct_validity_candidates": payload.get("construct_validity_candidates", []),
+            "target_switch_alignment": payload.get("target_switch_alignment", []),
+            "cross_layer_preregistration": payload.get("cross_layer_preregistration", {}),
+            "limitations": payload.get("limitations", []),
+            "artifacts": {
+                "report": "outputs/marking_network/report.md",
+                "candidates": "outputs/marking_network/construct_validity_candidates.csv",
+                "reviews": "outputs/marking_network/construct_validity_reviews.csv",
+                "switch_alignment": "outputs/marking_network/target_switch_event_alignment.csv",
+            },
+        }
+
     def _evaluate_revision(
         self,
         record,
