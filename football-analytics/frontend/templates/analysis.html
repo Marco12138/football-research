@@ -250,6 +250,7 @@
         <div class="defensive-interaction-controls">
           <label><span data-i18n="defense.anchorShot">{{ t('defense.anchorShot') }}</span><select id="defensive-anchor"></select></label>
           <label><span data-i18n="defense.defender">{{ t('defense.defender') }}</span><select id="defensive-player"></select></label>
+          <label><span data-i18n="trajectory.mode">{{ t('trajectory.mode') }}</span><select id="defensive-view-mode"><option value="forces" data-i18n="trajectory.modeForces">{{ t('trajectory.modeForces') }}</option><option value="trajectory" data-i18n="trajectory.modeTrajectory">{{ t('trajectory.modeTrajectory') }}</option></select></label>
           <label><span data-i18n="replay.speed">{{ t('replay.speed') }}</span><select id="defensive-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
         </div>
       </div>
@@ -267,6 +268,19 @@
             <label class="inline-check"><input id="defensive-layer-forces" type="checkbox" checked><span data-i18n="defense.layer.forces">{{ t('defense.layer.forces') }}</span></label>
             <label class="inline-check"><input id="defensive-layer-trajectories" type="checkbox" checked><span data-i18n="defense.layer.trajectories">{{ t('defense.layer.trajectories') }}</span></label>
           </div>
+          <div id="trajectory-controls" class="trajectory-controls" hidden>
+            <label><span data-i18n="trajectory.entity">{{ t('trajectory.entity') }}</span><select id="trajectory-entity"><option value="player" data-i18n="trajectory.player">{{ t('trajectory.player') }}</option><option value="ball" data-i18n="trajectory.ball">{{ t('trajectory.ball') }}</option></select></label>
+            <label id="trajectory-player-label"><span data-i18n="trajectory.selectedPlayer">{{ t('trajectory.selectedPlayer') }}</span><select id="trajectory-player"></select></label>
+            <label><span data-i18n="trajectory.horizon">{{ t('trajectory.horizon') }}</span><select id="trajectory-horizon"><option value="0.2">0.2s</option><option value="0.4">0.4s</option><option value="1" selected>1s</option><option value="2">2s</option><option value="3">3s</option></select></label>
+            <label><span data-i18n="trajectory.rangeModel">{{ t('trajectory.rangeModel') }}</span><select id="trajectory-range-model"><option value="constant_velocity">CV</option><option value="constant_acceleration">CA</option><option value="phase2" data-i18n="trajectory.phase2Legacy">{{ t('trajectory.phase2Legacy') }}</option><option value="phase2_causal" data-i18n="trajectory.phase2Causal" selected>{{ t('trajectory.phase2Causal') }}</option></select></label>
+            <div class="trajectory-range-switches" aria-label="Empirical prediction ranges">
+              <label class="inline-check"><input id="trajectory-range-50" type="checkbox"><span>50%</span></label>
+              <label class="inline-check"><input id="trajectory-range-80" type="checkbox" checked><span>80%</span></label>
+              <label class="inline-check"><input id="trajectory-range-95" type="checkbox"><span>95%</span></label>
+            </div>
+            <p id="trajectory-status" class="note" role="status"></p>
+            <p class="trajectory-boundary" data-i18n="trajectory.boundary">{{ t('trajectory.boundary') }}</p>
+          </div>
         </div>
         <aside class="defensive-interaction-facts">
           <strong id="defensive-clock">--:--</strong>
@@ -281,6 +295,12 @@
             <span><i class="legend-line force-model"></i><span data-i18n="defense.legend.model">{{ t('defense.legend.model') }}</span></span>
           </div>
           <p id="defensive-status" class="note" role="status"></p>
+          <div id="event-alignment-quality" class="event-alignment-quality" hidden>
+            <strong data-i18n="alignment.title">{{ t('alignment.title') }}</strong>
+            <span id="event-alignment-summary">--</span>
+            <span id="event-alignment-current">--</span>
+            <small data-i18n="alignment.boundary">{{ t('alignment.boundary') }}</small>
+          </div>
           <ul id="defensive-limitations" class="compact-list"></ul>
         </aside>
       </div>

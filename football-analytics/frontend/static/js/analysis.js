@@ -13,6 +13,8 @@ const defensiveState = {
   playing: false,
   timer: null,
 };
+const trajectoryState = {payload: null, loading: false};
+const alignmentState = {payload: null, loading: false};
 const animationState = {
   manifest: null,
   fullManifest: null,
@@ -87,8 +89,51 @@ async function fetchDefensiveInteraction(anchorFrame = null) {
       t("defense.ready", {frames: payload.frame_count});
     renderDefensiveEvaluation(payload);
     renderDefensiveFrame();
+    await fetchEventAlignment(payload.anchor_event?.frame_id);
+    if (document.getElementById("defensive-view-mode").value === "trajectory") {
+      await fetchTrajectoryComparison();
+    }
   } catch (error) {
     document.getElementById("defensive-status").textContent = error.message;
+  }
+}
+
+async function fetchEventAlignment(frameId) {
+  const box = document.getElementById("event-alignment-quality");
+  if (!box || frameId === undefined || frameId === null) return;
+  alignmentState.loading = true;
+  try {
+    const query = new URLSearchParams({
+      revision: String(defensiveState.revision),
+      frame_id: String(frameId),
+    });
+    const payload = await apiFetch(
+      `/api/football/analyses/${analysisId}/event-alignment?${query.toString()}`,
+    );
+    alignmentState.payload = payload;
+    const summary = payload.summary || {};
+    document.getElementById("event-alignment-summary").textContent = t(
+      summary.quality_gate_passed ? "alignment.summaryPassed" : "alignment.summaryFailed",
+      {rate: formatPercent(summary.match_rate), matched: summary.matched_event_count || 0},
+    );
+    const row = payload.selected_events?.[0];
+    const distance = Number(row?.minimum_actor_ball_distance);
+    const offset = Number(row?.offset_seconds);
+    document.getElementById("event-alignment-current").textContent = row
+      ? t("alignment.current", {
+          status: t(`alignment.status.${row.alignment_status || "unavailable"}`),
+          distance: Number.isFinite(distance) ? distance.toFixed(2) : "--",
+          offset: Number.isFinite(offset) ? offset.toFixed(2) : "--",
+        })
+      : t("alignment.noCurrent");
+    box.hidden = false;
+  } catch (error) {
+    alignmentState.payload = null;
+    box.hidden = false;
+    document.getElementById("event-alignment-summary").textContent = error.message;
+    document.getElementById("event-alignment-current").textContent = t("alignment.noCurrent");
+  } finally {
+    alignmentState.loading = false;
   }
 }
 
@@ -118,6 +163,76 @@ function populateDefensivePlayers(payload) {
   if (preferred && ids.has(preferred)) select.value = preferred;
 }
 
+async function fetchTrajectoryComparison() {
+  if (document.getElementById("defensive-view-mode").value !== "trajectory") return;
+  const status = document.getElementById("trajectory-status");
+  const anchor = document.getElementById("defensive-anchor").value;
+  const entityType = document.getElementById("trajectory-entity").value;
+  const player = document.getElementById("trajectory-player").value
+    || document.getElementById("defensive-player").value;
+  const horizon = document.getElementById("trajectory-horizon").value;
+  status.textContent = t("trajectory.loading");
+  trajectoryState.loading = true;
+  try {
+    const query = new URLSearchParams({
+      revision: String(defensiveState.revision),
+      anchor_frame: anchor,
+      entity_type: entityType,
+      horizon_seconds: horizon,
+    });
+    if (entityType === "player" && player) query.set("entity_id", player);
+    const payload = await apiFetch(
+      `/api/football/analyses/${analysisId}/trajectory-comparison?${query.toString()}`,
+    );
+    trajectoryState.payload = payload;
+    populateTrajectoryPlayers(payload);
+    renderTrajectoryCalibrationStatus(payload);
+    renderDefensiveFrame();
+  } catch (error) {
+    trajectoryState.payload = null;
+    status.textContent = error.message;
+    renderDefensiveFrame();
+  } finally {
+    trajectoryState.loading = false;
+  }
+}
+
+function populateTrajectoryPlayers(payload) {
+  const select = document.getElementById("trajectory-player");
+  if (!select.options.length) {
+    select.innerHTML = (payload.entity_options || []).map((player) =>
+      `<option value="${escapeHtml(player.id)}">${escapeHtml(player.id)} · ${escapeHtml(player.team || "")}</option>`,
+    ).join("");
+  }
+  if (payload.entity_type === "player") select.value = payload.entity_id;
+}
+
+function renderTrajectoryCalibrationStatus(payload) {
+  const status = document.getElementById("trajectory-status");
+  if (!payload?.entity_type) return;
+  const entity = payload.entity_type === "ball" ? t("trajectory.ball") : payload.entity_id;
+  const base = t("trajectory.ready", {
+    entity,
+    models: Object.keys(payload.predictions || {}).length,
+  });
+  const causalGate = payload.causal_phase2_evaluation?.gate;
+  const causal = causalGate
+    ? ` ${t(causalGate.passed ? "trajectory.causalPassed" : "trajectory.causalFailed")}`
+    : "";
+  const model = document.getElementById("trajectory-range-model").value;
+  const row = payload.empirical_ranges?.[model]?.p80;
+  if (!row) {
+    status.textContent = `${base}${causal}`;
+    return;
+  }
+  const coverage = Number(row.actual_coverage || 0) * 100;
+  status.textContent = `${base}${causal} ${
+    row.status === "passed_empirical_80_range"
+      ? t("trajectory.calibrationPassed", {coverage: coverage.toFixed(1)})
+      : t("trajectory.calibrationFailed", {coverage: coverage.toFixed(1)})
+  }`;
+}
+
 function renderDefensiveFrame() {
   const payload = defensiveState.payload;
   if (!payload?.frames?.length) return;
@@ -130,12 +245,14 @@ function renderDefensiveFrame() {
   }
   drawPitchLines(context, canvas.width, canvas.height);
   drawDefensivePlayers(context, canvas, frame);
-  if (document.getElementById("defensive-layer-forces").checked) {
+  const trajectoryMode = document.getElementById("defensive-view-mode").value === "trajectory";
+  if (!trajectoryMode && document.getElementById("defensive-layer-forces").checked) {
     drawDefensiveForces(context, canvas, frame);
   }
-  if (document.getElementById("defensive-layer-trajectories").checked) {
+  if (!trajectoryMode && document.getElementById("defensive-layer-trajectories").checked) {
     drawDefensivePrediction(context, canvas, frame);
   }
+  if (trajectoryMode) drawTrajectoryComparison(context, canvas);
   if (frame.ball?.observed && frame.ball.location) {
     const ball = defensiveCanvasPoint(canvas, frame.ball.location);
     context.beginPath();
@@ -162,6 +279,76 @@ function renderDefensiveFrame() {
     `${defensiveState.frameIndex + 1} / ${payload.frames.length}`;
   document.getElementById("defensive-timeline").value = defensiveState.frameIndex;
   renderDefensiveExplanation(frame, selected);
+}
+
+function drawTrajectoryComparison(context, canvas) {
+  const payload = trajectoryState.payload;
+  if (!payload?.actual?.length) return;
+  const colors = {
+    actual: "#24a866",
+    constant_velocity: "#1f73c9",
+    constant_acceleration: "#d89400",
+    phase2: "#b04ad9",
+    phase2_causal: "#1f8a5b",
+  };
+  drawTrajectoryPath(context, canvas, payload.actual, colors.actual, 4, []);
+  for (const model of ["constant_velocity", "constant_acceleration", "phase2", "phase2_causal"]) {
+    const path = payload.predictions?.[model];
+    if (path?.length) drawTrajectoryPath(
+      context,
+      canvas,
+      path,
+      colors[model],
+      3,
+      model.startsWith("phase2") ? [8, 5] : [],
+    );
+  }
+  const rangeModel = document.getElementById("trajectory-range-model").value;
+  const endpoint = payload.predictions?.[rangeModel]?.at(-1);
+  if (!endpoint) return;
+  for (const level of [50, 80, 95]) {
+    if (!document.getElementById(`trajectory-range-${level}`).checked) continue;
+    const range = payload.empirical_ranges?.[rangeModel]?.[`p${level}`];
+    if (!range?.radius) continue;
+    const point = trajectoryCanvasPoint(canvas, endpoint);
+    context.beginPath();
+    context.arc(point.x, point.y, Number(range.radius) / 105 * canvas.width, 0, Math.PI * 2);
+    context.fillStyle = `rgba(31, 115, 201, ${level === 50 ? 0.16 : level === 80 ? 0.10 : 0.06})`;
+    context.fill();
+    context.strokeStyle = range.status === "calibration_failed" ? "#b42318" : "#1f73c9";
+    context.lineWidth = 1.5;
+    context.setLineDash(range.status === "calibration_failed" ? [5, 4] : []);
+    context.stroke();
+    context.setLineDash([]);
+  }
+}
+
+function drawTrajectoryPath(context, canvas, points, color, width, dash) {
+  if (!points?.length) return;
+  context.save();
+  context.beginPath();
+  points.forEach((point, index) => {
+    const pixel = trajectoryCanvasPoint(canvas, point);
+    if (index === 0) context.moveTo(pixel.x, pixel.y);
+    else context.lineTo(pixel.x, pixel.y);
+  });
+  context.strokeStyle = color;
+  context.lineWidth = width;
+  context.setLineDash(dash);
+  context.stroke();
+  const endpoint = trajectoryCanvasPoint(canvas, points.at(-1));
+  context.beginPath();
+  context.arc(endpoint.x, endpoint.y, 5, 0, Math.PI * 2);
+  context.fillStyle = color;
+  context.fill();
+  context.restore();
+}
+
+function trajectoryCanvasPoint(canvas, point) {
+  return {
+    x: Number(point.display_x) / 120 * canvas.width,
+    y: Number(point.display_y) / 80 * canvas.height,
+  };
 }
 
 function drawDefensiveControl(context, canvas, field) {
@@ -325,14 +512,23 @@ function renderDefensiveEvaluation(payload) {
   const heldOut = evaluation.selected_match_held_out_metrics || [];
   const metric = (model) => heldOut.find((row) => row.model === model)?.position_rmse;
   const cross = evaluation.cross_validation_one_second_mean_rmse || {};
+  const metricaCausal = evaluation.metrica_causal || {};
+  const metricaCausalRmse = metricaCausal.one_second_mean_rmse || {};
+  const metricaCausalLine = metricaCausal.available
+    ? `<span><b>${t("defense.metricaCausal")}</b>${formatRmse(metricaCausalRmse.constant_velocity)} → ${formatRmse(metricaCausalRmse.phase2)} · ${t("defense.relativeImprovement", {rate: formatPercent(metricaCausal.relative_improvement)})}</span>`
+    : "";
   const skillcorner = evaluation.skillcorner_replication || {};
   const skillRmse = skillcorner.one_second_mean_rmse || {};
+  const replicationLabel = skillcorner.causal
+    ? "defense.skillcornerCausalReplication"
+    : "defense.skillcornerReplication";
   const replicationLine = skillcorner.available
-    ? `<span><b>${t("defense.skillcornerReplication", {matches: skillcorner.match_count})}</b>${formatRmse(skillRmse.constant_velocity)} → ${formatRmse(skillRmse.phase2)} · ${t("defense.signAgreement", {rate: formatPercent(skillcorner.coefficient_sign_agreement_rate)})}</span>`
+    ? `<span><b>${t(replicationLabel, {matches: skillcorner.match_count})}</b>${formatRmse(skillRmse.constant_velocity)} → ${formatRmse(skillRmse.phase2)} · ${t("defense.signAgreement", {rate: formatPercent(skillcorner.coefficient_sign_agreement_rate)})}</span>`
     : `<span><b>${t("defense.skillcornerReplicationPending")}</b></span>`;
   document.getElementById("defensive-evaluation-summary").innerHTML = `
     <span><b>${t("defense.selectedHeldOut")}</b>${formatRmse(metric("constant_velocity"))} → ${formatRmse(metric("phase2"))}</span>
     <span><b>${t("defense.crossValidation")}</b>${formatRmse(cross.constant_velocity)} → ${formatRmse(cross.phase2)}</span>
+    ${metricaCausalLine}
     ${replicationLine}
   `;
   const ablations = evaluation.ablation || [];
@@ -2386,12 +2582,43 @@ document.getElementById("defensive-timeline").addEventListener("input", (event) 
   stopDefensivePlayback();
   setDefensiveFrame(event.currentTarget.value);
 });
-document.getElementById("defensive-player").addEventListener("change", renderDefensiveFrame);
+document.getElementById("defensive-player").addEventListener("change", (event) => {
+  renderDefensiveFrame();
+  const trajectoryPlayer = document.getElementById("trajectory-player");
+  if (trajectoryPlayer.options.length) trajectoryPlayer.value = event.currentTarget.value;
+  if (document.getElementById("defensive-view-mode").value === "trajectory") {
+    fetchTrajectoryComparison();
+  }
+});
 document.getElementById("defensive-anchor").addEventListener("change", (event) => {
   fetchDefensiveInteraction(Number(event.currentTarget.value));
 });
 for (const id of ["defensive-layer-control", "defensive-layer-forces", "defensive-layer-trajectories"]) {
   document.getElementById(id).addEventListener("change", renderDefensiveFrame);
+}
+document.getElementById("defensive-view-mode").addEventListener("change", (event) => {
+  const enabled = event.currentTarget.value === "trajectory";
+  document.getElementById("trajectory-controls").hidden = !enabled;
+  if (enabled) fetchTrajectoryComparison();
+  else renderDefensiveFrame();
+});
+document.getElementById("trajectory-entity").addEventListener("change", (event) => {
+  const ballMode = event.currentTarget.value === "ball";
+  document.getElementById("trajectory-player-label").hidden = ballMode;
+  if (ballMode) {
+    document.getElementById("trajectory-horizon").value = "0.4";
+    document.getElementById("trajectory-range-model").value = "constant_velocity";
+  }
+  fetchTrajectoryComparison();
+});
+document.getElementById("trajectory-player").addEventListener("change", fetchTrajectoryComparison);
+document.getElementById("trajectory-horizon").addEventListener("change", fetchTrajectoryComparison);
+document.getElementById("trajectory-range-model").addEventListener("change", () => {
+  renderTrajectoryCalibrationStatus(trajectoryState.payload || {});
+  renderDefensiveFrame();
+});
+for (const level of [50, 80, 95]) {
+  document.getElementById(`trajectory-range-${level}`).addEventListener("change", renderDefensiveFrame);
 }
 
 // Re-render all dynamic sections in the newly selected language without

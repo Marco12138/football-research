@@ -235,6 +235,132 @@ class InteractionFieldConfig:
 
 
 @dataclass(frozen=True)
+class TrajectoryBaselineConfig:
+    """Shared settings for deterministic trajectory baselines and calibration."""
+
+    history_seconds: float = 1.0
+    cv_history_seconds: float = 0.2
+    horizons_seconds: tuple[float, ...] = (0.2, 0.4, 1.0, 2.0, 3.0)
+    sample_step_seconds: float = 1.0
+    player_max_speed: float = 12.0
+    player_max_acceleration: float = 8.0
+    ball_max_speed: float = 35.0
+    ball_max_acceleration: float = 30.0
+    player_miss_threshold: float = 2.0
+    ball_miss_threshold: float = 5.0
+    calibration_quantiles: tuple[float, ...] = (0.5, 0.8, 0.95)
+    coverage_lower_bound: float = 0.75
+    coverage_upper_bound: float = 0.85
+    timestamp_tolerance_frames: float = 0.55
+
+    def validate(self) -> None:
+        """Reject settings that would make evaluation or calibration ambiguous."""
+        if self.history_seconds <= 0 or self.cv_history_seconds <= 0:
+            raise ValueError("Trajectory history windows must be positive.")
+        if self.cv_history_seconds > self.history_seconds:
+            raise ValueError("CV history cannot exceed the fitted history window.")
+        if not self.horizons_seconds or any(value <= 0 for value in self.horizons_seconds):
+            raise ValueError("Trajectory horizons must be positive.")
+        if tuple(sorted(self.horizons_seconds)) != self.horizons_seconds:
+            raise ValueError("Trajectory horizons must be sorted.")
+        if self.sample_step_seconds <= 0:
+            raise ValueError("sample_step_seconds must be positive.")
+        if min(
+            self.player_max_speed,
+            self.player_max_acceleration,
+            self.ball_max_speed,
+            self.ball_max_acceleration,
+            self.player_miss_threshold,
+            self.ball_miss_threshold,
+        ) <= 0:
+            raise ValueError("Physical caps and miss thresholds must be positive.")
+        if any(not 0 < value < 1 for value in self.calibration_quantiles):
+            raise ValueError("Calibration quantiles must stay within (0, 1).")
+        if not 0 < self.coverage_lower_bound < self.coverage_upper_bound < 1:
+            raise ValueError("Coverage gate bounds must stay within (0, 1).")
+        if not 0 < self.timestamp_tolerance_frames <= 1:
+            raise ValueError("timestamp_tolerance_frames must stay within (0, 1].")
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return trajectory settings in a JSON-compatible representation."""
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class CausalValidationConfig:
+    """Predeclared robustness gates for causal defensive forecasting."""
+
+    bootstrap_replicates: int = 2000
+    bootstrap_block_seconds: float = 10.0
+    bootstrap_seed: int = 20260821
+    alignment_event_window_seconds: float = 0.5
+    possession_shift_seconds: tuple[float, ...] = (0.0, 0.2, 0.4, 1.0)
+    minimum_practical_improvement: float = 0.01
+    cross_source_positive_fold_rate: float = 0.7
+
+    def validate(self) -> None:
+        """Reject settings that could make the robustness gate ambiguous."""
+        if self.bootstrap_replicates < 200:
+            raise ValueError("bootstrap_replicates must be at least 200")
+        if self.bootstrap_block_seconds <= 0:
+            raise ValueError("bootstrap_block_seconds must be positive")
+        if self.alignment_event_window_seconds <= 0:
+            raise ValueError("alignment_event_window_seconds must be positive")
+        if not self.possession_shift_seconds or self.possession_shift_seconds[0] != 0:
+            raise ValueError("possession_shift_seconds must start at zero")
+        if any(value < 0 for value in self.possession_shift_seconds):
+            raise ValueError("possession shifts cannot be negative")
+        if not 0 <= self.minimum_practical_improvement < 1:
+            raise ValueError("minimum_practical_improvement must be in [0, 1)")
+        if not 0 < self.cross_source_positive_fold_rate <= 1:
+            raise ValueError("cross_source_positive_fold_rate must be in (0, 1]")
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return robustness settings in a JSON-compatible representation."""
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class EventTrackingAlignmentConfig:
+    """Transparent event-to-tracking alignment quality thresholds."""
+
+    search_window_frames: int = 5
+    matched_distance_metres: float = 3.5
+    acceleration_candidate_distance_metres: float = 3.0
+    verified_offset_seconds: float = 0.2
+    minimum_match_rate: float = 0.8
+    on_ball_event_types: tuple[str, ...] = (
+        "PASS",
+        "SHOT",
+        "CARRY",
+        "SET PIECE",
+        "BALL LOST",
+        "RECOVERY",
+    )
+
+    def validate(self) -> None:
+        """Reject thresholds that would make alignment evidence ambiguous."""
+        if self.search_window_frames < 0:
+            raise ValueError("search_window_frames cannot be negative.")
+        if self.matched_distance_metres <= 0:
+            raise ValueError("matched_distance_metres must be positive.")
+        if not 0 < self.acceleration_candidate_distance_metres <= self.matched_distance_metres:
+            raise ValueError(
+                "acceleration_candidate_distance_metres must fit the match threshold."
+            )
+        if self.verified_offset_seconds < 0:
+            raise ValueError("verified_offset_seconds cannot be negative.")
+        if not 0 < self.minimum_match_rate <= 1:
+            raise ValueError("minimum_match_rate must stay within (0, 1].")
+        if not self.on_ball_event_types:
+            raise ValueError("At least one on-ball event type is required.")
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return alignment settings in a JSON-compatible representation."""
+        return asdict(self)
+
+
+@dataclass(frozen=True)
 class KeyMomentScoreConfig:
     """Transparent weights for deterministic key-moment importance scores."""
 

@@ -32,6 +32,7 @@ from .defensive_forces import (
     GameArrays,
     _decay,
     _unit,
+    derive_causal_velocities,
     derive_velocities,
     force_features,
 )
@@ -108,6 +109,7 @@ class Phase2Samples:
     ball_features: np.ndarray
     nearest_opponent_features: np.ndarray
     duration_seconds: float | None = None
+    velocity_source: str = "legacy_centered"
     target_observed: np.ndarray = field(
         default_factory=lambda: np.empty(0, dtype=bool)
     )
@@ -362,13 +364,40 @@ def build_phase2_samples(
     horizon_frames: int,
     step: int = 25,
     scales: Mapping[str, float] | None = None,
+    frame_indices: Sequence[int] | None = None,
+    velocity_mode: str = "legacy_centered",
+    velocity_history_seconds: float = 0.2,
+    velocity_max_speed: float = 12.0,
+    velocity_override: np.ndarray | None = None,
 ) -> Phase2Samples:
-    """Build leak-free within-game samples for one prediction horizon."""
+    """Build within-game samples with an explicit velocity evidence mode.
+
+    ``legacy_centered`` preserves the published Phase-2 experiment. The new
+    ``causal_history`` mode estimates velocity from positions at or before the
+    anchor frame only and is required for like-for-like online comparisons.
+    """
     if horizon_frames <= 0:
         raise ValueError("horizon_frames must be positive")
-    smoothing_seconds = SMOOTH_WINDOW / FPS
-    smoothing_frames = max(1, int(round(smoothing_seconds * game.fps)))
-    vel = derive_velocities(game.xy, window=smoothing_frames, fps=game.fps)
+    if velocity_override is not None:
+        vel = np.asarray(velocity_override, dtype=float)
+        if vel.shape != game.xy.shape:
+            raise ValueError("velocity_override must match game.xy")
+    elif velocity_mode == "legacy_centered":
+        smoothing_seconds = SMOOTH_WINDOW / FPS
+        smoothing_frames = max(1, int(round(smoothing_seconds * game.fps)))
+        vel = derive_velocities(game.xy, window=smoothing_frames, fps=game.fps)
+    elif velocity_mode == "causal_history":
+        vel = derive_causal_velocities(
+            game.xy,
+            game.timestamp,
+            game.period,
+            history_seconds=velocity_history_seconds,
+            max_speed=velocity_max_speed,
+        )
+    else:
+        raise ValueError(
+            "velocity_mode must be 'legacy_centered' or 'causal_history'"
+        )
     goals = defending_goal_sides(game, groups)
     last_change = _last_possession_changes(possession.team)
     rows: dict[str, list[Any]] = {
@@ -379,7 +408,15 @@ def build_phase2_samples(
             "ball", "nearest",
         )
     }
-    for frame_index in range(0, len(game.frame) - horizon_frames, step):
+    candidate_frames: Iterable[int] = (
+        frame_indices
+        if frame_indices is not None
+        else range(0, len(game.frame) - horizon_frames, step)
+    )
+    for frame_index in candidate_frames:
+        frame_index = int(frame_index)
+        if frame_index < 0 or frame_index + horizon_frames >= len(game.frame):
+            continue
         if game.period[frame_index] != game.period[frame_index + horizon_frames]:
             continue
         possessing = possession.team[frame_index]
@@ -464,6 +501,7 @@ def build_phase2_samples(
         game_id=game.game_id,
         horizon_frames=horizon_frames,
         duration_seconds=horizon_frames / game.fps,
+        velocity_source=velocity_mode,
         frame_indices=np.asarray(rows["frame"], dtype=int),
         player_indices=np.asarray(rows["player_index"], dtype=int),
         player_ids=np.asarray(rows["player"], dtype=object),
@@ -493,11 +531,15 @@ def concatenate_samples(samples: Sequence[Phase2Samples]) -> Phase2Samples:
     duration = samples[0].prediction_duration
     if any(abs(item.prediction_duration - duration) > 1e-9 for item in samples):
         raise ValueError("Cannot combine samples with different prediction durations")
+    velocity_source = samples[0].velocity_source
+    if any(item.velocity_source != velocity_source for item in samples):
+        raise ValueError("Cannot combine samples with different velocity sources")
     concatenate = lambda name: np.concatenate([getattr(item, name) for item in samples], axis=0)
     return Phase2Samples(
         game_id="+".join(item.game_id for item in samples),
         horizon_frames=horizon,
         duration_seconds=duration,
+        velocity_source=velocity_source,
         frame_indices=concatenate("frame_indices"),
         player_indices=concatenate("player_indices"),
         player_ids=concatenate("player_ids"),
@@ -526,6 +568,7 @@ def subset_samples(samples: Phase2Samples, mask: np.ndarray) -> Phase2Samples:
         game_id=samples.game_id,
         horizon_frames=samples.horizon_frames,
         duration_seconds=samples.duration_seconds,
+        velocity_source=samples.velocity_source,
         frame_indices=samples.frame_indices[selected],
         player_indices=samples.player_indices[selected],
         player_ids=samples.player_ids[selected],
@@ -563,6 +606,7 @@ def fit_model_suite(
             "alpha": alpha,
             "min_state_samples": min_state_samples,
             "coordinate_space": "105x68_metres",
+            "velocity_source": samples.velocity_source,
         },
     }
 
@@ -643,6 +687,38 @@ def evaluate_model_suite(
             )
             rows.append(row)
     return rows
+
+
+def predict_model_positions(
+    samples: Phase2Samples,
+    suite: Mapping[str, Any],
+    model_name: str,
+) -> np.ndarray:
+    """Return raw endpoint predictions for one fitted suite variant.
+
+    This helper exposes the same prediction path used by
+    :func:`evaluate_model_suite` so trajectory calibration can compare all
+    models on identical rows without duplicating Phase-2 internals.
+    """
+    duration = samples.prediction_duration
+    if model_name == "stationary":
+        return samples.positions.copy()
+    if model_name == "constant_velocity":
+        return samples.positions + samples.velocities * duration
+    feature_by_model = {
+        "ball_attraction": samples.ball_features[:, None, :],
+        "nearest_opponent": samples.nearest_opponent_features[:, None, :],
+        "phase1": samples.phase1_features,
+        "phase2": samples.phase2_features,
+    }
+    if model_name not in feature_by_model:
+        raise ValueError(f"Unsupported fitted model: {model_name}")
+    delta_velocity = _predict_variant(
+        samples,
+        suite[model_name],
+        feature_by_model[model_name],
+    )
+    return samples.positions + (samples.velocities + delta_velocity) * duration
 
 
 def fit_ablation_suite(

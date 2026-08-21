@@ -711,6 +711,20 @@ button:disabled { cursor: not-allowed; opacity: 0.58; }
 }
 .defensive-timeline { min-width: 0; }
 .defensive-layer-controls { flex-wrap: wrap; margin-top: 10px; }
+.trajectory-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: #f7f9fb;
+}
+.trajectory-controls[hidden] { display: none; }
+.trajectory-range-switches { display: flex; gap: 12px; align-items: end; }
+.trajectory-controls .note,
+.trajectory-boundary { grid-column: 1 / -1; margin: 0; }
+.trajectory-boundary { color: var(--muted); font-size: 11px; line-height: 1.5; }
 .defensive-interaction-facts {
   width: 260px;
   flex: 0 0 260px;
@@ -720,6 +734,17 @@ button:disabled { cursor: not-allowed; opacity: 0.58; }
   line-height: 1.45;
 }
 .defensive-interaction-facts > strong { color: var(--blue-dark); font-size: 18px; }
+.event-alignment-quality {
+  display: grid;
+  gap: 5px;
+  padding: 10px;
+  border-left: 3px solid #2f7d5d;
+  background: #eef7f2;
+}
+.event-alignment-quality[hidden] { display: none; }
+.event-alignment-quality strong { color: #225e47; font-size: 12px; }
+.event-alignment-quality small { color: var(--muted); line-height: 1.45; }
+.build-fingerprint { display: block; margin-top: 5px; color: #8a949d; font-size: 10px; }
 .defensive-legend { display: grid; gap: 7px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .defensive-legend > span { display: flex; gap: 8px; align-items: center; }
 .legend-line { width: 28px; height: 0; border-top: 3px solid; }
@@ -1023,6 +1048,7 @@ select:disabled { background: #edf0f2; color: #7b8794; }
   .defensive-research-grid { grid-template-columns: 1fr; }
   .defensive-playback-controls { grid-template-columns: repeat(3, 1fr); }
   .defensive-timeline { grid-column: 1 / -1; }
+  .trajectory-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .moment-panel { min-height: 0; }
   .moment-list { max-height: 320px; }
   .animation-controls { grid-template-columns: repeat(3, 1fr); }
@@ -1055,6 +1081,7 @@ select:disabled { background: #edf0f2; color: #7b8794; }
   .defensive-interaction-heading { display: block; }
   .defensive-interaction-controls { justify-content: flex-start; margin-top: 10px; }
   .defensive-interaction-controls label { min-width: min(100%, 150px); flex: 1 1 130px; }
+  .trajectory-controls { grid-template-columns: 1fr; }
   .experiment-controls { grid-template-columns: 1fr; }
   .experiment-controls .inline-check { justify-self: start; }
 }

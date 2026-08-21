@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "model": "phase2_causal",
+  "empirical_80_ranges_passed": 7,
+  "empirical_80_ranges_total": 9,
+  "all_empirical_80_ranges_passed": false,
+  "folds": [
+    {
+      "test_game": "sample-game-3",
+      "horizon_seconds": 0.2,
+      "radius": 0.07385828257369625,
+      "coverage": 0.7307272727272728,
+      "status": "calibration_failed"
+    },
+    {
+      "test_game": "sample-game-3",
+      "horizon_seconds": 0.4,
+      "radius": 0.21422717434571772,
+      "coverage": 0.7407532467532467,
+      "status": "calibration_failed"
+    },
+    {
+      "test_game": "sample-game-3",
+      "horizon_seconds": 1.0,
+      "radius": 0.9918833336244378,
+      "coverage": 0.7511168831168831,
+      "status": "passed_empirical_80_range"
+    },
+    {
+      "test_game": "sample-game-2",
+      "horizon_seconds": 0.2,
+      "radius": 0.08010042933676352,
+      "coverage": 0.8288957055214724,
+      "status": "passed_empirical_80_range"
+    },
+    {
+      "test_game": "sample-game-2",
+      "horizon_seconds": 0.4,
+      "radius": 0.23054799046705643,
+      "coverage": 0.8249079754601227,
+      "status": "passed_empirical_80_range"
+    },
+    {
+      "test_game": "sample-game-2",
+      "horizon_seconds": 1.0,
+      "radius": 1.054487755215614,
+      "coverage": 0.8211042944785276,
+      "status": "passed_empirical_80_range"
+    },
+    {
+      "test_game": "sample-game-1",
+      "horizon_seconds": 0.2,
+      "radius": 0.08136947734655663,
+      "coverage": 0.840472629374813,
+      "status": "passed_empirical_80_range"
+    },
+    {
+      "test_game": "sample-game-1",
+      "horizon_seconds": 0.4,
+      "radius": 0.2321956549105764,
+      "coverage": 0.8334430152557583,
+      "status": "passed_empirical_80_range"
+    },
+    {
+      "test_game": "sample-game-1",
+      "horizon_seconds": 1.0,
+      "radius": 1.0603423182735023,
+      "coverage": 0.8275501046963805,
+      "status": "passed_empirical_80_range"
+    }
+  ],
+  "default_range_label": "calibration not passed for every fold/horizon"
+}

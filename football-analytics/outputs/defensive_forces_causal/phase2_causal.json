@@ -1,0 +1,583 @@
+{
+  "schema_version": 2,
+  "source": "Metrica Sports Sample Games 1-3",
+  "source_pooled": false,
+  "protocol": "three_fold_leave_one_complete_match_out",
+  "coordinate_space": "105x68_metres",
+  "velocity_source": "strictly_causal_trailing_ols",
+  "velocity_history_seconds": 0.2,
+  "future_frames_used_for_velocity": 0,
+  "horizons_seconds": [
+    0.2,
+    0.4,
+    1.0
+  ],
+  "sample_counts": {
+    "sample-game-1": {
+      "0.2": 33430,
+      "0.4": 33430,
+      "1.0": 33430
+    },
+    "sample-game-2": {
+      "0.2": 32600,
+      "0.4": 32600,
+      "1.0": 32600
+    },
+    "sample-game-3": {
+      "0.2": 38500,
+      "0.4": 38500,
+      "1.0": 38500
+    }
+  },
+  "player_one_second_mean_rmse": {
+    "constant_velocity": 0.915487,
+    "phase1": 0.8831396666666667,
+    "phase2": 0.873774
+  },
+  "folds": {
+    "sample-game-3": {
+      "constant_velocity": 0.958388,
+      "phase1": 0.92345,
+      "phase2": 0.918751,
+      "absolute_rmse_improvement": 0.03963700000000003,
+      "relative_rmse_improvement": 0.041357988622562084,
+      "phase2_beats_cv": true
+    },
+    "sample-game-2": {
+      "constant_velocity": 0.912446,
+      "phase1": 0.880304,
+      "phase2": 0.870054,
+      "absolute_rmse_improvement": 0.042391999999999985,
+      "relative_rmse_improvement": 0.04645973569942768,
+      "phase2_beats_cv": true
+    },
+    "sample-game-1": {
+      "constant_velocity": 0.875627,
+      "phase1": 0.845665,
+      "phase2": 0.832517,
+      "absolute_rmse_improvement": 0.04311000000000009,
+      "relative_rmse_improvement": 0.04923329225800494,
+      "phase2_beats_cv": true
+    }
+  },
+  "phase2_improvement_vs_causal_cv": 0.04556372728394832,
+  "robustness": {
+    "method": "paired_non_overlapping_time_block_bootstrap",
+    "block_seconds": 10.0,
+    "replicates": 2000,
+    "folds": [
+      {
+        "fold": "sample-game-1+sample-game-2->sample-game-3",
+        "test_game": "sample-game-3",
+        "horizon_seconds": 1.0,
+        "block_seconds": 10.0,
+        "sample_count": 38500,
+        "block_count": 468,
+        "baseline_rmse": 0.9583875091488624,
+        "candidate_rmse": 0.918751005156368,
+        "rmse_difference": 0.03963650399249441,
+        "relative_improvement": 0.04135749226082394,
+        "rmse_difference_ci_low": 0.03608500116017199,
+        "rmse_difference_ci_high": 0.04319885940448309,
+        "relative_improvement_ci_low": 0.03792764263733314,
+        "relative_improvement_ci_high": 0.044761571622502695,
+        "bootstrap_probability_improvement": 1.0,
+        "bootstrap_replicates": 2000
+      },
+      {
+        "fold": "sample-game-1+sample-game-3->sample-game-2",
+        "test_game": "sample-game-2",
+        "horizon_seconds": 1.0,
+        "block_seconds": 10.0,
+        "sample_count": 32600,
+        "block_count": 414,
+        "baseline_rmse": 0.9124457008383088,
+        "candidate_rmse": 0.8700544397094943,
+        "rmse_difference": 0.04239126112881453,
+        "relative_improvement": 0.046458941162052264,
+        "rmse_difference_ci_low": 0.03807436504190823,
+        "rmse_difference_ci_high": 0.04683613703401251,
+        "relative_improvement_ci_low": 0.0420015937218447,
+        "relative_improvement_ci_high": 0.05106318546355688,
+        "bootstrap_probability_improvement": 1.0,
+        "bootstrap_replicates": 2000
+      },
+      {
+        "fold": "sample-game-2+sample-game-3->sample-game-1",
+        "test_game": "sample-game-1",
+        "horizon_seconds": 1.0,
+        "block_seconds": 10.0,
+        "sample_count": 33430,
+        "block_count": 417,
+        "baseline_rmse": 0.8756273740621557,
+        "candidate_rmse": 0.8325170979317595,
+        "rmse_difference": 0.0431102761303962,
+        "relative_improvement": 0.04923358657736076,
+        "rmse_difference_ci_low": 0.039002059373366246,
+        "rmse_difference_ci_high": 0.047139319256886955,
+        "relative_improvement_ci_low": 0.044826069744989205,
+        "relative_improvement_ci_high": 0.05333840120145034,
+        "bootstrap_probability_improvement": 1.0,
+        "bootstrap_replicates": 2000
+      }
+    ],
+    "all_fold_intervals_exclude_zero": true,
+    "minimum_practical_improvement": 0.01,
+    "mean_effect_meets_minimum": true,
+    "three_match_sign_test_not_used_as_significance_proof": true
+  },
+  "alignment_sensitivity": {
+    "correlation_across_three_games_calculated": false,
+    "reason": "Three match-level points cannot support a meaningful correlation estimate.",
+    "event_type_strata": [
+      {
+        "fold": "sample-game-1+sample-game-2->sample-game-3",
+        "test_game": "sample-game-3",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "uncertain",
+        "event_type": "BALL LOST",
+        "sample_count": 110,
+        "constant_velocity_rmse": 0.9710152921257971,
+        "phase2_causal_rmse": 0.9059877595982858,
+        "relative_improvement": 0.0669685977706382
+      },
+      {
+        "fold": "sample-game-1+sample-game-2->sample-game-3",
+        "test_game": "sample-game-3",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "uncertain",
+        "event_type": "CARRY",
+        "sample_count": 530,
+        "constant_velocity_rmse": 0.9739646230221604,
+        "phase2_causal_rmse": 0.9462500799372695,
+        "relative_improvement": 0.028455389887667687
+      },
+      {
+        "fold": "sample-game-1+sample-game-2->sample-game-3",
+        "test_game": "sample-game-3",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "uncertain",
+        "event_type": "PASS",
+        "sample_count": 500,
+        "constant_velocity_rmse": 0.9615882479427592,
+        "phase2_causal_rmse": 0.927545576964578,
+        "relative_improvement": 0.03540254474928621
+      },
+      {
+        "fold": "sample-game-1+sample-game-2->sample-game-3",
+        "test_game": "sample-game-3",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "uncertain",
+        "event_type": "RECOVERY",
+        "sample_count": 90,
+        "constant_velocity_rmse": 1.0158324102264729,
+        "phase2_causal_rmse": 0.985914915668804,
+        "relative_improvement": 0.029451210904955276
+      },
+      {
+        "fold": "sample-game-1+sample-game-2->sample-game-3",
+        "test_game": "sample-game-3",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "uncertain",
+        "event_type": "SET PIECE",
+        "sample_count": 10,
+        "constant_velocity_rmse": 0.5834199600437646,
+        "phase2_causal_rmse": 0.7644696997401991,
+        "relative_improvement": -0.3103248981794404
+      },
+      {
+        "fold": "sample-game-1+sample-game-2->sample-game-3",
+        "test_game": "sample-game-3",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "uncertain",
+        "event_type": "SHOT",
+        "sample_count": 10,
+        "constant_velocity_rmse": 1.7615465699711395,
+        "phase2_causal_rmse": 1.288708780020417,
+        "relative_improvement": 0.26842196397820417
+      },
+      {
+        "fold": "sample-game-1+sample-game-2->sample-game-3",
+        "test_game": "sample-game-3",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "verified",
+        "event_type": "BALL LOST",
+        "sample_count": 1520,
+        "constant_velocity_rmse": 1.0643906720817,
+        "phase2_causal_rmse": 0.9593905286426472,
+        "relative_improvement": 0.0986481244087728
+      },
+      {
+        "fold": "sample-game-1+sample-game-2->sample-game-3",
+        "test_game": "sample-game-3",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "verified",
+        "event_type": "CARRY",
+        "sample_count": 8960,
+        "constant_velocity_rmse": 0.9231011049725334,
+        "phase2_causal_rmse": 0.8897904171335576,
+        "relative_improvement": 0.03608563315495868
+      },
+      {
+        "fold": "sample-game-1+sample-game-2->sample-game-3",
+        "test_game": "sample-game-3",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "verified",
+        "event_type": "PASS",
+        "sample_count": 8130,
+        "constant_velocity_rmse": 1.030598665055805,
+        "phase2_causal_rmse": 0.986511353280389,
+        "relative_improvement": 0.042778351331387354
+      },
+      {
+        "fold": "sample-game-1+sample-game-2->sample-game-3",
+        "test_game": "sample-game-3",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "verified",
+        "event_type": "RECOVERY",
+        "sample_count": 1140,
+        "constant_velocity_rmse": 0.9827669375268052,
+        "phase2_causal_rmse": 0.9201900177630807,
+        "relative_improvement": 0.06367422160253298
+      },
+      {
+        "fold": "sample-game-1+sample-game-2->sample-game-3",
+        "test_game": "sample-game-3",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "verified",
+        "event_type": "SET PIECE",
+        "sample_count": 20,
+        "constant_velocity_rmse": 0.5873131798551618,
+        "phase2_causal_rmse": 0.6357221479970484,
+        "relative_improvement": -0.08242445394095321
+      },
+      {
+        "fold": "sample-game-1+sample-game-2->sample-game-3",
+        "test_game": "sample-game-3",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "verified",
+        "event_type": "SHOT",
+        "sample_count": 80,
+        "constant_velocity_rmse": 0.8593347781520679,
+        "phase2_causal_rmse": 0.6560877520054688,
+        "relative_improvement": 0.23651670025931681
+      },
+      {
+        "fold": "sample-game-1+sample-game-3->sample-game-2",
+        "test_game": "sample-game-2",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "unavailable",
+        "event_type": "BALL LOST",
+        "sample_count": 40,
+        "constant_velocity_rmse": 0.6884428259227287,
+        "phase2_causal_rmse": 0.708641948864568,
+        "relative_improvement": -0.029340305659756424
+      },
+      {
+        "fold": "sample-game-1+sample-game-3->sample-game-2",
+        "test_game": "sample-game-2",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "unavailable",
+        "event_type": "PASS",
+        "sample_count": 50,
+        "constant_velocity_rmse": 0.7740506316094453,
+        "phase2_causal_rmse": 0.8011792993330877,
+        "relative_improvement": -0.03504766563814452
+      },
+      {
+        "fold": "sample-game-1+sample-game-3->sample-game-2",
+        "test_game": "sample-game-2",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "unavailable",
+        "event_type": "SHOT",
+        "sample_count": 10,
+        "constant_velocity_rmse": 0.7195724214729385,
+        "phase2_causal_rmse": 0.7382723115830131,
+        "relative_improvement": -0.025987502511278245
+      },
+      {
+        "fold": "sample-game-1+sample-game-3->sample-game-2",
+        "test_game": "sample-game-2",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "uncertain",
+        "event_type": "PASS",
+        "sample_count": 10,
+        "constant_velocity_rmse": 1.1426389226183447,
+        "phase2_causal_rmse": 1.0728764081950177,
+        "relative_improvement": 0.06105385790943204
+      },
+      {
+        "fold": "sample-game-1+sample-game-3->sample-game-2",
+        "test_game": "sample-game-2",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "uncertain",
+        "event_type": "RECOVERY",
+        "sample_count": 30,
+        "constant_velocity_rmse": 0.6880222602095427,
+        "phase2_causal_rmse": 0.7277826209524095,
+        "relative_improvement": -0.05778935223804747
+      },
+      {
+        "fold": "sample-game-1+sample-game-3->sample-game-2",
+        "test_game": "sample-game-2",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "verified",
+        "event_type": "BALL LOST",
+        "sample_count": 1490,
+        "constant_velocity_rmse": 1.0721651618489452,
+        "phase2_causal_rmse": 0.96649439201717,
+        "relative_improvement": 0.09855829455374791
+      },
+      {
+        "fold": "sample-game-1+sample-game-3->sample-game-2",
+        "test_game": "sample-game-2",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "verified",
+        "event_type": "PASS",
+        "sample_count": 8560,
+        "constant_velocity_rmse": 0.9567451878730139,
+        "phase2_causal_rmse": 0.9154618524574781,
+        "relative_improvement": 0.04314977063779617
+      },
+      {
+        "fold": "sample-game-1+sample-game-3->sample-game-2",
+        "test_game": "sample-game-2",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "verified",
+        "event_type": "RECOVERY",
+        "sample_count": 1250,
+        "constant_velocity_rmse": 1.0125600136215875,
+        "phase2_causal_rmse": 0.9299282103168093,
+        "relative_improvement": 0.08160682052734042
+      },
+      {
+        "fold": "sample-game-1+sample-game-3->sample-game-2",
+        "test_game": "sample-game-2",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "verified",
+        "event_type": "SET PIECE",
+        "sample_count": 40,
+        "constant_velocity_rmse": 0.444479671675012,
+        "phase2_causal_rmse": 0.5269872427044406,
+        "relative_improvement": -0.1856273217591721
+      },
+      {
+        "fold": "sample-game-1+sample-game-3->sample-game-2",
+        "test_game": "sample-game-2",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "verified",
+        "event_type": "SHOT",
+        "sample_count": 200,
+        "constant_velocity_rmse": 0.9256256947441799,
+        "phase2_causal_rmse": 0.807281467930951,
+        "relative_improvement": 0.12785322132391355
+      },
+      {
+        "fold": "sample-game-2+sample-game-3->sample-game-1",
+        "test_game": "sample-game-1",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "uncertain",
+        "event_type": "BALL LOST",
+        "sample_count": 10,
+        "constant_velocity_rmse": 0.4909973715312631,
+        "phase2_causal_rmse": 0.7902465021593134,
+        "relative_improvement": -0.6094719605011089
+      },
+      {
+        "fold": "sample-game-2+sample-game-3->sample-game-1",
+        "test_game": "sample-game-1",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "uncertain",
+        "event_type": "RECOVERY",
+        "sample_count": 40,
+        "constant_velocity_rmse": 0.8278351759056477,
+        "phase2_causal_rmse": 0.7932148813170778,
+        "relative_improvement": 0.041820274852050615
+      },
+      {
+        "fold": "sample-game-2+sample-game-3->sample-game-1",
+        "test_game": "sample-game-1",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "verified",
+        "event_type": "BALL LOST",
+        "sample_count": 1870,
+        "constant_velocity_rmse": 1.004763474891917,
+        "phase2_causal_rmse": 0.9014965667907496,
+        "relative_improvement": 0.1027773308661283
+      },
+      {
+        "fold": "sample-game-2+sample-game-3->sample-game-1",
+        "test_game": "sample-game-1",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "verified",
+        "event_type": "PASS",
+        "sample_count": 7070,
+        "constant_velocity_rmse": 0.9739687861097746,
+        "phase2_causal_rmse": 0.9275185299047674,
+        "relative_improvement": 0.047691729824873325
+      },
+      {
+        "fold": "sample-game-2+sample-game-3->sample-game-1",
+        "test_game": "sample-game-1",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "verified",
+        "event_type": "RECOVERY",
+        "sample_count": 1570,
+        "constant_velocity_rmse": 0.9744434146324971,
+        "phase2_causal_rmse": 0.8918340513636336,
+        "relative_improvement": 0.08477594699536134
+      },
+      {
+        "fold": "sample-game-2+sample-game-3->sample-game-1",
+        "test_game": "sample-game-1",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "verified",
+        "event_type": "SET PIECE",
+        "sample_count": 40,
+        "constant_velocity_rmse": 0.78652903107799,
+        "phase2_causal_rmse": 0.8834204295062817,
+        "relative_improvement": -0.12318858503607387
+      },
+      {
+        "fold": "sample-game-2+sample-game-3->sample-game-1",
+        "test_game": "sample-game-1",
+        "maximum_gap_seconds": 0.5,
+        "alignment_status": "verified",
+        "event_type": "SHOT",
+        "sample_count": 210,
+        "constant_velocity_rmse": 0.9228098655417253,
+        "phase2_causal_rmse": 0.7701838534319773,
+        "relative_improvement": 0.16539269659861147
+      }
+    ],
+    "controlled_possession_shift": [
+      {
+        "fold": "sample-game-1+sample-game-2->sample-game-3",
+        "test_game": "sample-game-3",
+        "possession_alignment_shift_seconds": 0.0,
+        "shared_sample_count": 38500,
+        "constant_velocity_rmse": 0.9583875091488624,
+        "phase2_causal_rmse": 0.918751005156368,
+        "relative_improvement": 0.04135749226082394
+      },
+      {
+        "fold": "sample-game-1+sample-game-2->sample-game-3",
+        "test_game": "sample-game-3",
+        "possession_alignment_shift_seconds": 0.2,
+        "shared_sample_count": 37690,
+        "constant_velocity_rmse": 0.9595312498494819,
+        "phase2_causal_rmse": 0.9199665820361232,
+        "relative_improvement": 0.04123332910685819
+      },
+      {
+        "fold": "sample-game-1+sample-game-2->sample-game-3",
+        "test_game": "sample-game-3",
+        "possession_alignment_shift_seconds": 0.4,
+        "shared_sample_count": 36990,
+        "constant_velocity_rmse": 0.9592720551673999,
+        "phase2_causal_rmse": 0.919958330985885,
+        "relative_improvement": 0.04098287234548324
+      },
+      {
+        "fold": "sample-game-1+sample-game-2->sample-game-3",
+        "test_game": "sample-game-3",
+        "possession_alignment_shift_seconds": 1.0,
+        "shared_sample_count": 34770,
+        "constant_velocity_rmse": 0.9500972464874219,
+        "phase2_causal_rmse": 0.9131952925486342,
+        "relative_improvement": 0.038840186175906614
+      },
+      {
+        "fold": "sample-game-1+sample-game-3->sample-game-2",
+        "test_game": "sample-game-2",
+        "possession_alignment_shift_seconds": 0.0,
+        "shared_sample_count": 32600,
+        "constant_velocity_rmse": 0.9124457008383088,
+        "phase2_causal_rmse": 0.8700544397094943,
+        "relative_improvement": 0.046458941162052264
+      },
+      {
+        "fold": "sample-game-1+sample-game-3->sample-game-2",
+        "test_game": "sample-game-2",
+        "possession_alignment_shift_seconds": 0.2,
+        "shared_sample_count": 31570,
+        "constant_velocity_rmse": 0.9068125180591391,
+        "phase2_causal_rmse": 0.864479989021852,
+        "relative_improvement": 0.046682779730359156
+      },
+      {
+        "fold": "sample-game-1+sample-game-3->sample-game-2",
+        "test_game": "sample-game-2",
+        "possession_alignment_shift_seconds": 0.4,
+        "shared_sample_count": 30960,
+        "constant_velocity_rmse": 0.9066918496032258,
+        "phase2_causal_rmse": 0.8644567296438264,
+        "relative_improvement": 0.04658155907972681
+      },
+      {
+        "fold": "sample-game-1+sample-game-3->sample-game-2",
+        "test_game": "sample-game-2",
+        "possession_alignment_shift_seconds": 1.0,
+        "shared_sample_count": 29270,
+        "constant_velocity_rmse": 0.8976858350431915,
+        "phase2_causal_rmse": 0.8573859268449531,
+        "relative_improvement": 0.04489310917588387
+      },
+      {
+        "fold": "sample-game-2+sample-game-3->sample-game-1",
+        "test_game": "sample-game-1",
+        "possession_alignment_shift_seconds": 0.0,
+        "shared_sample_count": 33430,
+        "constant_velocity_rmse": 0.8756273740621556,
+        "phase2_causal_rmse": 0.8325170979317595,
+        "relative_improvement": 0.049233586577360634
+      },
+      {
+        "fold": "sample-game-2+sample-game-3->sample-game-1",
+        "test_game": "sample-game-1",
+        "possession_alignment_shift_seconds": 0.2,
+        "shared_sample_count": 32650,
+        "constant_velocity_rmse": 0.8750393428589565,
+        "phase2_causal_rmse": 0.8322477747391495,
+        "relative_improvement": 0.04890245046582366
+      },
+      {
+        "fold": "sample-game-2+sample-game-3->sample-game-1",
+        "test_game": "sample-game-1",
+        "possession_alignment_shift_seconds": 0.4,
+        "shared_sample_count": 31790,
+        "constant_velocity_rmse": 0.8709071535837135,
+        "phase2_causal_rmse": 0.8282676460890955,
+        "relative_improvement": 0.04895987743258257
+      },
+      {
+        "fold": "sample-game-2+sample-game-3->sample-game-1",
+        "test_game": "sample-game-1",
+        "possession_alignment_shift_seconds": 1.0,
+        "shared_sample_count": 29950,
+        "constant_velocity_rmse": 0.8623437506940589,
+        "phase2_causal_rmse": 0.822185295566869,
+        "relative_improvement": 0.04656896405275535
+      }
+    ]
+  },
+  "gate": {
+    "rule": "Phase 2 must beat causal CV in every held-out match and in the three-fold mean at 1.0 seconds.",
+    "all_held_out_matches_passed": true,
+    "mean_passed": true,
+    "passed": true,
+    "default_model": "phase2_causal"
+  },
+  "strict_robustness_gate": {
+    "rule": "All held-out point effects must be positive, mean improvement must reach the predeclared practical threshold, and each paired block bootstrap interval must exclude zero.",
+    "all_fold_point_effects_positive": true,
+    "mean_effect_meets_minimum": true,
+    "all_fold_intervals_exclude_zero": true,
+    "passed": true
+  },
+  "limitations": [
+    "Only three anonymous Metrica sample matches are evaluated.",
+    "The causal velocity uses a fixed 0.2-second trailing history.",
+    "A passed sample gate supports continued research, not player ranking or causal tactical claims."
+  ]
+}

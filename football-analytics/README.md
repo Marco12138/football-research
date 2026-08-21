@@ -215,6 +215,25 @@ Phase 2 以六类低容量向量项描述防守移动：速度衰减、持球人
 不重复分发大型原始 tracking 文件。完整定义、消融和边界见
 [docs/defensive-forces-phase2.md](docs/defensive-forces-phase2.md)。
 
+### 轨迹预测基线与经验范围
+
+项目新增 Metrica 单来源轨迹评价协议，包含静止预测、严格因果 CV、CA、最近
+1 秒线性拟合、Phase 1 和 Phase 2。预测时长为 0.2、0.4、1、2、3 秒，时间
+使用原始 25 fps 时间戳，训练测试按三场完整比赛留一。
+
+```bash
+python scripts/evaluate_trajectory_baselines.py
+```
+
+预测原始坐标不会在评价前裁回球场；API 单独输出 `out_of_bounds`、
+`display_x` 和 `display_y`。50%、80%、95%范围来自训练比赛真实残差，其中
+80%范围只有在留出比赛覆盖率达到 75%–85%时才标记为通过。
+
+当前 CA 未稳定超过 CV，因此默认基线仍为 CV。Phase 2 相对同起点速度 CV 的
+1 秒 RMSE 改善约 4.0%，但旧 Phase 2 使用对称平滑速度，不能与严格因果
+CV/CA 直接解释为在线预测优势。公式、失败标定和场景结果见
+[docs/trajectory-baseline.md](docs/trajectory-baseline.md)。
+
 ### SkillCorner 十场跟踪样例
 
 固定开源版本中的 10 场 A-League 广播 tracking 已纳入独立来源层验证，
@@ -786,11 +805,24 @@ MVP 保留可读 JSON 以便科研复核，二进制格式和 Web Worker 只在�
 
 ## 下一阶段
 
-1. 用一段来源明确的完整 tracking 片段验证时间戳、坐标和身份映射。
-2. 在 3–5 个战术片段上建立多人独立复核，比较评分一致性与模型参数敏感性。
-3. 在质量合格的真实 tracking 上分析分块大小、浏览器内存和帧率，再决定是否引入二进制传输或 Web Worker。
-4. 加入可解释的最近防守人距离、相对方向、线路邻近度和接球点压力。
-5. 用真实结果和专家评价校准影响半径与衰减参数；在此之前不把模型用于球员排名。
+严格因果速度与事件—追踪对齐审计已完成，方法和三场留一结果见
+[docs/causal-phase2-and-event-alignment.md](docs/causal-phase2-and-event-alignment.md)。
+三场事件匹配率为 94.30%–99.09%；严格因果 Phase 2 的 1 秒 RMSE 三场均值
+为 0.874 米，严格因果 CV 为 0.915 米。两项结果只适用于当前匿名样例。
+
+进一步的时间块稳健性、因果版经验范围、SkillCorner 十场严格因果复核及足球
+触球重置诊断见
+[docs/causal-validation-and-cross-source-replication.md](docs/causal-validation-and-cross-source-replication.md)。
+Metrica 三个留出折的相对改善为 4.14%–4.92%，配对 10 秒时间块 bootstrap
+区间均高于零。SkillCorner 十折平均从 0.9054 米降至 0.8658 米，平均改善
+4.37%，十折全部为正；两个来源不混合训练。严格因果 Phase 2 的 80%经验范围
+仅 7/9 个比赛—时长组合通过，因此网页会保留“标定未通过”状态。
+
+1. 扩大独立比赛数量，并对 SkillCorner 画面外供应商外推位置做更严格遮罩。
+2. 对 0.2 秒历史窗、速度上限和事件距离阈值做预注册式敏感性分析。
+3. 将足球触球重置从使用未来事件的回顾性上界，改造成在线条件预测问题。
+4. 补全跨来源经验范围标定后，再启动“实际传球选择 vs 可用选项”实验。
+5. 在此之前不把交互模型用于球员排名、意图推断或战术因果结论。
 
 ## 测试
 
@@ -805,5 +837,6 @@ python -m pytest
 `analysis_id`，以及 v2 概率归一、速度单调性、参数调优集/独立集隔离、
 重复 revision 去重、扩展 tracking 窗口、补位遮罩、L0 边界、L1 质心锚定与
 StatsBomb 22 人补位字段及双门槛加载保护，以及防守交互 Phase 2 的米制坐标、
-事件优先控球、基线完整性、控制力归一、状态回退和 API 数据源隔离。当前版本
-通过 109 项测试。
+事件优先控球、基线完整性、控制力归一、状态回退、严格因果速度、事件—追踪
+对齐审计和 API 数据源隔离，并覆盖配对时间块 bootstrap、控球标签错位敏感性、
+严格因果经验范围和回顾性触球重置边界。当前版本通过 142 项测试。

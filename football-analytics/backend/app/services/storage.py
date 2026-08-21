@@ -106,6 +106,92 @@ class AnalysisStorage:
             / "phase2_skillcorner.json"
         )
 
+    def defensive_interaction_skillcorner_causal_report_path(self) -> Path:
+        """Return the strictly causal independent SkillCorner report."""
+        return (
+            self.settings.project_root
+            / "outputs"
+            / "defensive_forces_skillcorner_causal"
+            / "phase2_skillcorner_causal.json"
+        )
+
+    def trajectory_baseline_dir(self) -> Path:
+        """Return the source-isolated Metrica trajectory evaluation directory."""
+        return self.settings.project_root / "outputs" / "trajectory_baseline"
+
+    def trajectory_calibration_path(self) -> Path:
+        """Return complete-match empirical uncertainty calibration evidence."""
+        return self.trajectory_baseline_dir() / "uncertainty_calibration.json"
+
+    def trajectory_summary_path(self) -> Path:
+        """Return the compact trajectory baseline evaluation summary."""
+        return self.trajectory_baseline_dir() / "summary.json"
+
+    def causal_trajectory_calibration_path(self) -> Path:
+        """Return empirical ranges fitted for the causal Phase-2 path."""
+        return (
+            self.settings.project_root
+            / "outputs"
+            / "trajectory_baseline_causal"
+            / "uncertainty_calibration.json"
+        )
+
+    def causal_trajectory_summary_path(self) -> Path:
+        """Return the causal Phase-2 calibration gate summary."""
+        return (
+            self.settings.project_root
+            / "outputs"
+            / "trajectory_baseline_causal"
+            / "summary.json"
+        )
+
+    def trajectory_model_path(self, dataset_id: str, horizon_seconds: float) -> Path:
+        """Return one held-out interaction suite for a Metrica game and horizon."""
+        game_id = dataset_id.removeprefix("metrica-")
+        if game_id not in {"sample-game-1", "sample-game-2", "sample-game-3"}:
+            raise ValueError("Unsupported Metrica trajectory dataset")
+        return (
+            self.trajectory_baseline_dir()
+            / "models"
+            / f"{game_id}-{float(horizon_seconds):.1f}.json"
+        )
+
+    def event_tracking_alignment_dir(self) -> Path:
+        """Return deterministic Metrica event-to-tracking audit artifacts."""
+        return self.settings.project_root / "outputs" / "event_tracking_alignment"
+
+    def event_tracking_alignment_path(self, dataset_id: str) -> Path:
+        """Return the event-alignment audit for one supported Metrica game."""
+        game_id = dataset_id.removeprefix("metrica-")
+        if game_id not in {"sample-game-1", "sample-game-2", "sample-game-3"}:
+            raise ValueError("Unsupported Metrica event-alignment dataset")
+        return self.event_tracking_alignment_dir() / f"{game_id}.json"
+
+    def event_tracking_alignment_summary_path(self) -> Path:
+        """Return the cross-game event-alignment quality summary."""
+        return self.event_tracking_alignment_dir() / "latest.json"
+
+    def causal_phase2_dir(self) -> Path:
+        """Return strictly causal Phase-2 evaluation artifacts."""
+        return self.settings.project_root / "outputs" / "defensive_forces_causal"
+
+    def causal_phase2_report_path(self) -> Path:
+        """Return the strictly causal Phase-2 gate report."""
+        return self.causal_phase2_dir() / "phase2_causal.json"
+
+    def causal_phase2_model_path(
+        self, dataset_id: str, horizon_seconds: float
+    ) -> Path:
+        """Return a held-out causal Phase-2 suite for one game and horizon."""
+        game_id = dataset_id.removeprefix("metrica-")
+        if game_id not in {"sample-game-1", "sample-game-2", "sample-game-3"}:
+            raise ValueError("Unsupported causal Phase-2 dataset")
+        return (
+            self.causal_phase2_dir()
+            / "models"
+            / f"{game_id}-{float(horizon_seconds):.1f}.json"
+        )
+
     def revision_dir(self, analysis_id: str, revision: int) -> Path:
         """Return and create an immutable revision directory."""
         path = (

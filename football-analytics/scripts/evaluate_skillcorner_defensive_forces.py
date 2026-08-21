@@ -23,6 +23,11 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "analytics"))
 
+from football_analytics.config import (  # noqa: E402
+    CausalValidationConfig,
+    TrajectoryBaselineConfig,
+)
+from football_analytics.defensive_forces import derive_causal_velocities  # noqa: E402
 from football_analytics.defensive_forces_phase2 import (  # noqa: E402
     PHASE2_FORCE_NAMES,
     SCALE_CANDIDATES,
@@ -65,20 +70,31 @@ ABLATIONS = (
     ("without_state_gating", (), True),
 )
 DATA = ROOT / "data" / "downloads" / "skillcorner"
-OUTPUT = ROOT / "outputs" / "defensive_forces_skillcorner"
+OUTPUT_LEGACY = ROOT / "outputs" / "defensive_forces_skillcorner"
+OUTPUT_CAUSAL = ROOT / "outputs" / "defensive_forces_skillcorner_causal"
 
 
-def run_evaluation(match_ids: Iterable[int] = MATCH_IDS) -> dict[str, Any]:
+def run_evaluation(
+    match_ids: Iterable[int] = MATCH_IDS,
+    *,
+    causal: bool = True,
+) -> dict[str, Any]:
     """Run source-isolated leave-one-match-out evaluation and persist evidence."""
     started = time.time()
+    trajectory_config = TrajectoryBaselineConfig()
+    validation_config = CausalValidationConfig()
+    trajectory_config.validate()
+    validation_config.validate()
+    output = OUTPUT_CAUSAL if causal else OUTPUT_LEGACY
     ids = tuple(int(value) for value in match_ids)
     if len(ids) < 3:
         raise ValueError("At least three SkillCorner matches are required")
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    output.mkdir(parents=True, exist_ok=True)
     games: dict[int, Any] = {}
     groups: dict[int, dict[str, str]] = {}
     possessions: dict[int, Any] = {}
     audits: dict[str, Any] = {}
+    velocities: dict[int, np.ndarray] = {}
     for match_id in ids:
         game, _events, group_map, possession, audit = load_skillcorner_phase2_game(
             DATA / str(match_id)
@@ -86,6 +102,14 @@ def run_evaluation(match_ids: Iterable[int] = MATCH_IDS) -> dict[str, Any]:
         games[match_id] = game
         groups[match_id] = group_map
         possessions[match_id] = possession
+        if causal:
+            velocities[match_id] = derive_causal_velocities(
+                game.xy,
+                game.timestamp,
+                game.period,
+                history_seconds=trajectory_config.cv_history_seconds,
+                max_speed=trajectory_config.player_max_speed,
+            )
         audits[str(match_id)] = audit
         print(
             f"loaded SkillCorner {match_id}: {len(game.frame)} frames, "
@@ -107,6 +131,9 @@ def run_evaluation(match_ids: Iterable[int] = MATCH_IDS) -> dict[str, Any]:
                 horizon_frames=tuning_horizon,
                 step=int(round(TUNING_STEP_SECONDS * games[match_id].fps)),
                 scales=candidate,
+                **_velocity_kwargs(
+                    causal, velocities.get(match_id), trajectory_config
+                ),
             )
             for match_id in training_ids
         ]
@@ -130,6 +157,9 @@ def run_evaluation(match_ids: Iterable[int] = MATCH_IDS) -> dict[str, Any]:
                 horizon_frames=horizon_frames,
                 step=int(round(SAMPLE_STEP_SECONDS * games[match_id].fps)),
                 scales=selected_scales,
+                **_velocity_kwargs(
+                    causal, velocities.get(match_id), trajectory_config
+                ),
             )
             print(
                 f"samples {match_id} h={horizon_seconds:.1f}s: "
@@ -204,12 +234,14 @@ def run_evaluation(match_ids: Iterable[int] = MATCH_IDS) -> dict[str, Any]:
         del horizon_samples
         gc.collect()
 
-    _write_csv(OUTPUT / "cross_validation.csv", all_cv_rows)
-    _write_csv(OUTPUT / "ablation.csv", ablation_rows)
-    _write_csv(OUTPUT / "coefficients.csv", coefficient_rows)
-    comparison = _cross_source_comparison(coefficient_rows, ablation_rows)
-    _write_csv(OUTPUT / "cross_source_signs.csv", comparison["coefficient_sign_rows"])
-    _write_csv(OUTPUT / "cross_source_ablation_ranking.csv", comparison["ablation_rows"])
+    _write_csv(output / "cross_validation.csv", all_cv_rows)
+    _write_csv(output / "ablation.csv", ablation_rows)
+    _write_csv(output / "coefficients.csv", coefficient_rows)
+    comparison = _cross_source_comparison(
+        coefficient_rows, ablation_rows, causal=causal
+    )
+    _write_csv(output / "cross_source_signs.csv", comparison["coefficient_sign_rows"])
+    _write_csv(output / "cross_source_ablation_ranking.csv", comparison["ablation_rows"])
 
     all_one_second = [
         row
@@ -234,8 +266,25 @@ def run_evaluation(match_ids: Iterable[int] = MATCH_IDS) -> dict[str, Any]:
         < primary["constant_velocity"]["position_rmse"]
     )
     cv_pass = means.get("phase2", np.inf) < means.get("constant_velocity", -np.inf)
+    fold_effects = _fold_effects(all_one_second)
+    positive_fold_rate = float(np.mean([
+        row["relative_improvement"] > 0 for row in fold_effects
+    ])) if fold_effects else 0.0
+    mean_improvement = (
+        (means["constant_velocity"] - means["phase2"])
+        / means["constant_velocity"]
+        if means.get("constant_velocity", 0) > 0 and "phase2" in means
+        else None
+    )
+    practical_pass = bool(
+        mean_improvement is not None
+        and mean_improvement >= validation_config.minimum_practical_improvement
+    )
+    fold_rate_pass = bool(
+        positive_fold_rate >= validation_config.cross_source_positive_fold_rate
+    )
     report = {
-        "schema_version": 1,
+        "schema_version": 2 if causal else 1,
         "source_layer": "skillcorner_only",
         "scope": f"{len(ids)} SkillCorner A-League open matches",
         "match_ids": list(ids),
@@ -250,6 +299,13 @@ def run_evaluation(match_ids: Iterable[int] = MATCH_IDS) -> dict[str, Any]:
             "horizon_seconds": list(HORIZON_SECONDS),
             "sample_step_seconds": SAMPLE_STEP_SECONDS,
             "frames_are_not_assumed_to_be_25hz": True,
+            "velocity_source": (
+                "strictly_causal_trailing_ols" if causal else "legacy_centered"
+            ),
+            "velocity_history_seconds": (
+                trajectory_config.cv_history_seconds if causal else None
+            ),
+            "future_frames_used_for_velocity": 0 if causal else None,
         },
         "games": audits,
         "selected_distance_scales_metres": selected_scales,
@@ -268,12 +324,29 @@ def run_evaluation(match_ids: Iterable[int] = MATCH_IDS) -> dict[str, Any]:
         "gate": {
             "rule": (
                 "Phase 2 must beat constant velocity on the predeclared primary "
-                "match and mean SkillCorner leave-one-match-out 1.0 s RMSE"
+                "match and mean SkillCorner leave-one-match-out 1.0 s RMSE; "
+                "causal replication additionally requires the preregistered "
+                "minimum effect and positive-fold rate"
             ),
             "primary_test_pass": primary_pass,
             "cross_validation_pass": bool(cv_pass),
-            "gate_pass": bool(primary_pass and cv_pass),
-            "status": "passed" if primary_pass and cv_pass else "failed",
+            "minimum_practical_improvement": validation_config.minimum_practical_improvement,
+            "mean_relative_improvement": mean_improvement,
+            "mean_effect_pass": practical_pass,
+            "minimum_positive_fold_rate": validation_config.cross_source_positive_fold_rate,
+            "positive_fold_rate": positive_fold_rate,
+            "positive_fold_rate_pass": fold_rate_pass,
+            "fold_effects": fold_effects,
+            "gate_pass": bool(
+                primary_pass and cv_pass
+                and (not causal or (practical_pass and fold_rate_pass))
+            ),
+            "status": (
+                "passed"
+                if primary_pass and cv_pass
+                and (not causal or (practical_pass and fold_rate_pass))
+                else "failed"
+            ),
         },
         "cross_source_replication": {
             key: value
@@ -289,10 +362,11 @@ def run_evaluation(match_ids: Iterable[int] = MATCH_IDS) -> dict[str, Any]:
         ],
         "runtime_seconds": round(time.time() - started, 2),
     }
-    (OUTPUT / "phase2_skillcorner.json").write_text(
+    report_name = "phase2_skillcorner_causal" if causal else "phase2_skillcorner"
+    (output / f"{report_name}.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    (OUTPUT / "phase2_skillcorner.md").write_text(
+    (output / f"{report_name}.md").write_text(
         _markdown_report(report), encoding="utf-8"
     )
     return report
@@ -333,13 +407,61 @@ def _mean_rmse_by_model(rows: list[dict[str, Any]]) -> dict[str, float]:
     }
 
 
+def _velocity_kwargs(
+    causal: bool,
+    velocity: np.ndarray | None,
+    config: TrajectoryBaselineConfig,
+) -> dict[str, Any]:
+    """Return explicit causal velocity inputs without changing legacy mode."""
+    if not causal:
+        return {}
+    if velocity is None:
+        raise ValueError("Causal SkillCorner evaluation requires derived velocity")
+    return {
+        "velocity_mode": "causal_history",
+        "velocity_history_seconds": config.cv_history_seconds,
+        "velocity_max_speed": config.player_max_speed,
+        "velocity_override": velocity,
+    }
+
+
+def _fold_effects(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Return predeclared per-match causal effect sizes without pooling rows."""
+    output: list[dict[str, Any]] = []
+    for match_id in sorted({int(row["test_match"]) for row in rows}):
+        selected = {
+            str(row["model"]): float(row["position_rmse"])
+            for row in rows if int(row["test_match"]) == match_id
+        }
+        cv = selected.get("constant_velocity")
+        phase2 = selected.get("phase2")
+        if cv is None or phase2 is None:
+            continue
+        output.append({
+            "test_match": match_id,
+            "constant_velocity_rmse": cv,
+            "phase2_causal_rmse": phase2,
+            "absolute_rmse_improvement": cv - phase2,
+            "relative_improvement": (cv - phase2) / cv if cv > 0 else None,
+        })
+    return output
+
+
 def _cross_source_comparison(
     skill_coefficients: list[dict[str, Any]],
     skill_ablation: list[dict[str, Any]],
+    *,
+    causal: bool,
 ) -> dict[str, Any]:
     """Compare signs and ablation order only after independent source fitting."""
-    metrica_report_path = ROOT / "outputs" / "defensive_forces" / "phase2.json"
-    metrica_ablation_path = ROOT / "outputs" / "defensive_forces" / "ablation.csv"
+    metrica_root = ROOT / "outputs" / (
+        "defensive_forces_causal" if causal else "defensive_forces"
+    )
+    metrica_ablation_path = metrica_root / "ablation.csv"
+    metrica_coefficients_path = metrica_root / "coefficients.csv"
+    metrica_report_path = metrica_root / (
+        "phase2_causal.json" if causal else "phase2.json"
+    )
     if not metrica_report_path.exists() or not metrica_ablation_path.exists():
         return {
             "available": False,
@@ -348,11 +470,6 @@ def _cross_source_comparison(
             "ablation_rows": [],
         }
     metrica = json.loads(metrica_report_path.read_text(encoding="utf-8"))
-    metrica_coefficients = (
-        metrica.get("model", {})
-        .get("primary_phase2_fit", {})
-        .get("group_coefficients", {})
-    )
     skill_frame = pd.DataFrame(skill_coefficients)
     skill_median = (
         skill_frame.groupby(["position_group", "force_term"], as_index=False)["coefficient"]
@@ -361,24 +478,43 @@ def _cross_source_comparison(
         else pd.DataFrame()
     )
     sign_rows: list[dict[str, Any]] = []
-    for group, values in sorted(metrica_coefficients.items()):
-        for term, metrica_value in zip(PHASE2_FORCE_NAMES, values):
-            selected = skill_median[
-                (skill_median["position_group"] == group)
-                & (skill_median["force_term"] == term)
-            ]
-            if selected.empty:
-                continue
-            skill_value = float(selected.iloc[0]["coefficient"])
-            sign_rows.append(
-                {
-                    "position_group": group,
-                    "force_term": term,
-                    "metrica_primary_coefficient": float(metrica_value),
-                    "skillcorner_cv_median_coefficient": skill_value,
-                    "sign_agreement": bool(np.sign(metrica_value) == np.sign(skill_value)),
-                }
-            )
+    if causal and metrica_coefficients_path.exists():
+        metrica_frame = pd.read_csv(metrica_coefficients_path)
+        metrica_median = metrica_frame.groupby(
+            ["position_group", "force_term"], as_index=False
+        )["coefficient"].median()
+        metrica_pairs = [
+            (str(row.position_group), str(row.force_term), float(row.coefficient))
+            for row in metrica_median.itertuples()
+        ]
+    else:
+        metrica_coefficients = (
+            metrica.get("model", {})
+            .get("primary_phase2_fit", {})
+            .get("group_coefficients", {})
+        )
+        metrica_pairs = [
+            (group, term, float(value))
+            for group, values in sorted(metrica_coefficients.items())
+            for term, value in zip(PHASE2_FORCE_NAMES, values)
+        ]
+    for group, term, metrica_value in metrica_pairs:
+        selected = skill_median[
+            (skill_median["position_group"] == group)
+            & (skill_median["force_term"] == term)
+        ]
+        if selected.empty:
+            continue
+        skill_value = float(selected.iloc[0]["coefficient"])
+        sign_rows.append(
+            {
+                "position_group": group,
+                "force_term": term,
+                "metrica_primary_coefficient": float(metrica_value),
+                "skillcorner_cv_median_coefficient": skill_value,
+                "sign_agreement": bool(np.sign(metrica_value) == np.sign(skill_value)),
+            }
+        )
 
     metrica_ablation = pd.read_csv(metrica_ablation_path)
     skill_ablation_frame = pd.DataFrame(skill_ablation)
@@ -415,7 +551,10 @@ def _cross_source_comparison(
         "coefficient_pairs": len(sign_rows),
         "coefficient_sign_agreement_rate": agreement_rate,
         "ablation_rank_spearman": rank_correlation,
-        "comparison_rule": "source-specific fits; no pooled rows or coefficients",
+        "comparison_rule": (
+            "source-specific causal fits; no pooled rows or coefficients"
+            if causal else "source-specific fits; no pooled rows or coefficients"
+        ),
         "coefficient_sign_rows": sign_rows,
         "ablation_rows": ranking_rows,
     }
@@ -478,5 +617,5 @@ def _write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
 
 
 if __name__ == "__main__":
-    payload = run_evaluation()
+    payload = run_evaluation(causal=True)
     print(json.dumps(payload["gate"], ensure_ascii=False, indent=2))

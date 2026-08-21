@@ -457,6 +457,90 @@ def derive_velocities(
     return velocity
 
 
+def derive_causal_velocities(
+    xy: np.ndarray,
+    timestamps: np.ndarray,
+    periods: np.ndarray,
+    *,
+    history_seconds: float = 0.2,
+    max_speed: float = 12.0,
+    min_samples: int = 3,
+) -> np.ndarray:
+    """Fit trailing-window velocities without reading any future position.
+
+    Each frame uses an ordinary least-squares slope over observed positions in
+    ``[t-history_seconds, t]``. Time is centered within each period for
+    numerical stability, duplicate/missing points receive zero weight, and the
+    final velocity vector is clipped by magnitude rather than per component.
+    """
+    positions = np.asarray(xy, dtype=float)
+    time = np.asarray(timestamps, dtype=float)
+    period = np.asarray(periods)
+    if positions.ndim != 3 or positions.shape[2] != 2:
+        raise ValueError("xy must have shape (frames, players, 2)")
+    if time.shape != (positions.shape[0],) or period.shape != time.shape:
+        raise ValueError("timestamps and periods must match the frame axis")
+    if history_seconds <= 0 or max_speed <= 0 or min_samples < 2:
+        raise ValueError("Causal velocity settings must be positive")
+
+    velocity = np.full_like(positions, np.nan, dtype=float)
+    for period_value in np.unique(period):
+        frame_indices = np.flatnonzero(period == period_value)
+        if frame_indices.size < min_samples:
+            continue
+        period_time = time[frame_indices].astype(float)
+        if np.any(~np.isfinite(period_time)) or np.any(np.diff(period_time) < 0):
+            raise ValueError("Timestamps must be finite and ordered within periods")
+        centered_time = period_time - period_time[0]
+        starts = np.searchsorted(
+            centered_time,
+            centered_time - float(history_seconds) - 1e-12,
+            side="left",
+        )
+        values = positions[frame_indices]
+        valid = np.all(np.isfinite(values), axis=2)
+        weight = valid.astype(float)
+        t_column = centered_time[:, None]
+        filled_x = np.where(valid, values[:, :, 0], 0.0)
+        filled_y = np.where(valid, values[:, :, 1], 0.0)
+
+        def window_sum(array: np.ndarray) -> np.ndarray:
+            prefix = np.concatenate(
+                [np.zeros((1, array.shape[1]), dtype=float), np.cumsum(array, axis=0)],
+                axis=0,
+            )
+            ends = np.arange(array.shape[0]) + 1
+            return prefix[ends] - prefix[starts]
+
+        count = window_sum(weight)
+        sum_t = window_sum(weight * t_column)
+        sum_t2 = window_sum(weight * t_column**2)
+        sum_x = window_sum(filled_x)
+        sum_y = window_sum(filled_y)
+        sum_tx = window_sum(filled_x * t_column)
+        sum_ty = window_sum(filled_y * t_column)
+        denominator = count * sum_t2 - sum_t**2
+        eligible = (count >= min_samples) & (denominator > 1e-12)
+        slope_x = np.full_like(denominator, np.nan)
+        slope_y = np.full_like(denominator, np.nan)
+        slope_x[eligible] = (
+            count[eligible] * sum_tx[eligible]
+            - sum_t[eligible] * sum_x[eligible]
+        ) / denominator[eligible]
+        slope_y[eligible] = (
+            count[eligible] * sum_ty[eligible]
+            - sum_t[eligible] * sum_y[eligible]
+        ) / denominator[eligible]
+        period_velocity = np.stack([slope_x, slope_y], axis=2)
+        speed = np.linalg.norm(period_velocity, axis=2)
+        scale = np.ones_like(speed)
+        too_fast = np.isfinite(speed) & (speed > max_speed)
+        scale[too_fast] = max_speed / speed[too_fast]
+        period_velocity *= scale[:, :, None]
+        velocity[frame_indices] = period_velocity
+    return velocity
+
+
 # ---------------------------------------------------------------------------
 # Force features
 # ---------------------------------------------------------------------------

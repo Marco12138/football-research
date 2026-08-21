@@ -1,0 +1,30 @@
+﻿fold,test_game,maximum_gap_seconds,alignment_status,event_type,sample_count,constant_velocity_rmse,phase2_causal_rmse,relative_improvement
+sample-game-1+sample-game-2->sample-game-3,sample-game-3,0.5,uncertain,BALL LOST,110,0.9710152921257971,0.9059877595982858,0.0669685977706382
+sample-game-1+sample-game-2->sample-game-3,sample-game-3,0.5,uncertain,CARRY,530,0.9739646230221604,0.9462500799372695,0.028455389887667687
+sample-game-1+sample-game-2->sample-game-3,sample-game-3,0.5,uncertain,PASS,500,0.9615882479427592,0.927545576964578,0.03540254474928621
+sample-game-1+sample-game-2->sample-game-3,sample-game-3,0.5,uncertain,RECOVERY,90,1.0158324102264729,0.985914915668804,0.029451210904955276
+sample-game-1+sample-game-2->sample-game-3,sample-game-3,0.5,uncertain,SET PIECE,10,0.5834199600437646,0.7644696997401991,-0.3103248981794404
+sample-game-1+sample-game-2->sample-game-3,sample-game-3,0.5,uncertain,SHOT,10,1.7615465699711395,1.288708780020417,0.26842196397820417
+sample-game-1+sample-game-2->sample-game-3,sample-game-3,0.5,verified,BALL LOST,1520,1.0643906720817,0.9593905286426472,0.0986481244087728
+sample-game-1+sample-game-2->sample-game-3,sample-game-3,0.5,verified,CARRY,8960,0.9231011049725334,0.8897904171335576,0.03608563315495868
+sample-game-1+sample-game-2->sample-game-3,sample-game-3,0.5,verified,PASS,8130,1.030598665055805,0.986511353280389,0.042778351331387354
+sample-game-1+sample-game-2->sample-game-3,sample-game-3,0.5,verified,RECOVERY,1140,0.9827669375268052,0.9201900177630807,0.06367422160253298
+sample-game-1+sample-game-2->sample-game-3,sample-game-3,0.5,verified,SET PIECE,20,0.5873131798551618,0.6357221479970484,-0.08242445394095321
+sample-game-1+sample-game-2->sample-game-3,sample-game-3,0.5,verified,SHOT,80,0.8593347781520679,0.6560877520054688,0.23651670025931681
+sample-game-1+sample-game-3->sample-game-2,sample-game-2,0.5,unavailable,BALL LOST,40,0.6884428259227287,0.708641948864568,-0.029340305659756424
+sample-game-1+sample-game-3->sample-game-2,sample-game-2,0.5,unavailable,PASS,50,0.7740506316094453,0.8011792993330877,-0.03504766563814452
+sample-game-1+sample-game-3->sample-game-2,sample-game-2,0.5,unavailable,SHOT,10,0.7195724214729385,0.7382723115830131,-0.025987502511278245
+sample-game-1+sample-game-3->sample-game-2,sample-game-2,0.5,uncertain,PASS,10,1.1426389226183447,1.0728764081950177,0.06105385790943204
+sample-game-1+sample-game-3->sample-game-2,sample-game-2,0.5,uncertain,RECOVERY,30,0.6880222602095427,0.7277826209524095,-0.05778935223804747
+sample-game-1+sample-game-3->sample-game-2,sample-game-2,0.5,verified,BALL LOST,1490,1.0721651618489452,0.96649439201717,0.09855829455374791
+sample-game-1+sample-game-3->sample-game-2,sample-game-2,0.5,verified,PASS,8560,0.9567451878730139,0.9154618524574781,0.04314977063779617
+sample-game-1+sample-game-3->sample-game-2,sample-game-2,0.5,verified,RECOVERY,1250,1.0125600136215875,0.9299282103168093,0.08160682052734042
+sample-game-1+sample-game-3->sample-game-2,sample-game-2,0.5,verified,SET PIECE,40,0.444479671675012,0.5269872427044406,-0.1856273217591721
+sample-game-1+sample-game-3->sample-game-2,sample-game-2,0.5,verified,SHOT,200,0.9256256947441799,0.807281467930951,0.12785322132391355
+sample-game-2+sample-game-3->sample-game-1,sample-game-1,0.5,uncertain,BALL LOST,10,0.4909973715312631,0.7902465021593134,-0.6094719605011089
+sample-game-2+sample-game-3->sample-game-1,sample-game-1,0.5,uncertain,RECOVERY,40,0.8278351759056477,0.7932148813170778,0.041820274852050615
+sample-game-2+sample-game-3->sample-game-1,sample-game-1,0.5,verified,BALL LOST,1870,1.004763474891917,0.9014965667907496,0.1027773308661283
+sample-game-2+sample-game-3->sample-game-1,sample-game-1,0.5,verified,PASS,7070,0.9739687861097746,0.9275185299047674,0.047691729824873325
+sample-game-2+sample-game-3->sample-game-1,sample-game-1,0.5,verified,RECOVERY,1570,0.9744434146324971,0.8918340513636336,0.08477594699536134
+sample-game-2+sample-game-3->sample-game-1,sample-game-1,0.5,verified,SET PIECE,40,0.78652903107799,0.8834204295062817,-0.12318858503607387
+sample-game-2+sample-game-3->sample-game-1,sample-game-1,0.5,verified,SHOT,210,0.9228098655417253,0.7701838534319773,0.16539269659861147

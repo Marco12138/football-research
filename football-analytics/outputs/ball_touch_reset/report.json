@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "source": "Metrica Sports Sample Games 1-3",
+  "online_model": "causal_constant_velocity",
+  "diagnostic_model": "retrospective_observed_touch_conditioned",
+  "future_event_information_used_by_diagnostic": true,
+  "diagnostic_is_online_forecast": false,
+  "results": [
+    {
+      "game_id": "sample-game-1",
+      "horizon_seconds": 1.0,
+      "stratum": "all",
+      "sample_count": 3422,
+      "online_causal_cv_rmse": 6.5590020281191155,
+      "retrospective_touch_conditioned_rmse": 6.196548974720171,
+      "future_touch_information_used": true,
+      "online_eligible": false
+    },
+    {
+      "game_id": "sample-game-1",
+      "horizon_seconds": 2.0,
+      "stratum": "all",
+      "sample_count": 3326,
+      "online_causal_cv_rmse": 15.19534020338225,
+      "retrospective_touch_conditioned_rmse": 12.742986115446255,
+      "future_touch_information_used": true,
+      "online_eligible": false
+    },
+    {
+      "game_id": "sample-game-1",
+      "horizon_seconds": 3.0,
+      "stratum": "all",
+      "sample_count": 3236,
+      "online_causal_cv_rmse": 24.073445081133475,
+      "retrospective_touch_conditioned_rmse": 17.138619399675378,
+      "future_touch_information_used": true,
+      "online_eligible": false
+    },
+    {
+      "game_id": "sample-game-2",
+      "horizon_seconds": 1.0,
+      "stratum": "all",
+      "sample_count": 3218,
+      "online_causal_cv_rmse": 6.7063328826999,
+      "retrospective_touch_conditioned_rmse": 6.250728331160036,
+      "future_touch_information_used": true,
+      "online_eligible": false
+    },
+    {
+      "game_id": "sample-game-2",
+      "horizon_seconds": 2.0,
+      "stratum": "all",
+      "sample_count": 3123,
+      "online_causal_cv_rmse": 15.440043757505165,
+      "retrospective_touch_conditioned_rmse": 12.932074679011574,
+      "future_touch_information_used": true,
+      "online_eligible": false
+    },
+    {
+      "game_id": "sample-game-2",
+      "horizon_seconds": 3.0,
+      "stratum": "all",
+      "sample_count": 3034,
+      "online_causal_cv_rmse": 24.37701142873575,
+      "retrospective_touch_conditioned_rmse": 17.905547025221882,
+      "future_touch_information_used": true,
+      "online_eligible": false
+    },
+    {
+      "game_id": "sample-game-3",
+      "horizon_seconds": 1.0,
+      "stratum": "all",
+      "sample_count": 3797,
+      "online_causal_cv_rmse": 6.419079962047711,
+      "retrospective_touch_conditioned_rmse": 6.1621221785158395,
+      "future_touch_information_used": true,
+      "online_eligible": false
+    },
+    {
+      "game_id": "sample-game-3",
+      "horizon_seconds": 2.0,
+      "stratum": "all",
+      "sample_count": 3696,
+      "online_causal_cv_rmse": 15.373795635923358,
+      "retrospective_touch_conditioned_rmse": 12.22846787784202,
+      "future_touch_information_used": true,
+      "online_eligible": false
+    },
+    {
+      "game_id": "sample-game-3",
+      "horizon_seconds": 3.0,
+      "stratum": "all",
+      "sample_count": 3606,
+      "online_causal_cv_rmse": 24.68489914983141,
+      "retrospective_touch_conditioned_rmse": 15.932189209441432,
+      "future_touch_information_used": true,
+      "online_eligible": false
+    }
+  ],
+  "limitations": [
+    "Observed future touch frames are used only by the retrospective diagnostic.",
+    "The diagnostic is an explanatory upper bound, not a deployable online model.",
+    "Only verified event-alignment rows are accepted as touch resets."
+  ]
+}

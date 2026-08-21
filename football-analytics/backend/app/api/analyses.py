@@ -195,6 +195,44 @@ def get_defensive_interaction(
     )
 
 
+@router.get("/{analysis_id}/trajectory-comparison")
+def get_trajectory_comparison(
+    analysis_id: str,
+    request: Request,
+    revision: int | None = Query(default=None, ge=1),
+    anchor_frame: int | None = Query(default=None, ge=0),
+    entity_type: str = Query(default="player", pattern="^(player|ball)$"),
+    entity_id: str | None = Query(default=None),
+    horizon_seconds: float = Query(default=1.0),
+):
+    """Return native-time CV/CA/Phase-2 paths and empirical radial ranges."""
+    return _service(request).load_trajectory_comparison(
+        analysis_id,
+        revision=revision,
+        anchor_frame=anchor_frame,
+        entity_type=entity_type,
+        entity_id=entity_id,
+        horizon_seconds=horizon_seconds,
+    )
+
+
+@router.get("/{analysis_id}/event-alignment")
+def get_event_tracking_alignment(
+    analysis_id: str,
+    request: Request,
+    revision: int | None = Query(default=None, ge=1),
+    frame_id: int | None = Query(default=None, ge=0),
+    event_id: str | None = Query(default=None),
+):
+    """Return auditable Metrica event-to-tracking synchronization evidence."""
+    return _service(request).load_event_tracking_alignment(
+        analysis_id,
+        revision=revision,
+        frame_id=frame_id,
+        event_id=event_id,
+    )
+
+
 @router.get("/{analysis_id}/report")
 def get_report(
     analysis_id: str,

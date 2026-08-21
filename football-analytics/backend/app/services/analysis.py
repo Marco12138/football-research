@@ -558,8 +558,16 @@ class AnalysisService:
             self.storage.defensive_interaction_cross_validation_path(),
             dataset_id.removeprefix("metrica-"),
         )
+        causal_skillcorner = (
+            self.storage.defensive_interaction_skillcorner_causal_report_path()
+        )
         skillcorner_replication = _skillcorner_replication_summary(
-            self.storage.defensive_interaction_skillcorner_report_path()
+            causal_skillcorner
+            if causal_skillcorner.exists()
+            else self.storage.defensive_interaction_skillcorner_report_path()
+        )
+        metrica_causal = _metrica_causal_summary(
+            self.storage.causal_phase2_report_path()
         )
         sequence_frames = _enrich_defensive_sequence_frames(
             sequence.get("frames", [])
@@ -587,6 +595,7 @@ class AnalysisService:
                     "cross_validation_one_second_mean_rmse", {}
                 ),
                 "ablation": ablation,
+                "metrica_causal": metrica_causal,
                 "skillcorner_replication": skillcorner_replication,
             },
             "links": {
@@ -596,6 +605,252 @@ class AnalysisService:
                     + (f"?anchor_frame={anchor_frame}" if anchor_frame is not None else "")
                 ),
                 "detail_page": f"/analyses/{analysis_id}",
+            },
+        }
+
+    def load_trajectory_comparison(
+        self,
+        analysis_id: str,
+        revision: int | None = None,
+        *,
+        anchor_frame: int | None = None,
+        entity_type: str = "player",
+        entity_id: str | None = None,
+        horizon_seconds: float = 1.0,
+    ) -> dict[str, Any]:
+        """Return one native-time CV/CA/interaction trajectory comparison."""
+        from football_analytics.config import TrajectoryBaselineConfig
+        from football_analytics.defensive_forces import (
+            derive_causal_velocities,
+            infer_position_groups,
+            load_game_arrays,
+        )
+        from football_analytics.defensive_forces_phase2 import (
+            infer_possession_event_first,
+            load_metrica_events,
+        )
+        from football_analytics.trajectory_baseline import build_comparison_payload
+
+        record = self._get_or_raise(analysis_id)
+        selected_revision = revision or int(record.latest_revision)
+        if selected_revision <= 0:
+            raise RuntimeError("Analysis has no completed revision.")
+        dataset_id = str(record.inputs_json.get("dataset_id") or "")
+        supported = {
+            "metrica-sample-game-1",
+            "metrica-sample-game-2",
+            "metrica-sample-game-3",
+        }
+        if dataset_id not in supported:
+            raise ValueError(
+                "Trajectory comparison is available only for the three Metrica samples."
+            )
+        config = TrajectoryBaselineConfig()
+        config.validate()
+        if float(horizon_seconds) not in config.horizons_seconds:
+            raise ValueError("Unsupported trajectory horizon")
+        game_id = dataset_id.removeprefix("metrica-")
+        raw_root = self.settings.project_root / "data" / "downloads" / "metrica" / game_id
+        if not raw_root.exists():
+            raise FileNotFoundError("Native Metrica tracking is unavailable locally.")
+        game = load_game_arrays(raw_root)
+        native_events = load_metrica_events(raw_root)
+        groups = infer_position_groups(game)
+        possession = infer_possession_event_first(game, native_events)
+        sequence_path = self.storage.defensive_interaction_sequence_path(
+            dataset_id, anchor_frame
+        )
+        if not sequence_path.exists():
+            _build_metrica_defensive_sequence(self.storage, dataset_id, anchor_frame)
+        sequence = json.loads(sequence_path.read_text(encoding="utf-8"))
+        selected_anchor = int(
+            anchor_frame
+            if anchor_frame is not None
+            else sequence.get("anchor_event", {}).get("frame_id")
+        )
+        matches = [
+            index for index, frame in enumerate(game.frame)
+            if int(frame) == selected_anchor
+        ]
+        if not matches:
+            raise ValueError("Selected anchor frame is not present in native tracking.")
+        start_index = matches[0]
+        if entity_type == "player":
+            selected_entity = entity_id or sequence.get("selected_defender_id")
+            if selected_entity not in game.player_ids:
+                raise ValueError("Selected player is unavailable in this match.")
+            entity_index = game.player_ids.index(selected_entity)
+        elif entity_type == "ball":
+            selected_entity = "ball"
+            entity_index = None
+        else:
+            raise ValueError("entity_type must be 'player' or 'ball'")
+        report = json.loads(
+            self.storage.defensive_interaction_report_path().read_text(encoding="utf-8")
+        )
+        suites: dict[float, Any] = {}
+        causal_suites: dict[float, Any] = {}
+        causal_velocity = None
+        if entity_type == "player" and horizon_seconds <= 1.0:
+            for checkpoint in config.horizons_seconds:
+                if checkpoint > horizon_seconds or checkpoint > 1.0:
+                    continue
+                model_path = self.storage.trajectory_model_path(dataset_id, checkpoint)
+                if model_path.exists():
+                    suites[float(checkpoint)] = json.loads(
+                        model_path.read_text(encoding="utf-8")
+                    )
+                causal_model_path = self.storage.causal_phase2_model_path(
+                    dataset_id, checkpoint
+                )
+                if causal_model_path.exists():
+                    causal_suites[float(checkpoint)] = json.loads(
+                        causal_model_path.read_text(encoding="utf-8")
+                    )
+            if causal_suites:
+                causal_velocity = derive_causal_velocities(
+                    game.xy,
+                    game.timestamp,
+                    periods=game.period,
+                    history_seconds=0.2,
+                    max_speed=12.0,
+                )
+        calibration_path = self.storage.trajectory_calibration_path()
+        calibration = (
+            json.loads(calibration_path.read_text(encoding="utf-8"))
+            if calibration_path.exists()
+            else {}
+        )
+        ranges = _trajectory_ranges(
+            calibration,
+            game_id,
+            entity_type,
+            float(horizon_seconds),
+        )
+        causal_calibration_path = self.storage.causal_trajectory_calibration_path()
+        if entity_type == "player" and causal_calibration_path.exists():
+            causal_calibration = json.loads(
+                causal_calibration_path.read_text(encoding="utf-8")
+            )
+            ranges.update(_trajectory_ranges(
+                causal_calibration,
+                game_id,
+                entity_type,
+                float(horizon_seconds),
+            ))
+        payload = build_comparison_payload(
+            game,
+            start_index=start_index,
+            entity_type=entity_type,
+            entity_index=entity_index,
+            horizon_seconds=float(horizon_seconds),
+            config=config,
+            interaction_context={
+                "groups": groups,
+                "possession": possession,
+                "scales": report.get("selected_distance_scales_metres"),
+                "suites": suites,
+                "causal_suites": causal_suites,
+                "causal_velocity": causal_velocity,
+            },
+            empirical_ranges=ranges,
+        )
+        summary_path = self.storage.trajectory_summary_path()
+        causal_report_path = self.storage.causal_phase2_report_path()
+        causal_calibration_summary_path = (
+            self.storage.causal_trajectory_summary_path()
+        )
+        payload.update({
+            "analysis_id": analysis_id,
+            "revision": selected_revision,
+            "dataset_id": dataset_id,
+            "anchor_frame": selected_anchor,
+            "entity_options": [
+                {"id": player_id, "team": team, "position_group": groups.get(player_id)}
+                for player_id, team in zip(game.player_ids, game.teams)
+            ],
+            "evaluation_summary": (
+                json.loads(summary_path.read_text(encoding="utf-8"))
+                if summary_path.exists() else None
+            ),
+            "causal_phase2_evaluation": (
+                json.loads(causal_report_path.read_text(encoding="utf-8"))
+                if causal_report_path.exists() else None
+            ),
+            "causal_uncertainty_summary": (
+                json.loads(causal_calibration_summary_path.read_text(encoding="utf-8"))
+                if causal_calibration_summary_path.exists() else None
+            ),
+            "provenance": {
+                "source": "Metrica Sports Sample Data",
+                "split": "leave_one_complete_match_out",
+                "raw_predictions_clipped_for_metrics": False,
+                "phase2_causal_velocity": "strictly_causal_trailing_ols_0.2s",
+            },
+        })
+        return payload
+
+    def load_event_tracking_alignment(
+        self,
+        analysis_id: str,
+        revision: int | None = None,
+        *,
+        frame_id: int | None = None,
+        event_id: str | None = None,
+    ) -> dict[str, Any]:
+        """Return source-preserving event-to-tracking alignment evidence."""
+        record = self._get_or_raise(analysis_id)
+        selected_revision = revision or int(record.latest_revision)
+        if selected_revision <= 0:
+            raise RuntimeError("Analysis has no completed revision.")
+        dataset_id = str(record.inputs_json.get("dataset_id") or "")
+        path = self.storage.event_tracking_alignment_path(dataset_id)
+        if not path.exists():
+            raise FileNotFoundError(
+                "Event-to-tracking alignment audit has not been generated locally."
+            )
+        artifact = json.loads(path.read_text(encoding="utf-8"))
+        rows = list(artifact.get("rows") or [])
+        selected: list[dict[str, Any]] = []
+        if event_id:
+            selected = [row for row in rows if str(row.get("event_id")) == event_id]
+            if not selected:
+                raise ValueError("Requested event_id is unavailable in the alignment audit.")
+        elif frame_id is not None:
+            applicable = [
+                row for row in rows
+                if row.get("documented_frame") is not None
+            ]
+            if applicable:
+                distance = min(
+                    abs(int(row["documented_frame"]) - int(frame_id))
+                    for row in applicable
+                )
+                selected = [
+                    row for row in applicable
+                    if abs(int(row["documented_frame"]) - int(frame_id)) == distance
+                ]
+        cross_game_path = self.storage.event_tracking_alignment_summary_path()
+        cross_game = (
+            json.loads(cross_game_path.read_text(encoding="utf-8"))
+            if cross_game_path.exists()
+            else None
+        )
+        return {
+            "schema_version": 1,
+            "analysis_id": analysis_id,
+            "revision": selected_revision,
+            "dataset_id": dataset_id,
+            "data_mode": artifact.get("data_mode", "continuous_tracking"),
+            "summary": artifact.get("summary") or {},
+            "selected_events": selected,
+            "parameters": artifact.get("parameters") or {},
+            "limitations": artifact.get("limitations") or [],
+            "cross_game_summary": cross_game,
+            "provenance": {
+                "source": "Metrica Sports Sample Data",
+                "documented_event_frame_preserved": True,
+                "refined_frame_is_audit_only": True,
             },
         }
 
@@ -2817,9 +3072,12 @@ def _skillcorner_replication_summary(path: Path) -> dict[str, Any]:
         }
     payload = json.loads(path.read_text(encoding="utf-8"))
     cross = payload.get("cross_source_replication") or {}
+    time_protocol = payload.get("time_protocol") or {}
     return {
         "available": True,
         "source_layer": payload.get("source_layer"),
+        "causal": time_protocol.get("future_frames_used_for_velocity") == 0,
+        "velocity_source": time_protocol.get("velocity_source"),
         "match_count": len(payload.get("match_ids") or []),
         "gate": payload.get("gate") or {},
         "one_second_mean_rmse": payload.get(
@@ -2835,6 +3093,64 @@ def _skillcorner_replication_summary(path: Path) -> dict[str, Any]:
         "ablation_rank_spearman": cross.get("ablation_rank_spearman"),
         "source_pooled": False,
     }
+
+
+def _metrica_causal_summary(path: Path) -> dict[str, Any]:
+    """Return the additive strict-causal Metrica evidence summary."""
+    if not path.exists():
+        return {"available": False, "status": "not_run"}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        "available": True,
+        "velocity_source": payload.get("velocity_source"),
+        "future_frames_used_for_velocity": payload.get(
+            "future_frames_used_for_velocity"
+        ),
+        "one_second_mean_rmse": payload.get(
+            "player_one_second_mean_rmse", {}
+        ),
+        "relative_improvement": payload.get(
+            "phase2_improvement_vs_causal_cv"
+        ),
+        "gate": payload.get("strict_robustness_gate") or payload.get("gate") or {},
+        "source_pooled": False,
+    }
+
+
+def _trajectory_ranges(
+    calibration: dict[str, Any],
+    test_game: str,
+    entity_type: str,
+    horizon_seconds: float,
+) -> dict[str, Any]:
+    """Select held-out empirical radii without relabelling failed coverage."""
+    selected: dict[str, dict[str, Any]] = {}
+    fold = next(
+        (
+            item for item in calibration.get("folds", [])
+            if item.get("test_game") == test_game
+        ),
+        None,
+    )
+    if fold is None:
+        return selected
+    for row in fold.get("ranges", []):
+        if row.get("entity_type") != entity_type:
+            continue
+        if abs(float(row.get("horizon_seconds") or 0.0) - horizon_seconds) > 1e-9:
+            continue
+        model = str(row.get("model"))
+        level = f"p{int(round(float(row.get('nominal_coverage') or 0) * 100))}"
+        selected.setdefault(model, {})[level] = {
+            "radius": row.get("empirical_radius"),
+            "actual_coverage": row.get("actual_coverage"),
+            "status": row.get("calibration_status"),
+            "train_sample_count": row.get(
+                "train_sample_count", row.get("calibration_sample_count")
+            ),
+            "test_sample_count": row.get("test_sample_count"),
+        }
+    return selected
 
 
 def _enrich_defensive_sequence_frames(

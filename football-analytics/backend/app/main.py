@@ -13,6 +13,7 @@ from fastapi.templating import Jinja2Templates
 from football_analytics.providers import DATASET_CATALOG
 
 from .api import datasets_router, evaluation_router, router as analyses_router
+from .build_info import APP_VERSION, collect_build_info
 from .database import create_database
 from .cloud_seed import SEED_ANALYSES, bootstrap_cloud_seed
 from .cloud_persistence import CloudPersistenceClient
@@ -36,10 +37,11 @@ cloud_persistence = (
 repository = AnalysisRepository(session_factory, cloud=cloud_persistence)
 bootstrap_cloud_seed(settings, repository)
 analysis_service = AnalysisService(settings, repository, cloud=cloud_persistence)
+build_info = collect_build_info(settings.project_root)
 
 app = FastAPI(
     title="Football Interaction Analytics Platform",
-    version="0.1.0",
+    version=APP_VERSION,
     description=(
         "Event-data analysis, football visualizations, and an experimental "
         "scalar Interaction Field exposed through a stable analysis_id API."
@@ -47,6 +49,7 @@ app = FastAPI(
 )
 app.state.settings = settings
 app.state.analysis_service = analysis_service
+app.state.build_info = build_info
 app.add_middleware(
     CORSMiddleware,
     allow_origins=list(settings.cors_origins),
@@ -68,6 +71,12 @@ app.mount(
 )
 
 
+@app.get("/api/football/version")
+def version_info():
+    """Return machine-readable runtime code provenance."""
+    return build_info
+
+
 def render_page(request: Request, name: str, **context):
     """Render a page template with the shared bilingual UI context."""
     lang = request_lang(request)
@@ -83,6 +92,7 @@ def render_page(request: Request, name: str, **context):
                 "cloud_storage_backend": settings.cloud_storage_backend,
                 "cloud_writes_enabled": settings.cloud_writes_enabled,
             },
+            "build_info": build_info,
             **context,
         },
     )

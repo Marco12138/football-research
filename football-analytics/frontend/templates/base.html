@@ -34,7 +34,12 @@
   <div class="status-strip cloud-active" role="status">Cloudflare R2/D1 持久存储已启用：上传、分析 revision 与人工复核可跨云函数实例保存。</div>
   {% endif %}
   <main>{% block content %}{% endblock %}</main>
-  <footer data-i18n="footer.text">{{ t('footer.text') }}</footer>
+  <footer>
+    <span data-i18n="footer.text">{{ t('footer.text') }}</span>
+    <small class="build-fingerprint">
+      v{{ build_info.app_version }} · {{ build_info.git_commit }}{% if build_info.git_dirty %} · dirty{% elif build_info.git_dirty is sameas false %} · clean{% endif %} · model {{ build_info.model_code_digest }}
+    </small>
+  </footer>
   <script>window.I18N_BOOTSTRAP = {{ i18n_payload | safe }};</script>
   <script src="/static/js/i18n.js"></script>
   <script src="/static/js/api.js"></script>
