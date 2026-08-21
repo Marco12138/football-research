@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -40,6 +41,41 @@ router = APIRouter(prefix="/api/football/analyses", tags=["football analyses"])
 def _service(request: Request) -> AnalysisService:
     """Return the application-scoped analysis service."""
     return request.app.state.analysis_service
+
+
+def _cacheable_json(
+    request: Request,
+    payload: dict,
+    *,
+    public: bool,
+) -> Response:
+    """Return deterministic JSON with conditional browser/CDN caching."""
+    content = json.dumps(
+        payload,
+        ensure_ascii=False,
+        separators=(",", ":"),
+        default=str,
+    ).encode("utf-8")
+    etag = f'"{hashlib.sha256(content).hexdigest()}"'
+    cache_control = (
+        "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400"
+        if public
+        else "private, max-age=300, stale-while-revalidate=3600"
+    )
+    headers = {"Cache-Control": cache_control, "ETag": etag}
+    if request.headers.get("if-none-match") == etag:
+        return Response(status_code=304, headers=headers)
+    return Response(
+        content=content,
+        media_type="application/json",
+        headers=headers,
+    )
+
+
+def _is_public_analysis(service: AnalysisService, analysis_id: str) -> bool:
+    """Return whether shared caching is allowed for a packaged public sample."""
+    source = str(service.get_status(analysis_id).get("source") or "")
+    return source == "sample" or source.startswith("catalog:")
 
 
 @router.get("")
@@ -177,7 +213,49 @@ def get_results(
     revision: int | None = None,
 ):
     """Get structured metrics, visualizations, and Interaction Field arrays."""
-    return _service(request).load_result(analysis_id, revision)
+    service = _service(request)
+    return _cacheable_json(
+        request,
+        service.load_result(analysis_id, revision),
+        public=_is_public_analysis(service, analysis_id),
+    )
+
+
+@router.get("/{analysis_id}/results/summary")
+def get_results_summary(
+    analysis_id: str,
+    request: Request,
+    revision: int | None = Query(default=None, ge=1),
+):
+    """Get first-screen analysis data without the full event collection."""
+    service = _service(request)
+    return _cacheable_json(
+        request,
+        service.load_result_summary(analysis_id, revision),
+        public=_is_public_analysis(service, analysis_id),
+    )
+
+
+@router.get("/{analysis_id}/results/events")
+def get_result_events(
+    analysis_id: str,
+    request: Request,
+    revision: int | None = Query(default=None, ge=1),
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=250, ge=1, le=500),
+):
+    """Get one page of normalized events when detailed inspection needs it."""
+    service = _service(request)
+    return _cacheable_json(
+        request,
+        service.load_result_events(
+            analysis_id,
+            revision,
+            offset=offset,
+            limit=limit,
+        ),
+        public=_is_public_analysis(service, analysis_id),
+    )
 
 
 @router.get("/{analysis_id}/defensive-interaction")
@@ -188,10 +266,77 @@ def get_defensive_interaction(
     anchor_frame: int | None = Query(default=None, ge=0),
 ):
     """Return the Phase-2 Metrica defensive-interaction key sequence."""
-    return _service(request).load_defensive_interaction(
-        analysis_id,
-        revision=revision,
-        anchor_frame=anchor_frame,
+    service = _service(request)
+    return _cacheable_json(
+        request,
+        service.load_defensive_interaction(
+            analysis_id,
+            revision=revision,
+            anchor_frame=anchor_frame,
+        ),
+        public=_is_public_analysis(service, analysis_id),
+    )
+
+
+@router.get("/{analysis_id}/defensive-interaction/manifest")
+def get_defensive_interaction_manifest(
+    analysis_id: str,
+    request: Request,
+    revision: int | None = Query(default=None, ge=1),
+    anchor_frame: int | None = Query(default=None, ge=0),
+):
+    """Return compact Phase-2 metadata and immutable frame chunk links."""
+    service = _service(request)
+    return _cacheable_json(
+        request,
+        service.load_defensive_interaction_manifest(
+            analysis_id,
+            revision=revision,
+            anchor_frame=anchor_frame,
+        ),
+        public=_is_public_analysis(service, analysis_id),
+    )
+
+
+@router.get("/{analysis_id}/defensive-interaction/chunks/{chunk_id}")
+def get_defensive_interaction_chunk(
+    analysis_id: str,
+    chunk_id: str,
+    request: Request,
+    revision: int | None = Query(default=None, ge=1),
+    anchor_frame: int | None = Query(default=None, ge=0),
+):
+    """Return one Phase-2 frame chunk without temporal resampling."""
+    service = _service(request)
+    return _cacheable_json(
+        request,
+        service.load_defensive_interaction_chunk(
+            analysis_id,
+            chunk_id,
+            revision=revision,
+            anchor_frame=anchor_frame,
+        ),
+        public=_is_public_analysis(service, analysis_id),
+    )
+
+
+@router.get("/{analysis_id}/defensive-interaction/evaluation")
+def get_defensive_interaction_evaluation(
+    analysis_id: str,
+    request: Request,
+    revision: int | None = Query(default=None, ge=1),
+    anchor_frame: int | None = Query(default=None, ge=0),
+):
+    """Return detailed held-out evidence separately from replay frames."""
+    service = _service(request)
+    return _cacheable_json(
+        request,
+        service.load_defensive_interaction_evaluation(
+            analysis_id,
+            revision=revision,
+            anchor_frame=anchor_frame,
+        ),
+        public=_is_public_analysis(service, analysis_id),
     )
 
 

@@ -324,3 +324,11 @@ def test_marking_validation_api_returns_compact_research_gates() -> None:
             path.unlink(missing_ok=True)
         else:
             path.write_text(previous, encoding="utf-8")
+
+
+def test_marking_research_page_is_available() -> None:
+    """Expose the validation evidence on a dedicated non-marketing page."""
+    response = client.get("/research/marking-network")
+    assert response.status_code == 200
+    assert "research-source-body" in response.text
+    assert "/static/js/marking_research.js" in response.text

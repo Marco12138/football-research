@@ -134,6 +134,36 @@ def test_defensive_interaction_returns_revision_scoped_contract(tmp_path: Path) 
     ] == "Away-9"
 
 
+def test_defensive_interaction_manifest_and_chunks_preserve_frames(
+    tmp_path: Path,
+) -> None:
+    """Split the replay response without resampling or dropping frame data."""
+    service = _service(tmp_path)
+    path = service.storage.defensive_interaction_sequence_path()
+    sequence = json.loads(path.read_text(encoding="utf-8"))
+    source_frame = sequence["frames"][0]
+    sequence["frames"] = [
+        {**source_frame, "frame_id": index, "timestamp": index * 0.04}
+        for index in range(17)
+    ]
+    sequence["frame_count"] = 17
+    path.write_text(json.dumps(sequence), encoding="utf-8")
+
+    manifest = service.load_defensive_interaction_manifest("analysis-1")
+    assert manifest["total_frames"] == 17
+    assert "frames" not in manifest
+    assert [row["frame_count"] for row in manifest["chunks"]] == [4, 4, 4, 4, 1]
+
+    rebuilt = []
+    for descriptor in manifest["chunks"]:
+        chunk = service.load_defensive_interaction_chunk(
+            "analysis-1", descriptor["chunk_id"]
+        )
+        rebuilt.extend(chunk["frames"])
+    assert [frame["frame_id"] for frame in rebuilt] == list(range(17))
+    assert rebuilt[-1]["timestamp"] == pytest.approx(0.64)
+
+
 def test_defensive_interaction_rejects_provider_pooling(tmp_path: Path) -> None:
     """StatsBomb or other providers cannot silently reuse Metrica coefficients."""
     with pytest.raises(ValueError, match="Metrica"):

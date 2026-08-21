@@ -194,6 +194,12 @@ def world_cup_2026_page(request: Request):
     return render_page(request, "world_cup_2026.html")
 
 
+@app.get("/research/marking-network", response_class=HTMLResponse)
+def marking_network_research_page(request: Request):
+    """Render the source-isolated marking-network validation workspace."""
+    return render_page(request, "marking_research.html")
+
+
 @app.get("/analyses/{analysis_id}", response_class=HTMLResponse)
 def analysis_page(request: Request, analysis_id: str):
     """Render an API-backed analysis detail shell."""

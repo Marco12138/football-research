@@ -650,10 +650,15 @@ python scripts/download_open_dataset.py \
 POST /api/football/analyses
 GET  /api/football/analyses/{analysis_id}
 GET  /api/football/analyses/{analysis_id}/results
+GET  /api/football/analyses/{analysis_id}/results/summary
+GET  /api/football/analyses/{analysis_id}/results/events?offset=0&limit=250
 GET  /api/football/analyses/{analysis_id}/animation
 GET  /api/football/analyses/{analysis_id}/dense-segment
 GET  /api/football/analyses/{analysis_id}/keyframes/{event_id}/pitch-control
 GET  /api/football/analyses/{analysis_id}/defensive-interaction
+GET  /api/football/analyses/{analysis_id}/defensive-interaction/manifest
+GET  /api/football/analyses/{analysis_id}/defensive-interaction/chunks/{chunk_id}
+GET  /api/football/analyses/{analysis_id}/defensive-interaction/evaluation
 GET  /api/football/analyses/{analysis_id}/marking-network
 POST /api/football/analyses/{analysis_id}/tracking
 GET  /api/football/analyses/{analysis_id}/tracking/quality
@@ -670,6 +675,13 @@ GET  /api/football/world-cup-2026
 GET  /api/football/evaluation/latest
 GET  /api/football/evaluation/marking-network-validity
 ```
+
+分析详情页默认读取 `results/summary`，完整事件按页从
+`results/events` 读取。Phase 2 回放先读取 `manifest`，再按时间轴
+位置加载 4 帧一组的真实帧块；大体量独立评估明细放在
+`defensive-interaction/evaluation`。旧的完整响应保留用于兼容；
+新接口按 revision 产生稳定 `ETag`，公开样例允许 CDN 短时缓存，
+用户上传分析只使用私有浏览器缓存。
 
 读取一个高密度事件片段：
 
@@ -834,6 +846,10 @@ Metrica 三个留出折的相对改善为 4.14%–4.92%，配对 10 秒时间块
 没有消除跨源差异，两个来源也都有一项阈值稳定性门槛未通过。
 人工构念效度评价仍为 0 条，因此 Phase 2 与盯防网络的确认性跨层分析
 保持锁定，不报告提前相关结论。
+
+网站独立研究结果页为 `/research/marking-network`，集中展示两个数据源的
+可见性归一化、阈值稳定性、目标切换事件对齐、人工复核队列与
+跨层分析门槛。
 
 ## 测试
 

@@ -78,6 +78,8 @@ from .storage import AnalysisStorage
 ANIMATION_SCHEMA_VERSION = 2
 DENSE_SEGMENT_SCHEMA_VERSION = 2
 KEYFRAME_PITCH_CONTROL_SCHEMA_VERSION = 3
+SPLIT_RESPONSE_SCHEMA_VERSION = 1
+DEFENSIVE_INTERACTION_CHUNK_SIZE = 4
 
 
 class AnalysisService:
@@ -97,6 +99,9 @@ class AnalysisService:
         self._imputation_contexts: OrderedDict[
             tuple[str, int], dict[str, Any]
         ] = OrderedDict()
+        self._response_payloads: OrderedDict[tuple[Any, ...], dict[str, Any]] = (
+            OrderedDict()
+        )
 
     def new_analysis_id(self) -> str:
         """Return a stable UUID analysis identifier."""
@@ -497,9 +502,98 @@ class AnalysisService:
         )
         if not path.exists():
             raise FileNotFoundError("Structured result file is unavailable.")
-        return json.loads(path.read_text(encoding="utf-8"))
+        cache_key = ("result", analysis_id, selected_revision)
+        cached = self._response_payloads.get(cache_key)
+        if cached is not None:
+            self._response_payloads.move_to_end(cache_key)
+            return cached
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        self._remember_response(cache_key, payload)
+        return payload
+
+    def load_result_summary(
+        self,
+        analysis_id: str,
+        revision: int | None = None,
+    ) -> dict[str, Any]:
+        """Return the analysis result without the large event collection."""
+        result = self.load_result(analysis_id, revision)
+        selected_revision = int(result["revision"])
+        cache_key = ("result-summary", analysis_id, selected_revision)
+        cached = self._response_payloads.get(cache_key)
+        if cached is not None:
+            self._response_payloads.move_to_end(cache_key)
+            return cached
+        events = result.get("events") or []
+        payload = {key: value for key, value in result.items() if key != "events"}
+        payload["event_collection"] = {
+            "available": bool(events),
+            "total_events": len(events),
+            "default_page_size": 250,
+            "endpoint": (
+                f"/api/football/analyses/{analysis_id}/results/events"
+                f"?revision={selected_revision}"
+            ),
+        }
+        payload["response_mode"] = "summary"
+        payload["split_response_schema_version"] = SPLIT_RESPONSE_SCHEMA_VERSION
+        self._remember_response(cache_key, payload)
+        return payload
+
+    def load_result_events(
+        self,
+        analysis_id: str,
+        revision: int | None = None,
+        *,
+        offset: int = 0,
+        limit: int = 250,
+    ) -> dict[str, Any]:
+        """Return one deterministic page of normalized match events."""
+        result = self.load_result(analysis_id, revision)
+        events = result.get("events") or []
+        start = max(0, int(offset))
+        page_size = max(1, min(500, int(limit)))
+        end = min(len(events), start + page_size)
+        return {
+            "analysis_id": analysis_id,
+            "revision": int(result["revision"]),
+            "offset": start,
+            "limit": page_size,
+            "returned": max(0, end - start),
+            "total_events": len(events),
+            "has_more": end < len(events),
+            "events": events[start:end],
+            "split_response_schema_version": SPLIT_RESPONSE_SCHEMA_VERSION,
+        }
 
     def load_defensive_interaction(
+        self,
+        analysis_id: str,
+        revision: int | None = None,
+        anchor_frame: int | None = None,
+    ) -> dict[str, Any]:
+        """Return and cache the complete legacy Phase-2 response."""
+        record = self._get_or_raise(analysis_id)
+        selected_revision = revision or int(record.latest_revision)
+        cache_key = (
+            "defensive-interaction",
+            analysis_id,
+            selected_revision,
+            anchor_frame,
+        )
+        cached = self._response_payloads.get(cache_key)
+        if cached is not None:
+            self._response_payloads.move_to_end(cache_key)
+            return cached
+        payload = self._build_defensive_interaction_payload(
+            analysis_id,
+            revision=selected_revision,
+            anchor_frame=anchor_frame,
+        )
+        self._remember_response(cache_key, payload)
+        return payload
+
+    def _build_defensive_interaction_payload(
         self,
         analysis_id: str,
         revision: int | None = None,
@@ -621,6 +715,156 @@ class AnalysisService:
                 "detail_page": f"/analyses/{analysis_id}",
             },
         }
+
+    def load_defensive_interaction_manifest(
+        self,
+        analysis_id: str,
+        revision: int | None = None,
+        anchor_frame: int | None = None,
+    ) -> dict[str, Any]:
+        """Return compact Phase-2 metadata and deterministic frame chunk links."""
+        payload = self.load_defensive_interaction(
+            analysis_id,
+            revision=revision,
+            anchor_frame=anchor_frame,
+        )
+        frames = payload.get("frames") or []
+        chunks = []
+        for index, start in enumerate(range(0, len(frames), DEFENSIVE_INTERACTION_CHUNK_SIZE)):
+            end = min(len(frames), start + DEFENSIVE_INTERACTION_CHUNK_SIZE)
+            first = frames[start]
+            last = frames[end - 1]
+            chunk_id = f"phase2-{index:04d}"
+            chunks.append(
+                {
+                    "chunk_id": chunk_id,
+                    "start_index": start,
+                    "end_index": end - 1,
+                    "frame_count": end - start,
+                    "start_timestamp": first.get("timestamp"),
+                    "end_timestamp": last.get("timestamp"),
+                    "url": (
+                        f"/api/football/analyses/{analysis_id}/"
+                        f"defensive-interaction/chunks/{chunk_id}"
+                        f"?revision={payload['revision']}"
+                        + (
+                            f"&anchor_frame={anchor_frame}"
+                            if anchor_frame is not None
+                            else ""
+                        )
+                    ),
+                }
+            )
+        players: dict[str, dict[str, Any]] = {}
+        for frame in frames:
+            for player in frame.get("players") or []:
+                player_id = str(player.get("id") or "")
+                if player_id and player_id not in players:
+                    players[player_id] = {
+                        "id": player_id,
+                        "name": player.get("name") or player_id,
+                        "team": player.get("team"),
+                    }
+            for force in frame.get("forces") or []:
+                player_id = str(force.get("player_id") or "")
+                if player_id:
+                    players.setdefault(
+                        player_id,
+                        {"id": player_id, "name": player_id, "team": None},
+                    )["position_group"] = force.get("position_group")
+        manifest = {key: value for key, value in payload.items() if key != "frames"}
+        manifest["evaluation"] = {
+            key: value
+            for key, value in (payload.get("evaluation") or {}).items()
+            if key != "independent_test_metrics"
+        }
+        manifest.update(
+            {
+                "frame_count": len(frames),
+                "total_frames": len(frames),
+                "chunk_size": DEFENSIVE_INTERACTION_CHUNK_SIZE,
+                "chunks": chunks,
+                "player_options": list(players.values()),
+                "response_mode": "manifest",
+                "split_response_schema_version": SPLIT_RESPONSE_SCHEMA_VERSION,
+            }
+        )
+        manifest.setdefault("links", {})["legacy_full_response"] = (
+            f"/api/football/analyses/{analysis_id}/defensive-interaction"
+        )
+        manifest["links"]["evaluation_detail"] = (
+            f"/api/football/analyses/{analysis_id}/"
+            f"defensive-interaction/evaluation?revision={payload['revision']}"
+            + (
+                f"&anchor_frame={anchor_frame}"
+                if anchor_frame is not None
+                else ""
+            )
+        )
+        return manifest
+
+    def load_defensive_interaction_evaluation(
+        self,
+        analysis_id: str,
+        revision: int | None = None,
+        anchor_frame: int | None = None,
+    ) -> dict[str, Any]:
+        """Return detailed Phase-2 evaluation evidence outside the frame manifest."""
+        payload = self.load_defensive_interaction(
+            analysis_id,
+            revision=revision,
+            anchor_frame=anchor_frame,
+        )
+        return {
+            "analysis_id": analysis_id,
+            "revision": int(payload["revision"]),
+            "evaluation": payload.get("evaluation") or {},
+            "split_response_schema_version": SPLIT_RESPONSE_SCHEMA_VERSION,
+        }
+
+    def load_defensive_interaction_chunk(
+        self,
+        analysis_id: str,
+        chunk_id: str,
+        revision: int | None = None,
+        anchor_frame: int | None = None,
+    ) -> dict[str, Any]:
+        """Return one frame chunk without resampling or changing frame values."""
+        if not chunk_id.startswith("phase2-") or not chunk_id[7:].isdigit():
+            raise ValueError("Invalid defensive-interaction chunk ID.")
+        payload = self.load_defensive_interaction(
+            analysis_id,
+            revision=revision,
+            anchor_frame=anchor_frame,
+        )
+        chunk_index = int(chunk_id[7:])
+        start = chunk_index * DEFENSIVE_INTERACTION_CHUNK_SIZE
+        frames = payload.get("frames") or []
+        if start >= len(frames):
+            raise FileNotFoundError("Defensive-interaction chunk is unavailable.")
+        end = min(len(frames), start + DEFENSIVE_INTERACTION_CHUNK_SIZE)
+        return {
+            "analysis_id": analysis_id,
+            "revision": int(payload["revision"]),
+            "chunk_id": chunk_id,
+            "start_index": start,
+            "end_index": end - 1,
+            "frame_count": end - start,
+            "total_frames": len(frames),
+            "frames": frames[start:end],
+            "split_response_schema_version": SPLIT_RESPONSE_SCHEMA_VERSION,
+        }
+
+    def _remember_response(
+        self,
+        key: tuple[Any, ...],
+        payload: dict[str, Any],
+    ) -> None:
+        """Retain a small in-process LRU of immutable analysis responses."""
+        self._response_payloads[key] = payload
+        self._response_payloads.move_to_end(key)
+        while len(self._response_payloads) > 12:
+            self._response_payloads.popitem(last=False)
 
     def load_marking_network(
         self,

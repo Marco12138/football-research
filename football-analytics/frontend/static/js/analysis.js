@@ -8,7 +8,11 @@ let feedbackRows = [];
 const pitchControlState = {eventId: null, payload: null};
 const defensiveState = {
   payload: null,
+  manifest: null,
   revision: null,
+  anchorFrame: null,
+  chunkCache: new Map(),
+  chunkOffset: 0,
   frameIndex: 0,
   playing: false,
   timer: null,
@@ -46,10 +50,12 @@ async function loadAnalysis() {
       window.setTimeout(loadAnalysis, 1200);
       return;
     }
-    const result = await apiFetch(`/api/football/analyses/${analysisId}/results`);
+    const result = await apiFetch(`/api/football/analyses/${analysisId}/results/summary`);
     renderResult(result);
-    await loadAnimationManifest();
-    await loadDefensiveInteraction(result);
+    await Promise.all([
+      loadAnimationManifest(),
+      loadDefensiveInteraction(result),
+    ]);
   } catch (error) {
     message.textContent = error.message;
   }
@@ -72,22 +78,27 @@ async function fetchDefensiveInteraction(anchorFrame = null) {
   document.getElementById("defensive-status").textContent = t("defense.loading");
   try {
     const anchorQuery = anchorFrame === null ? "" : `&anchor_frame=${encodeURIComponent(anchorFrame)}`;
-    const payload = await apiFetch(
-      `/api/football/analyses/${analysisId}/defensive-interaction?revision=${defensiveState.revision}${anchorQuery}`,
+    const manifest = await apiFetch(
+      `/api/football/analyses/${analysisId}/defensive-interaction/manifest?revision=${defensiveState.revision}${anchorQuery}`,
     );
     stopDefensivePlayback();
-    defensiveState.payload = payload;
+    defensiveState.manifest = manifest;
+    defensiveState.anchorFrame = anchorFrame;
+    defensiveState.chunkCache = new Map();
+    defensiveState.chunkOffset = 0;
     defensiveState.frameIndex = 0;
     const timeline = document.getElementById("defensive-timeline");
-    timeline.max = Math.max(0, payload.frames.length - 1);
+    timeline.max = Math.max(0, manifest.total_frames - 1);
     timeline.value = 0;
-    populateDefensiveAnchors(payload);
-    populateDefensivePlayers(payload);
+    await loadDefensiveChunk(0);
+    const payload = defensiveState.payload;
+    populateDefensiveAnchors(manifest);
+    populateDefensivePlayers(manifest);
     document.getElementById("defensive-limitations").innerHTML =
-      (payload.limitations || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+      (manifest.limitations || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("");
     document.getElementById("defensive-status").textContent =
-      t("defense.ready", {frames: payload.frame_count});
-    renderDefensiveEvaluation(payload);
+      t("defense.ready", {frames: manifest.frame_count});
+    renderDefensiveEvaluation(manifest);
     renderDefensiveFrame();
     await fetchEventAlignment(payload.anchor_event?.frame_id);
     if (document.getElementById("defensive-view-mode").value === "trajectory") {
@@ -96,6 +107,20 @@ async function fetchDefensiveInteraction(anchorFrame = null) {
   } catch (error) {
     document.getElementById("defensive-status").textContent = error.message;
   }
+}
+
+async function loadDefensiveChunk(chunkIndex) {
+  const manifest = defensiveState.manifest;
+  const descriptor = manifest?.chunks?.[chunkIndex];
+  if (!descriptor) return false;
+  let chunk = defensiveState.chunkCache.get(descriptor.chunk_id);
+  if (!chunk) {
+    chunk = await apiFetch(descriptor.url);
+    defensiveState.chunkCache.set(descriptor.chunk_id, chunk);
+  }
+  defensiveState.chunkOffset = descriptor.start_index;
+  defensiveState.payload = {...manifest, frames: chunk.frames};
+  return true;
 }
 
 async function fetchEventAlignment(frameId) {
@@ -150,6 +175,9 @@ function populateDefensiveAnchors(payload) {
 
 function populateDefensivePlayers(payload) {
   const ids = new Map();
+  for (const player of payload.player_options || []) {
+    if (player.id) ids.set(player.id, player.position_group || "unknown");
+  }
   for (const frame of payload.frames || []) {
     for (const row of frame.forces || []) {
       if (!ids.has(row.player_id)) ids.set(row.player_id, row.position_group);
@@ -281,8 +309,9 @@ function renderDefensiveFrame() {
     ? t("defense.error", {metres: Number(selected.prediction_error_metres).toFixed(2)})
     : t("defense.errorUnavailable");
   document.getElementById("defensive-counter").textContent =
-    `${defensiveState.frameIndex + 1} / ${payload.frames.length}`;
-  document.getElementById("defensive-timeline").value = defensiveState.frameIndex;
+    `${defensiveState.chunkOffset + defensiveState.frameIndex + 1} / ${defensiveState.manifest?.total_frames || payload.frames.length}`;
+  document.getElementById("defensive-timeline").value =
+    defensiveState.chunkOffset + defensiveState.frameIndex;
   const markingFact = document.getElementById("defensive-marking-fact");
   markingFact.hidden = !markingMode;
   document.querySelector(".defensive-legend").hidden = markingMode || trajectoryMode;
@@ -644,10 +673,19 @@ function defensiveGroupLabel(value) {
   return t(`defense.group.${value || "unknown"}`);
 }
 
-function setDefensiveFrame(index) {
-  const total = defensiveState.payload?.frames?.length || 0;
+async function setDefensiveFrame(index) {
+  const total = defensiveState.manifest?.total_frames || 0;
   if (!total) return;
-  defensiveState.frameIndex = Math.max(0, Math.min(total - 1, Number(index)));
+  const globalIndex = Math.max(0, Math.min(total - 1, Number(index)));
+  const chunkIndex = defensiveState.manifest.chunks.findIndex(
+    (chunk) => globalIndex >= chunk.start_index && globalIndex <= chunk.end_index,
+  );
+  if (chunkIndex < 0) return;
+  const descriptor = defensiveState.manifest.chunks[chunkIndex];
+  if (defensiveState.chunkOffset !== descriptor.start_index) {
+    await loadDefensiveChunk(chunkIndex);
+  }
+  defensiveState.frameIndex = globalIndex - descriptor.start_index;
   renderDefensiveFrame();
 }
 
@@ -661,16 +699,24 @@ function stopDefensivePlayback() {
 function scheduleDefensiveFrame() {
   if (!defensiveState.playing) return;
   const frames = defensiveState.payload?.frames || [];
-  if (defensiveState.frameIndex >= frames.length - 1) {
+  const globalIndex = defensiveState.chunkOffset + defensiveState.frameIndex;
+  const total = defensiveState.manifest?.total_frames || 0;
+  if (globalIndex >= total - 1) {
     stopDefensivePlayback();
     return;
   }
   const current = frames[defensiveState.frameIndex];
-  const next = frames[defensiveState.frameIndex + 1];
+  const localNext = frames[defensiveState.frameIndex + 1];
+  const nextChunk = defensiveState.manifest?.chunks?.find(
+    (chunk) => chunk.start_index === globalIndex + 1,
+  );
   const speed = Number(document.getElementById("defensive-speed").value) || 1;
-  const delay = Math.max(35, (Number(next.timestamp) - Number(current.timestamp)) * 1000 / speed);
-  defensiveState.timer = window.setTimeout(() => {
-    setDefensiveFrame(defensiveState.frameIndex + 1);
+  const nextTimestamp = localNext?.timestamp ?? nextChunk?.start_timestamp;
+  const delay = Number.isFinite(Number(nextTimestamp))
+    ? Math.max(35, (Number(nextTimestamp) - Number(current.timestamp)) * 1000 / speed)
+    : 35;
+  defensiveState.timer = window.setTimeout(async () => {
+    await setDefensiveFrame(globalIndex + 1);
     scheduleDefensiveFrame();
   }, delay);
 }
@@ -2644,20 +2690,20 @@ document.getElementById("feedback-form").addEventListener("submit", async (event
 
 document.getElementById("defensive-previous").addEventListener("click", () => {
   stopDefensivePlayback();
-  setDefensiveFrame(defensiveState.frameIndex - 1);
+  setDefensiveFrame(defensiveState.chunkOffset + defensiveState.frameIndex - 1);
 });
 document.getElementById("defensive-next").addEventListener("click", () => {
   stopDefensivePlayback();
-  setDefensiveFrame(defensiveState.frameIndex + 1);
+  setDefensiveFrame(defensiveState.chunkOffset + defensiveState.frameIndex + 1);
 });
-document.getElementById("defensive-play").addEventListener("click", () => {
+document.getElementById("defensive-play").addEventListener("click", async () => {
   if (!defensiveState.payload?.frames?.length) return;
   if (defensiveState.playing) {
     stopDefensivePlayback();
     return;
   }
-  if (defensiveState.frameIndex >= defensiveState.payload.frames.length - 1) {
-    setDefensiveFrame(0);
+  if (defensiveState.chunkOffset + defensiveState.frameIndex >= defensiveState.manifest.total_frames - 1) {
+    await setDefensiveFrame(0);
   }
   defensiveState.playing = true;
   document.getElementById("defensive-play").textContent = t("replay.pause");

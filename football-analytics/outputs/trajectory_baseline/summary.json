@@ -1,0 +1,85 @@
+{
+  "protocol": "three_fold_leave_one_complete_match_out",
+  "game_ids": [
+    "sample-game-1",
+    "sample-game-2",
+    "sample-game-3"
+  ],
+  "config": {
+    "history_seconds": 1.0,
+    "cv_history_seconds": 0.2,
+    "horizons_seconds": [
+      0.2,
+      0.4,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "sample_step_seconds": 1.0,
+    "player_max_speed": 12.0,
+    "player_max_acceleration": 8.0,
+    "ball_max_speed": 35.0,
+    "ball_max_acceleration": 30.0,
+    "player_miss_threshold": 2.0,
+    "ball_miss_threshold": 5.0,
+    "calibration_quantiles": [
+      0.5,
+      0.8,
+      0.95
+    ],
+    "coverage_lower_bound": 0.75,
+    "coverage_upper_bound": 0.85,
+    "timestamp_tolerance_frames": 0.55
+  },
+  "player_one_second_mean_rmse": {
+    "stationary": 2.7963232398156843,
+    "constant_velocity": 0.9155291545258755,
+    "constant_acceleration": 0.963968772242536,
+    "linear_fit_1s": 1.3719986880727213,
+    "phase2_matched_cv": 0.7409264027737651,
+    "phase1": 0.7194291722490772,
+    "phase2": 0.7110129446568324
+  },
+  "ca_beats_cv": false,
+  "phase2_improvement_vs_matched_cv": 0.040373049205626,
+  "causal_comparison_warning": "Legacy Phase 2 uses centered velocity smoothing; causal CV/CA are reported separately and are not treated as a like-for-like causal gate.",
+  "empirical_80_ranges_passed": 133,
+  "empirical_80_ranges_total": 147,
+  "all_empirical_80_ranges_passed": false,
+  "cv_low_error_scenarios": [
+    {
+      "scenario": "set_piece",
+      "entity_type": "player",
+      "rmse": 0.47709937490789334
+    },
+    {
+      "scenario": "set_piece",
+      "entity_type": "player",
+      "rmse": 0.5679605162199679
+    },
+    {
+      "scenario": "high_press",
+      "entity_type": "player",
+      "rmse": 0.7477844167307841
+    }
+  ],
+  "cv_high_error_scenarios": [
+    {
+      "scenario": "ball_controlled_or_touch",
+      "entity_type": "ball",
+      "rmse": 6.825931381365777
+    },
+    {
+      "scenario": "ball_controlled_or_touch",
+      "entity_type": "ball",
+      "rmse": 6.693098462255163
+    },
+    {
+      "scenario": "ball_controlled_or_touch",
+      "entity_type": "ball",
+      "rmse": 6.609604973649891
+    }
+  ],
+  "default_baseline": "constant_velocity",
+  "evidence_boundary": "three anonymous Metrica sample matches only"
+}

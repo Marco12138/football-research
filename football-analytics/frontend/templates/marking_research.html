@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ t('page.research.title') }}{% endblock %}
+{% block title_key %}page.research.title{% endblock %}
+{% block content %}
+<section class="workspace-header compact">
+  <div>
+    <p class="eyebrow" data-i18n="research.eyebrow">{{ t('research.eyebrow') }}</p>
+    <h1 data-i18n="research.h1">{{ t('research.h1') }}</h1>
+    <p class="lede" data-i18n="research.lede">{{ t('research.lede') }}</p>
+  </div>
+</section>
+
+<section class="status-strip subdued research-boundary">
+  <span data-i18n="research.boundary.proxy">{{ t('research.boundary.proxy') }}</span>
+  <span data-i18n="research.boundary.sources">{{ t('research.boundary.sources') }}</span>
+  <span data-i18n="research.boundary.gate">{{ t('research.boundary.gate') }}</span>
+</section>
+
+<p id="research-message" class="message" role="status"></p>
+
+<section class="metric-band research-metrics" aria-label="{{ t('research.summary') }}">
+  <div class="metric"><span data-i18n="research.metric.matches">{{ t('research.metric.matches') }}</span><strong id="research-match-count">--</strong></div>
+  <div class="metric"><span data-i18n="research.metric.entropyGap">{{ t('research.metric.entropyGap') }}</span><strong id="research-entropy-gap">--</strong></div>
+  <div class="metric"><span data-i18n="research.metric.switches">{{ t('research.metric.switches') }}</span><strong id="research-switch-count">--</strong></div>
+  <div class="metric"><span data-i18n="research.metric.reviews">{{ t('research.metric.reviews') }}</span><strong id="research-review-count">--</strong></div>
+</section>
+
+<section class="content-section">
+  <div class="section-heading">
+    <div><p class="eyebrow" data-i18n="research.source.eyebrow">{{ t('research.source.eyebrow') }}</p><h2 data-i18n="research.source.title">{{ t('research.source.title') }}</h2></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th data-i18n="research.table.source">{{ t('research.table.source') }}</th><th data-i18n="research.table.games">{{ t('research.table.games') }}</th><th data-i18n="research.table.players">{{ t('research.table.players') }}</th><th data-i18n="research.table.edges">{{ t('research.table.edges') }}</th><th data-i18n="research.table.density">{{ t('research.table.density') }}</th><th data-i18n="research.table.entropy">{{ t('research.table.entropy') }}</th></tr></thead>
+      <tbody id="research-source-body"></tbody>
+    </table>
+  </div>
+  <p id="research-visibility-note" class="research-finding"></p>
+</section>
+
+<section class="content-section">
+  <div class="section-heading"><div><p class="eyebrow" data-i18n="research.gates.eyebrow">{{ t('research.gates.eyebrow') }}</p><h2 data-i18n="research.gates.title">{{ t('research.gates.title') }}</h2></div></div>
+  <div id="research-gates" class="research-gate-grid"></div>
+</section>
+
+<section class="content-section">
+  <div class="section-heading"><div><p class="eyebrow" data-i18n="research.switch.eyebrow">{{ t('research.switch.eyebrow') }}</p><h2 data-i18n="research.switch.title">{{ t('research.switch.title') }}</h2></div></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th data-i18n="research.table.match">{{ t('research.table.match') }}</th><th data-i18n="research.table.switches">{{ t('research.table.switches') }}</th><th data-i18n="research.table.nearEvent">{{ t('research.table.nearEvent') }}</th><th data-i18n="research.table.random">{{ t('research.table.random') }}</th><th data-i18n="research.table.lift">{{ t('research.table.lift') }}</th></tr></thead>
+      <tbody id="research-switch-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="section-heading"><div><p class="eyebrow" data-i18n="research.review.eyebrow">{{ t('research.review.eyebrow') }}</p><h2 data-i18n="research.review.title">{{ t('research.review.title') }}</h2><p class="section-note" data-i18n="research.review.note">{{ t('research.review.note') }}</p></div></div>
+  <div class="table-wrap research-candidate-table">
+    <table>
+      <thead><tr><th data-i18n="research.table.match">{{ t('research.table.match') }}</th><th data-i18n="research.table.time">{{ t('research.table.time') }}</th><th data-i18n="research.table.event">{{ t('research.table.event') }}</th><th data-i18n="research.table.edges">{{ t('research.table.edges') }}</th><th data-i18n="research.table.status">{{ t('research.table.status') }}</th><th></th></tr></thead>
+      <tbody id="research-candidate-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="split-section research-conclusion">
+  <div><p class="eyebrow" data-i18n="research.next.eyebrow">{{ t('research.next.eyebrow') }}</p><h2 data-i18n="research.next.title">{{ t('research.next.title') }}</h2><p id="research-prereg"></p></div>
+  <div><p class="eyebrow" data-i18n="research.limits.eyebrow">{{ t('research.limits.eyebrow') }}</p><h2 data-i18n="research.limits.title">{{ t('research.limits.title') }}</h2><ul id="research-limitations" class="limitation-list"></ul></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/marking_research.js"></script>{% endblock %}

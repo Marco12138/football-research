@@ -78,6 +78,29 @@ def test_analysis_api_and_revision_flow(statsbomb_files) -> None:
     assert "key_moment_research_cards.csv" in csv_response.headers[
         "content-disposition"
     ]
+
+    summary_response = client.get(
+        f"/api/football/analyses/{analysis_id}/results/summary"
+    )
+    assert summary_response.status_code == 200
+    summary = summary_response.json()
+    assert "events" not in summary
+    assert summary["response_mode"] == "summary"
+    assert summary["event_collection"]["total_events"] == len(
+        payload.get("events", [])
+    )
+    event_page = client.get(
+        f"/api/football/analyses/{analysis_id}/results/events",
+        params={"offset": 0, "limit": 2},
+    )
+    assert event_page.status_code == 200
+    assert event_page.json()["returned"] == min(2, len(payload.get("events", [])))
+    assert event_page.json()["total_events"] == len(payload.get("events", []))
+    cached_summary = client.get(
+        f"/api/football/analyses/{analysis_id}/results/summary",
+        headers={"If-None-Match": summary_response.headers["etag"]},
+    )
+    assert cached_summary.status_code == 304
     csv_rows = list(
         csv.DictReader(
             io.StringIO(csv_response.content.decode("utf-8-sig"))
