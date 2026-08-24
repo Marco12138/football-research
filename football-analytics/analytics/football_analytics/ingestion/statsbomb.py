@@ -39,6 +39,7 @@ EVENT_COLUMNS = [
     "shot_type",
     "shot_xg",
     "possession_id",
+    "possession_team",
     "play_pattern",
     "under_pressure",
 ]
@@ -156,13 +157,16 @@ def _flatten_events(
     for event in events:
         location = _list_value(event.get("location"))
         pass_data = event.get("pass") if isinstance(event.get("pass"), dict) else {}
+        carry_data = event.get("carry") if isinstance(event.get("carry"), dict) else {}
         shot_data = event.get("shot") if isinstance(event.get("shot"), dict) else {}
         dribble_data = (
             event.get("dribble")
             if isinstance(event.get("dribble"), dict)
             else {}
         )
-        end_location = _list_value(pass_data.get("end_location"))
+        end_location = _list_value(
+            pass_data.get("end_location") or carry_data.get("end_location")
+        )
         rows.append(
             {
                 "event_id": event.get("id"),
@@ -192,6 +196,7 @@ def _flatten_events(
                 "shot_type": _nested_name(shot_data, "type"),
                 "shot_xg": shot_data.get("statsbomb_xg"),
                 "possession_id": event.get("possession"),
+                "possession_team": _nested_name(event, "possession_team"),
                 "play_pattern": _nested_name(event, "play_pattern"),
                 "under_pressure": bool(event.get("under_pressure", False)),
             }

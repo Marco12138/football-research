@@ -101,6 +101,11 @@ class Settings:
             )
         )
 
+    @property
+    def event_value_model_path(self) -> Path:
+        """Return the versioned event-only xT model artifact path."""
+        return self.project_root / "data" / "processed" / "event_xt_model.json"
+
     def ensure_directories(self) -> None:
         """Create runtime directories before database or storage access."""
         self.var_dir.mkdir(parents=True, exist_ok=True)

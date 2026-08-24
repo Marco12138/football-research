@@ -482,6 +482,46 @@ class KeyMomentScoreConfig:
 
 
 @dataclass(frozen=True)
+class EventValueConfig:
+    """Interpretable event-only expected-threat model settings."""
+
+    grid_x: int = 12
+    grid_y: int = 8
+    transition_prior_strength: float = 2.0
+    action_prior_strength: float = 5.0
+    goal_prior_strength: float = 5.0
+    max_iterations: int = 100
+    convergence_tolerance: float = 1e-8
+    final_third_x: float = 80.0
+    box_x: float = 102.0
+    box_y_min: float = 18.0
+    box_y_max: float = 62.0
+    validation_auc_gate: float = 0.55
+    validation_top_quartile_lift_gate: float = 1.10
+
+    def validate(self) -> None:
+        """Reject parameters that would make the xT estimate ambiguous."""
+        if self.grid_x < 2 or self.grid_y < 2:
+            raise ValueError("Event-value grid dimensions must be at least 2.")
+        if min(
+            self.transition_prior_strength,
+            self.action_prior_strength,
+            self.goal_prior_strength,
+        ) < 0:
+            raise ValueError("Event-value prior strengths cannot be negative.")
+        if self.max_iterations < 1 or self.convergence_tolerance <= 0:
+            raise ValueError("Event-value iteration settings must be positive.")
+        if not 0 < self.validation_auc_gate < 1:
+            raise ValueError("validation_auc_gate must stay within (0, 1).")
+        if self.validation_top_quartile_lift_gate <= 0:
+            raise ValueError("validation_top_quartile_lift_gate must be positive.")
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return xT settings in a JSON-compatible representation."""
+        return asdict(self)
+
+
+@dataclass(frozen=True)
 class DenseSegmentConfig:
     """Evidence and playback thresholds for dense event-snapshot segments."""
 

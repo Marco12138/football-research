@@ -1120,3 +1120,16 @@ select:disabled { background: #edf0f2; color: #7b8794; }
   .experiment-controls { grid-template-columns: 1fr; }
   .experiment-controls .inline-check { justify-self: start; }
 }
+.compact-metric-band {
+  margin: 18px 0;
+}
+
+.value-positive {
+  color: #a3362a;
+  font-weight: 700;
+}
+
+.value-negative {
+  color: #256887;
+  font-weight: 700;
+}

@@ -66,6 +66,11 @@ def test_analysis_api_and_revision_flow(statsbomb_files) -> None:
         for card in cards
     )
     assert payload["metrics"]["player_profiles"]
+    assert payload["event_value"]["available"] is True
+    assert payload["event_value"]["evaluation_mode"] == (
+        "global_model_external_application"
+    )
+    assert payload["capabilities"]["event_value"] is True
     assert payload["links"]["brief_page"].endswith("/brief")
     assert payload["links"]["key_moments_csv"].endswith(
         "/key-moments.csv"
@@ -101,6 +106,14 @@ def test_analysis_api_and_revision_flow(statsbomb_files) -> None:
         headers={"If-None-Match": summary_response.headers["etag"]},
     )
     assert cached_summary.status_code == 304
+    event_value = client.get(
+        f"/api/football/analyses/{analysis_id}/event-value",
+        params={"revision": 1},
+    )
+    assert event_value.status_code == 200
+    assert event_value.json()["available"] is True
+    assert event_value.json()["validation"]["gate_pass"] is True
+    assert event_value.json()["team_summary"]
     csv_rows = list(
         csv.DictReader(
             io.StringIO(csv_response.content.decode("utf-8-sig"))
@@ -223,6 +236,7 @@ def test_analysis_api_and_revision_flow(statsbomb_files) -> None:
     assert 'id="pitch-control-model"' in analysis_page.text
     assert 'id="defensive-interaction-panel"' in analysis_page.text
     assert 'id="defensive-interaction-canvas"' in analysis_page.text
+    assert 'id="event-value-section"' in analysis_page.text
     frontend_script = client.get("/static/js/analysis.js")
     assert frontend_script.status_code == 200
     assert "await enterDenseSegment(moment)" in frontend_script.text
@@ -232,6 +246,7 @@ def test_analysis_api_and_revision_flow(statsbomb_files) -> None:
     assert "renderPitchControlCanvas" in frontend_script.text
     assert "loadDefensiveInteraction" in frontend_script.text
     assert "renderDefensiveFrame" in frontend_script.text
+    assert "loadEventValue" in frontend_script.text
 
     missing_dense_event = client.get(
         f"/api/football/analyses/{analysis_id}/dense-segment",

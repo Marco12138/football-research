@@ -50,6 +50,49 @@
     <div id="metric-definitions" class="metric-definition-row"></div>
   </section>
 
+  <section class="content-section" id="event-value-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow" data-i18n="xt.eyebrow">{{ t('xt.eyebrow') }}</p>
+        <h2 data-i18n="xt.title">{{ t('xt.title') }}</h2>
+      </div>
+      <span class="status-pill" id="event-value-gate" data-i18n="xt.loading">{{ t('xt.loading') }}</span>
+    </div>
+    <p class="section-note" data-i18n="xt.note">{{ t('xt.note') }}</p>
+    <div class="metric-band compact-metric-band" id="event-value-summary"></div>
+    <div class="table-wrap" id="event-value-team-wrap" hidden>
+      <table>
+        <thead><tr>
+          <th data-i18n="analysis.col.team">{{ t('analysis.col.team') }}</th>
+          <th data-i18n="xt.actions">{{ t('xt.actions') }}</th>
+          <th data-i18n="xt.total">{{ t('xt.total') }}</th>
+          <th data-i18n="xt.positive">{{ t('xt.positive') }}</th>
+          <th data-i18n="xt.pass">{{ t('xt.pass') }}</th>
+          <th data-i18n="xt.carry">{{ t('xt.carry') }}</th>
+          <th data-i18n="xt.shot">{{ t('xt.shot') }}</th>
+        </tr></thead>
+        <tbody id="event-value-teams"></tbody>
+      </table>
+    </div>
+    <details class="research-index" id="event-value-actions-wrap" hidden>
+      <summary data-i18n="xt.topActions">{{ t('xt.topActions') }}</summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th data-i18n="xt.time">{{ t('xt.time') }}</th>
+            <th data-i18n="xt.player">{{ t('xt.player') }}</th>
+            <th data-i18n="xt.action">{{ t('xt.action') }}</th>
+            <th data-i18n="xt.start">{{ t('xt.start') }}</th>
+            <th data-i18n="xt.end">{{ t('xt.end') }}</th>
+            <th data-i18n="xt.added">{{ t('xt.added') }}</th>
+          </tr></thead>
+          <tbody id="event-value-actions"></tbody>
+        </table>
+      </div>
+    </details>
+    <p class="evidence-note" id="event-value-boundary"></p>
+  </section>
+
   <section class="content-section" id="animation-section">
     <div class="section-heading">
       <div>

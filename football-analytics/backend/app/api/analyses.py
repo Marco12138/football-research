@@ -258,6 +258,21 @@ def get_result_events(
     )
 
 
+@router.get("/{analysis_id}/event-value")
+def get_event_value(
+    analysis_id: str,
+    request: Request,
+    revision: int | None = Query(default=None, ge=1),
+):
+    """Return versioned event-only xT results and validation provenance."""
+    service = _service(request)
+    return _cacheable_json(
+        request,
+        service.load_event_value(analysis_id, revision),
+        public=_is_public_analysis(service, analysis_id),
+    )
+
+
 @router.get("/{analysis_id}/defensive-interaction")
 def get_defensive_interaction(
     analysis_id: str,

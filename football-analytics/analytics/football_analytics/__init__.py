@@ -2,6 +2,7 @@
 
 from .config import (
     DenseSegmentConfig,
+    EventValueConfig,
     InteractionFieldConfig,
     KeyMomentScoreConfig,
     POSITION_GROUP_BY_NAME,
@@ -14,6 +15,7 @@ from .pipeline import run_analysis
 
 __all__ = [
     "DenseSegmentConfig",
+    "EventValueConfig",
     "InteractionFieldConfig",
     "KeyMomentScoreConfig",
     "POSITION_GROUP_BY_NAME",

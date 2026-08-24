@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from .config import InteractionFieldConfig, SegmentFilter
+from .event_value import analyze_event_value
 from .filters import filter_events, segment_label
 from .ingestion.statsbomb import load_statsbomb_bundle
 from .interaction_field import (
@@ -31,6 +32,7 @@ def run_analysis(
     segment: SegmentFilter | None = None,
     field_config: InteractionFieldConfig | None = None,
     provenance: dict[str, Any] | None = None,
+    event_value_model_path: str | Path | None = None,
 ) -> dict[str, Any]:
     """Run ingestion, filtering, metrics, Interaction Field, charts, and report."""
     segment = segment or SegmentFilter()
@@ -67,6 +69,24 @@ def run_analysis(
         bundle.match,
         interaction_changes=interaction_changes,
     )
+    event_value: dict[str, Any] = {
+        "available": False,
+        "reason": "No validated event-value artifact is configured.",
+        "limitations": [
+            "Event xT is unavailable without a versioned model artifact."
+        ],
+    }
+    action_values = None
+    if event_value_model_path is not None and Path(event_value_model_path).exists():
+        event_value, action_values = analyze_event_value(
+            selected_events,
+            event_value_model_path,
+            match_id=bundle.match.match_id,
+        )
+        if action_values is not None and not action_values.empty:
+            action_values.to_csv(
+                output / "action_values.csv", index=False, lineterminator="\n"
+            )
     interaction_field = compute_interaction_field(
         selected_events,
         bundle.three_sixty,
@@ -88,6 +108,7 @@ def run_analysis(
     limitations = list(dict.fromkeys(
         bundle.quality_issues
         + interaction_field.get("limitations", [])
+        + event_value.get("limitations", [])
         + [
             "Touch counts are event-based proxies rather than optical tracking touches.",
             "This revision describes one selected interval and does not establish long-term player ability.",
@@ -110,11 +131,15 @@ def run_analysis(
             ),
             "issues": bundle.quality_issues,
         },
-        "capabilities": bundle.capabilities,
+        "capabilities": {
+            **bundle.capabilities,
+            "event_value": bool(event_value.get("available")),
+        },
         "players": _player_list(bundle),
         "metrics": metrics,
         "visualizations": visualizations,
         "interaction_field": interaction_field,
+        "event_value": event_value,
         "summary": [],
         "limitations": limitations,
     }

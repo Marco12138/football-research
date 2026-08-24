@@ -55,10 +55,76 @@ async function loadAnalysis() {
     await Promise.all([
       loadAnimationManifest(),
       loadDefensiveInteraction(result),
+      loadEventValue(result),
     ]);
   } catch (error) {
     message.textContent = error.message;
   }
+}
+
+async function loadEventValue(result) {
+  const section = document.getElementById("event-value-section");
+  if (!section) return;
+  try {
+    const payload = await apiFetch(
+      `/api/football/analyses/${analysisId}/event-value?revision=${result.revision}`,
+    );
+    renderEventValue(payload);
+  } catch (error) {
+    renderEventValue({available: false, reason: error.message});
+  }
+}
+
+function renderEventValue(payload) {
+  const gate = document.getElementById("event-value-gate");
+  const summary = document.getElementById("event-value-summary");
+  const boundary = document.getElementById("event-value-boundary");
+  const teamWrap = document.getElementById("event-value-team-wrap");
+  const actionsWrap = document.getElementById("event-value-actions-wrap");
+  if (!payload.available) {
+    gate.textContent = t("xt.unavailable");
+    gate.classList.remove("success");
+    summary.innerHTML = `<div class="metric"><span>${t("xt.status")}</span><strong>${t("common.insufficientData")}</strong></div>`;
+    boundary.textContent = payload.reason || t("xt.unavailableReason");
+    teamWrap.hidden = true;
+    actionsWrap.hidden = true;
+    return;
+  }
+  const validation = payload.validation || {};
+  gate.textContent = validation.gate_pass ? t("xt.passed") : t("xt.experimental");
+  gate.classList.toggle("success", Boolean(validation.gate_pass));
+  const mode = payload.evaluation_mode === "held_out_model"
+    ? t("xt.mode.heldOut")
+    : t("xt.mode.global");
+  summary.innerHTML = [
+    [t("xt.mode"), mode],
+    [t("xt.trainingMatches"), payload.training_match_count ?? t("common.insufficientData")],
+    [t("xt.actions"), payload.action_count],
+    [t("xt.auc"), formatNumber(validation.mean_roc_auc, 3)],
+    [t("xt.lift"), formatNumber(validation.mean_top_quartile_lift, 2)],
+  ].map(([label, value]) => `<div class="metric"><span>${label}</span><strong>${value}</strong></div>`).join("");
+  document.getElementById("event-value-teams").innerHTML = (payload.team_summary || [])
+    .map((row) => `<tr>
+      <td>${escapeHtml(row.team || t("common.teamUnknown"))}</td>
+      <td>${row.actions}</td>
+      <td>${formatNumber(row.total_xt_added, 3)}</td>
+      <td>${formatNumber(row.positive_xt_added, 3)}</td>
+      <td>${formatNumber(row.pass_xt_added, 3)}</td>
+      <td>${formatNumber(row.carry_xt_added, 3)}</td>
+      <td>${formatNumber(row.shot_xt_added, 3)}</td>
+    </tr>`).join("");
+  document.getElementById("event-value-actions").innerHTML = (payload.top_actions || [])
+    .map((row) => `<tr>
+      <td>${escapeHtml(row.timestamp || "-")}</td>
+      <td>${escapeHtml(row.player || t("common.playerUnknown"))}</td>
+      <td>${escapeHtml(eventTypeLabel(row.action_type))}</td>
+      <td>${formatNumber(row.start_xt, 3)}</td>
+      <td>${formatNumber(row.end_xt, 3)}</td>
+      <td class="${Number(row.xt_added) >= 0 ? "value-positive" : "value-negative"}">${formatNumber(row.xt_added, 3)}</td>
+    </tr>`).join("");
+  teamWrap.hidden = !(payload.team_summary || []).length;
+  actionsWrap.hidden = !(payload.top_actions || []).length;
+  boundary.textContent = t("xt.boundary");
 }
 
 async function loadDefensiveInteraction(result) {

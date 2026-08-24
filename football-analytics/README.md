@@ -24,6 +24,8 @@ in the top navigation or open any page with `?lang=en` / `?lang=zh-CN`.）
 - 计算传球、传球成功率、射门、进球、xG、渐进传球、进入进攻三区、
   失误致对方射门、事件触球代理和进攻区域分布。
 - 生成事件图、触球热力图、成功传球网络、射门图和 Interaction Field。
+- 将传球、带球和射门标准化为可审计动作链，并提供经过整场留出验证的
+  StatsBomb 事件 xT 基线。
 - 新分析默认使用经过调参集选择和固定独立集闸门验证的 v2 到达时间场面控制力；
   在射门研究卡中按单个真实快照渲染，支持与 v1
   高斯模型无刷新切换，并展示队级合成场和每名可见球员的独立层。
@@ -285,6 +287,49 @@ events、360 或 tracking 下载，因此不会抓取受限制动态页面。
 当前公开数据不支持 2026 世界杯传球网络、射门坐标、Interaction Field 或
 球员 tracking 动画。若用户上传合法文件，系统会记录供应商、数据类型、来源
 声明和公开分发权限；未知格式只提示映射建议，不强行猜字段。
+
+## 动作链与事件 xT 基线
+
+事件分析层将标准化后的 `Pass`、`Carry`、`Shot` 转换成统一动作表，保留
+比赛、半场、控球回合、球队、球员、起终点、动作结果以及该控球回合是否
+最终形成射门或进球。StatsBomb 中空的传球 outcome 按官方格式解释为成功，
+失败传球不会获得终点延续价值。
+
+第一版 xT 将 120×80 球场划分成 12×8 网格：
+
+```text
+xT(z) = P(shot|z) × P(goal|shot,z)
+      + P(successful move|z) × Σ T(z,z')xT(z')
+```
+
+成功传球/带球的价值为 `xT(end) - xT(start)`；失败移动为 `-xT(start)`；
+射门优先使用数据源 xG 作为回报，缺失时回退到留出训练语料中的区域进球率。
+该模型不使用 Tracking、StatsBomb 360 或防守交互 Phase 2，避免将事件层与
+位置层证据混合。
+
+模型使用 StatsBomb Open Data 的 2023/24 德甲 34 场完整比赛，并进行 34 折
+整场留出验证。当前平均 ROC-AUC 为 0.932，前 25%预测价值控球回合的射门
+形成率约为总体的 3.53 倍，超过预设的 0.55 AUC 和 1.10 提升倍数门槛。
+这一验证只说明模型对“最终形成射门的控球回合”具有排序能力，不证明动作
+因果最优，也不能替代防守压力、无球跑动或可用传球选项分析。完整逐折结果见
+[docs/event-value-v1.md](docs/event-value-v1.md)。
+
+重新生成模型与验证产物：
+
+```bash
+python scripts/evaluate_event_value.py
+```
+
+原始比赛 JSON 只进入 `var/cache/event_value/`，不会复制到版本化研究产物。
+模型保存在 `data/processed/event_xt_model.json`；逐折结果和区域表保存在
+`outputs/event_value/`。分析接口为：
+
+```text
+GET /api/football/analyses/{analysis_id}/event-value?revision=1
+```
+
+训练语料内的比赛使用不含该场的 held-out model；其他兼容比赛使用全语料模型，
+页面会明确显示两种口径。
 
 ## Interaction Field
 
@@ -817,9 +862,14 @@ MVP 保留可读 JSON 以便科研复核，二进制格式和 Web Worker 只在�
 - 全场场图是最多 200 个事件时刻的等距样本平均，不是逐帧平均。
 - 触球数是事件代理，传球网络位置是事件平均位置。
 - MVP 后台任务依赖 FastAPI 进程，不是生产级持久任务队列。
-- 开发阶段没有账号、权限、PDF、深度学习、xT 或 VAEP。
+- 开发阶段没有账号、权限、PDF、深度学习、VAEP 或跨联赛校准的动作价值模型。
 
 ## 下一阶段
+
+事件数据主线已经完成动作链标准化、xT 基线、34 折整场留出验证和分析页接入。
+下一步应先做跨赛事/跨赛季外部验证及网格、先验强度敏感性分析，再把 xT 与
+传球选项、压力和 Interaction Field 做严格分层的联合实验；在外部验证前，
+不将本模型用于球员排名或宣称普适战术价值。
 
 严格因果速度与事件—追踪对齐审计已完成，方法和三场留一结果见
 [docs/causal-phase2-and-event-alignment.md](docs/causal-phase2-and-event-alignment.md)。

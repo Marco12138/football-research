@@ -24,6 +24,7 @@ from football_analytics import (
     run_analysis,
 )
 from football_analytics.filters import filter_events
+from football_analytics.event_value import analyze_event_value
 from football_analytics.domain import MatchInfo
 from football_analytics.ingestion import (
     load_statsbomb_bundle,
@@ -169,6 +170,7 @@ class AnalysisService:
                 field_config=field_config,
                 output_dir=output_dir,
                 provenance=inputs.get("provenance"),
+                event_value_model_path=self.settings.event_value_model_path,
             )
             result.update(
                 {
@@ -564,6 +566,69 @@ class AnalysisService:
             "has_more": end < len(events),
             "events": events[start:end],
             "split_response_schema_version": SPLIT_RESPONSE_SCHEMA_VERSION,
+        }
+
+    def load_event_value(
+        self,
+        analysis_id: str,
+        revision: int | None = None,
+    ) -> dict[str, Any]:
+        """Return embedded or lazily computed event-only xT evidence."""
+        record = self._get_or_raise(analysis_id)
+        selected_revision = revision or int(record.latest_revision)
+        result = self.load_result(analysis_id, selected_revision)
+        embedded = result.get("event_value")
+        if embedded and embedded.get("available"):
+            return {
+                "analysis_id": analysis_id,
+                "revision": selected_revision,
+                "computed_on_demand": False,
+                **embedded,
+            }
+        inputs = record.inputs_json
+        if "events" not in inputs or not self.settings.event_value_model_path.exists():
+            return {
+                "analysis_id": analysis_id,
+                "revision": selected_revision,
+                "available": False,
+                "computed_on_demand": False,
+                "reason": (
+                    "This analysis has no compatible StatsBomb events or the "
+                    "versioned event-value artifact is unavailable."
+                ),
+                "limitations": [
+                    "Event xT is currently validated only for standardized StatsBomb events."
+                ],
+            }
+        bundle = load_statsbomb_bundle(
+            events_path=inputs["events"],
+            matches_path=inputs.get("matches"),
+            lineups_path=inputs.get("lineups"),
+            three_sixty_path=inputs.get("three_sixty"),
+            match_id=(
+                int(inputs["match_id"])
+                if inputs.get("match_id") is not None
+                else self.settings.sample_match_id if record.source == "sample" else None
+            ),
+        )
+        segment_data = {
+            key: value
+            for key, value in result["segment"].items()
+            if key in {"preset", "start_second", "end_second", "possession_id"}
+        }
+        selected_events = filter_events(
+            bundle.events, SegmentFilter(**segment_data)
+        )
+        payload, _ = analyze_event_value(
+            selected_events,
+            self.settings.event_value_model_path,
+            match_id=bundle.match.match_id,
+        )
+        return {
+            "analysis_id": analysis_id,
+            "revision": selected_revision,
+            "computed_on_demand": True,
+            **payload,
         }
 
     def load_defensive_interaction(
@@ -2970,6 +3035,9 @@ class AnalysisService:
             ),
             "marking_network": (
                 f"/api/football/analyses/{analysis_id}/marking-network"
+            ),
+            "event_value": (
+                f"/api/football/analyses/{analysis_id}/event-value"
             ),
             "tracking_quality": (
                 f"/api/football/analyses/{analysis_id}/tracking/quality"
