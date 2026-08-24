@@ -210,6 +210,11 @@ tbody tr:last-child td { border-bottom: 0; }
 }
 .visual-item.wide { grid-column: 1 / -1; }
 .research-boundary { justify-content: space-between; }
+.research-correction {
+  max-width: 1320px;
+  margin: 18px auto 0;
+}
+.research-correction strong { margin-right: 6px; }
 .research-metrics { grid-template-columns: repeat(4, minmax(150px, 1fr)); }
 .research-finding {
   margin: 18px 0 0;

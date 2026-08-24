@@ -18,6 +18,11 @@
 
 <p id="research-message" class="message" role="status"></p>
 
+<aside id="research-public-correction" class="warning-banner prominent research-correction" role="alert">
+  <strong data-i18n="research.correction.title">{{ t('research.correction.title') }}</strong>
+  <span data-i18n="research.correction.text">{{ t('research.correction.text') }}</span>
+</aside>
+
 <section class="metric-band research-metrics" aria-label="{{ t('research.summary') }}">
   <div class="metric"><span data-i18n="research.metric.matches">{{ t('research.metric.matches') }}</span><strong id="research-match-count">--</strong></div>
   <div class="metric"><span data-i18n="research.metric.entropyGap">{{ t('research.metric.entropyGap') }}</span><strong id="research-entropy-gap">--</strong></div>

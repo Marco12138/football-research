@@ -94,7 +94,11 @@ function renderResearch(payload) {
   document.getElementById("research-gates").innerHTML = [
     gateRow(t("research.gate.metrica"), Boolean(stability.Metrica?.overall_stability_passed), stabilityDetail(stability.Metrica)),
     gateRow(t("research.gate.skillcorner"), Boolean(stability.SkillCorner?.overall_stability_passed), stabilityDetail(stability.SkillCorner)),
-    gateRow(t("research.gate.human"), Boolean(validity.gate_passed), t("research.gate.humanDetail", {current: validity.eligible_review_count || 0, minimum: validity.minimum_reviews || 0})),
+    gateRow(t("research.gate.human"), Boolean(validity.gate_passed), t("research.gate.humanDetail", {
+      current: validity.eligible_review_count || 0,
+      minimum: validity.minimum_reviews || 12,
+      rate: researchPercent(validity.minimum_positive_rate ?? 0.7, 0),
+    })),
     gateRow(t("research.gate.crossLayer"), prereg.status !== "blocked_by_construct_validity_gate", prereg.primary_hypothesis || t("research.noEvidence")),
   ].join("");
 

@@ -331,4 +331,7 @@ def test_marking_research_page_is_available() -> None:
     response = client.get("/research/marking-network")
     assert response.status_code == 200
     assert "research-source-body" in response.text
+    assert "research-public-correction" in response.text
+    assert "2.62" in response.text
+    assert "不可跨源比较" in response.text
     assert "/static/js/marking_research.js" in response.text
