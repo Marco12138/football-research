@@ -14,7 +14,7 @@
     "validation_auc_gate": 0.55,
     "validation_top_quartile_lift_gate": 1.1
   },
-  "generated_at": "2026-08-24T01:38:55.758850+00:00",
+  "generated_at": "2026-08-24T01:56:41.376978+00:00",
   "global_model": {
     "converged": false,
     "convergence_delta": 1.1128592783057889e-07,
@@ -15021,7 +15021,7 @@
       "Possession observations within a match are correlated; complete matches, not actions, define holdouts.",
       "The test asks whether xT ranks shot-ending possessions, not whether xT proves causal decision quality."
     ],
-    "mean_roc_auc": 0.9319563343567344,
+    "mean_roc_auc": 0.9319563343567345,
     "mean_top_quartile_lift": 3.5323915936825063,
     "prediction_unit": "possession_with_at_least_one_pass_or_carry",
     "predictor": "maximum post_action_xT_before_any_shot",

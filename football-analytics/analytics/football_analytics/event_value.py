@@ -8,7 +8,6 @@ from typing import Any, Iterable
 
 import numpy as np
 import pandas as pd
-from sklearn.metrics import brier_score_loss, roc_auc_score
 
 from .action_chain import build_action_table, zone_center
 from .config import EventValueConfig
@@ -347,8 +346,8 @@ def _binary_metrics(frame: pd.DataFrame, target: str) -> dict[str, Any]:
     base_rate = float(y_true.mean())
     lift = float(top.mean() / base_rate) if len(top) and base_rate > 0 else None
     return {
-        "roc_auc": float(roc_auc_score(y_true, prediction)),
-        "brier_score": float(brier_score_loss(y_true, prediction)),
+        "roc_auc": _roc_auc(y_true, prediction),
+        "brier_score": float(np.mean(np.square(prediction - y_true))),
         "top_quartile_lift": lift,
         "positive_rate": base_rate,
     }
@@ -423,6 +422,22 @@ def _finite_or_none(value: Any) -> float | None:
     except (TypeError, ValueError):
         return None
     return parsed if np.isfinite(parsed) else None
+
+
+def _roc_auc(y_true: np.ndarray, scores: np.ndarray) -> float:
+    """Compute binary ROC-AUC from average ranks, including score ties."""
+    labels = np.asarray(y_true, dtype=int)
+    positives = int(labels.sum())
+    negatives = int(len(labels) - positives)
+    if positives == 0 or negatives == 0:
+        raise ValueError("ROC-AUC requires both positive and negative labels.")
+    ranks = pd.Series(np.asarray(scores, dtype=float)).rank(
+        method="average"
+    ).to_numpy()
+    positive_rank_sum = float(ranks[labels == 1].sum())
+    return (
+        positive_rank_sum - positives * (positives + 1) / 2.0
+    ) / (positives * negatives)
 
 
 def _json_scalar(value: Any) -> Any:
