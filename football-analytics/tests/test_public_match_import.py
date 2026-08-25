@@ -9,6 +9,7 @@ from types import SimpleNamespace
 from fastapi import BackgroundTasks
 
 from backend.app.api.datasets import _catalog_inputs, create_dataset_analysis
+from backend.app.services.analysis import AnalysisService
 from football_analytics.providers import get_dataset
 from football_analytics.providers.download import (
     STATSBOMB_COMMIT,
@@ -131,7 +132,42 @@ def test_serverless_catalog_analysis_runs_without_multipart_upload(
     assert result["status"] == "completed"
     assert service.run_args is not None
     assert service.run_args[0] == "analysis-public-import"
-    assert str(service.run_args[2]).endswith("inputs/catalog")
+    assert str(service.run_args[2]).endswith(
+        "public-downloads/analysis-public-import"
+    )
+
+
+def test_cloud_catalog_inputs_are_copied_to_restorable_layout(
+    tmp_path: Path,
+) -> None:
+    """Flatten public downloads before R2 sync and later cold-start restore."""
+    downloaded = tmp_path / "downloaded"
+    downloaded.mkdir()
+    source_paths = {}
+    for key, filename in {
+        "events": "source-events.json",
+        "matches": "source-matches.json",
+        "lineups": "source-lineups.json",
+        "three_sixty": "source-three-sixty.json",
+    }.items():
+        path = downloaded / filename
+        path.write_text("[]", encoding="utf-8")
+        source_paths[key] = str(path)
+
+    input_dir = tmp_path / "analyses" / "analysis-id" / "inputs"
+    service = AnalysisService.__new__(AnalysisService)
+    service.cloud = object()
+    service.repository = SimpleNamespace(
+        get=lambda _: SimpleNamespace(inputs_json=source_paths)
+    )
+    service.storage = SimpleNamespace(input_dir=lambda _: input_dir)
+
+    service._materialize_cloud_catalog_inputs("analysis-id")
+
+    assert (input_dir / "events.json").read_text(encoding="utf-8") == "[]"
+    assert (input_dir / "matches.json").exists()
+    assert (input_dir / "lineups.json").exists()
+    assert (input_dir / "three-sixty.json").exists()
 
 
 def test_upload_page_offers_quick_import_instead_of_large_files() -> None:

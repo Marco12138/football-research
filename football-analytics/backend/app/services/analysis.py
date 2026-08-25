@@ -10,6 +10,7 @@ import io
 import json
 from dataclasses import replace
 from pathlib import Path
+import shutil
 from typing import Any
 from uuid import uuid4
 
@@ -220,11 +221,38 @@ class AnalysisService:
                 download_root=download_root or self.settings.public_download_dir,
             )
             if get_dataset(dataset_id).provider_id == "statsbomb":
+                self._materialize_cloud_catalog_inputs(analysis_id)
                 self.run_revision(analysis_id)
                 return
             self._run_tracking_catalog_revision(analysis_id, dataset_id)
         except Exception as exc:
             self.repository.mark_failed(analysis_id, str(exc))
+
+    def _materialize_cloud_catalog_inputs(self, analysis_id: str) -> None:
+        """Copy downloaded catalog files into the R2-restorable input layout."""
+        if self.cloud is None:
+            return
+        record = self.repository.get(analysis_id)
+        if record is None:
+            raise KeyError(f"Unknown analysis_id: {analysis_id}")
+        input_dir = self.storage.input_dir(analysis_id)
+        input_dir.mkdir(parents=True, exist_ok=True)
+        controlled_names = {
+            "events": "events.json",
+            "matches": "matches.json",
+            "lineups": "lineups.json",
+            "three_sixty": "three-sixty.json",
+        }
+        for key, filename in controlled_names.items():
+            source_value = (record.inputs_json or {}).get(key)
+            if not isinstance(source_value, str):
+                continue
+            source = Path(source_value)
+            if not source.exists():
+                raise FileNotFoundError(f"Catalog input was not downloaded: {source}")
+            destination = input_dir / filename
+            if source.resolve() != destination.resolve():
+                shutil.copy2(source, destination)
 
     def _run_tracking_catalog_revision(
         self,

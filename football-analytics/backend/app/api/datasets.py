@@ -93,7 +93,7 @@ def create_dataset_analysis(
     service = request.app.state.analysis_service
     analysis_id = service.new_analysis_id()
     download_root = (
-        service.storage.input_dir(analysis_id) / "catalog"
+        request.app.state.settings.public_download_dir / analysis_id
         if request.app.state.settings.serverless
         else request.app.state.settings.public_download_dir
     )
