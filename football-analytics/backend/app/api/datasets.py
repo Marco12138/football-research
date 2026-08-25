@@ -79,7 +79,10 @@ def create_dataset_analysis(
     seed_id = seed_analysis_id_for_dataset(dataset_id)
     if request.app.state.settings.serverless and seed_id:
         return request.app.state.analysis_service.get_status(seed_id)
-    if request.app.state.settings.serverless:
+    if (
+        request.app.state.settings.serverless
+        and not request.app.state.settings.cloud_writes_enabled
+    ):
         raise RuntimeError(
             "This catalog analysis is not packaged; Cloudflare storage is required."
         )
@@ -89,11 +92,17 @@ def create_dataset_analysis(
         )
     service = request.app.state.analysis_service
     analysis_id = service.new_analysis_id()
+    download_root = (
+        service.storage.input_dir(analysis_id) / "catalog"
+        if request.app.state.settings.serverless
+        else request.app.state.settings.public_download_dir
+    )
     segment = SegmentFilter()
     field_config = InteractionFieldConfig()
     inputs = _catalog_inputs(
         dataset_id,
         request.app.state.settings.project_root,
+        download_root=download_root,
     )
     status = service.create_record(
         analysis_id,
@@ -102,10 +111,14 @@ def create_dataset_analysis(
         segment,
         field_config,
     )
+    if request.app.state.settings.serverless:
+        service.run_catalog_dataset(analysis_id, dataset_id, download_root)
+        return service.get_status(analysis_id)
     background_tasks.add_task(
         service.run_catalog_dataset,
         analysis_id,
         dataset_id,
+        download_root,
     )
     return status
 
@@ -152,7 +165,11 @@ def world_cup_2026(request: Request):
     }
 
 
-def _catalog_inputs(dataset_id: str, project_root: Path) -> dict[str, object]:
+def _catalog_inputs(
+    dataset_id: str,
+    project_root: Path,
+    download_root: Path | None = None,
+) -> dict[str, object]:
     """Build deterministic private inputs and provenance for a catalog sample."""
     descriptor = get_dataset(dataset_id)
     provenance = {
@@ -187,9 +204,7 @@ def _catalog_inputs(dataset_id: str, project_root: Path) -> dict[str, object]:
     if dataset_id in STATSBOMB_MATCH_DATASETS:
         spec = STATSBOMB_MATCH_DATASETS[dataset_id]
         root = (
-            project_root
-            / "data"
-            / "downloads"
+            (download_root or project_root / "data" / "downloads")
             / "statsbomb"
             / str(spec["slug"])
             / str(spec["match_id"])
@@ -206,9 +221,7 @@ def _catalog_inputs(dataset_id: str, project_root: Path) -> dict[str, object]:
         }
     if dataset_id in SKILLCORNER_MATCH_DATASETS:
         root = (
-            project_root
-            / "data"
-            / "downloads"
+            (download_root or project_root / "data" / "downloads")
             / "skillcorner"
             / str(SKILLCORNER_MATCH_DATASETS[dataset_id])
         )
@@ -218,9 +231,7 @@ def _catalog_inputs(dataset_id: str, project_root: Path) -> dict[str, object]:
         "metrica-sample-game-3",
     }:
         root = (
-            project_root
-            / "data"
-            / "downloads"
+            (download_root or project_root / "data" / "downloads")
             / "metrica"
             / dataset_id.removeprefix("metrica-")
         )

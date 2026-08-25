@@ -210,12 +210,14 @@ class AnalysisService:
         self,
         analysis_id: str,
         dataset_id: str,
+        download_root: str | Path | None = None,
     ) -> None:
         """Download and analyze one explicitly selected public catalog sample."""
         try:
             download_open_dataset(
                 dataset_id,
                 self.settings.project_root,
+                download_root=download_root or self.settings.public_download_dir,
             )
             if get_dataset(dataset_id).provider_id == "statsbomb":
                 self.run_revision(analysis_id)

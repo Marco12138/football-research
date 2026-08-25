@@ -34,6 +34,36 @@ STATSBOMB_MATCH_DATASETS = {
         "season_id": 282,
         "slug": "euro-2024",
     },
+    "statsbomb-bundesliga-2023-24-3895052": {
+        "match_id": 3895052,
+        "competition_id": 9,
+        "season_id": 281,
+        "slug": "bundesliga-2023-24",
+    },
+    "statsbomb-bundesliga-2023-24-3895074": {
+        "match_id": 3895074,
+        "competition_id": 9,
+        "season_id": 281,
+        "slug": "bundesliga-2023-24",
+    },
+    "statsbomb-bundesliga-2023-24-3895167": {
+        "match_id": 3895167,
+        "competition_id": 9,
+        "season_id": 281,
+        "slug": "bundesliga-2023-24",
+    },
+    "statsbomb-bundesliga-2023-24-3895232": {
+        "match_id": 3895232,
+        "competition_id": 9,
+        "season_id": 281,
+        "slug": "bundesliga-2023-24",
+    },
+    "statsbomb-bundesliga-2023-24-3895333": {
+        "match_id": 3895333,
+        "competition_id": 9,
+        "season_id": 281,
+        "slug": "bundesliga-2023-24",
+    },
 }
 
 SKILLCORNER_MATCH_DATASETS = {
@@ -66,10 +96,15 @@ def download_open_dataset(
     dataset_id: str,
     project_root: str | Path,
     force: bool = False,
+    download_root: str | Path | None = None,
 ) -> dict[str, object]:
     """Download one allow-listed public sample after an explicit user action."""
     root = Path(project_root)
-    items, attribution, size_note = _download_plan(dataset_id, root)
+    items, attribution, size_note = _download_plan(
+        dataset_id,
+        root,
+        download_root=Path(download_root) if download_root is not None else None,
+    )
     downloaded: list[str] = []
     reused: list[str] = []
     for item in items:
@@ -80,6 +115,12 @@ def download_open_dataset(
         _stream_download(item.url, item.output, force=force)
         item.validator(item.output)
         downloaded.append(str(item.output))
+    if dataset_id in STATSBOMB_MATCH_DATASETS:
+        outputs = {item.output.name: item.output for item in items}
+        _validate_statsbomb_360_alignment(
+            outputs["events.json"],
+            outputs["three-sixty.json"],
+        )
     return {
         "dataset_id": dataset_id,
         "attribution": attribution,
@@ -92,9 +133,10 @@ def download_open_dataset(
 def _download_plan(
     dataset_id: str,
     project_root: Path,
+    download_root: Path | None = None,
 ) -> tuple[list[DownloadItem], str, str]:
     """Build a fixed allow-list of public-source download URLs."""
-    base = project_root / "data" / "downloads"
+    base = download_root or project_root / "data" / "downloads"
     if dataset_id in STATSBOMB_MATCH_DATASETS:
         spec = STATSBOMB_MATCH_DATASETS[dataset_id]
         match_id = int(spec["match_id"])
@@ -296,6 +338,23 @@ def _validate_json(path: Path) -> None:
         json.loads(path.read_text(encoding="utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise ValueError(f"Downloaded JSON is invalid: {path}") from exc
+
+
+def _validate_statsbomb_360_alignment(
+    events_path: Path,
+    three_sixty_path: Path,
+) -> None:
+    """Require every 360 UUID to reference an event in the same source version."""
+    events = json.loads(events_path.read_text(encoding="utf-8"))
+    frames = json.loads(three_sixty_path.read_text(encoding="utf-8"))
+    event_ids = {str(event.get("id")) for event in events}
+    frame_ids = {str(frame.get("event_uuid")) for frame in frames}
+    missing = frame_ids - event_ids
+    if missing:
+        raise ValueError(
+            "StatsBomb events and 360 files are version-mismatched: "
+            f"{len(missing)} freeze-frame UUIDs have no matching event."
+        )
 
 
 def _validate_jsonl(path: Path) -> None:

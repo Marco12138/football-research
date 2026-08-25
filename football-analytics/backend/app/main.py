@@ -111,7 +111,15 @@ def home_page(request: Request):
 @app.get("/upload", response_class=HTMLResponse)
 def upload_page(request: Request):
     """Render the StatsBomb upload workflow."""
-    return render_page(request, "upload.html")
+    return render_page(
+        request,
+        "upload.html",
+        quick_statsbomb_matches=[
+            item.to_dict(settings.project_root)
+            for item in DATASET_CATALOG
+            if item.dataset_id.startswith("statsbomb-bundesliga-2023-24-")
+        ],
+    )
 
 
 CAPABILITY_LABEL_KEYS = [

@@ -14,6 +14,36 @@
 <div class="warning-banner prominent cloud-form-notice">公网研究版暂不保存上传文件。请使用已发布样例查看完整分析，或在本地版导入数据；Cloudflare R2/D1 接入后将开放公网上传。</div>
 {% endif %}
 
+<section class="content-section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">StatsBomb Open Data</p>
+      <h2>直接分析公开比赛</h2>
+    </div>
+  </div>
+  <p class="section-note">无需上传大型 JSON。服务器会按固定 match_id 下载 events、lineups 和 360，并将分析结果保存到 R2/D1。</p>
+  <div class="dataset-grid quick-import-grid">
+    {% for dataset in quick_statsbomb_matches %}
+    <article class="dataset-card compact">
+      <div class="dataset-card-header">
+        <div>
+          <p class="eyebrow">{{ dataset.season }}</p>
+          <h3>{{ dataset.title }}</h3>
+        </div>
+      </div>
+      <p>事件数据 + 阵容 + 事件时刻 360 定格位置</p>
+      <button
+        type="button"
+        class="primary quick-analyze-dataset"
+        data-dataset-id="{{ dataset.dataset_id }}"
+        {% if deployment.serverless and not deployment.cloud_writes_enabled %}disabled{% endif %}
+      >直接创建分析</button>
+    </article>
+    {% endfor %}
+  </div>
+  <p id="quick-import-message" class="message" role="status"></p>
+</section>
+
 <form id="upload-form" class="form-layout">
   <section class="content-section">
     <h2 data-i18n="upload.declaration.title">{{ t('upload.declaration.title') }}</h2>
@@ -43,6 +73,9 @@
   </section>
   <section class="content-section">
     <h2 data-i18n="upload.files.title">{{ t('upload.files.title') }}</h2>
+    {% if deployment.serverless %}
+    <div class="warning-banner">浏览器直接上传仍受云函数请求体限制。超过约 4 MB 的 events/360 文件请使用上方“直接创建分析”，不要放入此表单。</div>
+    {% endif %}
     <div class="field-grid">
       <label><span data-i18n="upload.eventsJson">{{ t('upload.eventsJson') }}</span> <span data-i18n="upload.required">{{ t('upload.required') }}</span><input type="file" name="events_file" accept=".json" required></label>
       <label><span data-i18n="upload.matchesJson">{{ t('upload.matchesJson') }}</span> <span data-i18n="common.optional">{{ t('common.optional') }}</span><input type="file" name="matches_file" accept=".json"></label>

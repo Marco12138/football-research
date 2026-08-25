@@ -1,5 +1,27 @@
 const uploadForm = document.getElementById("upload-form");
 const uploadMessage = document.getElementById("upload-message");
+const quickImportMessage = document.getElementById("quick-import-message");
+
+document.querySelectorAll(".quick-analyze-dataset").forEach((button) => {
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    quickImportMessage.textContent =
+      "正在从 StatsBomb 下载并分析，通常需要 30–90 秒，请保持页面打开…";
+    try {
+      const payload = await apiFetch(
+        `/api/football/datasets/${button.dataset.datasetId}/analyses`,
+        {method: "POST"},
+      );
+      if (payload.status === "failed") {
+        throw new Error(payload.error || "公开比赛分析失败");
+      }
+      window.location.href = payload.links.detail_page;
+    } catch (error) {
+      quickImportMessage.textContent = error.message;
+      button.disabled = false;
+    }
+  });
+});
 
 uploadForm.addEventListener("submit", async (event) => {
   event.preventDefault();

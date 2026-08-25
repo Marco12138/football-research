@@ -53,14 +53,14 @@
       </ul>
       <div class="dataset-actions">
         <a class="button secondary" href="{{ dataset.source_url }}" target="_blank" rel="noreferrer">{{ t('datasets.viewSource') }}</a>
-        {% if dataset.local_paths and (not deployment.serverless or dataset.dataset_id in packaged_dataset_ids) %}
+        {% if dataset.local_paths and not deployment.serverless %}
         <button class="secondary download-dataset" data-dataset-id="{{ dataset.dataset_id }}">{{ t('datasets.download') }}</button>
         {% endif %}
-        {% if dataset.sample_supported and (not deployment.serverless or dataset.dataset_id in packaged_dataset_ids) %}
+        {% if dataset.sample_supported and (not deployment.serverless or dataset.dataset_id in packaged_dataset_ids or deployment.cloud_writes_enabled) %}
         <button class="primary analyze-dataset" data-dataset-id="{{ dataset.dataset_id }}">{{ t('datasets.analyze') }}</button>
         {% endif %}
       </div>
-      {% if deployment.serverless and dataset.dataset_id not in packaged_dataset_ids and (dataset.local_paths or dataset.sample_supported) %}
+      {% if deployment.serverless and not deployment.cloud_writes_enabled and dataset.dataset_id not in packaged_dataset_ids and (dataset.local_paths or dataset.sample_supported) %}
       <p class="cloud-unavailable">公网暂提供数据能力说明；下载或新建分析将在 Cloudflare 持久存储接通后启用。</p>
       {% endif %}
     </article>

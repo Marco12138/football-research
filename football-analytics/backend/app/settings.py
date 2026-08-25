@@ -92,6 +92,13 @@ class Settings:
         return self.var_dir / "sample_cache"
 
     @property
+    def public_download_dir(self) -> Path:
+        """Return a writable cache for allow-listed public datasets."""
+        if self.serverless:
+            return self.var_dir / "public_downloads"
+        return self.project_root / "data" / "downloads"
+
+    @property
     def evaluation_dir(self) -> Path:
         """Return versioned model-comparison artifacts."""
         return Path(

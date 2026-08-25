@@ -615,8 +615,25 @@ FOOTBALL_ANALYTICS_CLOUD_GATEWAY_TOKEN=<server-side secret>
 
 部署后的 `/api/football/deployment-capabilities` 必须返回
 `durable_writes=true` 才会开放上传、重算、Tracking 导入和人工复核。公开
-数据目录在 serverless 环境仍只运行仓库内已打包并验证的样例，避免把大型
-数据下载任务错误地交给短生命周期函数。
+数据目录中的固定小型比赛可由服务端下载并同步完成分析；大型连续 Tracking
+仍只使用已打包样例，避免把长时间下载任务错误地交给短生命周期函数。
+
+### 公网导入 StatsBomb 大文件
+
+Vercel 会在请求进入 FastAPI 之前限制浏览器上传体积，因此大型
+`three-sixty.json` 不能通过普通 multipart 表单可靠上传。对已核验的
+StatsBomb Open Data 比赛，公网采用小请求导入：用户只选择固定比赛，服务端
+从固定提交下载 `events`、`matches`、`lineups` 和 `three-sixty`，校验 JSON
+及事件 UUID 一致性，完成分析后把输入和 revision 保存到 R2/D1。
+
+```text
+POST /api/football/datasets/{dataset_id}/analyses
+```
+
+当前直接支持五场 2023/24 德甲比赛：`3895052`、`3895074`、`3895167`、
+`3895232`、`3895333`。该请求不携带比赛 JSON，因此不会触发
+`FUNCTION_PAYLOAD_TOO_LARGE`。用户自有大文件后续仍应使用带身份认证的 R2
+直传会话，不能通过放宽 FastAPI 参数绕过 Vercel 平台限制。
 
 当前打包三项可复现实例：勒沃库森对多特蒙德 StatsBomb 样例、葡萄牙对捷克
 StatsBomb 欧洲杯样例，以及 Metrica Sample Game 3 匿名 tracking 样例。进球

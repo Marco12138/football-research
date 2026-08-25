@@ -9,15 +9,19 @@ def _statsbomb_match_descriptor(
     dataset_id: str,
     match_id: int,
     title: str,
+    *,
+    competition: str = "UEFA Euro",
+    season: str = "2024",
+    slug: str = "euro-2024",
 ) -> DatasetDescriptor:
     """Return one pinned StatsBomb match with event-time 360 evidence."""
-    root = f"data/downloads/statsbomb/euro-2024/{match_id}"
+    root = f"data/downloads/statsbomb/{slug}/{match_id}"
     return DatasetDescriptor(
         dataset_id=dataset_id,
         provider_id="statsbomb",
         title=title,
-        competition="UEFA Euro",
-        season="2024",
+        competition=competition,
+        season=season,
         match_count=1,
         capabilities=ProviderCapabilities(
             results=True,
@@ -170,6 +174,46 @@ DATASET_CATALOG: tuple[DatasetDescriptor, ...] = (
         "statsbomb-euro-2024-3930159",
         3930159,
         "Euro 2024 Hungary vs Switzerland",
+    ),
+    _statsbomb_match_descriptor(
+        "statsbomb-bundesliga-2023-24-3895052",
+        3895052,
+        "Bayer Leverkusen 3-2 RB Leipzig",
+        competition="1. Bundesliga",
+        season="2023/2024",
+        slug="bundesliga-2023-24",
+    ),
+    _statsbomb_match_descriptor(
+        "statsbomb-bundesliga-2023-24-3895074",
+        3895074,
+        "Bayern Munich 2-2 Bayer Leverkusen",
+        competition="1. Bundesliga",
+        season="2023/2024",
+        slug="bundesliga-2023-24",
+    ),
+    _statsbomb_match_descriptor(
+        "statsbomb-bundesliga-2023-24-3895167",
+        3895167,
+        "VfB Stuttgart 1-1 Bayer Leverkusen",
+        competition="1. Bundesliga",
+        season="2023/2024",
+        slug="bundesliga-2023-24",
+    ),
+    _statsbomb_match_descriptor(
+        "statsbomb-bundesliga-2023-24-3895232",
+        3895232,
+        "Bayer Leverkusen 3-0 Bayern Munich",
+        competition="1. Bundesliga",
+        season="2023/2024",
+        slug="bundesliga-2023-24",
+    ),
+    _statsbomb_match_descriptor(
+        "statsbomb-bundesliga-2023-24-3895333",
+        3895333,
+        "Eintracht Frankfurt 1-5 Bayer Leverkusen",
+        competition="1. Bundesliga",
+        season="2023/2024",
+        slug="bundesliga-2023-24",
     ),
     DatasetDescriptor(
         dataset_id="fifa-world-cup-2026-official",
