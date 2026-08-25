@@ -15,7 +15,7 @@ async function loadBrief() {
       return;
     }
     const result = await apiFetch(
-      `/api/football/analyses/${briefAnalysisId}/results`,
+      `/api/football/analyses/${briefAnalysisId}/results/summary`,
     );
     briefResult = result;
     renderBrief(result);
@@ -40,15 +40,17 @@ function renderBrief(result) {
   document.getElementById("brief-away-score").textContent =
     match.away_score ?? "–";
 
+  const standardEventsAvailable = Boolean(result.capabilities?.events);
+  document.querySelector(".brief-metrics").hidden = !standardEventsAvailable;
   document.getElementById("brief-core-metrics").innerHTML =
     result.metrics.teams.map((team) => `<tr>
       <td>${escapeBrief(team.team)}</td>
-      <td>${formatRate(team.pass_completion_rate)}</td>
-      <td>${briefValue(team.shots)}</td>
-      <td>${briefNumber(team.xg)}</td>
-      <td>${briefValue(team.progressive_passes)}</td>
-      <td>${briefValue(team.final_third_entries)}</td>
-      <td>${briefValue(team.turnovers_leading_to_shot)}</td>
+      <td>${standardEventsAvailable ? formatRate(team.pass_completion_rate) : t("common.insufficientData")}</td>
+      <td>${standardEventsAvailable ? briefValue(team.shots) : t("common.insufficientData")}</td>
+      <td>${standardEventsAvailable ? briefNumber(team.xg) : t("common.insufficientData")}</td>
+      <td>${standardEventsAvailable ? briefValue(team.progressive_passes) : t("common.insufficientData")}</td>
+      <td>${standardEventsAvailable ? briefValue(team.final_third_entries) : t("common.insufficientData")}</td>
+      <td>${standardEventsAvailable ? briefValue(team.turnovers_leading_to_shot) : t("common.insufficientData")}</td>
     </tr>`).join("");
 
   const halfRows = (result.metrics.halves || []).flatMap((half) =>
@@ -69,7 +71,7 @@ function renderBrief(result) {
   const selected = preferred
     .map((title) => result.visualizations.find((chart) => chart.title === title))
     .filter(Boolean);
-  const figures = (selected.length ? selected : result.visualizations).slice(0, 3);
+  const figures = (selected.length ? selected : result.visualizations).slice(0, 2);
   document.getElementById("brief-figures").innerHTML = figures.length
     ? figures.map((chart) => `<figure>
         <img src="${chart.url}" alt="${escapeBrief(chartTitleLabel(chart.title))}">
@@ -77,9 +79,10 @@ function renderBrief(result) {
       </figure>`).join("")
     : `<p class="muted">${t("brief.noCharts")}</p>`;
 
-  document.getElementById("brief-findings").innerHTML = localizedFindings(result)
-    .slice(0, 5)
-    .map((item) => `<li>${escapeBrief(item)}</li>`).join("");
+  const findings = localizedFindings(result).slice(0, 3);
+  document.getElementById("brief-findings").innerHTML = findings.length
+    ? findings.map((item) => `<li>${escapeBrief(item)}</li>`).join("")
+    : `<li>${t("brief.noFindings")}</li>`;
   const moments = (
     result.metrics.brief_key_moments
     || result.metrics.key_moment_research_cards
@@ -93,6 +96,7 @@ function renderBrief(result) {
       return `<li>
         <strong>${escapeBrief(moment.clock)} ${escapeBrief(categoryLabel(moment.category_label))} · ${t("brief.scoreSuffix", {score: briefScore(moment.importance_score)})}</strong>
         <span>${escapeBrief(moment.player || t("common.playerUnknown"))} · ${escapeBrief(reasons.join(reasonJoiner) || eventDetailLabel(moment.detail || ""))}</span>
+        <em>${escapeBrief(briefTrainingQuestion(moment))}</em>
       </li>`;
     }).join("")
     : `<li>${t("brief.noMoments")}</li>`;
@@ -105,6 +109,15 @@ function renderBrief(result) {
     url: provenance.source_url || t("brief.localImport"),
   });
   briefMessage.textContent = "";
+}
+
+function briefTrainingQuestion(moment) {
+  const codes = new Set(moment.reason_codes || []);
+  if (codes.has("turnover_leading_to_shot")) return t("coach.question.transition");
+  if (codes.has("goal") || codes.has("shot")) return t("coach.question.shot");
+  if (codes.has("progressive_pass") || codes.has("final_third_entry")) return t("coach.question.progression");
+  if (codes.has("interaction_field_change")) return t("coach.question.space");
+  return t("coach.question.default");
 }
 
 function briefValue(value) {

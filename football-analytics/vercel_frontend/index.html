@@ -7,7 +7,7 @@
   <title>比赛复盘 · Football Interaction Analytics</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body class="coach-mode">
   <header class="topbar">
     <a class="brand" href="#overview" aria-label="返回比赛概览">
       <span class="brand-mark">FIA</span>
@@ -15,12 +15,15 @@
     </a>
     <nav aria-label="页面导航">
       <a href="#overview">比赛概览</a>
-      <a href="#moments">关键片段</a>
+      <a href="#priorities">复核重点</a>
       <a href="#replay">事件回放</a>
       <a href="#figures">研究图表</a>
-      <a href="#research">研究模块</a>
-      <a href="#limits">证据边界</a>
+      <a class="research-only" href="#research">研究模块</a>
     </nav>
+    <div class="view-switch" role="group" aria-label="分析视图">
+      <button type="button" class="active" data-view="coach" aria-pressed="true">教练视图</button>
+      <button type="button" data-view="research" aria-pressed="false">研究视图</button>
+    </div>
   </header>
 
   <main>
@@ -45,7 +48,16 @@
       <div><span>360 快照</span><strong id="kpi-frames">200</strong></div>
     </section>
 
-    <section class="section metrics-section">
+    <section id="priorities" class="section priorities-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">决策摘要</p><h2>本场最值得复核的 3 个瞬间</h2></div>
+        <div class="evidence-chip"><span>证据等级</span><strong id="evidence-level">事件 + 离散位置快照</strong></div>
+      </div>
+      <p class="priority-intro">点击卡片直接跳到对应观测时刻。每条建议都绑定比赛事件，仅用于组织复盘顺序。</p>
+      <div id="priority-cards" class="priority-grid"><p class="boundary-note">正在整理已完成分析中的关键证据…</p></div>
+    </section>
+
+    <section class="section metrics-section research-only">
       <div class="section-heading">
         <div>
           <p class="eyebrow">双方对比</p>
@@ -72,9 +84,9 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow">规则化复盘</p>
-          <h2>关键片段研究卡</h2>
+          <h2>关键片段回看索引</h2>
         </div>
-        <p>按 importance_score 排序。分数用于安排回看优先级，不是机器学习概率。</p>
+        <p>默认展示前 5 个规则化片段；教练视图优先使用上方 3 个决策卡。</p>
       </div>
       <div class="moment-layout">
         <div id="moment-list" class="moment-list" role="list"></div>
@@ -135,7 +147,7 @@
       </figure>
     </section>
 
-    <section class="section player-section">
+    <section class="section player-section research-only">
       <div class="section-heading">
         <div><p class="eyebrow">球员表现</p><h2>个人触球与决策视图</h2></div>
         <label class="player-select-label">选择球员<select id="player-select"></select></label>
@@ -153,14 +165,14 @@
       <p class="boundary-note">触球为事件持球动作代理，不等同光学追踪记录的全部触球。</p>
     </section>
 
-    <section class="section findings-section">
+    <section class="section findings-section research-only">
       <div class="section-heading">
         <div><p class="eyebrow">规则化摘要</p><h2>本场观察</h2></div>
       </div>
       <ol id="findings" class="findings"></ol>
     </section>
 
-    <section id="research" class="section research-section">
+    <section id="research" class="section research-section research-only">
       <div class="section-heading">
         <div><p class="eyebrow">本地成果同步</p><h2>研究模块档案</h2></div>
         <p>以下为项目中已经生成的研究结果，不与单场比赛数据混合解释。</p>
@@ -173,16 +185,16 @@
       </div>
     </section>
 
-    <section id="limits" class="section limits-section">
-      <div class="section-heading">
-        <div><p class="eyebrow">证据边界</p><h2>这份分析不能说明什么</h2></div>
-      </div>
-      <div class="limits-grid">
-        <p>StatsBomb 360 是事件时刻的可见区域定格位置，不是连续 tracking。</p>
-        <p>匿名球员不跨快照连接身份，不推断速度、朝向或连续轨迹。</p>
-        <p>Interaction Field 是实验性标量影响模型，不是真实物理流场。</p>
-        <p>单场结果不能直接用于长期球员能力评价或比赛预测。</p>
-      </div>
+    <section id="limits" class="section evidence-section">
+      <details class="evidence-drawer">
+        <summary><span><strong>证据等级与数据边界</strong><small>需要时查看方法限制</small></span><span class="evidence-status">事件 + 离散位置快照</span></summary>
+        <div class="limits-grid">
+          <p>StatsBomb 360 是事件时刻的可见区域定格位置，不是连续 tracking。</p>
+          <p>匿名球员不跨快照连接身份，不推断速度、朝向或连续轨迹。</p>
+          <p>Interaction Field 是实验性标量影响模型，不是真实物理流场。</p>
+          <p>单场结果不能直接用于长期球员能力评价或比赛预测。</p>
+        </div>
+      </details>
     </section>
   </main>
 

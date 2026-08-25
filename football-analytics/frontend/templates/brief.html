@@ -22,7 +22,20 @@
     <div><strong id="brief-away-score">–</strong><span id="brief-away-team" data-i18n="brief.away">{{ t('brief.away') }}</span></div>
   </section>
 
-  <section class="brief-metrics">
+  <section class="brief-priority">
+    <div class="brief-findings-panel">
+      <p class="eyebrow">决策摘要</p>
+      <h2 data-i18n="brief.findings">{{ t('brief.findings') }}</h2>
+      <ol id="brief-findings"><li class="brief-loading">正在整理本场观察…</li></ol>
+    </div>
+    <div class="brief-moments-panel">
+      <p class="eyebrow">证据片段</p>
+      <h2 data-i18n="brief.moments">{{ t('brief.moments') }}</h2>
+      <ol id="brief-moments"><li class="brief-loading">正在选择最高优先级片段…</li></ol>
+    </div>
+  </section>
+
+  <section class="brief-metrics" aria-label="核心比赛指标">
     <div class="table-wrap">
       <table>
         <thead><tr>
@@ -37,36 +50,35 @@
         <tbody id="brief-core-metrics"></tbody>
       </table>
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr>
-          <th data-i18n="brief.col.half">{{ t('brief.col.half') }}</th>
-          <th data-i18n="brief.col.team">{{ t('brief.col.team') }}</th>
-          <th data-i18n="brief.col.shots">{{ t('brief.col.shots') }}</th>
-          <th>xG</th>
-          <th data-i18n="brief.col.progressive">{{ t('brief.col.progressive') }}</th>
-          <th data-i18n="brief.col.finalThird">{{ t('brief.col.finalThird') }}</th>
-        </tr></thead>
-        <tbody id="brief-half-metrics"></tbody>
-      </table>
-    </div>
+    <details class="brief-half-details">
+      <summary>查看上下半场对比</summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th data-i18n="brief.col.half">{{ t('brief.col.half') }}</th>
+            <th data-i18n="brief.col.team">{{ t('brief.col.team') }}</th>
+            <th data-i18n="brief.col.shots">{{ t('brief.col.shots') }}</th>
+            <th>xG</th>
+            <th data-i18n="brief.col.progressive">{{ t('brief.col.progressive') }}</th>
+            <th data-i18n="brief.col.finalThird">{{ t('brief.col.finalThird') }}</th>
+          </tr></thead>
+          <tbody id="brief-half-metrics"></tbody>
+        </table>
+      </div>
+    </details>
   </section>
 
   <section id="brief-figures" class="brief-figures"></section>
 
-  <section class="brief-bottom">
+  <section class="brief-evidence">
     <div>
-      <h2 data-i18n="brief.findings">{{ t('brief.findings') }}</h2>
-      <ol id="brief-findings"></ol>
+      <strong>使用说明</strong>
+      <p>本页用于确定复盘顺序。规则评分不是预测概率，一句话观察应与对应片段共同复核。</p>
     </div>
-    <div>
-      <h2 data-i18n="brief.moments">{{ t('brief.moments') }}</h2>
-      <ol id="brief-moments"></ol>
-    </div>
-    <div>
-      <h2 data-i18n="brief.limitations">{{ t('brief.limitations') }}</h2>
-      <ul id="brief-limitations"></ul>
-    </div>
+    <details>
+      <summary data-i18n="brief.limitations">{{ t('brief.limitations') }}</summary>
+      <ul id="brief-limitations"><li class="brief-loading">正在检查数据边界…</li></ul>
+    </details>
   </section>
   <p id="brief-message" class="message" role="status"></p>
   <footer class="brief-source" id="brief-source"></footer>

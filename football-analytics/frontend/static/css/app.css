@@ -80,6 +80,29 @@ footer {
   border-bottom: 1px solid var(--line);
 }
 .workspace-header.compact { min-height: 170px; padding-top: 36px; padding-bottom: 36px; }
+.header-actions { align-items: center; }
+.analysis-view-switch {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 210px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.view-switch-button {
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+.view-switch-button.active { background: var(--blue-dark); color: white; }
+.analysis-mode-coach .research-only { display: none !important; }
+.analysis-mode-coach .coach-unavailable { display: none !important; }
+.analysis-mode-research .coach-decision-section { display: none; }
 h1, h2, p { margin-top: 0; }
 h1 { max-width: 900px; margin-bottom: 12px; font-size: clamp(28px, 4vw, 48px); line-height: 1.08; }
 h2 { margin-bottom: 16px; font-size: 22px; }
@@ -184,6 +207,67 @@ tbody tr:last-child td { border-bottom: 0; }
   background: var(--line);
   border-bottom: 1px solid var(--line);
 }
+
+.coach-decision-section { background: #f7f9f6; }
+.coach-decision-heading { align-items: center; }
+.coach-decision-note { max-width: 760px; margin: -12px 0 24px; }
+.evidence-level {
+  min-width: 210px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--green);
+  background: #edf5f0;
+}
+.evidence-level span,
+.evidence-level strong { display: block; }
+.evidence-level span { color: var(--muted); font-size: 11px; }
+.evidence-level strong { margin-top: 4px; font-size: 14px; }
+.coach-decision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.coach-decision-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+  border-radius: 4px;
+  background: var(--surface);
+}
+.coach-decision-card-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 9px;
+}
+.coach-decision-rank { color: var(--green); font-size: 12px; font-weight: 800; }
+.coach-decision-time { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.coach-decision-card h3 { margin: 15px 0 4px; font-size: 18px; }
+.coach-decision-player { margin: 0; color: var(--muted); font-size: 13px; }
+.coach-decision-copy { margin: 17px 0; }
+.coach-decision-copy div { padding: 9px 0; border-top: 1px solid var(--line); }
+.coach-decision-copy dt { color: var(--green); font-size: 11px; font-weight: 800; }
+.coach-decision-copy dd { margin: 4px 0 0; color: #38443d; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.coach-replay-button { width: 100%; justify-content: center; }
+
+.evidence-drawer-section { padding-top: 18px; padding-bottom: 18px; background: #f7f8f6; }
+.evidence-drawer { border: 1px solid var(--line); background: var(--surface); }
+.evidence-drawer summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 18px;
+  cursor: pointer;
+  list-style: none;
+}
+.evidence-drawer summary::-webkit-details-marker { display: none; }
+.evidence-drawer summary span:first-child { display: grid; gap: 3px; }
+.evidence-drawer summary small { color: var(--muted); font-weight: 400; }
+.evidence-drawer-body { padding: 0 18px 18px; border-top: 1px solid var(--line); }
+.evidence-drawer-body p,
+.evidence-drawer-body li { color: var(--muted); line-height: 1.6; }
+.evidence-drawer-body ul { margin: 12px 0 18px; }
 .metric {
   min-height: 72px;
   padding: 14px;
@@ -1074,6 +1158,10 @@ select:disabled { background: #edf0f2; color: #7b8794; }
   .coach-entry { min-height: 0; }
   .replay-workspace, .player-workspace { grid-template-columns: 1fr; }
   .research-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .coach-decision-grid { grid-template-columns: 1fr; }
+  .coach-decision-heading { display: block; }
+  .evidence-level { margin-top: 16px; min-width: 0; }
+  .analysis-view-switch { width: 100%; }
   .research-toolbar { align-items: stretch; flex-direction: column; }
   .research-toolbar label { width: 100%; }
   .pitch-control-layout { display: block; }

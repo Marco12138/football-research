@@ -10,6 +10,10 @@
       <p id="match-meta" class="lede"></p>
     </div>
     <div class="header-actions">
+      <div class="analysis-view-switch" role="group" aria-label="分析视图">
+        <button type="button" class="view-switch-button active" id="coach-view-toggle" data-analysis-view="coach" aria-pressed="true">教练视图</button>
+        <button type="button" class="view-switch-button" id="research-view-toggle" data-analysis-view="research" aria-pressed="false">研究视图</button>
+      </div>
       <a class="button primary" id="brief-link" href="/analyses/{{ analysis_id }}/brief" data-i18n="analysis.openBrief">{{ t('analysis.openBrief') }}</a>
       <a class="button secondary" id="model-link" href="/analyses/{{ analysis_id }}/model" data-i18n="analysis.adjustModel">{{ t('analysis.adjustModel') }}</a>
       <a class="button secondary" id="report-link" href="/api/football/analyses/{{ analysis_id }}/report" data-i18n="analysis.report">{{ t('analysis.report') }}</a>
@@ -23,6 +27,23 @@
   </section>
 
   <section class="metric-band" id="metric-band"></section>
+
+  <section class="content-section coach-decision-section" id="coach-decision-section">
+    <div class="section-heading coach-decision-heading">
+      <div>
+        <p class="eyebrow">决策摘要</p>
+        <h2>本场最值得复核的 3 个瞬间</h2>
+      </div>
+      <div class="evidence-level" id="coach-evidence-level">
+        <span>证据等级</span>
+        <strong>正在检查数据支持</strong>
+      </div>
+    </div>
+    <p class="section-note coach-decision-note">先看发生了什么、为什么值得回看以及训练中应复核的问题；点击卡片即可进入对应片段。</p>
+    <div id="coach-decision-cards" class="coach-decision-grid" aria-live="polite">
+      <p class="muted">正在整理已完成分析中的关键证据…</p>
+    </div>
+  </section>
 
   <section class="content-section" id="event-metrics-section">
     <div class="section-heading">
@@ -50,7 +71,7 @@
     <div id="metric-definitions" class="metric-definition-row"></div>
   </section>
 
-  <section class="content-section" id="event-value-section">
+  <section class="content-section research-only" id="event-value-section">
     <div class="section-heading">
       <div>
         <p class="eyebrow" data-i18n="xt.eyebrow">{{ t('xt.eyebrow') }}</p>
@@ -117,7 +138,7 @@
     <p class="dense-mode-note" id="dense-mode-note" hidden data-i18n="animation.denseNote">
       {{ t('animation.denseNote') }}
     </p>
-    <div class="research-toolbar">
+    <div class="research-toolbar research-only">
       <div class="moment-filters" id="moment-filters">
         <button type="button" class="moment-filter active" data-category="all" data-i18n="filter.all">{{ t('filter.all') }}</button>
         <button type="button" class="moment-filter" data-category="goal" data-i18n="filter.goal">{{ t('filter.goal') }}</button>
@@ -134,11 +155,11 @@
         </select>
       </label>
     </div>
-    <div id="research-cards" class="research-card-grid">
+    <div id="research-cards" class="research-card-grid research-only">
       <p class="muted" data-i18n="animation.researchLoading">{{ t('animation.researchLoading') }}</p>
     </div>
-    <p class="evidence-note research-boundary" data-i18n="animation.researchBoundary">{{ t('animation.researchBoundary') }}</p>
-    <section id="pitch-control-panel" class="pitch-control-panel" hidden aria-live="polite">
+    <p class="evidence-note research-boundary research-only" data-i18n="animation.researchBoundary">{{ t('animation.researchBoundary') }}</p>
+    <section id="pitch-control-panel" class="pitch-control-panel research-only" hidden aria-live="polite">
       <div class="pitch-control-heading">
         <div><p class="eyebrow" data-i18n="pc.eyebrow">{{ t('pc.eyebrow') }}</p><h3 data-i18n="pc.title">{{ t('pc.title') }}</h3></div>
         <div class="pitch-control-controls">
@@ -177,7 +198,7 @@
     </section>
     <div class="replay-workspace">
       <aside class="moment-panel" aria-label="{{ t('animation.indexEyebrow') }}">
-        <div id="full-event-index">
+        <div id="full-event-index" class="research-only">
           <p class="eyebrow" data-i18n="animation.indexEyebrow">{{ t('animation.indexEyebrow') }}</p>
           <h3 data-i18n="animation.indexTitle">{{ t('animation.indexTitle') }}</h3>
           <details class="moment-index-details">
@@ -283,7 +304,7 @@
       </div>
     </div>
 
-    <section id="defensive-interaction-panel" class="defensive-interaction-panel" hidden aria-live="polite">
+    <section id="defensive-interaction-panel" class="defensive-interaction-panel research-only" hidden aria-live="polite">
       <div class="defensive-interaction-heading">
         <div>
           <p class="eyebrow" data-i18n="defense.eyebrow">{{ t('defense.eyebrow') }}</p>
@@ -382,7 +403,7 @@
       </div>
     </section>
 
-    <details class="secondary-panel">
+    <details class="secondary-panel research-only">
       <summary data-i18n="tracking.title">{{ t('tracking.title') }}</summary>
       <form id="tracking-upload-form" class="tracking-upload-form">
         <label><span data-i18n="tracking.file">{{ t('tracking.file') }}</span>
@@ -402,7 +423,7 @@
     </details>
   </section>
 
-  <section class="content-section" id="player-view">
+  <section class="content-section research-only" id="player-view">
     <div class="section-heading">
       <div><p class="eyebrow" data-i18n="player.eyebrow">{{ t('player.eyebrow') }}</p><h2 data-i18n="player.title">{{ t('player.title') }}</h2></div>
       <label class="player-selector"><span data-i18n="player.select">{{ t('player.select') }}</span>
@@ -429,20 +450,29 @@
     <div id="visual-grid" class="visual-grid"></div>
   </section>
 
-  <section class="split-section">
+  <section class="split-section research-only">
     <div>
       <p class="eyebrow" data-i18n="summary.eyebrow">{{ t('summary.eyebrow') }}</p>
       <h2 data-i18n="summary.title">{{ t('summary.title') }}</h2>
       <ul id="summary-list"></ul>
     </div>
-    <div>
-      <p class="eyebrow" data-i18n="limits.eyebrow">{{ t('limits.eyebrow') }}</p>
-      <h2 data-i18n="limits.title">{{ t('limits.title') }}</h2>
-      <ul id="limitations-list"></ul>
-    </div>
   </section>
 
-  <section class="content-section" id="model-validation-section">
+  <section class="content-section evidence-drawer-section">
+    <details class="evidence-drawer">
+      <summary>
+        <span><strong>证据等级与数据边界</strong><small>查看这份分析能说明什么、不能说明什么</small></span>
+        <span id="evidence-drawer-badge" class="status-pill neutral">正在检查</span>
+      </summary>
+      <div class="evidence-drawer-body">
+        <p>结论按数据来源分级展示。关键片段和一句话观察用于安排复核顺序，不替代教练判断，也不单独构成战术因果证明。</p>
+        <ul id="limitations-list"></ul>
+        <button type="button" class="secondary compact-button" id="open-research-view">进入研究视图查看方法、参数与复核记录</button>
+      </div>
+    </details>
+  </section>
+
+  <section class="content-section research-only" id="model-validation-section">
     <details class="secondary-panel">
       <summary data-i18n="feedback.title">{{ t('feedback.title') }}</summary>
       <div class="section-heading nested-heading">
@@ -480,7 +510,7 @@
     </details>
   </section>
 
-  <section class="content-section provenance-section">
+  <section class="content-section provenance-section research-only">
     <details class="secondary-panel">
       <summary data-i18n="provenance.title">{{ t('provenance.title') }}</summary>
       <div class="section-heading nested-heading"><div><p class="eyebrow" data-i18n="provenance.eyebrow">{{ t('provenance.eyebrow') }}</p><h2 data-i18n="provenance.h2">{{ t('provenance.h2') }}</h2></div></div>
@@ -491,4 +521,4 @@
   </section>
 </div>
 {% endblock %}
-{% block scripts %}<script src="/static/js/analysis.js?v=20260812-2"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/analysis.js?v=20260825-1"></script>{% endblock %}

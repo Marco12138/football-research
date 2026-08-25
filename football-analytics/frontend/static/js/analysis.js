@@ -5,6 +5,9 @@ let analysisResult = null;
 let activeMomentCategory = "all";
 let activeMomentEventId = null;
 let feedbackRows = [];
+let analysisViewMode = new URLSearchParams(window.location.search).get("view") === "research"
+  ? "research"
+  : (window.localStorage.getItem("football-analysis-view") || "coach");
 const pitchControlState = {eventId: null, payload: null};
 const defensiveState = {
   payload: null,
@@ -822,6 +825,10 @@ function renderResult(result) {
     : t("analysis.metric.nativeEvents");
   const standardEventsAvailable = Boolean(result.capabilities?.events);
   const continuousTracking = Boolean(result.capabilities?.continuous_tracking);
+  document.getElementById("event-metrics-section")?.classList.toggle(
+    "coach-unavailable",
+    !standardEventsAvailable,
+  );
   const metricItems = [
     [
       providerEventCount ? providerEventLabel : t("analysis.metric.events"),
@@ -864,6 +871,7 @@ function renderResult(result) {
     result.metrics.key_moments || [],
     result.metrics.key_moment_research_cards || [],
   );
+  renderCoachDecisionCards(result);
   renderPlayerProfiles(result.metrics.player_profiles || []);
 
   document.getElementById("visual-section").hidden = !result.visualizations.length;
@@ -879,6 +887,7 @@ function renderResult(result) {
     .map((item) => `<li>${escapeHtml(item)}</li>`).join("");
   document.getElementById("limitations-list").innerHTML = result.limitations
     .map((item) => `<li>${escapeHtml(limitationLabel(item))}</li>`).join("");
+  renderEvidenceLevel(result);
 
   const field = result.interaction_field;
   const params = field.parameters || {};
@@ -902,6 +911,90 @@ function renderResult(result) {
   document.getElementById("field-summary").innerHTML = definitions
     .map(([label, value]) => `<div class="definition"><span>${label}</span><strong>${value}</strong></div>`)
     .join("");
+}
+
+function renderCoachDecisionCards(result) {
+  const container = document.getElementById("coach-decision-cards");
+  if (!container) return;
+  const moments = (
+    result.metrics.brief_key_moments
+    || result.metrics.key_moment_research_cards
+    || []
+  ).slice(0, 3);
+  if (!moments.length) {
+    container.innerHTML = `<p class="muted">${t("coach.noMoments")}</p>`;
+    return;
+  }
+  container.innerHTML = moments.map((moment, index) => {
+    const reasons = (moment.reason_labels || []).slice(0, 3)
+      .map((reason) => reasonLabel(reason));
+    return `<article class="coach-decision-card">
+      <div class="coach-decision-card-head">
+        <span class="coach-decision-rank">${String(index + 1).padStart(2, "0")}</span>
+        <span class="coach-decision-time">${escapeHtml(moment.clock || formatMatchClock(moment.elapsed_seconds))}</span>
+        <span class="status-pill neutral">${t("moment.ruleScore")} ${formatScore(moment.importance_score)}</span>
+      </div>
+      <h3>${escapeHtml(categoryLabel(moment.category_label || moment.event_type))}</h3>
+      <p class="coach-decision-player">${escapeHtml(moment.team || t("common.teamUnknown"))} · ${escapeHtml(moment.player || t("common.playerUnknown"))}</p>
+      <dl class="coach-decision-copy">
+        <div><dt>${t("coach.observation")}</dt><dd>${escapeHtml(momentSummaryLabel(moment.summary || "", moment.reason_labels))}</dd></div>
+        <div><dt>${t("coach.evidence")}</dt><dd>${escapeHtml(reasons.join("、") || eventDetailLabel(moment.detail || ""))}</dd></div>
+        <div><dt>${t("coach.trainingQuestion")}</dt><dd>${escapeHtml(coachTrainingQuestion(moment))}</dd></div>
+      </dl>
+      <button type="button" class="primary coach-replay-button" data-event-id="${escapeHtml(moment.event_id)}">${t("coach.openReplay")}</button>
+    </article>`;
+  }).join("");
+  container.querySelectorAll(".coach-replay-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const moment = moments.find((item) => item.event_id === button.dataset.eventId);
+      if (!moment) return;
+      playKeyMoment(moment, button);
+      document.getElementById("animation-section")?.scrollIntoView({behavior: "smooth", block: "start"});
+    });
+  });
+}
+
+function coachTrainingQuestion(moment) {
+  const codes = new Set(moment.reason_codes || []);
+  if (codes.has("turnover_leading_to_shot")) return t("coach.question.transition");
+  if (codes.has("goal") || codes.has("shot")) return t("coach.question.shot");
+  if (codes.has("progressive_pass") || codes.has("final_third_entry")) return t("coach.question.progression");
+  if (codes.has("interaction_field_change")) return t("coach.question.space");
+  return t("coach.question.default");
+}
+
+function renderEvidenceLevel(result) {
+  const continuousTracking = Boolean(result.capabilities?.continuous_tracking);
+  const freezeFrames = Number(result.interaction_field?.frame_count_used || 0) > 0;
+  const label = continuousTracking
+    ? t("coach.evidenceLevel.tracking")
+    : freezeFrames
+      ? t("coach.evidenceLevel.freezeFrame")
+      : t("coach.evidenceLevel.events");
+  const evidence = document.getElementById("coach-evidence-level");
+  if (evidence) evidence.querySelector("strong").textContent = label;
+  const badge = document.getElementById("evidence-drawer-badge");
+  if (badge) badge.textContent = label;
+}
+
+function setAnalysisView(view, {updateUrl = true, scroll = false} = {}) {
+  analysisViewMode = view === "research" ? "research" : "coach";
+  root.classList.toggle("analysis-mode-coach", analysisViewMode === "coach");
+  root.classList.toggle("analysis-mode-research", analysisViewMode === "research");
+  root.dataset.analysisView = analysisViewMode;
+  document.querySelectorAll("[data-analysis-view]").forEach((button) => {
+    const active = button.dataset.analysisView === analysisViewMode;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  window.localStorage.setItem("football-analysis-view", analysisViewMode);
+  if (updateUrl) {
+    const url = new URL(window.location.href);
+    if (analysisViewMode === "research") url.searchParams.set("view", "research");
+    else url.searchParams.delete("view");
+    window.history.replaceState({}, "", url);
+  }
+  if (scroll) root.scrollIntoView({behavior: "smooth", block: "start"});
 }
 
 function metricValue(value, available = true) {
@@ -2817,6 +2910,12 @@ document.getElementById("trajectory-range-model").addEventListener("change", () 
 for (const level of [50, 80, 95]) {
   document.getElementById(`trajectory-range-${level}`).addEventListener("change", renderDefensiveFrame);
 }
+document.querySelectorAll("[data-analysis-view]").forEach((button) => {
+  button.addEventListener("click", () => setAnalysisView(button.dataset.analysisView, {scroll: true}));
+});
+document.getElementById("open-research-view")?.addEventListener("click", () => {
+  setAnalysisView("research", {scroll: true});
+});
 
 // Re-render all dynamic sections in the newly selected language without
 // losing playback or analysis state.
@@ -2844,4 +2943,5 @@ window.addEventListener("i18n:changed", () => {
   }
 });
 
+setAnalysisView(analysisViewMode, {updateUrl: false});
 loadAnalysis();

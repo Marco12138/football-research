@@ -56,6 +56,7 @@ async function loadAnalysis(analysisId) {
 
 function renderAll() {
   renderOverview();
+  renderPriorities();
   renderMoments();
   renderReplay();
   renderFigures();
@@ -63,6 +64,42 @@ function renderAll() {
   renderFindings();
 }
 
+function renderPriorities() {
+  const moments = (state.result.metrics.key_moment_research_cards || []).slice(0, 3);
+  const container = $("#priority-cards");
+  if (!moments.length) {
+    container.innerHTML = `<p class="boundary-note">当前数据没有可评分的关键时刻。</p>`;
+    return;
+  }
+  container.innerHTML = moments.map((moment, index) => `
+    <article class="priority-card">
+      <div class="priority-card-head"><span>${String(index + 1).padStart(2, "0")}</span><strong>${escapeHtml(moment.clock)}</strong><small>${Number(moment.importance_score || 0).toFixed(1)} 规则评分</small></div>
+      <h3>${escapeHtml(moment.category_label || moment.event_type || "关键事件")}</h3>
+      <p class="priority-player">${escapeHtml(moment.team)} · ${escapeHtml(moment.player)}</p>
+      <dl>
+        <div><dt>发生了什么</dt><dd>${escapeHtml(moment.summary || "建议结合前后事件复核。")}</dd></div>
+        <div><dt>为什么值得看</dt><dd>${escapeHtml((moment.reason_labels || []).slice(0, 3).join("、") || "规则筛选为高优先级片段")}</dd></div>
+        <div><dt>训练复核</dt><dd>${escapeHtml(trainingQuestion(moment))}</dd></div>
+      </dl>
+      <button type="button" class="priority-replay" data-index="${index}">回看这个片段</button>
+    </article>`).join("");
+  container.onclick = event => {
+    const button = event.target.closest(".priority-replay");
+    if (!button) return;
+    const index = Number(button.dataset.index);
+    selectMoment(index, moments);
+    document.getElementById("replay").scrollIntoView({behavior: "smooth", block: "start"});
+  };
+}
+
+function trainingQuestion(moment) {
+  const codes = new Set(moment.reason_codes || []);
+  if (codes.has("turnover_leading_to_shot")) return "复核丢球后的第一反应、纵深保护和延缓进攻是否及时。";
+  if (codes.has("goal") || codes.has("shot")) return "复核射门前的禁区保护、持球压力和第二落点责任。";
+  if (codes.has("progressive_pass") || codes.has("final_third_entry")) return "复核推进线路为何被打开，以及中后场能否更早封锁。";
+  if (codes.has("interaction_field_change")) return "复核动作前后阵型间距与弱侧保护是否同步。";
+  return "结合前后动作复核站位、沟通和下一步选择。";
+}
 function renderOverview() {
   const { match, metrics } = state.result;
   $("#match-title").innerHTML = `${escapeHtml(match.home_team)} <span>${match.home_score}–${match.away_score}</span> ${escapeHtml(match.away_team)}`;
@@ -280,7 +317,23 @@ function bindControls() {
     if (state.playing) playbackStep(); else stopPlayback();
   };
   $("#replay-range").oninput = event => { stopPlayback(); state.frameIndex = Number(event.target.value); renderReplayFrame(); };
+  document.querySelectorAll("[data-view]").forEach(button => {
+    button.onclick = () => setView(button.dataset.view);
+  });
+}
+
+function setView(view) {
+  const research = view === "research";
+  document.body.classList.toggle("research-mode", research);
+  document.body.classList.toggle("coach-mode", !research);
+  document.querySelectorAll("[data-view]").forEach(button => {
+    const active = button.dataset.view === (research ? "research" : "coach");
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  window.localStorage.setItem("football-public-view", research ? "research" : "coach");
 }
 
 bindControls();
+setView(window.localStorage.getItem("football-public-view") || "coach");
 loadAnalysis(state.analysisId);
