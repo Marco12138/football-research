@@ -97,7 +97,7 @@ def run_evaluation() -> dict[str, Any]:
                         fitted_errors, coverage_config.calibration_quantiles
                     )
                     for nominal in coverage_config.calibration_quantiles:
-                        radius = radii[f"p{int(round(nom * 100))}"]
+                        radius = radii[_radius_key(nominal)]
                         coverage = empirical_coverage(test_errors, float(radius))
                         rows.append(
                             {
@@ -169,6 +169,11 @@ def _status(
     if config.coverage_lower_bound <= coverage <= config.coverage_upper_bound:
         return "passed_empirical_80_range"
     return "calibration_failed"
+
+
+def _radius_key(nominal: float) -> str:
+    """Return the empirical-radii key for one nominal coverage level."""
+    return f"p{int(round(float(nominal) * 100))}"
 
 
 def _write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
