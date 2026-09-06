@@ -16,6 +16,9 @@ from football_analytics.strong_kinematic_null import (
     evaluate_strong_model_suite,
     fit_strong_model_suite,
     predict_strong_model_suite,
+    relabel_prediction_horizon,
+    shifted_correction_permutation,
+    thin_by_anchor_frame,
 )
 
 
@@ -147,3 +150,63 @@ def test_raw_ca_is_exact_unshrunk_acceleration_special_case() -> None:
         + 0.5 * samples.accelerations
     )
     assert np.allclose(predictions["raw_ca"], expected)
+
+
+def test_horizon_relabel_keeps_anchor_features_and_changes_only_truth() -> None:
+    """Horizon scaling must compare a common set of causal anchor features."""
+    samples = _phase2_samples(40)
+    game_positions = np.zeros((80, 1, 2), dtype=float)
+    game_positions[:, 0, 0] = np.arange(80) / 10.0
+    phase2 = samples.phase2
+    phase2 = Phase2Samples(
+        **{
+            **phase2.__dict__,
+            "frame_indices": np.arange(40),
+            "player_indices": np.zeros(40, dtype=int),
+        }
+    )
+    source = StrongKinematicSamples(phase2, samples.accelerations)
+    relabelled = relabel_prediction_horizon(
+        source,
+        game_positions=game_positions,
+        game_periods=np.ones(80, dtype=int),
+        fps=10.0,
+        horizon_seconds=0.4,
+    )
+    assert relabelled.phase2.horizon_frames == 4
+    assert np.array_equal(
+        relabelled.phase2.phase2_features, source.phase2.phase2_features
+    )
+    assert np.allclose(
+        relabelled.phase2.true_positions[:, 0], (np.arange(40) + 4) / 10.0
+    )
+
+
+def test_thinning_and_permutation_are_deterministic_without_row_interpolation() -> None:
+    """Anchor thinning and the exploratory null must not synthesize rows."""
+    samples = _phase2_samples(90)
+    thinned = thin_by_anchor_frame(samples, 5)
+    assert thinned.size == 18
+    suite = fit_strong_model_suite(samples)
+    predictions = predict_strong_model_suite(samples, suite)
+    kwargs = {
+        "periods_by_frame": np.ones(100, dtype=int),
+        "timestamps_by_frame": np.arange(100, dtype=float),
+        "replicates": 20,
+        "minimum_shift_seconds": 5.0,
+        "seed": 41,
+    }
+    first = shifted_correction_permutation(
+        samples,
+        predictions["general_kinematic"],
+        predictions["phase2_interaction"],
+        **kwargs,
+    )
+    second = shifted_correction_permutation(
+        samples,
+        predictions["general_kinematic"],
+        predictions["phase2_interaction"],
+        **kwargs,
+    )
+    assert first == second
+    assert first["strict_protocol_compliant"] is False

@@ -402,6 +402,7 @@ def model_coefficient_rows(
                             {
                                 "source": source,
                                 "fold": fold,
+                                "horizon_seconds": suite["metadata"]["horizon_seconds"],
                                 "family": family,
                                 "model": model_name,
                                 "level": level,
