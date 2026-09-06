@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-09-07",
+  "git_commit": "1282273",
+  "model_name": "phase2_causal_rational_dv_legacy",
+  "claim_boundary": "Held-out improvement versus strictly causal constant velocity; damping and interaction-specific increments are not separately identified.",
+  "artifacts": [
+    {
+      "path": "analytics/football_analytics/defensive_forces.py",
+      "sha256": "1396a08af82cc1cab99fde047de7928af1c47375be2a2017bf0e86300760d964"
+    },
+    {
+      "path": "analytics/football_analytics/defensive_forces_phase2.py",
+      "sha256": "c1a937f0c850f1e80e7108d845dd1484e5a02098b76669a6dbd4f4775d2b7815"
+    },
+    {
+      "path": "scripts/evaluate_causal_phase2.py",
+      "sha256": "0470acc016712800069c60bd7c218f7ca654e399921b132c49f502b5e13cf8ff"
+    },
+    {
+      "path": "scripts/evaluate_skillcorner_defensive_forces.py",
+      "sha256": "a0ddf139a790068cce30b2eb0655b2a483e58cdc841329385238f5126781040f"
+    },
+    {
+      "path": "outputs/defensive_forces_causal/phase2_causal.json",
+      "sha256": "e3327bae800e67e7b8eede6fd0c71b878cc78f47555d73369c8d088b862a4dc6"
+    },
+    {
+      "path": "outputs/defensive_forces_skillcorner_causal/phase2_skillcorner_causal.json",
+      "sha256": "a5bdd63517b8421d24490f851a45a1631588ca332991bc4ea376f95011065234"
+    },
+    {
+      "path": "outputs/trajectory_baseline_causal/summary.json",
+      "sha256": "1dd607199f39b9e7b3e3375a70463076027646fe5d5a55a028c4ad65932219e3"
+    }
+  ]
+}
