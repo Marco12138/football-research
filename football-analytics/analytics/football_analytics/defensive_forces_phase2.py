@@ -369,6 +369,8 @@ def build_phase2_samples(
     velocity_history_seconds: float = 0.2,
     velocity_max_speed: float = 12.0,
     velocity_override: np.ndarray | None = None,
+    goal_sides: Mapping[tuple[str, int], float] | None = None,
+    eligible_frame_mask: np.ndarray | None = None,
 ) -> Phase2Samples:
     """Build within-game samples with an explicit velocity evidence mode.
 
@@ -398,7 +400,17 @@ def build_phase2_samples(
         raise ValueError(
             "velocity_mode must be 'legacy_centered' or 'causal_history'"
         )
-    goals = defending_goal_sides(game, groups)
+    goals = (
+        dict(goal_sides)
+        if goal_sides is not None
+        else defending_goal_sides(game, groups)
+    )
+    if eligible_frame_mask is not None:
+        eligible = np.asarray(eligible_frame_mask, dtype=bool)
+        if eligible.shape != (len(game.frame),):
+            raise ValueError("eligible_frame_mask must match the frame axis")
+    else:
+        eligible = np.ones(len(game.frame), dtype=bool)
     last_change = _last_possession_changes(possession.team)
     rows: dict[str, list[Any]] = {
         key: []
@@ -416,6 +428,8 @@ def build_phase2_samples(
     for frame_index in candidate_frames:
         frame_index = int(frame_index)
         if frame_index < 0 or frame_index + horizon_frames >= len(game.frame):
+            continue
+        if not eligible[frame_index] or not eligible[frame_index + horizon_frames]:
             continue
         if game.period[frame_index] != game.period[frame_index + horizon_frames]:
             continue

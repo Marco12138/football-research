@@ -321,6 +321,81 @@ class CausalValidationConfig:
 
 
 @dataclass(frozen=True)
+class StrongKinematicNullConfig:
+    """Frozen settings for the strong kinematic-null validation protocol.
+
+    The two learned kinematic terms are fitted before any football-interaction
+    term.  All tuning and standardisation must be confined to outer-fold
+    training matches; this object intentionally centralises every gate that
+    could otherwise drift between runs.
+    """
+
+    role_calibration_seconds: float = 300.0
+    direction_calibration_seconds: float = 30.0
+    velocity_history_seconds: float = 0.2
+    acceleration_history_seconds: float = 1.0
+    maximum_player_speed: float = 12.0
+    maximum_player_acceleration: float = 8.0
+    horizons_seconds: tuple[float, ...] = (0.2, 0.4, 0.7, 1.0, 1.5, 2.0)
+    primary_horizon_seconds: float = 1.0
+    sample_step_seconds: float = 1.0
+    tuning_step_seconds: float = 4.0
+    ridge_alpha: float = 10.0
+    bootstrap_replicates: int = 2000
+    permutation_replicates: int = 1000
+    permutation_minimum_shift_seconds: float = 20.0
+    random_seed: int = 20260907
+    thinning_strides: tuple[int, ...] = (1, 5, 10)
+    radial_bins_metres: tuple[float, ...] = (
+        0.0, 2.0, 4.0, 6.0, 8.0, 10.0, 15.0, 20.0, 30.0, 1.0e9
+    )
+    minimum_practical_improvement: float = 0.01
+    minimum_skillcorner_positive_folds: int = 7
+    minimum_stride_five_retention: float = 0.50
+    condition_number_warning: float = 30.0
+    condition_number_severe: float = 100.0
+
+    def validate(self) -> None:
+        """Reject settings that would weaken or ambiguate the frozen test."""
+        if min(self.role_calibration_seconds, self.direction_calibration_seconds) <= 0:
+            raise ValueError("Causal calibration windows must be positive.")
+        if min(self.velocity_history_seconds, self.acceleration_history_seconds) <= 0:
+            raise ValueError("Kinematic history windows must be positive.")
+        if min(self.maximum_player_speed, self.maximum_player_acceleration) <= 0:
+            raise ValueError("Kinematic magnitude caps must be positive.")
+        if not self.horizons_seconds or any(value <= 0 for value in self.horizons_seconds):
+            raise ValueError("Prediction horizons must be positive.")
+        if self.primary_horizon_seconds not in self.horizons_seconds:
+            raise ValueError("Primary horizon must be one of horizons_seconds.")
+        if min(self.sample_step_seconds, self.tuning_step_seconds) <= 0:
+            raise ValueError("Sampling intervals must be positive.")
+        if self.ridge_alpha < 0:
+            raise ValueError("ridge_alpha cannot be negative.")
+        if self.bootstrap_replicates < 200 or self.permutation_replicates < 100:
+            raise ValueError("Robustness replicate counts are too small.")
+        if self.permutation_minimum_shift_seconds <= 0:
+            raise ValueError("Permutation shift must be positive.")
+        if not self.thinning_strides or self.thinning_strides[0] != 1:
+            raise ValueError("thinning_strides must start with the unthinned stream.")
+        if tuple(sorted(self.radial_bins_metres)) != self.radial_bins_metres:
+            raise ValueError("radial_bins_metres must be sorted.")
+        if len(self.radial_bins_metres) < 3:
+            raise ValueError("At least two radial distance bins are required.")
+        if not 0 <= self.minimum_practical_improvement < 1:
+            raise ValueError("minimum_practical_improvement must be in [0, 1).")
+        if self.minimum_skillcorner_positive_folds < 1:
+            raise ValueError("A positive-fold requirement is mandatory.")
+        if not 0 < self.minimum_stride_five_retention <= 1:
+            raise ValueError("Thinning retention must be in (0, 1].")
+        if not 1 < self.condition_number_warning < self.condition_number_severe:
+            raise ValueError("Condition-number thresholds are invalid.")
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return the frozen protocol settings as JSON-compatible values."""
+        return asdict(self)
+
+
+@dataclass(frozen=True)
 class MarkingNetworkConfig:
     """Operational thresholds for the experimental marking-network proxy.
 
