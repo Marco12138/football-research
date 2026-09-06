@@ -8,7 +8,7 @@ No future frame is used to estimate velocity or past acceleration.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Mapping, Sequence
 
 import numpy as np
@@ -154,6 +154,45 @@ def subset_strong_samples(
     return StrongKinematicSamples(
         subset_samples(samples.phase2, selected), samples.accelerations[selected]
     )
+
+
+def relabel_prediction_horizon(
+    samples: StrongKinematicSamples,
+    *,
+    game_positions: np.ndarray,
+    game_periods: np.ndarray,
+    fps: float,
+    horizon_seconds: float,
+) -> StrongKinematicSamples:
+    """Reuse anchor features while replacing only future endpoint labels.
+
+    Spatial and kinematic features are functions of the anchor and its history,
+    so they are invariant to prediction horizon. Building them once at the
+    longest horizon both speeds evaluation and guarantees a common anchor set
+    for the horizon-scaling diagnostic.
+    """
+    if fps <= 0 or horizon_seconds <= 0:
+        raise ValueError("fps and horizon_seconds must be positive")
+    horizon_frames = max(1, int(round(horizon_seconds * fps)))
+    phase2 = samples.phase2
+    target_frames = phase2.frame_indices + horizon_frames
+    within = target_frames < len(game_positions)
+    safe_targets = np.minimum(target_frames, len(game_positions) - 1)
+    within &= game_periods[phase2.frame_indices] == game_periods[safe_targets]
+    truth = game_positions[safe_targets, phase2.player_indices]
+    within &= np.all(np.isfinite(truth), axis=1)
+    selected = subset_strong_samples(samples, within)
+    selected_truth = truth[within]
+    duration = horizon_frames / fps
+    updated_phase2 = replace(
+        selected.phase2,
+        horizon_frames=horizon_frames,
+        duration_seconds=duration,
+        true_positions=selected_truth,
+        target_dv=(selected_truth - selected.phase2.positions) / duration
+        - selected.phase2.velocities,
+    )
+    return StrongKinematicSamples(updated_phase2, selected.accelerations)
 
 
 def kinematic_features(samples: StrongKinematicSamples) -> np.ndarray:
@@ -656,12 +695,18 @@ def _predict_state_ridge(
     output = np.zeros((features.shape[0], 2), dtype=float)
     group_models = model.get("group_coefficients") or {}
     state_models = model.get("state_coefficients") or {}
-    for index in range(features.shape[0]):
-        group = str(groups[index])
-        values = state_models.get(f"{group}|{states[index]}") or group_models.get(group)
-        if values is not None:
-            output[index] = np.sum(
-                features[index] * np.asarray(values)[:, None], axis=0
+    for group, values in group_models.items():
+        mask = groups == group
+        if np.any(mask):
+            output[mask] = np.sum(
+                features[mask] * np.asarray(values)[:, None], axis=1
+            )
+    for key, values in state_models.items():
+        group, state = key.split("|", 1)
+        mask = (groups == group) & (states == state)
+        if np.any(mask):
+            output[mask] = np.sum(
+                features[mask] * np.asarray(values)[:, None], axis=1
             )
     return output
 

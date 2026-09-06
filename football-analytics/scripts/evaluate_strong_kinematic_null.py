@@ -56,6 +56,7 @@ from football_analytics.strong_kinematic_null import (  # noqa: E402
     predict_strong_model_suite,
     prepare_strong_samples,
     radial_profile_rows,
+    relabel_prediction_horizon,
     shifted_correction_permutation,
     thin_by_anchor_frame,
 )
@@ -104,6 +105,36 @@ class SampleCache:
         if key in self._cache:
             return self._cache[key]
         loaded = self.matches[match_id]
+        if abs(step_seconds - self.config.sample_step_seconds) < 1e-9:
+            longest = max(self.config.horizons_seconds)
+            base_key = (match_id, float(longest), int(scale_index), step_seconds)
+            if base_key not in self._cache:
+                self._cache[base_key] = self._build(
+                    loaded, longest, scale_index, step_seconds
+                )
+            if abs(horizon - longest) < 1e-9:
+                return self._cache[base_key]
+            strong = relabel_prediction_horizon(
+                self._cache[base_key],
+                game_positions=loaded.game.xy,
+                game_periods=loaded.game.period,
+                fps=loaded.game.fps,
+                horizon_seconds=horizon,
+            )
+            self._cache[key] = strong
+            return strong
+        strong = self._build(loaded, horizon, scale_index, step_seconds)
+        self._cache[key] = strong
+        return strong
+
+    def _build(
+        self,
+        loaded: LoadedMatch,
+        horizon: float,
+        scale_index: int,
+        step_seconds: float,
+    ) -> StrongKinematicSamples:
+        """Build anchor features once for one scale and sampling cadence."""
         phase2 = build_phase2_samples(
             loaded.game,
             loaded.context.groups,
@@ -118,9 +149,7 @@ class SampleCache:
             goal_sides=loaded.context.goal_sides,
             eligible_frame_mask=loaded.context.eligible_frame_mask,
         )
-        strong = prepare_strong_samples(phase2, loaded.acceleration)
-        self._cache[key] = strong
-        return strong
+        return prepare_strong_samples(phase2, loaded.acceleration)
 
 
 def run_evaluation(
