@@ -169,6 +169,7 @@ def run_evaluation(
     all_radial_rows: list[dict[str, Any]] = []
     all_thinning_rows: list[dict[str, Any]] = []
     all_permutation_rows: list[dict[str, Any]] = []
+    all_bootstrap_rows: list[dict[str, Any]] = []
     all_tuning_rows: list[dict[str, Any]] = []
     source_summaries: dict[str, Any] = {}
 
@@ -180,6 +181,7 @@ def run_evaluation(
         source_primary: list[dict[str, Any]] = []
         source_thinning: list[dict[str, Any]] = []
         source_permutations: list[dict[str, Any]] = []
+        source_bootstrap: list[dict[str, Any]] = []
         for test_id in match_ids:
             train_ids = tuple(value for value in match_ids if value != test_id)
             scale_index, tuning_rows = _select_scale_nested(
@@ -251,6 +253,36 @@ def run_evaluation(
                 raise RuntimeError("Primary horizon was not evaluated")
             test, suite = primary_artifacts
             predictions = predict_strong_model_suite(test, suite)
+            baseline_errors = np.linalg.norm(
+                predictions["general_kinematic"] - test.phase2.true_positions,
+                axis=1,
+            )
+            phase2_errors = np.linalg.norm(
+                predictions["phase2_interaction"] - test.phase2.true_positions,
+                axis=1,
+            )
+            bootstrap = paired_block_bootstrap_rmse(
+                baseline_errors,
+                phase2_errors,
+                time_block_ids(
+                    matches[test_id].game.timestamp,
+                    test.phase2.frame_indices,
+                    10.0,
+                    periods=matches[test_id].game.period,
+                ),
+                replicates=config.bootstrap_replicates,
+                seed=config.random_seed + match_ids.index(test_id),
+            )
+            bootstrap_row = {
+                "source": source,
+                "fold": fold,
+                "test_match": test_id,
+                "horizon_seconds": config.primary_horizon_seconds,
+                "block_seconds": 10.0,
+                **bootstrap,
+            }
+            all_bootstrap_rows.append(bootstrap_row)
+            source_bootstrap.append(bootstrap_row)
             permutation = shifted_correction_permutation(
                 test,
                 predictions["general_kinematic"],
@@ -301,7 +333,12 @@ def run_evaluation(
                 all_thinning_rows.append(thinning_row)
                 source_thinning.append(thinning_row)
         source_summaries[source] = _source_summary(
-            source, source_primary, source_thinning, source_permutations, config
+            source,
+            source_primary,
+            source_thinning,
+            source_permutations,
+            source_bootstrap,
+            config,
         )
 
     _write_csv(OUTPUT / "model_comparison.csv", all_model_rows)
@@ -310,6 +347,7 @@ def run_evaluation(
     _write_csv(OUTPUT / "residual_components.csv", all_residual_rows)
     _write_csv(OUTPUT / "collinearity.csv", all_collinearity_rows)
     _write_csv(OUTPUT / "permutation.csv", all_permutation_rows)
+    _write_csv(OUTPUT / "robustness_bootstrap.csv", all_bootstrap_rows)
     _write_csv(OUTPUT / "thinning.csv", all_thinning_rows)
     _write_csv(OUTPUT / "radial_profile.csv", all_radial_rows)
     _write_csv(OUTPUT / "scale_tuning.csv", all_tuning_rows)
@@ -470,6 +508,7 @@ def _source_summary(
     primary_rows: list[dict[str, Any]],
     thinning_rows: list[dict[str, Any]],
     permutation_rows: list[dict[str, Any]],
+    bootstrap_rows: list[dict[str, Any]],
     config: StrongKinematicNullConfig,
 ) -> dict[str, Any]:
     """Apply predeclared gates to one provider layer."""
@@ -492,6 +531,18 @@ def _source_summary(
             "phase2_interaction_rmse": full,
             "relative_improvement": effect,
         }
+        interval = next(
+            (row for row in bootstrap_rows if str(row["test_match"]) == match_id),
+            None,
+        )
+        if interval is not None:
+            folds[match_id]["within_match_block_rmse_difference_ci"] = [
+                interval["rmse_difference_ci_low"],
+                interval["rmse_difference_ci_high"],
+            ]
+            folds[match_id]["within_match_block_positive_probability"] = interval[
+                "bootstrap_probability_improvement"
+            ]
     effect_values = np.asarray(list(effects.values()), dtype=float)
     mean_effect = float(np.mean(effect_values)) if effect_values.size else None
     positive_folds = int(np.sum(effect_values > 0))
@@ -616,7 +667,7 @@ def _write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
             if key not in columns:
                 columns.append(key)
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=columns)
+        writer = csv.DictWriter(handle, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 

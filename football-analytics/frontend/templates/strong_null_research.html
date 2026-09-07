@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}强运动学基线验证 · 足球交互分析平台{% endblock %}
+{% block content %}
+<section class="workspace-header compact strong-null-header">
+  <div>
+    <p class="eyebrow">独立研究结果页 · 预注册检验</p>
+    <h1>空间交互能否越过强运动学基线？</h1>
+    <p class="lede">先由历史速度与加速度解释球员位移，再检验持球人、对手、队友、球门侧和阵型因素是否增加留出比赛预测信息。</p>
+  </div>
+</section>
+
+<nav class="research-tabs" aria-label="研究结果页面">
+  <a href="/research/marking-network">盯防网络</a>
+  <a class="active" href="/research/strong-kinematic-null">强运动学基线</a>
+</nav>
+
+<section class="status-strip subdued research-boundary">
+  <span>整场留一验证</span>
+  <span>Metrica 与 SkillCorner 分开拟合</span>
+  <span>作用项是行为代理，不是物理力或球员意图</span>
+</section>
+
+<p id="strong-null-message" class="message" role="status">正在读取预注册结果…</p>
+
+<aside class="warning-banner prominent research-correction" id="strong-null-release" role="status">
+  <strong>当前结论：</strong><span>等待结果载入。</span>
+</aside>
+
+<section class="metric-band research-metrics" aria-label="核心留出结果">
+  <div class="metric"><span>Metrica 净增量</span><strong id="strong-metrica-effect">--</strong></div>
+  <div class="metric"><span>SkillCorner 净增量</span><strong id="strong-skillcorner-effect">--</strong></div>
+  <div class="metric"><span>留出折方向</span><strong id="strong-positive-folds">--</strong></div>
+  <div class="metric"><span>严格总闸门</span><strong id="strong-gate">--</strong></div>
+</section>
+
+<section class="content-section strong-control-section">
+  <div class="section-heading">
+    <div><p class="eyebrow">同样本对照</p><h2>1 秒预测的基线阶梯</h2><p class="section-note">所有模型在相同球员帧上比较；数值越低越好。</p></div>
+    <div class="research-inline-controls" role="group" aria-label="结果筛选">
+      <label>数据来源<select id="strong-source"><option value="Metrica">Metrica</option><option value="SkillCorner">SkillCorner</option></select></label>
+      <label>预测时距<select id="strong-horizon"><option value="0.2">0.2 秒</option><option value="0.4">0.4 秒</option><option value="0.7">0.7 秒</option><option value="1" selected>1.0 秒</option><option value="1.5">1.5 秒</option><option value="2">2.0 秒</option></select></label>
+    </div>
+  </div>
+  <div class="research-chart-wrap"><canvas id="strong-baseline-chart" width="1100" height="420" aria-label="模型留出RMSE柱状图"></canvas></div>
+  <div class="table-wrap">
+    <table><thead><tr><th>模型</th><th>留出 RMSE</th><th>切向误差</th><th>法向误差</th><th>相对通用运动学</th></tr></thead><tbody id="strong-model-table"></tbody></table>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="section-heading">
+    <div><p class="eyebrow">完整比赛留出</p><h2>逐场结果与数据质量</h2><p class="section-note">区块区间按留出比赛内部 10 秒时间块配对重采样；它描述比赛内稳定性，不是比赛总体置信区间。</p></div>
+  </div>
+  <div class="table-wrap">
+    <table><thead><tr><th>留出比赛</th><th>通用运动学</th><th>Phase 2</th><th>相对改善</th><th>95% ΔRMSE 区间</th><th>事件对齐率</th></tr></thead><tbody id="strong-fold-table"></tbody></table>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="section-heading">
+    <div><p class="eyebrow">单因子隔离</p><h2>哪个空间因素增加了信息？</h2><p class="section-note">每次只在通用运动学基线上增加一个因子；这是探索性归因，不是因果效应。</p></div>
+    <label class="compact-select">因子<select id="strong-factor"><option value="ball_carrier">持球人与球</option><option value="threat_opponents">威胁对手</option><option value="teammate_repulsion">队友间距</option><option value="goal_side" selected>球门侧保护</option><option value="formation_recovery">阵型恢复</option></select></label>
+  </div>
+  <div id="strong-factor-strip" class="factor-result-strip"></div>
+  <div class="research-chart-wrap"><canvas id="strong-factor-chart" width="1100" height="330" aria-label="单因子留出增量图"></canvas></div>
+</section>
+
+<section class="content-section">
+  <div class="section-heading">
+    <div><p class="eyebrow">机制诊断</p><h2>系数是否随预测时距变化？</h2><p class="section-note">若当前的速度变化表述近似恒加速度，使用 hF 特征时系数应大致随 h 线性变化。</p></div>
+    <label class="compact-select">位置组<select id="strong-position"><option value="center_back">中后卫</option><option value="fullback">边后卫</option><option value="midfielder">中场</option><option value="winger">边锋</option><option value="forward">前锋</option></select></label>
+  </div>
+  <div class="research-chart-wrap"><canvas id="strong-scaling-chart" width="1100" height="360" aria-label="作用项系数时距变化图"></canvas></div>
+  <p id="strong-scaling-note" class="research-finding"></p>
+</section>
+
+<section class="content-section">
+  <div class="section-heading"><div><p class="eyebrow">稳健性闸门</p><h2>哪些检查通过，哪些仍未完成？</h2></div></div>
+  <div id="strong-gates" class="research-gate-grid"></div>
+</section>
+
+<section class="content-section">
+  <div class="section-heading"><div><p class="eyebrow">经验范围</p><h2>80% 预测范围的留出覆盖</h2><p class="section-note">经验半径来自训练比赛的内层留出残差，不是参数化置信区间。</p></div></div>
+  <div class="table-wrap"><table><thead><tr><th>来源</th><th>时距</th><th>平均半径</th><th>平均实际覆盖</th><th>通过单元</th></tr></thead><tbody id="strong-uncertainty-table"></tbody></table></div>
+</section>
+
+<details class="content-section secondary-panel strong-methods">
+  <summary>查看公式、参数来源与完整研究边界</summary>
+  <div class="method-grid">
+    <div><h3>强运动学零假设</h3><p>ê<sup>kin</sup> = β<sub>v</sub>hv + β<sub>a</sub>h²a<sup>past</sup>/2。速度和加速度均只由时刻 t 及以前的轨迹估计。</p></div>
+    <div><h3>嵌套交互模型</h3><p>ê<sup>full</sup> = ê<sup>kin</sup> + Σγ<sub>k,r,s</sub>X<sub>ik</sub>。空间项只有在越过强运动学基线后才获得预测贡献。</p></div>
+    <div><h3>当前不能声称</h3><p>不能据此判断真实心理意图、教练指令、物理作用力或职业球员能力；SkillCorner 广播重建与 Metrica 小样本限制仍然存在。</p></div>
+  </div>
+  <ul id="strong-limitations" class="limitation-list"></ul>
+</details>
+{% endblock %}
+{% block scripts %}<script src="/static/js/strong_null_research.js"></script>{% endblock %}

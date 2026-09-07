@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "model_version": "phase2_nested_on_strong_kinematic_null",
+  "sources_pooled": false,
+  "coverage_gate": {
+    "nominal": 0.8,
+    "lower": 0.75,
+    "upper": 0.85
+  },
+  "sources": {
+    "Metrica": {
+      "passed_empirical_80_ranges": 4,
+      "total_empirical_80_ranges": 9,
+      "all_passed": false,
+      "mean_actual_coverage": 0.7996017279641162
+    },
+    "SkillCorner": {
+      "passed_empirical_80_ranges": 30,
+      "total_empirical_80_ranges": 30,
+      "all_passed": true,
+      "mean_actual_coverage": 0.7990512401078449
+    }
+  },
+  "strict_all_ranges_passed": false,
+  "limitations": [
+    "Radii are empirical held-out residual ranges, not parametric confidence intervals.",
+    "Providers are calibrated and reported separately."
+  ]
+}

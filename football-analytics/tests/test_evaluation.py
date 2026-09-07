@@ -336,3 +336,30 @@ def test_marking_research_page_is_available() -> None:
     assert "不可跨源比较" in response.text
     assert 'href="/world-cup-2026"' not in response.text
     assert "/static/js/marking_research.js" in response.text
+
+
+def test_strong_kinematic_null_api_and_research_page_are_compact() -> None:
+    """Expose preregistered evidence without loading detailed coefficient rows."""
+    response = client.get("/api/football/evaluation/strong-kinematic-null")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["strict_primary_gate_passed"] is False
+    assert body["sources"]["Metrica"]["positive_folds"] == 3
+    assert body["sources"]["SkillCorner"]["positive_folds"] == 10
+    assert body["schema_version"] == 2
+    assert len(body["data_revision"]) == 64
+    assert len(body["within_match_bootstrap"]) == 13
+    assert len(response.content) < 500_000
+    assert response.headers["etag"]
+    cached = client.get(
+        "/api/football/evaluation/strong-kinematic-null",
+        headers={"If-None-Match": response.headers["etag"]},
+    )
+    assert cached.status_code == 304
+
+    page = client.get("/research/strong-kinematic-null")
+    assert page.status_code == 200
+    assert "strong-baseline-chart" in page.text
+    assert "strong-fold-table" in page.text
+    assert "strong-factor" in page.text
+    assert "/static/js/strong_null_research.js" in page.text

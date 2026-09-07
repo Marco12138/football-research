@@ -1,0 +1,245 @@
+{
+  "protocol": "phase2-strong-kinematic-null-v1",
+  "preregistration": "docs/preregistration/phase2-strong-kinematic-null-v1.md",
+  "config": {
+    "role_calibration_seconds": 300.0,
+    "direction_calibration_seconds": 30.0,
+    "velocity_history_seconds": 0.2,
+    "acceleration_history_seconds": 1.0,
+    "maximum_player_speed": 12.0,
+    "maximum_player_acceleration": 8.0,
+    "horizons_seconds": [
+      0.2,
+      0.4,
+      0.7,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "primary_horizon_seconds": 1.0,
+    "sample_step_seconds": 1.0,
+    "tuning_step_seconds": 4.0,
+    "ridge_alpha": 10.0,
+    "bootstrap_replicates": 2000,
+    "permutation_replicates": 1000,
+    "permutation_minimum_shift_seconds": 20.0,
+    "random_seed": 20260907,
+    "thinning_strides": [
+      1,
+      5,
+      10
+    ],
+    "radial_bins_metres": [
+      0.0,
+      2.0,
+      4.0,
+      6.0,
+      8.0,
+      10.0,
+      15.0,
+      20.0,
+      30.0,
+      1000000000.0
+    ],
+    "minimum_practical_improvement": 0.01,
+    "minimum_skillcorner_positive_folds": 7,
+    "minimum_stride_five_retention": 0.5,
+    "condition_number_warning": 30.0,
+    "condition_number_severe": 100.0
+  },
+  "sources": {
+    "Metrica": {
+      "source": "Metrica",
+      "match_count": 3,
+      "folds": {
+        "sample-game-1": {
+          "general_kinematic_rmse": 0.688431,
+          "phase2_interaction_rmse": 0.677401,
+          "relative_improvement": 0.01602193974414282,
+          "within_match_block_rmse_difference_ci": [
+            0.008912453109349345,
+            0.013069157625073666
+          ],
+          "within_match_block_positive_probability": 1.0
+        },
+        "sample-game-2": {
+          "general_kinematic_rmse": 0.742601,
+          "phase2_interaction_rmse": 0.734222,
+          "relative_improvement": 0.011283313650264293,
+          "within_match_block_rmse_difference_ci": [
+            0.006751335914905246,
+            0.010119026265649242
+          ],
+          "within_match_block_positive_probability": 1.0
+        },
+        "sample-game-3": {
+          "general_kinematic_rmse": 0.773986,
+          "phase2_interaction_rmse": 0.769115,
+          "relative_improvement": 0.006293395487773627,
+          "within_match_block_rmse_difference_ci": [
+            0.003353633129733677,
+            0.006535431222238202
+          ],
+          "within_match_block_positive_probability": 1.0
+        }
+      },
+      "mean_relative_improvement": 0.01119954962739358,
+      "positive_folds": 3,
+      "required_positive_folds": 3,
+      "match_bootstrap": null,
+      "thinning_mean_effect_by_stride": {
+        "1": 0.01119954962739358,
+        "5": 0.00899258087007319,
+        "10": 0.0091856091748301
+      },
+      "stride_five_retention": 0.8029412940032655,
+      "gates": {
+        "practical_effect": true,
+        "fold_direction": true,
+        "match_uncertainty": true,
+        "anchor_thinning": true,
+        "exploratory_fitted_correction_permutation": true,
+        "strict_raw_environment_permutation": false
+      }
+    },
+    "SkillCorner": {
+      "source": "SkillCorner",
+      "match_count": 10,
+      "folds": {
+        "1886347": {
+          "general_kinematic_rmse": 0.741253,
+          "phase2_interaction_rmse": 0.733539,
+          "relative_improvement": 0.010406703244371353,
+          "within_match_block_rmse_difference_ci": [
+            0.0061373156255478565,
+            0.009306010481696074
+          ],
+          "within_match_block_positive_probability": 1.0
+        },
+        "1899585": {
+          "general_kinematic_rmse": 0.770056,
+          "phase2_interaction_rmse": 0.762502,
+          "relative_improvement": 0.009809676179394681,
+          "within_match_block_rmse_difference_ci": [
+            0.006146698350914029,
+            0.009022799358362362
+          ],
+          "within_match_block_positive_probability": 1.0
+        },
+        "1925299": {
+          "general_kinematic_rmse": 0.678545,
+          "phase2_interaction_rmse": 0.670766,
+          "relative_improvement": 0.011464235975506387,
+          "within_match_block_rmse_difference_ci": [
+            0.006265130627114837,
+            0.009250847264598645
+          ],
+          "within_match_block_positive_probability": 1.0
+        },
+        "1953632": {
+          "general_kinematic_rmse": 0.745352,
+          "phase2_interaction_rmse": 0.741621,
+          "relative_improvement": 0.0050056885874057355,
+          "within_match_block_rmse_difference_ci": [
+            0.0021896042601111387,
+            0.005240162305968974
+          ],
+          "within_match_block_positive_probability": 1.0
+        },
+        "1996435": {
+          "general_kinematic_rmse": 0.738768,
+          "phase2_interaction_rmse": 0.73041,
+          "relative_improvement": 0.011313429926580437,
+          "within_match_block_rmse_difference_ci": [
+            0.006761433424249938,
+            0.009916894007884864
+          ],
+          "within_match_block_positive_probability": 1.0
+        },
+        "2006229": {
+          "general_kinematic_rmse": 0.737499,
+          "phase2_interaction_rmse": 0.732633,
+          "relative_improvement": 0.00659797504810181,
+          "within_match_block_rmse_difference_ci": [
+            0.0033136750454133,
+            0.006529326815129701
+          ],
+          "within_match_block_positive_probability": 1.0
+        },
+        "2011166": {
+          "general_kinematic_rmse": 0.777591,
+          "phase2_interaction_rmse": 0.771014,
+          "relative_improvement": 0.008458174027220036,
+          "within_match_block_rmse_difference_ci": [
+            0.0048902198703765195,
+            0.00824592479387945
+          ],
+          "within_match_block_positive_probability": 1.0
+        },
+        "2013725": {
+          "general_kinematic_rmse": 0.777859,
+          "phase2_interaction_rmse": 0.771567,
+          "relative_improvement": 0.008088869576619882,
+          "within_match_block_rmse_difference_ci": [
+            0.004780035560127113,
+            0.007922054067522574
+          ],
+          "within_match_block_positive_probability": 1.0
+        },
+        "2015213": {
+          "general_kinematic_rmse": 0.76145,
+          "phase2_interaction_rmse": 0.753885,
+          "relative_improvement": 0.009934992448617681,
+          "within_match_block_rmse_difference_ci": [
+            0.005802397063154313,
+            0.009208614838105119
+          ],
+          "within_match_block_positive_probability": 1.0
+        },
+        "2017461": {
+          "general_kinematic_rmse": 0.782285,
+          "phase2_interaction_rmse": 0.772913,
+          "relative_improvement": 0.011980288513777007,
+          "within_match_block_rmse_difference_ci": [
+            0.007801751846923885,
+            0.010906423141412885
+          ],
+          "within_match_block_positive_probability": 1.0
+        }
+      },
+      "mean_relative_improvement": 0.009306003352759502,
+      "positive_folds": 10,
+      "required_positive_folds": 7,
+      "match_bootstrap": {
+        "mean": 0.009306003352759502,
+        "ci_low": 0.007973352619065129,
+        "ci_high": 0.010513833978612759,
+        "replicates": 2000
+      },
+      "thinning_mean_effect_by_stride": {
+        "1": 0.009306003352759502,
+        "5": 0.009246540275900873,
+        "10": 0.008732615905531975
+      },
+      "stride_five_retention": 0.9936102454937331,
+      "gates": {
+        "practical_effect": false,
+        "fold_direction": true,
+        "match_uncertainty": true,
+        "anchor_thinning": true,
+        "exploratory_fitted_correction_permutation": true,
+        "strict_raw_environment_permutation": false
+      }
+    }
+  },
+  "sources_complete": true,
+  "non_permutation_gates_passed": false,
+  "strict_primary_gate_passed": false,
+  "release_status": "strict_gate_pending_raw_environment_permutation",
+  "limitations": [
+    "Metrica provides only three anonymous sample matches; no population confidence interval is claimed.",
+    "SkillCorner uses broadcast-reconstructed tracking and remains a separate source layer.",
+    "The completed permutation is a fitted-correction alignment diagnostic, not the frozen raw-environment permutation; the strict release gate therefore remains pending.",
+    "Interaction terms are behavioural proxies and do not identify player intention or a physical force."
+  ]
+}

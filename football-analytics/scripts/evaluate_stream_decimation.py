@@ -88,6 +88,14 @@ def run_evaluation() -> dict[str, Any]:
                         "relative_improvement": (base - full) / base if base else None,
                         "scale_index": selected_scale[(source, test_id)],
                         "scale_selection": "full_rate_outer_training_only_frozen_for_sensitivity",
+                        "velocity_history_seconds": max(
+                            config.velocity_history_seconds,
+                            1.0 / decimated[test_id].game.fps,
+                        ),
+                        "acceleration_history_seconds": max(
+                            config.acceleration_history_seconds,
+                            1.0 / decimated[test_id].game.fps,
+                        ),
                     }
                 )
             print(f"decimated {source} stride={stride}", flush=True)
@@ -116,7 +124,8 @@ def run_evaluation() -> dict[str, Any]:
         ),
     }
     (OUTPUT / "stream_decimation.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False),
+        encoding="utf-8",
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
     return summary
@@ -148,15 +157,21 @@ def _decimate_match(loaded: Any, stride: int, config: StrongKinematicNullConfig)
         loaded.context.eligible_frame_mask[keep],
         {**loaded.context.provenance, "stream_stride": stride},
     )
+    velocity_history = max(config.velocity_history_seconds, 1.0 / game.fps)
+    acceleration_history = max(
+        config.acceleration_history_seconds, 1.0 / game.fps
+    )
     velocity = derive_causal_velocities(
         game.xy, game.timestamp, game.period,
-        history_seconds=config.velocity_history_seconds,
+        history_seconds=velocity_history,
         max_speed=config.maximum_player_speed,
+        min_samples=2,
     )
     acceleration = derive_causal_accelerations(
         velocity, game.timestamp, game.period,
-        history_seconds=config.acceleration_history_seconds,
+        history_seconds=acceleration_history,
         max_acceleration=config.maximum_player_acceleration,
+        min_samples=2,
     )
     return replace(
         loaded, game=game, possession=possession, context=context,
@@ -211,6 +226,8 @@ def _full_rate_rows() -> list[dict[str, Any]]:
             "relative_improvement": (base - full) / base if base else None,
             "scale_index": scales[key],
             "scale_selection": "outer_training_only",
+            "velocity_history_seconds": 0.2,
+            "acceleration_history_seconds": 1.0,
         })
     return output
 

@@ -208,6 +208,12 @@ def marking_network_research_page(request: Request):
     return render_page(request, "marking_research.html")
 
 
+@app.get("/research/strong-kinematic-null", response_class=HTMLResponse)
+def strong_kinematic_null_research_page(request: Request):
+    """Render the preregistered strong-null validation workspace."""
+    return render_page(request, "strong_null_research.html")
+
+
 @app.get("/analyses/{analysis_id}", response_class=HTMLResponse)
 def analysis_page(request: Request, analysis_id: str):
     """Render an API-backed analysis detail shell."""

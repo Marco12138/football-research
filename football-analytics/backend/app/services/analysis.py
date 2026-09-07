@@ -2155,6 +2155,29 @@ class AnalysisService:
             },
         }
 
+    def load_strong_kinematic_null(self) -> dict[str, Any]:
+        """Return the pre-aggregated strong-null evidence for public display."""
+        path = (
+            self.settings.project_root
+            / "outputs"
+            / "strong_kinematic_null"
+            / "public_summary.json"
+        )
+        if not path.exists():
+            raise FileNotFoundError(
+                "No strong-kinematic-null public summary is available."
+            )
+        cache_key = ("strong_kinematic_null", path.stat().st_mtime_ns, path.stat().st_size)
+        cached = self._response_payloads.get(cache_key)
+        if cached is not None:
+            self._response_payloads.move_to_end(cache_key)
+            return cached
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        self._response_payloads[cache_key] = payload
+        while len(self._response_payloads) > 32:
+            self._response_payloads.popitem(last=False)
+        return payload
+
     def _evaluate_revision(
         self,
         record,

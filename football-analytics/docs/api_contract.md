@@ -332,6 +332,22 @@ Returns frame-rate, missing-frame, duplicate, coordinate, jump, ball, player,
 team, interpolation, kinematics, warning, and capability evidence. A missing
 tracking source returns the standard error envelope.
 
+## Strong kinematic null evidence
+
+`GET /api/football/evaluation/strong-kinematic-null`
+
+Returns the compact, public research payload for the preregistered comparison
+between CV, learned damping, raw/shrunk CA, the general kinematic null, and the
+nested Phase-1/Phase-2 interaction models. The payload includes provider-
+separated complete-match folds, ten-second paired block intervals, single-
+factor diagnostics, empirical-range coverage, stream-decimation evidence,
+explicit limitations, and the current strict-gate status.
+
+The response includes a SHA-256 `data_revision`, an `ETag`, and
+`X-Research-Data-Revision`. Conditional requests with a matching
+`If-None-Match` return `304`. Detailed row-level coefficients remain in local
+CSV artifacts and are not sent in this bounded public response.
+
 ## Defensive Interaction Phase 2
 
 `GET /api/football/analyses/{analysis_id}/defensive-interaction?revision=1`
