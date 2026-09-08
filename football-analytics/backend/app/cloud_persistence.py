@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from datetime import datetime
+from concurrent.futures import ThreadPoolExecutor
 import json
+import logging
 import mimetypes
 from pathlib import Path
 from types import SimpleNamespace
@@ -93,14 +95,17 @@ class CloudPersistenceClient:
                 raise RuntimeError("Cloudflare R2 listing was truncated without a cursor.")
 
     def sync_tree(self, root: Path, prefix: str) -> int:
-        """Upload all regular files below root and return object count."""
-        count = 0
+        """Upload every file with four bounded workers; propagate any failure."""
         if not root.exists():
-            return count
-        for path in sorted(item for item in root.rglob("*") if item.is_file()):
-            self.put_file(f"{prefix.rstrip('/')}/{path.relative_to(root).as_posix()}", path)
-            count += 1
-        return count
+            return 0
+        paths = sorted(item for item in root.rglob("*") if item.is_file())
+        keys = [f"{prefix.rstrip('/')}/{path.relative_to(root).as_posix()}" for path in paths]
+        logging.getLogger("uvicorn.error").info("Cloud sync: %s files under %s", len(paths), prefix)
+        with ThreadPoolExecutor(max_workers=4) as executor:
+            for _ in executor.map(self.put_file, keys, paths):
+                pass
+        logging.getLogger("uvicorn.error").info("Cloud sync completed: %s", prefix)
+        return len(paths)
 
     def restore_prefix(self, prefix: str, destination: Path) -> int:
         """Restore every object under prefix into a local runtime directory."""

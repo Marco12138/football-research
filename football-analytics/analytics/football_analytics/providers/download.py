@@ -14,6 +14,7 @@ STATSBOMB_COMMIT = "b0bc9f22dd77c206ddedc1d742893b3bbe64baec"
 STATSBOMB_WC2022_MATCH_ID = 3869685
 SKILLCORNER_MATCH_ID = 1886347
 SKILLCORNER_COMMIT = "6f44036298f3eb15cb619ae44e8656a1f463fade"
+METRICA_COMMIT = "e706dd506b360d69d9d123d5b8026e7294b13996"
 
 STATSBOMB_MATCH_DATASETS = {
     "statsbomb-world-cup-2022": {
@@ -191,7 +192,7 @@ def _download_plan(
         target = base / "metrica" / "sample-game-1"
         raw = (
             "https://raw.githubusercontent.com/metrica-sports/sample-data/"
-            "master/data/Sample_Game_1"
+            f"{METRICA_COMMIT}/data/Sample_Game_1"
         )
         names = (
             "Sample_Game_1_RawTrackingData_Home_Team.csv",

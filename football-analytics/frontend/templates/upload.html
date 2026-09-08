@@ -10,6 +10,11 @@
   </div>
 </section>
 
+<section class="content-section">
+  <div class="section-heading"><h2>{{ t('catalog.publicImport') }}</h2><a class="button primary" href="/datasets">{{ t('catalog.chooseMatch') }}</a></div>
+  <p>StatsBomb · Metrica · SkillCorner</p>
+</section>
+
 {% if deployment.serverless and not deployment.cloud_writes_enabled %}
 <div class="warning-banner prominent cloud-form-notice">公网研究版暂不保存上传文件。请使用已发布样例查看完整分析，或在本地版导入数据；Cloudflare R2/D1 接入后将开放公网上传。</div>
 {% endif %}

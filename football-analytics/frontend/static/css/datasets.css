@@ -1,0 +1,56 @@
+.catalog-toolbar { padding-top: 12px; }
+.catalog-sources { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+.catalog-sources button { border: 0; border-radius: 0; border-bottom: 3px solid transparent; background: transparent; padding: 10px 18px; color: var(--muted); }
+.catalog-sources button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--green); background: #eaf3ed; }
+.catalog-sources small { margin-left: 5px; font-variant-numeric: tabular-nums; }
+.catalog-filters { display: grid; grid-template-columns: minmax(160px, 1fr) 220px; gap: 16px; }
+.catalog-filters label { display: grid; gap: 7px; font-size: 13px; color: var(--muted); }
+.catalog-filters input, .catalog-filters select { width: 100%; min-width: 0; }
+.catalog-workspace { width: calc(100% - 64px); max-width: 1256px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); align-items: start; border-bottom: 1px solid var(--line); }
+#catalog-rows { max-height: 620px; overflow-y: auto; overscroll-behavior: contain; }
+.catalog-list { min-width: 0; padding-right: 28px; }
+.catalog-list-heading, .catalog-column-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.catalog-list-heading { padding: 18px 0; }
+.catalog-list-heading h2 { margin: 0; font-size: 18px; }
+.catalog-list-heading span, .catalog-column-heading { font-size: 12px; color: var(--muted); }
+.catalog-column-heading { padding: 10px 14px; background: #eef0f2; }
+.catalog-row { width: 100%; min-height: 82px; display: flex; gap: 16px; align-items: center; justify-content: space-between; text-align: left; padding: 14px; border: 0; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; border-radius: 0; background: transparent; color: var(--ink); }
+.catalog-row:hover { background: #edf2f7; }
+.catalog-row[aria-pressed="true"] { background: #eaf3ed; border-left-color: var(--green); }
+.catalog-row-main { display: grid; gap: 7px; min-width: 0; }
+.catalog-row-main strong { font-size: 14px; overflow-wrap: anywhere; font-weight: 600; }
+.catalog-row-main small { font-size: 12px; color: var(--muted); }
+.catalog-row-status { flex: 0 0 72px; font-size: 12px; text-align: right; color: var(--green); }
+.catalog-preview { min-width: 0; border-left: 1px solid var(--line); padding: 24px; position: sticky; top: 16px; background: var(--surface); scroll-margin-top: 18px; }
+.catalog-preview h2 { font-size: 21px; line-height: 1.4; overflow-wrap: anywhere; margin: 8px 0 16px; }
+.catalog-preview h3 { font-size: 14px; margin: 0 0 10px; }
+.catalog-evidence { font-size: 13px; line-height: 1.7; color: var(--muted); }
+.catalog-import-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.catalog-files { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 20px; }
+.catalog-file-list { padding-left: 18px; font-size: 12px; line-height: 1.8; }
+.catalog-file-list a { color: var(--blue); overflow-wrap: anywhere; }
+.catalog-version { font-size: 12px; color: var(--muted); }
+.catalog-preview details { font-size: 13px; margin-top: 18px; }
+.catalog-preview summary { cursor: pointer; }
+.catalog-progress { font-size: 13px; overflow-wrap: anywhere; }
+.catalog-link-import { padding-top: 28px; }
+.catalog-link-import h2 { font-size: 18px; }
+.catalog-link-import .section-heading { margin-bottom: 18px; }
+#github-match-message { color: var(--muted); font-weight: 400; }
+#github-match-message[data-state="error"] { color: #b42318; }
+#github-match-message[data-state="success"] { color: var(--green); }
+.catalog-repo-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--blue); }
+.catalog-link-controls { display: flex; gap: 12px; margin-top: 8px; }
+.catalog-link-controls input { flex: 1; min-width: 0; }
+.catalog-link-controls button { flex-shrink: 0; }
+.catalog-row[hidden], .catalog-open[hidden], #catalog-empty[hidden] { display: none; }
+@media (max-width: 850px) {
+  .catalog-workspace { width: calc(100% - 32px); grid-template-columns: minmax(0, 1fr); }
+  .catalog-list { padding-right: 0; }
+  #catalog-rows { max-height: 410px; overflow-y: auto; }
+  .catalog-preview { position: static; border-left: 0; border-top: 1px solid var(--line); padding: 22px 14px; }
+  .catalog-filters { grid-template-columns: minmax(0, 1fr); }
+  .catalog-sources button { padding: 10px 12px; }
+  .catalog-link-controls { flex-direction: column; }
+  .catalog-link-import .section-heading { align-items: start; flex-direction: column; }
+}

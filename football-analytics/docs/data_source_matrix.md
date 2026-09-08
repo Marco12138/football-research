@@ -15,7 +15,7 @@ contains the same layers.
 | FIFA official site | FIFA World Cup | 2026 | Yes | Web reference only | No verified open file | No | No | No | No | FIFA.com Terms of Service | Reference only; no scraper |
 | OpenFootball | FIFA World Cup | 2026 | Yes | No | No | No | No | No | No | CC0 | Supported metadata/results |
 | Metrica Sports | Anonymous sample | Not disclosed | No verified identity | No | Synchronized native events | No | Yes, 25 Hz sample | Yes | Yes | Repository usage statement; acknowledge source | Games 1–3 supported; Game 3 via the EPTS FIFA adapter |
-| SkillCorner | A-League | 2024/2025 | Yes | Yes | Dynamic events | No | Yes, 10 Hz broadcast tracking | Yes | Yes | MIT; credit requested | Supported; four matches analyzed |
+| SkillCorner | A-League | 2024/2025 | Yes | Yes | Dynamic events | No | Yes, 10 Hz broadcast tracking | Yes | Yes | MIT; credit requested | 10 catalog matches; website analyses are a separate inventory |
 
 ## Capability Rules
 
@@ -143,12 +143,17 @@ player identity is approximately 97% accurate, and raw speed/acceleration need
 smoothing and anomaly control. Those limitations remain visible in the dataset
 page and analysis report.
 
-The current reproducible study set uses matches `1886347`, `2017461`,
+An earlier four-match website demonstration used matches `1886347`, `2017461`,
 `2015213`, and `2013725`. A deterministic event-dense selector first requests
 12,000 tracking frames and expands in 3,000-frame steps to at most 18,000 when
 the dynamic-event proxy is sparse. It does not equidistantly resample the
 selected tracking window. Across these four revisions, all 291 scored Shot/Pass
 research cards produced a v2 key frame; observed player coverage was 20–22.
+
+That historical website check is not the current research sample count. The
+catalog contains all 10 official matches, and the separate source-isolated
+tracking study uses 10 SkillCorner matches. Importing another website revision
+does not add an independent match to that study. See `catalog-import.md`.
 
 ## Evidence Boundary
 

@@ -5,7 +5,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fastapi import APIRouter, BackgroundTasks, Request
+from fastapi import APIRouter, BackgroundTasks, Query, Request
+from football_analytics.providers.catalog_import import public_import_manifest, resolve_tracking_github_url
 
 from football_analytics import InteractionFieldConfig, SegmentFilter
 from football_analytics.providers import (
@@ -24,6 +25,18 @@ from ..cloud_seed import seed_analysis_id_for_dataset
 
 
 router = APIRouter(prefix="/api/football", tags=["football datasets"])
+
+
+@router.get("/datasets/resolve-github")
+def resolve_github(url: str = Query(min_length=1, max_length=2048)):
+    """Resolve a known official match link without fetching arbitrary URLs."""
+    return resolve_tracking_github_url(url)
+
+
+@router.get("/datasets/{dataset_id}/files")
+def dataset_files(dataset_id: str):
+    """Expose the pinned official file bundle for an import preview."""
+    return public_import_manifest(dataset_id)
 
 
 @router.get("/datasets")

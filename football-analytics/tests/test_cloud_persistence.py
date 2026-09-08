@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from threading import Lock
+import time
+
+import pytest
 
 from backend.app.cloud_persistence import CloudPersistenceClient
 from backend.app.settings import Settings
@@ -86,3 +90,42 @@ def test_serverless_writes_require_complete_cloudflare_configuration(tmp_path):
 
     assert incomplete.cloud_writes_enabled is False
     assert complete.cloud_writes_enabled is True
+
+
+def test_cloud_sync_preserves_all_files_with_bounded_concurrency(tmp_path, monkeypatch):
+    """Concurrency changes transport only, never the artifact set or bytes."""
+    for index in range(12):
+        (tmp_path / f"{index}.json").write_text(str(index))
+    client = CloudPersistenceClient("https://storage.example", "secret")
+    lock = Lock()
+    state = {"active": 0, "peak": 0}
+    seen = {}
+
+    def put(key, path):
+        """Record worker overlap and uploaded bytes."""
+        with lock:
+            state["active"] += 1
+            state["peak"] = max(state["peak"], state["active"])
+        time.sleep(0.01)
+        with lock:
+            seen[key] = path.read_text()
+            state["active"] -= 1
+
+    monkeypatch.setattr(client, "put_file", put)
+    assert client.sync_tree(tmp_path, "analyses/test") == 12
+    assert seen == {f"analyses/test/{index}.json": str(index) for index in range(12)}
+    assert 1 < state["peak"] <= 4
+
+
+def test_cloud_sync_does_not_hide_failed_upload(tmp_path, monkeypatch):
+    """An incomplete cloud revision must not be reported as synced."""
+    (tmp_path / "result.json").write_text("{}")
+    client = CloudPersistenceClient("https://storage.example", "secret")
+
+    def fail(*args):
+        """Simulate a failed storage request."""
+        raise RuntimeError("storage unavailable")
+
+    monkeypatch.setattr(client, "put_file", fail)
+    with pytest.raises(RuntimeError, match="storage unavailable"):
+        client.sync_tree(tmp_path, "analyses/test")

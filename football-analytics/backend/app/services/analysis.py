@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 import hashlib
 import io
 import json
+import logging
 from dataclasses import replace
 from pathlib import Path
 import shutil
@@ -215,17 +216,21 @@ class AnalysisService:
     ) -> None:
         """Download and analyze one explicitly selected public catalog sample."""
         try:
+            logging.getLogger("uvicorn.error").info("Catalog import %s: downloading %s", analysis_id, dataset_id)
             download_open_dataset(
                 dataset_id,
                 self.settings.project_root,
                 download_root=download_root or self.settings.public_download_dir,
             )
+            logging.getLogger("uvicorn.error").info("Catalog import %s: download complete; analyzing", analysis_id)
             if get_dataset(dataset_id).provider_id == "statsbomb":
                 self._materialize_cloud_catalog_inputs(analysis_id)
                 self.run_revision(analysis_id)
                 return
             self._run_tracking_catalog_revision(analysis_id, dataset_id)
+            logging.getLogger("uvicorn.error").info("Catalog import %s: completed", analysis_id)
         except Exception as exc:
+            logging.getLogger("uvicorn.error").exception("Catalog import %s failed", analysis_id)
             self.repository.mark_failed(analysis_id, str(exc))
 
     def _materialize_cloud_catalog_inputs(self, analysis_id: str) -> None:
