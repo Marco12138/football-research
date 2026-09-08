@@ -24,6 +24,8 @@ in the top navigation or open any page with `?lang=en` / `?lang=zh-CN`.）
   当前官方目录是 Metrica 3 场、SkillCorner 10 场；这是可选数据目录，
   不表示 13 场均已在公网生成结果。下载整场文件后，tracking 首次分析
   仍按现有流程生成选定片段，不冒充全场统计。见 [导入说明](docs/catalog-import.md)。
+  另已定位 SkillCorner 历史发布的 9 场 2019/20 比赛；旧格式和缺失覆盖
+  尚待适配审计，暂未加入网站可分析清单或科研样本数。
 
 - 比赛详情采用双层信息架构：默认“教练视图”先展示 3 个复核重点、核心
   指标、片段回放和主要图表；“研究视图”保留动作价值、Interaction Field、

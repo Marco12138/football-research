@@ -2427,6 +2427,14 @@ class AnalysisService:
                 chunk_id,
             )
             byte_count = _write_json_atomic(path, payload)
+            if self.settings.serverless and self.cloud is not None:
+                # Persist each chunk before releasing its temporary copy. A
+                # whole tracking revision can exceed the serverless disk quota.
+                _offload_saved_chunk(
+                    self.cloud, path,
+                    f"analyses/{analysis_id}/revisions/{selected_revision}/"
+                    + path.relative_to(self.storage.revision_dir(analysis_id, selected_revision)).as_posix(),
+                )
             chunks.append(
                 {
                     "chunk_id": chunk_id,
@@ -3132,6 +3140,12 @@ def _write_json_atomic(path: Path, payload: dict[str, Any]) -> int:
     temporary.write_text(text, encoding="utf-8")
     temporary.replace(path)
     return len(text.encode("utf-8"))
+
+
+def _offload_saved_chunk(cloud: Any, path: Path, key: str) -> None:
+    """Release a temporary chunk only after durable storage acknowledges it."""
+    cloud.put_file(key, path)
+    path.unlink()
 
 
 def _feedback_payload(record) -> dict[str, Any]:

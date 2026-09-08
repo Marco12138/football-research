@@ -129,3 +129,34 @@ def test_cloud_sync_does_not_hide_failed_upload(tmp_path, monkeypatch):
     monkeypatch.setattr(client, "put_file", fail)
     with pytest.raises(RuntimeError, match="storage unavailable"):
         client.sync_tree(tmp_path, "analyses/test")
+
+
+def test_chunk_offload_preserves_bytes_before_eviction(tmp_path, monkeypatch):
+    """Offloading changes storage location, not frame contents or ordering."""
+    from backend.app.services.analysis import _offload_saved_chunk
+    path = tmp_path / "tracking-00001.json"
+    payload = b'{"frames":[{"timestamp":1.2},{"timestamp":1.3}]}'
+    path.write_bytes(payload)
+    client = CloudPersistenceClient("https://storage.example", "secret")
+    saved = {}
+    monkeypatch.setattr(client, "put_file", lambda key, source: saved.update({key: source.read_bytes()}))
+    _offload_saved_chunk(client, path, "analyses/a/chunk.json")
+    assert saved["analyses/a/chunk.json"] == payload
+    assert not path.exists()
+
+
+def test_failed_chunk_offload_retains_local_copy(tmp_path, monkeypatch):
+    """A network failure cannot cause deletion of an unpersisted chunk."""
+    from backend.app.services.analysis import _offload_saved_chunk
+    path = tmp_path / "chunk.json"
+    path.write_text("{}")
+    client = CloudPersistenceClient("https://storage.example", "secret")
+
+    def fail(*args):
+        """Simulate storage refusing the chunk."""
+        raise RuntimeError("unavailable")
+
+    monkeypatch.setattr(client, "put_file", fail)
+    with pytest.raises(RuntimeError):
+        _offload_saved_chunk(client, path, "analyses/a/chunk.json")
+    assert path.read_text() == "{}"
