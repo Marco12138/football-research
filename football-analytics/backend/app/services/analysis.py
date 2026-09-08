@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 from collections import OrderedDict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hashlib
 import io
@@ -2401,54 +2402,60 @@ class AnalysisService:
         vector_enabled = bool(
             sequence.quality["capabilities"]["vector_field"]
         )
-        for index, frames in enumerate(frame_groups):
-            chunk_id = f"tracking-{index:05d}"
-            payload = build_tracking_chunk(
-                frames,
-                match["home_team"],
-                match["away_team"],
-                scalar_config,
-                vector_config,
-                vector_enabled,
-                tracking_calibrations,
-            )
-            payload.update(
-                {
-                    "schema_version": ANIMATION_SCHEMA_VERSION,
-                    "analysis_id": analysis_id,
-                    "revision": selected_revision,
-                    "chunk_id": chunk_id,
-                }
-            )
-            path = self.storage.animation_chunk_path(
-                analysis_id,
-                selected_revision,
-                mode,
-                chunk_id,
-            )
-            byte_count = _write_json_atomic(path, payload)
-            if self.settings.serverless and self.cloud is not None:
-                # Persist each chunk before releasing its temporary copy. A
-                # whole tracking revision can exceed the serverless disk quota.
-                _offload_saved_chunk(
-                    self.cloud, path,
-                    f"analyses/{analysis_id}/revisions/{selected_revision}/"
-                    + path.relative_to(self.storage.revision_dir(analysis_id, selected_revision)).as_posix(),
+        pending_uploads = []
+        with ThreadPoolExecutor(max_workers=4) as uploader:
+            for index, frames in enumerate(frame_groups):
+                if len(pending_uploads) >= 4:
+                    pending_uploads.pop(0).result()
+                chunk_id = f"tracking-{index:05d}"
+                payload = build_tracking_chunk(
+                    frames,
+                    match["home_team"],
+                    match["away_team"],
+                    scalar_config,
+                    vector_config,
+                    vector_enabled,
+                    tracking_calibrations,
                 )
-            chunks.append(
-                {
-                    "chunk_id": chunk_id,
-                    "period": frames[0].period,
-                    "start_time": round(frames[0].timestamp, 4),
-                    "end_time": round(frames[-1].timestamp, 4),
-                    "frame_count": len(frames),
-                    "uncompressed_bytes": byte_count,
-                    "url": (
-                        f"/api/football/analyses/{analysis_id}/animation/"
-                        f"chunks/{chunk_id}?revision={selected_revision}"
-                    ),
-                }
-            )
+                payload.update(
+                    {
+                        "schema_version": ANIMATION_SCHEMA_VERSION,
+                        "analysis_id": analysis_id,
+                        "revision": selected_revision,
+                        "chunk_id": chunk_id,
+                    }
+                )
+                path = self.storage.animation_chunk_path(
+                    analysis_id,
+                    selected_revision,
+                    mode,
+                    chunk_id,
+                )
+                byte_count = _write_json_atomic(path, payload)
+                if self.settings.serverless and self.cloud is not None:
+                    # Persist each chunk before releasing its temporary copy. A
+                    # whole tracking revision can exceed the serverless disk quota.
+                    pending_uploads.append(uploader.submit(
+                        _offload_saved_chunk, self.cloud, path,
+                        f"analyses/{analysis_id}/revisions/{selected_revision}/"
+                        + path.relative_to(self.storage.revision_dir(analysis_id, selected_revision)).as_posix(),
+                    ))
+                chunks.append(
+                    {
+                        "chunk_id": chunk_id,
+                        "period": frames[0].period,
+                        "start_time": round(frames[0].timestamp, 4),
+                        "end_time": round(frames[-1].timestamp, 4),
+                        "frame_count": len(frames),
+                        "uncompressed_bytes": byte_count,
+                        "url": (
+                            f"/api/football/analyses/{analysis_id}/animation/"
+                            f"chunks/{chunk_id}?revision={selected_revision}"
+                        ),
+                    }
+                )
+            for pending_upload in pending_uploads:
+                pending_upload.result()
         manifest = {
             "schema_version": ANIMATION_SCHEMA_VERSION,
             "analysis_id": analysis_id,

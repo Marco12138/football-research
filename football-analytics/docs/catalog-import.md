@@ -49,6 +49,8 @@
 
 进一步日志定位为 `OSError: [Errno 28] No space left on device`：生成回放块时耗尽 Vercel 临时磁盘，而非文件链接错误。补充修复为逐块写入 R2，收到成功响应后才释放临时块；失败时保留本地块并报错。该过程不抽帧、不压缩时间轴，现有按块读取接口从 R2 恢复数据。
 
+串行逐块版本避免了原磁盘故障，但公网复测达到 300 秒执行上限。后续改为最多 4 个在途块，生成与传输重叠，全部上传确认后才发布 manifest。完整 Python 测试 205 项通过；公网耗时仍以实际复测为准。
+
 新版页面已发布到 [公开比赛目录](https://football-research-neon.vercel.app/datasets?lang=zh-CN)，公网浏览器筛选、链接识别、手机布局及 Metrica Game 3 打开流程通过，无页面脚本错误。
 
 ![比赛目录](images/catalog-import.png)
