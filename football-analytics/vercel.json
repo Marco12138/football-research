@@ -3,7 +3,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 300,
-      "includeFiles": "{frontend/**,vercel_frontend/data/**,cloud_seed/**,data/processed/event_xt_model.json,outputs/defensive_forces/**,outputs/defensive_forces_skillcorner/**,outputs/evaluation/latest.*,outputs/strong_kinematic_null/public_summary.json}"
+      "includeFiles": "{frontend/**,vercel_frontend/data/**,cloud_seed/**,data/processed/event_xt_model.json,outputs/defensive_forces/**,outputs/defensive_forces_skillcorner/**,outputs/evaluation/latest.*,outputs/strong_kinematic_null/public_summary.json,outputs/publication_corrections/*.json}"
     }
   },
   "rewrites": [

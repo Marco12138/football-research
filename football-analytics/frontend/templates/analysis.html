@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ t('page.analysis.title') }}{% endblock %}
 {% block title_key %}page.analysis.title{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/field-context.css?v=20260912-1">{% endblock %}
 {% block content %}
 <div id="analysis-root" data-analysis-id="{{ analysis_id }}">
   <section class="workspace-header compact">
@@ -21,6 +22,7 @@
   </section>
   <section id="task-status" class="status-strip"><span data-i18n="analysis.statusLoading">{{ t('analysis.statusLoading') }}</span></section>
   <p id="analysis-message" class="message" role="status"></p>
+  <dl class="analysis-context" id="analysis-context" aria-label="分析数据与模型口径"><div><dt>模型与口径</dt><dd>正在读取当前 revision，不推定配置</dd></div></dl>
 
   <section id="historical-proxy-banner" class="warning-banner prominent analysis-banner" hidden data-i18n="analysis.proxyBanner">
     {{ t('analysis.proxyBanner') }}
@@ -194,6 +196,7 @@
           <ul id="pitch-control-limitations" class="compact-list"></ul>
         </aside>
       </div>
+      <div id="pitch-control-color-legend" class="field-legend" aria-label="关键帧固定色标"></div>
       <p class="evidence-note" data-i18n="pc.note">{{ t('pc.note') }}</p>
     </section>
     <div class="replay-workspace">
@@ -220,6 +223,8 @@
       <div class="animation-shell">
         <div id="dense-quality" class="dense-quality" hidden></div>
         <canvas id="interaction-animation" width="960" height="640" aria-label="{{ t('animation.canvasAria') }}" data-i18n-aria-label="animation.canvasAria"></canvas>
+        <div id="animation-color-legend" class="field-legend" aria-label="回放固定色标"></div>
+        <p id="animation-vector-legend" class="vector-legend" hidden></p>
         <div class="animation-controls playback-controls">
           <button type="button" class="secondary compact-button" id="previous-frame" aria-label="{{ t('replay.prev') }}" data-i18n="replay.prev" data-i18n-aria-label="replay.prev">{{ t('replay.prev') }}</button>
           <button type="button" class="primary compact-button" id="play-pause" data-i18n="replay.play">{{ t('replay.play') }}</button>
@@ -305,6 +310,7 @@
     </div>
 
     <section id="defensive-interaction-panel" class="defensive-interaction-panel research-only" hidden aria-live="polite">
+      <dl class="analysis-context" id="defensive-model-context" aria-label="防守模型与比较口径"></dl>
       <div class="defensive-interaction-heading">
         <div>
           <p class="eyebrow" data-i18n="defense.eyebrow">{{ t('defense.eyebrow') }}</p>
@@ -321,6 +327,9 @@
       <div class="defensive-interaction-layout">
         <div class="defensive-canvas-shell">
           <canvas id="defensive-interaction-canvas" width="960" height="640" aria-label="{{ t('defense.canvasAria') }}" data-i18n-aria-label="defense.canvasAria"></canvas>
+          <div id="defensive-color-legend" class="field-legend" aria-label="防守回放固定色标"></div>
+          <p id="configured-comparison-status" class="comparison-status" role="status">未提供配置化对照数据；等待对应模型产物接入</p>
+          <div id="configured-component-bars" aria-label="配置化模型修正量"></div>
           <div class="defensive-playback-controls">
             <button type="button" class="secondary compact-button" id="defensive-previous" data-i18n="replay.prev">{{ t('replay.prev') }}</button>
             <button type="button" class="primary compact-button" id="defensive-play" data-i18n="replay.play">{{ t('replay.play') }}</button>
@@ -521,4 +530,8 @@
   </section>
 </div>
 {% endblock %}
-{% block scripts %}<script src="/static/js/analysis.js?v=20260825-1"></script>{% endblock %}
+{% block scripts %}
+<script src="/static/js/field-rendering.js?v=20260912-1"></script>
+<script src="/static/js/analysis-context.js?v=20260912-1"></script>
+<script src="/static/js/analysis.js?v=20260912-1"></script>
+{% endblock %}
