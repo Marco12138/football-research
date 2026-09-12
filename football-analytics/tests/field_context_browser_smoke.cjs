@@ -10,12 +10,25 @@ async function main() {
   fs.mkdirSync(out, {recursive: true});
   const browser = await chromium.launch({headless: true, channel: 'chrome'});
   const page = await browser.newPage({viewport: {width: 1440, height: 1000}});
+  page.setDefaultTimeout(120000);
+  page.setDefaultNavigationTimeout(120000);
+  if (process.env.FOOTBALL_TEST_COOKIE_JAR) {
+    const cookies = fs.readFileSync(process.env.FOOTBALL_TEST_COOKIE_JAR, 'utf8').split('\n')
+      .filter(line => line.startsWith('#HttpOnly_') || (line && !line.startsWith('#')))
+      .map(line => {
+        const [domain, , cookiePath, secure, , name, value] = line.replace('#HttpOnly_', '').split('\t');
+        return {domain, path: cookiePath, secure: secure === 'TRUE', httpOnly: line.startsWith('#HttpOnly_'), name, value};
+      });
+    await page.context().addCookies(cookies);
+  }
   const errors = [];
+  const failedResponses = [];
+  page.on('response', response => { if (response.status() >= 400) failedResponses.push({url: response.url(), status: response.status()}); });
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
   try {
     await page.goto(`${base}/research/strong-kinematic-null`);
-    await page.waitForFunction(() => document.querySelectorAll('#comparison-correction-summary tr').length === 6, {timeout: 60000});
+    await page.waitForFunction(() => document.querySelectorAll('#comparison-correction-summary tr').length === 6);
     assert.match(await page.locator('#strong-null-release').innerText(), /原规格/);
     assert.match(await page.locator('#strong-null-release').innerText(), /不是已完成的 P3/);
     assert.equal(await page.locator('#comparison-correction-rows tr').count(), 195);
@@ -39,9 +52,10 @@ async function main() {
     await page.check('#layer-vector');
     assert.equal(await page.locator('#animation-vector-legend').isVisible(), true);
     assert.match(await page.locator('#animation-vector-legend').innerText(), /对数长度/);
-    const before = await page.locator('#frame-clock').innerText();
+    const before = await page.evaluate(() => ({index: globalFrameIndex(), time: currentFrame().timestamp}));
     await page.click('#next-frame');
-    await page.waitForFunction(old => document.getElementById('frame-clock').textContent !== old, before);
+    await page.waitForFunction(old => globalFrameIndex() === old.index + 1, before);
+    assert.ok(await page.evaluate(old => currentFrame().timestamp > old.time, before));
     await page.selectOption('#team-view', 'home');
     assert.match(await page.locator('#animation-color-legend').innerText(), /模型控制概率/);
     await page.selectOption('#team-view', 'difference');
@@ -112,6 +126,10 @@ async function main() {
     }
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({urls: [tracking.links.detail_page, metrica.links.detail_page, events?.links.detail_page], pixels, errors, out}));
+  } catch (error) {
+    await page.screenshot({path: path.join(out, 'failure.png')}).catch(() => {});
+    console.error(JSON.stringify({url: page.url(), errors, failedResponses, pitchControlStatus: await page.locator('#pitch-control-status').textContent().catch(() => null)}));
+    throw error;
   } finally { await browser.close(); }
 }
 main().catch(error => {console.error(error); process.exitCode = 1;});

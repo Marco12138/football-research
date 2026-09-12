@@ -288,6 +288,8 @@ bootstrap 95% 区间为 `0.80%–1.05%`。由于 SkillCorner 平均改善未达�
 分析页同时增加模型与比较口径栏，修复标量色标、等值线和向量饱和。
 配置化三点预测对照等待明确模型产物，不自动填入 C 数据。
 实现与验证见[场编码与口径报告](docs/reports/2026-09-12-field-context-and-permutation-review.md)。
+正式网站和 GitHub 的发布证据、测试数量及未完成项见
+[发布回执](docs/reports/2026-09-12-public-release-receipt.md)。
 
 固定开源版本中的 10 场 A-League 广播 tracking 已纳入独立来源层验证，
 比赛 ID 为 `1886347`、`1899585`、`1925299`、`1953632`、`1996435`、
