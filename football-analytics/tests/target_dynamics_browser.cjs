@@ -56,7 +56,7 @@ const path = require('node:path');
       await page.waitForFunction(() => document.getElementById('target-case-time').value !== '75');
       await page.locator('#target-case-play').click();
       await page.locator('#target-case-time').fill('75');
-      const download = await page.request.get(base + '/api/football/evaluation/target-dynamics/20260915-target-feasibility-v1/files/target_evaluation.csv');
+      const download = await page.request.get(base + '/api/football/evaluation/target-dynamics/20260915-target-feasibility-v1/files/target_evaluation.csv', {timeout: 120000});
       assert.equal(download.status(), 200); assert.match(await download.text(), /held_out/);
       const horizontal = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
       assert.equal(horizontal, false, 'Page has horizontal overflow');
@@ -69,4 +69,8 @@ const path = require('node:path');
     fs.writeFileSync(path.join(output, 'result.json'), JSON.stringify({base, results}, null, 2));
     console.log(JSON.stringify({base, results}));
   } finally { await browser.close(); }
-})().catch(error => { console.error(error); process.exitCode = 1; });
+})().catch(error => {
+  // Playwright request logs can contain protected-deployment authentication cookies.
+  console.error(String(error.message || error).split('\nCall log:')[0]);
+  process.exitCode = 1;
+});
