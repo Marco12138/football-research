@@ -1,0 +1,75 @@
+{
+  "run_id": "20260915-target-feasibility-v1",
+  "status": "running",
+  "created_at": "2026-09-15T05:30:21.984039+00:00",
+  "nature": "exploratory",
+  "protocol_commit": "509510c2b51761b9bb2a1374e856d372c72628f0",
+  "protocol_sha256": "da4a73006b140799d2e286d90989504341ad4b8f552c59fecda21fe9477d2ba5",
+  "config": {
+    "horizons": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "starts": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.02
+      ],
+      [
+        0.8,
+        0.1
+      ],
+      [
+        2.0,
+        0.5
+      ]
+    ],
+    "gamma_max": 4.0,
+    "kappa_max": 2.0,
+    "min_group": 30,
+    "min_state": 250,
+    "max_iterations": 200,
+    "tolerance": 1e-10,
+    "seed": 20260915
+  },
+  "code_hashes": {
+    "scripts/run_target_dynamics.py": "c8029c356d98fc17c368e304f0f8e9bf5474ed7f4c8339138aa08a9dc3d2a8b9",
+    "scripts/plot_target_dynamics.py": "8e1de38ca3af81a289ea610ca91546b0710ed72de4b9b58eae2493aaa6c5c67f",
+    "scripts/evaluate_strong_kinematic_null.py": "cbd32af1641a0d6fb37db3aa932a0a3fa10c52016b95b44e35672e5da7104381",
+    "analytics/football_analytics/__init__.py": "13d1d677ec6dada4b7791c7ab45d9cfeaa88e7f09eb62c1a3875769b32009b71",
+    "analytics/football_analytics/action_chain.py": "e84700dab57cb97faf9c19abdcdfc5542257f2300f66a677e8a519261c4a7f8e",
+    "analytics/football_analytics/causal_context.py": "d68d1ba4bc6b1412f2e2733f11b55e7d1076ef8d620b18557b325c9d651f0421",
+    "analytics/football_analytics/causal_validation.py": "c88dc07a59f91571e6f595f2c138b1a4e41b7882810f10454eb84d4f5f2f48d8",
+    "analytics/football_analytics/config.py": "c8536450d0eff5245819c6825bfbcbcecf54cbe3309966e0564a1e59d52e88f4",
+    "analytics/football_analytics/coverage_audit.py": "62c4dcb76d05b4f4459a523366d889478189ec88b2937c9a6b6eaec0019963c7",
+    "analytics/football_analytics/defensive_forces.py": "1396a08af82cc1cab99fde047de7928af1c47375be2a2017bf0e86300760d964",
+    "analytics/football_analytics/defensive_forces_phase2.py": "c22d8c2634d994afa4e995fbc68c2ee8e6fe1d67af632e17e967c0c9b393cf1c",
+    "analytics/football_analytics/defensive_forces_skillcorner.py": "deb9d08f312fbdad47a939c370f45dbbda74fae52feb832e2d8f9757e01d243c",
+    "analytics/football_analytics/defensive_sequence.py": "040516f568c91a419908713b51578597f161af1de0dd68f44a756af2a4f57d92",
+    "analytics/football_analytics/domain.py": "14a195e04292b12200aecbd30026a042624d91cc65dc18eecf73aa7a5883ff9f",
+    "analytics/football_analytics/event_tracking_alignment.py": "b1008359967df6fd35230be582e40d5e1159bffd35327b0855d13a6e957c9a04",
+    "analytics/football_analytics/event_value.py": "6ce128107c376ed428697fc1532299c9916b912f982b14a1842c4fd24605a959",
+    "analytics/football_analytics/filters.py": "e6a4331db3392a614acfac0d320e266e887976ad1306b0362ad108aa06ed29dc",
+    "analytics/football_analytics/kinematic_closeout.py": "c6856d89c16f517de9aa7bbdd74f54c63d96f4027ae8ad4cc427d0257a4a0482",
+    "analytics/football_analytics/marking_network.py": "5c1f9484c2011f72ebdf02eeaf99d681c0817dcc08eff366c1162ebc338aac84",
+    "analytics/football_analytics/marking_validation.py": "930e582d0218778c3f4a7d0efd701185ab3fe564bf26c5ee2907051181af90d5",
+    "analytics/football_analytics/pipeline.py": "f3026c49adb58b850dd4c30ac7bac752edff64d2a1b9c6e33d09335bdcc10bf4",
+    "analytics/football_analytics/reconstruction_diagnostics.py": "0a48a54cee79daeefa5d753d805c3d226e2ad66e510fdda4ef82c68a0c31e50a",
+    "analytics/football_analytics/research_diagnostics.py": "1eb6593efed755150467e206d060f85e35f3d21510e796c92542a4db185bf35f",
+    "analytics/football_analytics/strong_kinematic_null.py": "70bfca40d9dbed92a984c03387e5b421e93938c2873b43974f8746465afe8061",
+    "analytics/football_analytics/strong_null_evidence.py": "d1d63084b155828033be855c3d15434ec0a9a2f7fa280a66520afd089b8c9f47",
+    "analytics/football_analytics/target_dynamics.py": "e9953955a941e0b6b692e72a5be1d7faa4f72d5b17cfc2a4e1c35c60baf05cf2",
+    "analytics/football_analytics/touch_aware_ball.py": "b349b4bc5dc2ac150164d0e51af95d41764548b0c2006d3b9ee220b69e0ee341",
+    "analytics/football_analytics/trajectory_baseline.py": "30c139a0e29d61fe9eca9c922980b559b2627f2ce73394d6e5e654b4e760bacc"
+  },
+  "input_hashes": {},
+  "source_audits": [],
+  "old_protocol_status": "P2_pending_not_replaced",
+  "default_model_changed": false,
+  "scientific_gate_passed": false
+}

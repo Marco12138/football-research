@@ -2173,12 +2173,18 @@ class AnalysisService:
             raise FileNotFoundError(
                 "No strong-kinematic-null public summary is available."
             )
-        cache_key = ("strong_kinematic_null", path.stat().st_mtime_ns, path.stat().st_size)
+        correction_path = self.settings.project_root / "outputs/publication_corrections/comparison_labels_v1.json"
+        correction_bytes = correction_path.read_bytes() if correction_path.exists() else b""
+        content = path.read_bytes()
+        cache_key = ("strong_kinematic_null", hashlib.sha256(content + correction_bytes).hexdigest())
         cached = self._response_payloads.get(cache_key)
         if cached is not None:
             self._response_payloads.move_to_end(cache_key)
             return cached
-        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload = json.loads(content)
+        if correction_bytes:
+            payload["publication_correction"] = json.loads(correction_bytes)
+            payload["data_revision"] = cache_key[1]
         self._response_payloads[cache_key] = payload
         while len(self._response_payloads) > 32:
             self._response_payloads.popitem(last=False)

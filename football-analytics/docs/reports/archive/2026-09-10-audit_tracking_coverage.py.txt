@@ -1,0 +1,218 @@
+"""Audit player coverage of a tracking match before it enters any experiment.
+
+Broadcast-reconstructed tracking (SkillCorner) only observes players the camera
+framed, so coverage is not missing at random: it follows the ball. Every
+interaction feature is a sum over the observed teammate or opponent set, so
+systematic non-observation shrinks those sums toward zero in exactly the
+situations the model is supposed to explain.
+
+This script reports whether that dependence exists, so a match can be routed to
+the primary test, to a sensitivity analysis, or rejected -- before anyone looks
+at its error numbers.
+
+Gate criteria (fill the thresholds into a preregistration before running):
+  * median observed outfield players per frame
+  * fraction of frames with a full 22-player view
+  * |Spearman rho| between per-frame observed count and ball-to-defending-goal
+    distance -- the missing-at-random check that actually matters here
+  * asymmetry between the two teams, which biases attraction against repulsion
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "analytics"))
+
+from football_analytics.defensive_forces import (  # noqa: E402
+    PITCH_LENGTH,
+    PITCH_WIDTH,
+    load_game_arrays,
+)
+from football_analytics.defensive_forces_skillcorner import (  # noqa: E402
+    load_skillcorner_phase2_game,
+)
+
+OUTPUT = ROOT / "outputs" / "coverage_audit"
+
+
+def _spearman(left: np.ndarray, right: np.ndarray) -> float:
+    """Rank correlation without a SciPy dependency."""
+    finite = np.isfinite(left) & np.isfinite(right)
+    if finite.sum() < 32:
+        return float("nan")
+    left_rank = np.argsort(np.argsort(left[finite])).astype(float)
+    right_rank = np.argsort(np.argsort(right[finite])).astype(float)
+    left_rank -= left_rank.mean()
+    right_rank -= right_rank.mean()
+    denominator = np.sqrt((left_rank**2).sum() * (right_rank**2).sum())
+    return float(left_rank @ right_rank / denominator) if denominator > 0 else float("nan")
+
+
+def audit_game(game: Any, match_id: str, source: str) -> dict[str, Any]:
+    """Return per-frame coverage statistics and the ball-dependence diagnostics."""
+    # `finite` is what the model consumes; `detected` is what the provider
+    # actually saw. For broadcast reconstruction these differ, and the gap is
+    # provider interpolation that the model cannot distinguish from observation.
+    finite = np.isfinite(game.xy[:, :, 0])
+    detected = finite & game.observed_mask if game.observed_mask is not None else finite
+    observed = finite
+    teams = np.asarray(game.teams)
+    per_frame = finite.sum(axis=1)
+    detected_per_frame = detected.sum(axis=1)
+
+    team_names = sorted(set(game.teams))
+    per_team = {
+        team: observed[:, teams == team].sum(axis=1).astype(float) for team in team_names
+    }
+
+    ball_x = game.ball[:, 0]
+    centre_distance = np.abs(ball_x - PITCH_LENGTH / 2.0)
+    ball_to_left = np.hypot(ball_x - 0.0, game.ball[:, 1] - PITCH_WIDTH / 2.0)
+    ball_to_right = np.hypot(ball_x - PITCH_LENGTH, game.ball[:, 1] - PITCH_WIDTH / 2.0)
+    nearest_goal_distance = np.minimum(ball_to_left, ball_to_right)
+
+    counts = np.bincount(per_frame, minlength=len(game.player_ids) + 1)
+    histogram = {
+        str(value): int(counts[value]) for value in range(len(counts)) if counts[value]
+    }
+
+    roster = len(game.player_ids)
+    return {
+        "source": source,
+        "match_id": match_id,
+        "frames": int(len(game.frame)),
+        "fps": float(game.fps),
+        "roster_players": roster,
+        "coverage_detected": {
+            "median_per_frame": float(np.median(detected_per_frame)),
+            "mean_per_frame": round(float(detected_per_frame.mean()), 3),
+            "p05_per_frame": float(np.quantile(detected_per_frame, 0.05)),
+            "at_least_20_ratio": round(float(np.mean(detected_per_frame >= 20)), 4),
+            "detected_share_of_finite": round(
+                float(detected.sum() / finite.sum()) if finite.sum() else 0.0, 4
+            ),
+        },
+        "coverage": {
+            "basis": "finite positions, i.e. what the model consumes",
+            "mean_observed_per_frame": round(float(per_frame.mean()), 3),
+            "median_observed_per_frame": float(np.median(per_frame)),
+            "p05_observed_per_frame": float(np.quantile(per_frame, 0.05)),
+            "full_roster_frame_ratio": round(float(np.mean(per_frame >= roster)), 4),
+            "at_least_20_ratio": round(float(np.mean(per_frame >= 20)), 4),
+            "at_least_16_ratio": round(float(np.mean(per_frame >= 16)), 4),
+            "observed_cell_ratio": round(float(observed.mean()), 4),
+            "histogram": histogram,
+        },
+        "team_symmetry": {
+            "per_team_mean": {
+                team: round(float(values.mean()), 3) for team, values in per_team.items()
+            },
+            "max_team_gap": round(
+                float(
+                    max(v.mean() for v in per_team.values())
+                    - min(v.mean() for v in per_team.values())
+                ),
+                3,
+            ),
+        },
+        "missing_at_random_checks": {
+            "spearman_count_vs_ball_to_nearest_goal": round(
+                _spearman(per_frame.astype(float), nearest_goal_distance), 4
+            ),
+            "spearman_count_vs_ball_distance_from_centre": round(
+                _spearman(per_frame.astype(float), centre_distance), 4
+            ),
+            "ball_observed_ratio": round(float(np.mean(np.isfinite(ball_x))), 4),
+            "interpretation": (
+                "|rho| >= 0.15 means coverage tracks the ball; interaction sums are "
+                "then biased in precisely the phases of play under study, and the "
+                "match must not enter the primary test."
+            ),
+        },
+    }
+
+
+def main() -> None:
+    """Audit one or more matches and write per-match JSON plus a combined CSV."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", required=True, choices=("Metrica", "SkillCorner"))
+    parser.add_argument("--match", action="append", required=True, help="match id or directory name")
+    parser.add_argument("--data-root", default=None, help="override the provider data directory")
+    args = parser.parse_args()
+
+    default_root = ROOT / "data" / "downloads" / (
+        "metrica" if args.source == "Metrica" else "skillcorner"
+    )
+    data_root = Path(args.data_root) if args.data_root else default_root
+
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    reports: list[dict[str, Any]] = []
+    for match_id in args.match:
+        root = data_root / match_id
+        if not root.exists():
+            raise SystemExit(f"missing match directory: {root}")
+        if args.source == "Metrica":
+            game = load_game_arrays(root)
+        else:
+            game, *_ = load_skillcorner_phase2_game(root)
+        report = audit_game(game, match_id, args.source)
+        reports.append(report)
+        path = OUTPUT / f"coverage_{args.source.lower()}_{match_id}.json"
+        path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+        coverage = report["coverage"]
+        checks = report["missing_at_random_checks"]
+        seen = report["coverage_detected"]
+        print(
+            f"{match_id}: model_sees={coverage['median_observed_per_frame']:.0f} "
+            f"provider_detected={seen['median_per_frame']:.0f} "
+            f"detected_share={seen['detected_share_of_finite']:.3f} "
+            f"rho_goal={checks['spearman_count_vs_ball_to_nearest_goal']} "
+            f"team_gap={report['team_symmetry']['max_team_gap']}",
+            flush=True,
+        )
+
+    combined = OUTPUT / f"coverage_summary_{args.source.lower()}.csv"
+    with combined.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(
+            [
+                "source", "match_id", "frames", "roster_players",
+                "median_finite", "median_detected", "detected_share", "p05_observed", "full_roster_ratio",
+                "at_least_20_ratio", "observed_cell_ratio", "max_team_gap",
+                "rho_count_vs_ball_to_goal", "rho_count_vs_centre_distance",
+            ]
+        )
+        for report in reports:
+            coverage = report["coverage"]
+            checks = report["missing_at_random_checks"]
+            writer.writerow(
+                [
+                    report["source"], report["match_id"], report["frames"],
+                    report["roster_players"],
+                    coverage["median_observed_per_frame"],
+                    report["coverage_detected"]["median_per_frame"],
+                    report["coverage_detected"]["detected_share_of_finite"],
+                    coverage["p05_observed_per_frame"],
+                    coverage["full_roster_frame_ratio"],
+                    coverage["at_least_20_ratio"],
+                    coverage["observed_cell_ratio"],
+                    report["team_symmetry"]["max_team_gap"],
+                    checks["spearman_count_vs_ball_to_nearest_goal"],
+                    checks["spearman_count_vs_ball_distance_from_centre"],
+                ]
+            )
+    print(f"\nwrote {combined}")
+
+
+if __name__ == "__main__":
+    main()
+

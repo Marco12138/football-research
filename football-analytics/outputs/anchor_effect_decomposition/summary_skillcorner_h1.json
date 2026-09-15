@@ -1,0 +1,79 @@
+{
+  "source": "SkillCorner",
+  "horizon_seconds": 1.0,
+  "scale_index": 2,
+  "folds": 10,
+  "cells": {
+    "theta_all|all": {
+      "folds": 10,
+      "mean_gain_pct": 0.9306,
+      "median_gain_pct": 0.9872,
+      "min_gain_pct": 0.5006,
+      "folds_positive": 10,
+      "mean_kinematic_rmse": 0.75107,
+      "mean_absolute_gain_metres": 0.006981,
+      "mean_test_row_share": 1.0
+    },
+    "theta_all|target_detected": {
+      "folds": 10,
+      "mean_gain_pct": 1.0501,
+      "median_gain_pct": 1.0764,
+      "min_gain_pct": 0.6441,
+      "folds_positive": 10,
+      "mean_kinematic_rmse": 0.83618,
+      "mean_absolute_gain_metres": 0.008781,
+      "mean_test_row_share": 0.6034
+    },
+    "theta_all|target_not_detected": {
+      "folds": 10,
+      "mean_gain_pct": 0.5668,
+      "median_gain_pct": 0.6023,
+      "min_gain_pct": -0.0129,
+      "folds_positive": 9,
+      "mean_kinematic_rmse": 0.60054,
+      "mean_absolute_gain_metres": 0.003415,
+      "mean_test_row_share": 0.3966
+    },
+    "theta_obs|all": {
+      "folds": 10,
+      "mean_gain_pct": 0.6506,
+      "median_gain_pct": 0.7269,
+      "min_gain_pct": -0.0051,
+      "folds_positive": 9,
+      "mean_kinematic_rmse": 0.75285,
+      "mean_absolute_gain_metres": 0.004914,
+      "mean_test_row_share": 1.0
+    },
+    "theta_obs|target_detected": {
+      "folds": 10,
+      "mean_gain_pct": 1.1837,
+      "median_gain_pct": 1.2888,
+      "min_gain_pct": 0.5091,
+      "folds_positive": 10,
+      "mean_kinematic_rmse": 0.83436,
+      "mean_absolute_gain_metres": 0.009915,
+      "mean_test_row_share": 0.6034
+    },
+    "theta_obs|target_not_detected": {
+      "folds": 10,
+      "mean_gain_pct": -0.8896,
+      "median_gain_pct": -0.7708,
+      "min_gain_pct": -1.7618,
+      "folds_positive": 1,
+      "mean_kinematic_rmse": 0.61002,
+      "mean_absolute_gain_metres": -0.005306,
+      "mean_test_row_share": 0.3966
+    }
+  },
+  "decomposition": {
+    "published_configuration": 0.9306,
+    "scoring_sample_effect_pp": 0.1195,
+    "refit_effect_on_detected_pp": 0.1336,
+    "refit_effect_on_common_rows_pp": -0.28,
+    "combined_pp": 0.2531,
+    "not_detected_rows_gain_pct": 0.5668,
+    "note": "Gains use each subset's own kinematic-null denominator; compare absolute RMSE columns before reading any difference as an effect size. Effects are not guaranteed additive."
+  },
+  "runtime_seconds": 103.6,
+  "status": "exploratory; no preregistered criterion applies"
+}

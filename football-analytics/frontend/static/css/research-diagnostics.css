@@ -1,0 +1,17 @@
+.diagnostic-controls {display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin:12px 0;}
+.diagnostic-controls label {display:grid; gap:5px; min-width:140px; max-width:100%;}
+.diagnostic-controls select {max-width:100%; min-width:0;}
+.diagnostic-case-select {flex:1;}
+.diagnostic-case-layout {display:grid; grid-template-columns:minmax(0,2fr) minmax(260px,1fr); gap:24px; align-items:start;}
+.diagnostic-case-layout>div {min-width:0;}
+#diag-case-canvas {display:block; width:100%; height:auto; aspect-ratio:105/68; background:#f6faf7;}
+#diag-endpoint-canvas {display:block;width:100%;max-width:600px;height:auto;aspect-ratio:600/260;background:#fff;}
+#diag-review-form {display:grid; gap:12px; border-left:1px solid #d9e0dc; padding-left:20px;}
+#diag-review-form label {display:grid; gap:5px;}
+#diag-review-form input,#diag-review-form textarea,#diag-review-form select {width:100%; min-width:0; box-sizing:border-box;}
+.diagnostic-figures {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px;}
+.diagnostic-figures img {width:100%; height:auto;}
+#diag-time {flex:1; min-width:90px;}
+#diag-case-context,#diag-case-quality,#diag-status {overflow-wrap:anywhere;}
+#diag-case-details {font-size:13px; overflow:auto;}
+@media(max-width:760px) {.diagnostic-case-layout,.diagnostic-figures {grid-template-columns:1fr;} #diag-review-form {border-left:0; border-top:1px solid #d9e0dc; padding:16px 0 0;} .diagnostic-controls {align-items:stretch;} .diagnostic-controls label {min-width:0; flex:1 1 160px;} #diag-case {width:100%;} }

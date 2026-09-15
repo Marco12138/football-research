@@ -334,6 +334,7 @@ function renderDefensiveFrame() {
   const payload = defensiveState.payload;
   if (!payload?.frames?.length) return;
   const frame = payload.frames[defensiveState.frameIndex];
+  FootballContext.renderContext(document.getElementById("defensive-model-context"), FootballContext.contextRows(analysisResult, payload, frame, "defensive"));
   const canvas = document.getElementById("defensive-interaction-canvas");
   const context = canvas.getContext("2d");
   drawPitchBackground(context, canvas.width, canvas.height);
@@ -355,6 +356,10 @@ function renderDefensiveFrame() {
     drawDefensivePrediction(context, canvas, frame);
   }
   if (trajectoryMode) drawTrajectoryComparison(context, canvas);
+  renderConfiguredDiagnostics(context, canvas, frame.prediction_comparison || null);
+  const defensiveLegend = document.getElementById("defensive-color-legend");
+  defensiveLegend.hidden = !document.getElementById("defensive-layer-control").checked;
+  FootballField.renderLegend(defensiveLegend, "difference", null, {home: "Home", away: "Away"});
   if (frame.ball?.observed && frame.ball.location) {
     const ball = defensiveCanvasPoint(canvas, frame.ball.location);
     context.beginPath();
@@ -516,26 +521,7 @@ function trajectoryCanvasPoint(canvas, point) {
 }
 
 function drawDefensiveControl(context, canvas, field) {
-  if (!field?.length || !field[0]?.length) return;
-  const rows = field.length;
-  const columns = field[0].length;
-  const offscreen = document.createElement("canvas");
-  offscreen.width = columns;
-  offscreen.height = rows;
-  const offContext = offscreen.getContext("2d");
-  const image = offContext.createImageData(columns, rows);
-  for (let row = 0; row < rows; row += 1) {
-    for (let column = 0; column < columns; column += 1) {
-      const color = scalarColor(Number(field[row][column]) || 0, "difference");
-      const offset = (row * columns + column) * 4;
-      image.data[offset] = color[0];
-      image.data[offset + 1] = color[1];
-      image.data[offset + 2] = color[2];
-      image.data[offset + 3] = Math.min(150, color[3]);
-    }
-  }
-  offContext.putImageData(image, 0, 0);
-  context.drawImage(offscreen, 0, 0, canvas.width, canvas.height);
+  FootballField.drawScalar(context, canvas, field, "difference");
 }
 
 function drawDefensivePlayers(context, canvas, frame) {
@@ -606,6 +592,46 @@ function drawDefensivePrediction(context, canvas, frame) {
   context.lineTo(model.x, model.y);
   context.stroke();
   context.restore();
+}
+
+/** Draw only declared three-point comparisons; never infer a missing baseline. */
+function renderConfiguredDiagnostics(context, canvas, payload) {
+  const status = document.getElementById("configured-comparison-status");
+  const bars = document.getElementById("configured-component-bars");
+  bars.replaceChildren();
+  const checked = FootballContext.validateComparison(payload);
+  if (!checked.available) { status.textContent = checked.reason; return; }
+  if (payload.analysis_id !== analysisId || payload.revision !== defensiveState.revision) {
+    status.textContent = "配置化对照与当前分析或 revision 不符，未显示";
+    return;
+  }
+  const meta = checked.metadata;
+  status.textContent = `${meta.model_config_id} · ${FootballContext.comparisonLabel(meta)} · 基线：${meta.baseline_name} · ${payload.horizon_seconds} 秒 · 方形基线 / 圆形模型 / 十字真实终点`;
+  context.save();
+  for (const [key, color, shape] of [["baseline_end", "#154d9a", "square"], ["model_end", "#b1283c", "circle"], ["actual_end", "#116849", "cross"]]) {
+    const point = payload[key];
+    const x = point.x / 120 * canvas.width, y = point.y / 80 * canvas.height;
+    context.strokeStyle = color; context.lineWidth = 3;
+    context.beginPath();
+    if (shape === "square") context.rect(x - 6, y - 6, 12, 12);
+    else if (shape === "circle") context.arc(x, y, 6, 0, Math.PI * 2);
+    else { context.moveTo(x - 7, y); context.lineTo(x + 7, y); context.moveTo(x, y - 7); context.lineTo(x, y + 7); }
+    context.stroke();
+  }
+  context.restore();
+  const components = payload.components || [];
+  if (!components.length || !payload.component_unit || !(payload.component_scale > 0)) return;
+  for (const row of components) {
+    if (![row.x, row.y].every(v => typeof v === "number" && Number.isFinite(v))) continue;
+    const line = document.createElement("div"); line.className = "model-component-row";
+    const label = document.createElement("span"); label.textContent = `${row.name} · 模型修正量`;
+    const meter = document.createElement("meter"); meter.min = 0; meter.max = payload.component_scale;
+    const norm = Math.hypot(row.x, row.y); meter.value = norm;
+    meter.setAttribute("aria-label", `${row.name} 模长 ${norm.toFixed(3)} ${payload.component_unit}`);
+    const number = document.createElement("span");
+    number.textContent = `(${row.x.toFixed(3)}, ${row.y.toFixed(3)}) ${payload.component_unit}${norm > payload.component_scale ? " · 超出条尺" : ""}`;
+    line.append(label, meter, number); bars.append(line);
+  }
 }
 
 function selectedDefensiveForce(frame) {
@@ -792,6 +818,7 @@ function scheduleDefensiveFrame() {
 
 function renderResult(result) {
   analysisResult = result;
+  FootballContext.renderContext(document.getElementById("analysis-context"), FootballContext.contextRows(result));
   message.textContent = "";
   const match = result.match;
   document.getElementById("match-title").textContent = result.provenance?.historical_proxy
@@ -1184,34 +1211,19 @@ function renderPitchControlCanvas() {
     field = selected?.layers?.control || [];
     colorMode = selected?.team === analysisResult.match.home_team ? "home" : "away";
   }
-  drawPitchControlField(context, canvas, field, colorMode);
+  const colorMaximum = payload.parameters?.model_version === "v1" && ["home", "away"].includes(view) ? 11 : 1;
+  drawPitchControlField(context, canvas, field, colorMode, colorMaximum);
+  FootballField.renderLegend(document.getElementById("pitch-control-color-legend"), colorMode, payload.parameters?.model_version, {
+    home: analysisResult.match.home_team, away: analysisResult.match.away_team,
+  }, colorMaximum);
   drawPitchLines(context, canvas.width, canvas.height);
   drawPitchControlPlayers(context, canvas, payload.players);
   drawPitchControlEvent(context, canvas, payload.frames?.[0]);
 }
 
-function drawPitchControlField(context, canvas, field, colorMode) {
+function drawPitchControlField(context, canvas, field, colorMode, maximum = 1) {
   drawPitchBackground(context, canvas.width, canvas.height);
-  if (!field?.length || !field[0]?.length) return;
-  const rows = field.length;
-  const columns = field[0].length;
-  const offscreen = document.createElement("canvas");
-  offscreen.width = columns;
-  offscreen.height = rows;
-  const offscreenContext = offscreen.getContext("2d");
-  const image = offscreenContext.createImageData(columns, rows);
-  for (let row = 0; row < rows; row += 1) {
-    for (let column = 0; column < columns; column += 1) {
-      const color = scalarColor(Number(field[row][column]) || 0, colorMode);
-      const offset = (row * columns + column) * 4;
-      image.data[offset] = color[0];
-      image.data[offset + 1] = color[1];
-      image.data[offset + 2] = color[2];
-      image.data[offset + 3] = color[3];
-    }
-  }
-  offscreenContext.putImageData(image, 0, 0);
-  context.drawImage(offscreen, 0, 0, canvas.width, canvas.height);
+  FootballField.drawScalar(context, canvas, field, colorMode, maximum);
 }
 
 function drawPitchControlPlayers(context, canvas, players) {
@@ -2018,6 +2030,7 @@ function renderAnimationFrame() {
   const manifest = animationState.manifest;
   const frame = currentFrame();
   if (!manifest || !frame) return;
+  FootballContext.renderContext(document.getElementById("analysis-context"), FootballContext.contextRows(analysisResult, manifest, frame));
   const canvas = document.getElementById("interaction-animation");
   const context = canvas.getContext("2d");
   drawPitchBackground(context, canvas.width, canvas.height);
@@ -2026,6 +2039,17 @@ function renderAnimationFrame() {
     && document.getElementById("layer-scalar").checked;
   const showVector = ["vector", "scalar_vector"].includes(displayMode)
     && document.getElementById("layer-vector").checked;
+  const teamView = document.getElementById("team-view").value;
+  const legend = document.getElementById("animation-color-legend");
+  legend.hidden = !showScalar || !frame.scalar_fields;
+  const scalarParameters = manifest.model_parameters?.scalar_field || analysisResult?.interaction_field?.parameters || {};
+  FootballField.renderLegend(legend, teamView, scalarParameters.model_version, manifest.teams);
+  const vectorLegend = document.getElementById("animation-vector-legend");
+  vectorLegend.hidden = !showVector;
+  const units = frame.vector_field?.units || manifest.model_parameters?.kinematics?.units?.velocity;
+  vectorLegend.textContent = frame.vector_field
+    ? `运动趋势向量 · ${units === "metres_per_second" ? "m/s" : "单位未声明"} · 对数长度 L = 10 ln(1 + |v|)（960像素画布） · 参考值 5 → 17.9像素 · 非真实位移`
+    : "当前帧没有可用向量，不推断运动";
   if (showScalar) drawScalarField(context, canvas, frame);
   if (frame.visible_area) {
     drawVisibleArea(context, canvas, frame.visible_area);
@@ -2181,55 +2205,23 @@ function drawDenseBallRoute(context, canvas, frame) {
 
 function drawPitchBackground(context, width, height) {
   context.clearRect(0, 0, width, height);
-  context.fillStyle = "#173f2d";
+  context.fillStyle = "#dbe9e1";
   context.fillRect(0, 0, width, height);
 }
 
 function drawScalarField(context, canvas, frame) {
   const teamView = document.getElementById("team-view").value;
   const field = frame.scalar_fields?.[teamView] || frame.scalar_fields?.difference;
-  if (!field?.length || !field[0]?.length) return;
-  const rows = field.length;
-  const columns = field[0].length;
-  const offscreen = document.createElement("canvas");
-  offscreen.width = columns;
-  offscreen.height = rows;
-  const offscreenContext = offscreen.getContext("2d");
-  const image = offscreenContext.createImageData(columns, rows);
-  for (let row = 0; row < rows; row += 1) {
-    for (let column = 0; column < columns; column += 1) {
-      const value = Number(field[row][column]) || 0;
-      const offset = (row * columns + column) * 4;
-      const color = scalarColor(value, teamView);
-      image.data[offset] = color[0];
-      image.data[offset + 1] = color[1];
-      image.data[offset + 2] = color[2];
-      image.data[offset + 3] = color[3];
-    }
-  }
-  offscreenContext.putImageData(image, 0, 0);
-  context.save();
-  context.imageSmoothingEnabled = true;
-  context.drawImage(offscreen, 0, 0, canvas.width, canvas.height);
-  context.restore();
+  FootballField.drawScalar(context, canvas, field, teamView);
 }
 
 function scalarColor(value, teamView) {
-  if (teamView === "home") {
-    return [48, 132, 232, Math.round(30 + 185 * Math.max(0, Math.min(1, value)))];
-  }
-  if (teamView === "away") {
-    return [237, 91, 91, Math.round(30 + 185 * Math.max(0, Math.min(1, value)))];
-  }
-  const bounded = Math.max(-1, Math.min(1, value));
-  return bounded >= 0
-    ? [48, 132, 232, Math.round(30 + 175 * Math.abs(bounded))]
-    : [237, 91, 91, Math.round(30 + 175 * Math.abs(bounded))];
+  return FootballField.scalarColor(value, teamView);
 }
 
 function drawPitchLines(context, width, height) {
   context.save();
-  context.strokeStyle = "rgba(255,255,255,0.82)";
+  context.strokeStyle = "rgba(30,48,43,0.85)";
   context.lineWidth = 2;
   context.strokeRect(2, 2, width - 4, height - 4);
   context.beginPath();
@@ -2336,20 +2328,17 @@ function drawVectorField(context, canvas, field) {
   const columns = field.u?.[0]?.length || 0;
   if (!rows || !columns) return;
   context.save();
-  context.strokeStyle = "rgba(255,255,255,0.82)";
-  context.fillStyle = "rgba(255,255,255,0.82)";
+  context.strokeStyle = "#172c27";
+  context.fillStyle = "#172c27";
   context.lineWidth = 1.2;
   for (let row = 0; row < rows; row += 2) {
     for (let column = 0; column < columns; column += 2) {
-      const u = Number(field.u[row][column]) || 0;
-      const v = Number(field.v[row][column]) || 0;
-      const magnitude = Number(field.magnitude[row][column]) || 0;
-      if (magnitude < 0.05) continue;
+      const glyph = FootballField.vectorGlyph(field.u[row]?.[column], field.v?.[row]?.[column], canvas.width);
+      if (!glyph) continue;
       const startX = column / Math.max(columns - 1, 1) * canvas.width;
       const startY = row / Math.max(rows - 1, 1) * canvas.height;
-      const scale = Math.min(24, 7 + magnitude * 2);
-      const endX = startX + u / magnitude * scale;
-      const endY = startY + v / magnitude * scale;
+      const endX = startX + glyph.dx;
+      const endY = startY + glyph.dy;
       drawArrow(context, startX, startY, endX, endY);
     }
   }
@@ -2358,14 +2347,15 @@ function drawVectorField(context, canvas, field) {
 
 function drawArrow(context, startX, startY, endX, endY) {
   const angle = Math.atan2(endY - startY, endX - startX);
+  const head = Math.min(5, Math.hypot(endX - startX, endY - startY) / 3);
   context.beginPath();
   context.moveTo(startX, startY);
   context.lineTo(endX, endY);
   context.stroke();
   context.beginPath();
   context.moveTo(endX, endY);
-  context.lineTo(endX - 5 * Math.cos(angle - Math.PI / 6), endY - 5 * Math.sin(angle - Math.PI / 6));
-  context.lineTo(endX - 5 * Math.cos(angle + Math.PI / 6), endY - 5 * Math.sin(angle + Math.PI / 6));
+  context.lineTo(endX - head * Math.cos(angle - Math.PI / 6), endY - head * Math.sin(angle - Math.PI / 6));
+  context.lineTo(endX - head * Math.cos(angle + Math.PI / 6), endY - head * Math.sin(angle + Math.PI / 6));
   context.closePath();
   context.fill();
 }

@@ -52,7 +52,7 @@ Group counts per game in `outputs/defensive_forces/phase1.json`.
   We adopt the same physics vocabulary (speed caps, reaction lag) but use it
   as *features*, not as a generative arrival model.
 - **Spearman et al. 2017, "Physics-Based Modeling of Pass Probabilities in
-  Soccer" (MIT SSAC)** and **Spearman 2018 "Beyond Ghosting"**: reaction-time
+  Soccer" (MIT SSAC)** and **Spearman 2018 "Beyond Expected Goals"**: reaction-time
   and acceleration constraints on off-ball movement. Our `ENV_LAG_FRAMES`
   (0.8 s) and the metrica-layer speed caps come directly from this lineage.
 - **Le, Carr, Yue & Lucey 2017, "Data-Driven Ghosting using Deep Imitation

@@ -1,0 +1,37 @@
+{
+  "source": "Metrica",
+  "target": "opponents",
+  "horizon_seconds": 1.0,
+  "scale_index": 2,
+  "max_radius_metres": 20.0,
+  "cell_metres": 2.0,
+  "ridge_alpha": 50.0,
+  "min_bin_count": 200.0,
+  "anchors": 95275,
+  "matches": 3,
+  "supported_bins": 400,
+  "observed": {
+    "solenoidal_fraction": 0.269210267000113,
+    "curl_free_fraction": 0.7307897329998869,
+    "field_energy": 0.39303803402389614
+  },
+  "conservative_null": {
+    "replicates": 200,
+    "noise_strata": 10,
+    "stratified_by": "in-radius opponent count",
+    "mean": 0.22364433889035312,
+    "p05": 0.19668175374062852,
+    "p95": 0.25101634475797907,
+    "max": 0.26451308014465125
+  },
+  "match_bootstrap": {
+    "replicates": 200,
+    "p025": 0.269210267000113,
+    "p975": 0.3842002659317613,
+    "note": "Upward-biased for this statistic; use the stratified conservative null."
+  },
+  "p_value_vs_conservative_null": 0.004975124378109453,
+  "verdict": "replicable circulation present; the field is mostly but not demonstrably fully conservative, so it may not be described as a potential-energy field without stating the residual circulation",
+  "runtime_seconds": 120.4,
+  "caveat": "Conditional on additive superposition of pairwise effects (docs/model-derivation.md step 2)."
+}

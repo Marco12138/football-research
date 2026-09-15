@@ -1,0 +1,30 @@
+{
+  "source": "SkillCorner",
+  "horizon_seconds": 1.0,
+  "scale_index": 2,
+  "folds": 10,
+  "variants": {
+    "group_only_null": {
+      "mean_gain_pct": 0.9306,
+      "median_gain_pct": 0.9872,
+      "min_gain_pct": 0.5006,
+      "folds_positive": 10,
+      "folds": 10,
+      "mean_null_rmse": 0.75107,
+      "mean_absolute_gain_metres": 0.006981
+    },
+    "group_x_state_null": {
+      "mean_gain_pct": 0.8972,
+      "median_gain_pct": 0.938,
+      "min_gain_pct": 0.52,
+      "folds_positive": 10,
+      "folds": 10,
+      "mean_null_rmse": 0.74812,
+      "mean_absolute_gain_metres": 0.006703
+    }
+  },
+  "status": "exploratory; no preregistered criterion applies",
+  "state_conditional_kinematics_share_pp": 0.0334,
+  "remaining_share_of_published": 0.9641,
+  "note": "The group-only variant reproduces the published configuration. Any drop in the group-by-state variant is gain the interaction terms were taking from conditioning the baseline lacked, not from opponent geometry."
+}

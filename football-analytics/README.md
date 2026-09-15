@@ -278,7 +278,33 @@ bootstrap 95% 区间为 `0.80%–1.05%`。由于 SkillCorner 平均改善未达�
 区间和失败项见 [docs/strong-kinematic-null-results.md](docs/strong-kinematic-null-results.md)，
 网站研究页为 `/research/strong-kinematic-null`。
 
+**2026-09-11 覆盖审计更正**：上述历史预测结果未重算、未覆盖。新审计区分
+有限坐标与供应商真实探测，并修复并列秩相关性；现有 SkillCorner 十场的
+探测人数与球到最近球门距离相关为 `0.075–0.384`，不能继续声称“已排除
+覆盖偏差”。Metrica 缺少逐点探测标记，探测率记为未知。13 场逐场表、公式、
+输出路径、复现命令及未完成项见
+[覆盖审计 v2 更正报告](docs/reports/2026-09-11-coverage-audit-correction.md)。
+该审计不计算预测增益、不自动判定准入，也不改变历史九场协议的待冻结状态。
+
+**2026-09-12 对齐比较审查修正**：A/B/C 保持独立；B 未把旧交互修正加到
+新基线上，不能解释为已证明“重复计数”。分层辅助脚本已修正缺失探测标记
+误记为100%的问题；旧根目录结果不覆盖，其中无标记来源的探测字段不可继续
+用于推断。后续运行写入新的时间戳目录，JSON 中未知为 null。详见
+[本轮更正、测试与未完成项](docs/reports/2026-09-12-aligned-comparison-audit-correction.md)
+及[修订开发计划（尚未冻结）](docs/development-plan-2026-09-12.md)。
+
 ### SkillCorner 十场跟踪样例
+
+**P1 发布更正（2026-09-12）**：历史 1.120% / 0.931% 明确标为 A 原规格口径，
+研究页追加 B/C 探索性对照、逐场绝对误差与比赛重采样区间。C 不代表 P3 已完成，
+默认模型不变，严格置换仍未通过。详见
+[P1 更正与发布记录](docs/reports/2026-09-12-p1-publication-correction.md)。
+
+**显示更新（2026-09-12，P1 更正后已发布）**：分析页已加入当前数据/模型/比较口径栏，
+修复标量色标、等值线和大向量长度饱和；三点预测对照只接受明确配置的后续产物。
+未声明的历史配置不自动标为 C。测试、浏览器验收与 P5 冻结前审查见
+[本地场编码与口径报告](docs/reports/2026-09-12-field-context-and-permutation-review.md)。
+正式站点与 GitHub 已同步本轮发布文件；详情见[发布回执](docs/reports/2026-09-12-public-release-receipt.md)。
 
 固定开源版本中的 10 场 A-League 广播 tracking 已纳入独立来源层验证，
 比赛 ID 为 `1886347`、`1899585`、`1925299`、`1953632`、`1996435`、
@@ -967,6 +993,39 @@ MVP 保留可读 JSON 以便科研复核，二进制格式和 Web Worker 只在�
 13 个逐场留出结果、单因子隔离、时距形状、经验范围和未通过的严格闸门。
 
 ## 测试
+
+### 2026-09-15 强基线收尾与目标点可行性
+
+研究入口新增[目标点结果与12个预定案例](https://football-research-neon.vercel.app/research/strong-kinematic-null?lang=zh-CN#target-dynamics-workspace)。
+先行提交的探索性协议为 `509510c`；旧 P2 没有被自动冻结，默认模型未改。
+
+- 旧线 E（状态条件化强运动学＋训练折联合截距，再拟合匹配交互）：Metrica 三场留出等折改善 **0.411%**；SkillCorner 十场为 **0.442%**，两源分开。
+- 新线仅用 Metrica：保留速度的冻结目标二阶系统，跨1/2/3秒共享参数，全部模型使用相同行。
+- 3秒多锚点对同结构阵型目标仅改善 **0.028%**，对强运动学＋截距反而更差 **7.211%**。预设投入门槛未通过，暂停扩大模型，不隐藏失败结果。
+
+完整公式、逐场结果与未完成项见[实验说明](docs/target-dynamics-feasibility.md)，
+原始结果包见 `outputs/target_dynamics/20260915-target-feasibility-v1/`。
+新增只读 API `/api/football/evaluation/target-dynamics`，单案例与CSV分开加载并以内容哈希校验缓存。
+本轮完整测试 **276项通过**，另有桌面1440px、手机390px的真实页面交互验证。
+独立本地验证使用8015，不占用已有8012/8013。
+
+### 2026-09-14 追加研究诊断
+
+现有强运动学研究页已追加方向 MSE、轨迹重建、预处理敏感性及 24 个单球员案例。
+真实运行范围为 Metrica 3 场与 SkillCorner 10 场；A 仍是冻结主口径，C 仅作
+探索性对照，没有更新默认模型或通过门槛。两导师真实复核仍待完成。
+
+说明与复现见 [docs/research-diagnostics.md](docs/research-diagnostics.md)，
+逐场结果见 [诊断报告](outputs/research_diagnostics/20260914-diagnostics-v1a/report.md)。
+新本地诊断服务使用 8013，未替换现有 8012；本轮完整测试为 258 项通过。
+
+```bash
+python -m pip install -e '.[research,test]'
+python scripts/run_research_diagnostics.py --run-id NEW_UNIQUE_RUN_ID
+```
+
+新运行标识不得与旧结果重名；原始数据、冻结协议及历史结果保留。以下是既有
+测试说明，历史测试数量不代表本轮测试总数。
 
 ```bash
 python -m pytest

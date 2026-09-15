@@ -1,0 +1,34 @@
+{
+  "source": "SkillCorner",
+  "horizon_seconds": 1.0,
+  "scale_index": 2,
+  "scene_floor": 0.75,
+  "folds": 10,
+  "by_anchor_set": {
+    "all": {
+      "folds_scored": 10,
+      "mean_gain_pct": 0.9306,
+      "median_gain_pct": 0.9872,
+      "min_gain_pct": 0.5006,
+      "folds_positive": 10,
+      "mean_anchor_share": 1.0
+    },
+    "target_observed": {
+      "folds_scored": 10,
+      "mean_gain_pct": 1.1837,
+      "median_gain_pct": 1.2888,
+      "min_gain_pct": 0.5091,
+      "folds_positive": 10,
+      "mean_anchor_share": 0.6034
+    },
+    "target_and_scene": {
+      "folds_scored": 10,
+      "mean_gain_pct": 0.9455,
+      "median_gain_pct": 1.117,
+      "min_gain_pct": 0.3607,
+      "folds_positive": 10,
+      "mean_anchor_share": 0.2749
+    }
+  },
+  "runtime_seconds": 108.0
+}

@@ -123,7 +123,8 @@ function renderStrongNull() {
   document.getElementById("strong-skillcorner-effect").textContent = strongPercent(skill.mean_relative_improvement);
   document.getElementById("strong-positive-folds").textContent = `${metrica.positive_folds}/3 · ${skill.positive_folds}/10`;
   document.getElementById("strong-gate").textContent = payload.strict_primary_gate_passed ? "通过" : "未通过";
-  document.getElementById("strong-null-release").innerHTML = `<strong>当前结论：</strong><span>${payload.strict_primary_gate_passed ? "全部预注册闸门通过。" : "空间交互在两个来源中方向稳定，但 SkillCorner 平均 0.93% 未达到预注册 1% 门槛，且严格原始环境置换尚未完成；不能发布跨来源通过结论。"}</span>`;
+  document.getElementById("strong-null-release").textContent = payload.publication_correction?.notice || "历史数字为 A 原规格口径；更正数据暂不可用，不推定 C 结果或切换默认模型。";
+  renderComparisonCorrection(payload.publication_correction);
 
   const modelRows = payload.horizon_comparison.filter((row) => row.source === source && Math.abs(Number(row.horizon_seconds) - horizon) < 1e-6);
   const ordered = Object.keys(MODEL_LABELS).map((name) => modelRows.find((row) => row.model === name)).filter(Boolean);
@@ -162,6 +163,19 @@ function renderStrongNull() {
   ].join("");
   document.getElementById("strong-uncertainty-table").innerHTML = uncertainty.map((row) => `<tr><td>${strongEscape(row.source)}</td><td>${Number(row.horizon_seconds).toFixed(1)} 秒</td><td>${Number(row.mean_radius_metres).toFixed(3)} m</td><td>${strongPercent(row.mean_actual_coverage, 1)}</td><td>${row.passed_cells}/${row.cell_count}${row.passed_cells === row.cell_count ? " · 通过" : " · 部分未通过"}</td></tr>`).join("");
   document.getElementById("strong-limitations").innerHTML = payload.limitations.map((item) => `<li>${strongEscape(item)}</li>`).join("");
+}
+
+function renderComparisonCorrection(correction) {
+  const note = document.getElementById("comparison-correction-note");
+  if (!correction) { note.textContent = "口径更正数据未提供；历史 A 结果不得称为 C。"; return; }
+  note.textContent = `${correction.correction_id} · 已有留出行的探索性汇总 · 区间为比赛层重采样绝对改善，不重新拟合；逐场区间未重算。`;
+  document.getElementById("comparison-correction-summary").innerHTML = correction.summaries.filter(r => r.state === "__all__").map(row => {
+    const definition = correction.definitions[row.comparison];
+    const ci = row.match_bootstrap_gain_ci;
+    return `<tr><td>${strongEscape(row.source)} · ${strongEscape(row.comparison)} ${strongEscape(definition.label)}</td><td>${strongEscape(definition.baseline)} → ${strongEscape(definition.candidate)}</td><td>${strongMetres(row.baseline_rmse, 5)}</td><td>${strongMetres(row.candidate_rmse, 5)}</td><td>${strongMetres(row.absolute_gain_metres, 5)}</td><td>${row.mean_fold_gain_pct?.toFixed(3) ?? "--"}%</td><td>${ci ? `${strongMetres(ci[0], 5)} 至 ${strongMetres(ci[1], 5)}` : "不足"}</td></tr>`;
+  }).join("");
+  document.getElementById("comparison-correction-rows").innerHTML = correction.rows.map(row => `<tr><td>${strongEscape(row.source)} / ${strongEscape(row.test_match)}</td><td>${strongEscape(row.state)} / ${strongEscape(row.comparison)}</td><td>${strongMetres(row.baseline_rmse, 5)}</td><td>${strongMetres(row.candidate_rmse, 5)}</td><td>${strongMetres(row.absolute_gain_metres, 5)}</td><td>${row.gain_pct?.toFixed(3) ?? "--"}%</td><td>${strongEscape(row.status)} / ${row.rows}</td></tr>`).join("");
+  document.getElementById("comparison-correction-limitations").innerHTML = correction.limitations.map(text => `<li>${strongEscape(text)}</li>`).join("");
 }
 
 async function loadStrongNull() {

@@ -1,0 +1,84 @@
+{
+  "schema_version": "coverage-audit-v2",
+  "source": "Metrica",
+  "match_id": "sample-game-3",
+  "frames": 143761,
+  "fps": 25.0,
+  "roster_players_including_substitutes": 35,
+  "on_pitch_expected_count": null,
+  "on_pitch_expected_status": "unavailable",
+  "parameters": {
+    "pitch_length": 105.0,
+    "pitch_width": 68.0,
+    "min_pairs": 32
+  },
+  "observation_status": "unavailable",
+  "cohorts": {
+    "all_loaded_frames": 143761,
+    "player_coordinates_available": 143761,
+    "no_player_coordinates": 0,
+    "player_and_ball_coordinates_available": 97436,
+    "ball_coordinates_available": 97436
+  },
+  "coverage_available": {
+    "all_frames": {
+      "frames": 143761,
+      "mean": 22.0,
+      "median": 22.0,
+      "p05": 22.0,
+      "histogram": {
+        "22": 143761
+      }
+    },
+    "available_frames": {
+      "frames": 143761,
+      "mean": 22.0,
+      "median": 22.0,
+      "p05": 22.0,
+      "histogram": {
+        "22": 143761
+      }
+    }
+  },
+  "coverage_detected": {
+    "status": "unavailable",
+    "detected_share_of_finite": null
+  },
+  "team_available_counts": {
+    "status": "ok",
+    "frames": 143761,
+    "team_order": [
+      "Away",
+      "Home"
+    ],
+    "per_team_mean": {
+      "Away": 11.0,
+      "Home": 11.0
+    },
+    "signed_mean_gap": 0.0,
+    "absolute_mean_gap": 0.0,
+    "mean_absolute_frame_gap": 0.0,
+    "p95_absolute_frame_gap": 0.0
+  },
+  "team_detected_counts": {
+    "status": "unavailable"
+  },
+  "missingness_associations": {
+    "status": "unavailable",
+    "count_basis": "provider_detected_with_finite_xy",
+    "cohort": "player_and_ball_coordinates_available"
+  },
+  "admission": {
+    "status": "not_evaluated",
+    "reason": "Requires a separately frozen valid protocol"
+  },
+  "limitations": [
+    "Coverage is descriptive; a small correlation does not establish random missingness.",
+    "No admission decision or prediction error is computed by this audit.",
+    "Roster includes substitutes; active-player and full-team coverage are unknown.",
+    "Provider detection is not error-free ground truth; smoothing settings are not audited.",
+    "Correlations condition on available player and ball coordinates, not all match time.",
+    "Ball coordinate availability does not establish provider detection of the ball.",
+    "Provider detection flags are unavailable, not all-observed."
+  ]
+}

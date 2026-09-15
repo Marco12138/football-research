@@ -13,6 +13,8 @@ from fastapi.templating import Jinja2Templates
 from football_analytics.providers import DATASET_CATALOG
 
 from .api import datasets_router, evaluation_router, router as analyses_router
+from .api.research_diagnostics import router as diagnostics_router
+from .api.target_dynamics import router as target_dynamics_router
 from .build_info import APP_VERSION, collect_build_info
 from .database import create_database
 from .cloud_seed import SEED_ANALYSES, bootstrap_cloud_seed
@@ -61,6 +63,8 @@ app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=5)
 app.include_router(analyses_router)
 app.include_router(datasets_router)
 app.include_router(evaluation_router)
+app.include_router(diagnostics_router)
+app.include_router(target_dynamics_router)
 
 frontend_root = settings.project_root / "frontend"
 templates = Jinja2Templates(directory=str(frontend_root / "templates"))

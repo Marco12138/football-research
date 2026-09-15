@@ -1,0 +1,301 @@
+﻿test_match,train_matches,model,cell,status,sample_count,gamma,kappa,weights,training_mse,anchor_rank,anchor_condition_number
+sample-game-1,sample-game-2+sample-game-3,region,center_back,ok,15147,0.22990416982742073,0.018958006036111096,[1.0],9.523456993215708,0,
+sample-game-1,sample-game-2+sample-game-3,region,center_back|high_press,ok,2870,0.1625996582102537,0.010999301306779372,[1.0],7.298201612898235,0,
+sample-game-1,sample-game-2+sample-game-3,region,center_back|mid_low_block,ok,7934,0.21842263900748754,0.025743743985845745,[1.0],9.95435545706429,0,
+sample-game-1,sample-game-2+sample-game-3,region,center_back|defensive_transition,ok,3418,0.23012972814274313,0.018381892096214828,[1.0],9.261312397490656,0,
+sample-game-1,sample-game-2+sample-game-3,region,center_back|box_defense,ok,925,0.3656802367953573,0.04597139864310995,[1.0],10.788812105741576,0,
+sample-game-1,sample-game-2+sample-game-3,region,fullback,ok,11849,0.23980831751304127,0.013614411742944565,[1.0],9.949780359514989,0,
+sample-game-1,sample-game-2+sample-game-3,region,fullback|high_press,ok,2298,0.19185541653022256,0.007694099590860127,[1.0],7.3692885695548584,0,
+sample-game-1,sample-game-2+sample-game-3,region,fullback|mid_low_block,ok,6230,0.22516497038032146,0.010602127575594675,[1.0],10.024704880800527,0,
+sample-game-1,sample-game-2+sample-game-3,region,fullback|defensive_transition,ok,2616,0.24164968712165671,0.01834496387317511,[1.0],10.899405418457112,0,
+sample-game-1,sample-game-2+sample-game-3,region,fullback|box_defense,ok,705,0.36766131450488343,0.02092278843928009,[1.0],11.505035185424276,0,
+sample-game-1,sample-game-2+sample-game-3,region,midfielder,ok,20802,0.2148891948483249,0.01689587396068899,[1.0],11.607401878612412,0,
+sample-game-1,sample-game-2+sample-game-3,region,midfielder|high_press,ok,3917,0.2007879625909564,0.01745798997986827,[1.0],10.498362530582503,0,
+sample-game-1,sample-game-2+sample-game-3,region,midfielder|mid_low_block,ok,10928,0.2003084996357986,0.01324339292495957,[1.0],11.651855975997327,0,
+sample-game-1,sample-game-2+sample-game-3,region,midfielder|defensive_transition,ok,4673,0.2691245436815802,0.020019385204094547,[1.0],12.886658341957931,0,
+sample-game-1,sample-game-2+sample-game-3,region,midfielder|box_defense,ok,1284,0.22519103494245313,0.019995036525939258,[1.0],8.66341978577475,0,
+sample-game-1,sample-game-2+sample-game-3,region,winger,ok,10681,0.2347369691855098,0.00985429749377676,[1.0],9.8405723841009,0,
+sample-game-1,sample-game-2+sample-game-3,region,winger|high_press,ok,2131,0.233594554894377,0.01927215173309094,[1.0],10.336016026566844,0,
+sample-game-1,sample-game-2+sample-game-3,region,winger|mid_low_block,ok,5560,0.22509560153372862,0.006118144035251675,[1.0],9.129625056913332,0,
+sample-game-1,sample-game-2+sample-game-3,region,winger|defensive_transition,ok,2373,0.29123562327394986,0.01385578051593104,[1.0],11.829785563299083,0,
+sample-game-1,sample-game-2+sample-game-3,region,winger|box_defense,ok,617,0.15418359057916048,0.01137037497988539,[1.0],6.380118488852834,0,
+sample-game-1,sample-game-2+sample-game-3,region,forward,ok,8636,0.23391371209654616,0.010643822696855982,[1.0],8.775708661290386,0,
+sample-game-1,sample-game-2+sample-game-3,region,forward|high_press,ok,1657,0.23623634568369667,0.03007751052399094,[1.0],10.448397140924499,0,
+sample-game-1,sample-game-2+sample-game-3,region,forward|mid_low_block,ok,4519,0.19490027731698464,0.005843730055960533,[1.0],7.466967067377785,0,
+sample-game-1,sample-game-2+sample-game-3,region,forward|defensive_transition,ok,1936,0.34633393131081674,0.017098484769819226,[1.0],10.527029630529796,0,
+sample-game-1,sample-game-2+sample-game-3,region,forward|box_defense,ok,524,0.16739710978680428,0.008205390796311806,[1.0],4.860868561611217,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,center_back,ok,15147,0.23065397940081572,0.0,[1.0],10.36579983563873,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,center_back|high_press,ok,2870,0.15859001487190807,0.0,[1.0],7.878309975519187,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,center_back|mid_low_block,ok,7934,0.2114760057065171,3.942885786631125e-17,[1.0],10.716449839047527,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,center_back|defensive_transition,ok,3418,0.23179027106157832,4.856309074004282e-16,[1.0],10.611305447308647,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,center_back|box_defense,ok,925,0.493481437503877,0.005228309969844761,[1.0],11.839403255969652,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,fullback,ok,11849,0.2321211431970633,0.0,[1.0],10.561718625861735,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,fullback|high_press,ok,2298,0.17327845791343138,0.0,[1.0],7.658691050356841,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,fullback|mid_low_block,ok,6230,0.22337126176588856,2.2391069738567495e-14,[1.0],10.257872928114011,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,fullback|defensive_transition,ok,2616,0.20499436864079695,1.0602697583836167e-19,[1.0],12.706608901172936,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,fullback|box_defense,ok,705,0.4372570186581594,0.001890863516255143,[1.0],12.28367163000894,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,midfielder,ok,20802,0.23263709065718924,0.0,[1.0],12.306951861090662,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,midfielder|high_press,ok,3917,0.2015408283939761,0.0,[1.0],11.36805625078432,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,midfielder|mid_low_block,ok,10928,0.21258745624190079,0.0,[1.0],11.944634636297451,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,midfielder|defensive_transition,ok,4673,0.27940188255702275,0.000956294164574666,[1.0],14.165457009138057,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,midfielder|box_defense,ok,1284,0.35778740056452185,0.005654214709317101,[1.0],10.02444525432596,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,winger,ok,10681,0.25483453752582425,0.0016748702328048118,[1.0],10.116520658558025,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,winger|high_press,ok,2131,0.24086703196696643,0.0,[1.0],11.052977890509283,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,winger|mid_low_block,ok,5560,0.24006836366852552,0.001209855712490538,[1.0],9.229764824845006,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,winger|defensive_transition,ok,2373,0.31044636135447135,0.006568892890993425,[1.0],12.307220685679567,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,winger|box_defense,ok,617,0.27045978521260977,0.0023240600565245517,[1.0],7.122492535144374,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,forward,ok,8636,0.2641592204620376,0.004940566167335546,[1.0],9.026544483035346,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,forward|high_press,ok,1657,0.24862566224274465,0.002331323674875683,[1.0],11.57961546607415,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,forward|mid_low_block,ok,4519,0.21280673527313024,0.002371889834795246,[1.0],7.547891551650234,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,forward|defensive_transition,ok,1936,0.38554993466961984,0.01184945483966517,[1.0],11.034095540673661,0,
+sample-game-1,sample-game-2+sample-game-3,ball_only,forward|box_defense,ok,524,0.2695466919613497,0.0031139020770211442,[1.0],5.2305573423133565,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,center_back,ok,15147,0.23065382730770898,9.746479245098135e-17,[1.0],10.365799835638427,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,center_back|high_press,ok,2870,0.15858997610951595,0.0,[1.0],7.878309975519187,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,center_back|mid_low_block,ok,7934,0.21147629413233657,0.0,[1.0],10.716449839046618,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,center_back|defensive_transition,ok,3418,0.23179002888205025,0.0,[1.0],10.611305447307435,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,center_back|box_defense,ok,925,0.4950221662731361,0.0,[1.0],11.868051375158757,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,fullback,ok,11849,0.23212117912321614,1.8236911703841752e-18,[1.0],10.561718625861735,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,fullback|high_press,ok,2298,0.17327857957828743,1.2636338927575163e-14,[1.0],7.658691050357144,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,fullback|mid_low_block,ok,6230,0.22337080065923817,5.290218737758277e-17,[1.0],10.257872928112798,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,fullback|defensive_transition,ok,2616,0.20466081201321498,0.0012623102498510266,[1.0],12.70559155807041,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,fullback|box_defense,ok,705,0.4348174652656924,0.0,[1.0],12.288932476141175,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,midfielder,ok,20802,0.2326364411817972,0.0,[1.0],12.306951861086418,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,midfielder|high_press,ok,3917,0.20154059436994873,0.0,[1.0],11.368056250783715,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,midfielder|mid_low_block,ok,10928,0.2125876757168372,2.4216119069281468e-18,[1.0],11.944634636296541,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,midfielder|defensive_transition,ok,4673,0.2741497891527273,0.003924332382548497,[1.0],14.163235161640538,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,midfielder|box_defense,ok,1284,0.3420154852511069,0.0,[1.0],10.073674347164038,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,winger,ok,10681,0.25015891575595905,5.200240734251457e-18,[1.0],10.123793241621874,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,winger|high_press,ok,2131,0.24086729362216575,0.0,[1.0],11.052977890509586,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,winger|mid_low_block,ok,5560,0.23646860986303597,0.0,[1.0],9.2333774819593,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,winger|defensive_transition,ok,2373,0.2895737948891679,0.005533821189211439,[1.0],12.395742353164374,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,winger|box_defense,ok,617,0.2544068347271252,0.0,[1.0],7.142325086504873,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,forward,ok,8636,0.2476141005324236,2.5688240837006874e-17,[1.0],9.077310213238283,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,forward|high_press,ok,1657,0.24383680062979698,0.0021199304824699645,[1.0],11.587168907137615,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,forward|mid_low_block,ok,4519,0.2027798328457363,0.0,[1.0],7.559311776931888,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,forward|defensive_transition,ok,1936,0.3534986556998935,0.006190827119386998,[1.0],11.251929625388888,0,
+sample-game-1,sample-game-2+sample-game-3,opponent_only,forward|box_defense,ok,524,0.23794515098430397,0.004047319965951473,[1.0],5.273347815380778,0,
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,center_back,ok,15147,0.23330772273513573,0.023277278776887372,"[0.894717385776244, 0.10528261422375593, 0.0]",9.506019542750437,2,3.889183553919826
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,center_back|high_press,ok,2870,0.16420026572900864,0.01674074892038537,"[0.7692605490013491, 0.09917317583716455, 0.13156627516148628]",7.286647016716567,2,5.6362172939200414
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,center_back|mid_low_block,ok,7934,0.2184226386312237,0.025743759332836656,"[1.0, 0.0, 0.0]",9.954355457069141,2,3.1598179446195975
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,center_back|defensive_transition,ok,3418,0.24553082517089092,0.024875024936695547,"[0.836644109710391, 0.16335589028960892, 6.290105759346496e-18]",9.213897256867313,2,4.044544368139351
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,center_back|box_defense,ok,925,0.36568088698678086,0.0459713064691412,"[1.0, 2.039269486961898e-17, 4.5762677850917725e-17]",10.788812105758248,2,1.9134326957085697
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,fullback,ok,11849,0.23980820207431852,0.01361441279938091,"[0.9999999999999997, 6.136925094182677e-16, 0.0]",9.949780359498618,2,2.3641715953456277
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,fullback|high_press,ok,2298,0.19185507357146664,0.007694084977101157,"[1.0, 0.0, 0.0]",7.369288569574262,2,3.1079174606608704
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,fullback|mid_low_block,ok,6230,0.2251646568304808,0.010602114431956806,"[0.9999999999999993, 0.0, 2.048645112752325e-15]",10.024704880797799,2,1.6979239820418537
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,fullback|defensive_transition,ok,2616,0.24164986027148683,0.018344980778573532,"[1.0, 3.718390554497355e-17, 1.480112709212424e-17]",10.899405418457112,2,2.977905342787517
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,fullback|box_defense,ok,705,0.3676612145958043,0.020922774496662796,"[0.9999999999999999, 0.0, 6.567065779887086e-17]",11.505035185420942,2,2.132300782242722
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,midfielder,ok,20802,0.21488909823366426,0.016895849815144394,"[1.0, 1.0278865635775131e-16, 0.0]",11.60740187861605,2,2.098991195677491
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,midfielder|high_press,ok,3917,0.20078861435032405,0.01745801242626245,"[1.0, 3.963708937839272e-18, 3.5635379831468623e-17]",10.498362530617063,2,2.6501966694968235
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,midfielder|mid_low_block,ok,10928,0.20030844039615767,0.01324341851995465,"[1.0, 0.0, 3.4160831873564106e-16]",11.651855975979137,2,1.4908852764501492
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,midfielder|defensive_transition,ok,4673,0.2691248936886751,0.020019359833220993,"[1.0, 3.340313429704979e-18, 4.441749793420082e-17]",12.886658341945198,2,2.577242732891028
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,midfielder|box_defense,ok,1284,0.22852126629488811,0.021047927025597463,"[0.9476025881495054, 0.05239741185049459, 6.209830270519222e-19]",8.661207840311059,2,3.331436575725599
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,winger,ok,10681,0.23473700737242412,0.009854308728570974,"[1.0, 0.0, 0.0]",9.840572384103629,2,1.9590902790840632
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,winger|high_press,ok,2131,0.23359458439989486,0.01927217830841962,"[1.0, 0.0, 7.98678897378752e-17]",10.33601602656654,2,1.4281750606759986
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,winger|mid_low_block,ok,5560,0.225095866607373,0.006118155462563861,"[1.0, 0.0, 1.5964809779712563e-17]",9.129625056901205,2,1.8430199550577957
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,winger|defensive_transition,ok,2373,0.29780340753244455,0.015992336062715128,"[0.8357141375756145, 0.16428586242438548, 1.6477522976869695e-18]",11.81539288808411,2,2.243384157338188
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,winger|box_defense,ok,617,0.1639571698205965,0.015873556015073665,"[0.7273989083990655, 0.11122656911950145, 0.161374522481433]",6.363757372516981,2,3.5225888225462985
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,forward,ok,8636,0.24835271059024594,0.014910464153607628,"[0.7110516096099676, 0.2889483903900324, 3.606395902469681e-23]",8.736686692703794,2,2.5030647208998644
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,forward|high_press,ok,1657,0.2362366312771301,0.03007749092157425,"[1.0, 1.3063895956907714e-17, 0.0]",10.448397140926014,2,1.678933563450789
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,forward|mid_low_block,ok,4519,0.20159450042649654,0.007257143628875964,"[0.7872437961481186, 0.21275620385188146, 0.0]",7.46214037785406,2,2.382929708417646
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,forward|defensive_transition,ok,1936,0.3698935434829556,0.02792260478925514,"[0.6125074779001863, 0.3874925220998137, 1.109901982285523e-17]",10.34019614265435,2,2.7257258310275927
+sample-game-1,sample-game-2+sample-game-3,multi_anchor,forward|box_defense,ok,524,0.19978999204274095,0.017322014073300605,"[0.5576003535851773, 0.29713722249997565, 0.14526242391484695]",4.7203106180313625,2,3.7854649158474585
+sample-game-2,sample-game-1+sample-game-3,region,center_back,ok,15732,0.23288391762387675,0.018224636926568193,[1.0],9.581155652535926,0,
+sample-game-2,sample-game-1+sample-game-3,region,center_back|high_press,ok,3493,0.17512622541376865,0.010926204584345468,[1.0],6.99966576719756,0,
+sample-game-2,sample-game-1+sample-game-3,region,center_back|mid_low_block,ok,7601,0.21377839332679277,0.02504605845869513,[1.0],10.240871513724414,0,
+sample-game-2,sample-game-1+sample-game-3,region,center_back|defensive_transition,ok,3529,0.22944814760363988,0.017719175606269632,[1.0],9.406568713128763,0,
+sample-game-2,sample-game-1+sample-game-3,region,center_back|box_defense,ok,1109,0.3851531413737212,0.04403111309057676,[1.0],10.790259426670369,0,
+sample-game-2,sample-game-1+sample-game-3,region,fullback,ok,11307,0.23070641499219738,0.013393588512067288,[1.0],9.871571020822861,0,
+sample-game-2,sample-game-1+sample-game-3,region,fullback|high_press,ok,2385,0.1695172854814351,0.008692071790888984,[1.0],6.8158917020755325,0,
+sample-game-2,sample-game-1+sample-game-3,region,fullback|mid_low_block,ok,5666,0.21572091392076767,0.010659657689353034,[1.0],10.531019889386698,0,
+sample-game-2,sample-game-1+sample-game-3,region,fullback|defensive_transition,ok,2556,0.24611917749146742,0.017627743903624392,[1.0],10.727624444970084,0,
+sample-game-2,sample-game-1+sample-game-3,region,fullback|box_defense,ok,700,0.33561970190166274,0.0194472681031062,[1.0],10.37217451412774,0,
+sample-game-2,sample-game-1+sample-game-3,region,midfielder,ok,20732,0.20310066967618992,0.01744387232429196,[1.0],11.483137387363058,0,
+sample-game-2,sample-game-1+sample-game-3,region,midfielder|high_press,ok,4246,0.18500248130297225,0.01888291087049847,[1.0],10.302720585909507,0,
+sample-game-2,sample-game-1+sample-game-3,region,midfielder|mid_low_block,ok,10257,0.18834385351303207,0.014078985355311685,[1.0],11.759304378025263,0,
+sample-game-2,sample-game-1+sample-game-3,region,midfielder|defensive_transition,ok,4790,0.24836669375653325,0.01887061370984308,[1.0],12.461547902779179,0,
+sample-game-2,sample-game-1+sample-game-3,region,midfielder|box_defense,ok,1439,0.22773944726784517,0.019438838188684596,[1.0],8.767979590371397,0,
+sample-game-2,sample-game-1+sample-game-3,region,winger,ok,10591,0.22674291638438804,0.010832931893958316,[1.0],9.683279846487494,0,
+sample-game-2,sample-game-1+sample-game-3,region,winger|high_press,ok,2307,0.22617294607303964,0.01878641804108174,[1.0],10.081372852045812,0,
+sample-game-2,sample-game-1+sample-game-3,region,winger|mid_low_block,ok,5288,0.20969256524558735,0.007038612915639596,[1.0],9.155417677852407,0,
+sample-game-2,sample-game-1+sample-game-3,region,winger|defensive_transition,ok,2364,0.29261651303612657,0.01570836927471347,[1.0],11.21919132587694,0,
+sample-game-2,sample-game-1+sample-game-3,region,winger|box_defense,ok,632,0.1813944288063961,0.009020697787020717,[1.0],5.60787027884453,0,
+sample-game-2,sample-game-1+sample-game-3,region,forward,ok,8291,0.2392603941602648,0.012178790808197318,[1.0],9.626650147979186,0,
+sample-game-2,sample-game-1+sample-game-3,region,forward|high_press,ok,1600,0.2323925810627263,0.03211505264205845,[1.0],11.79182067242285,0,
+sample-game-2,sample-game-1+sample-game-3,region,forward|mid_low_block,ok,4228,0.20227073297045092,0.006570277837487198,[1.0],8.252650886009482,0,
+sample-game-2,sample-game-1+sample-game-3,region,forward|defensive_transition,ok,1910,0.35054069169897567,0.02002226524016772,[1.0],11.368485996660942,0,
+sample-game-2,sample-game-1+sample-game-3,region,forward|box_defense,ok,553,0.1974778232107839,0.008085014994250244,[1.0],4.503632936890729,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,center_back,ok,15732,0.2325649046014741,2.842170942626202e-14,[1.0],10.41053019619479,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,center_back|high_press,ok,3493,0.1723129719356665,0.0,[1.0],7.570313420981468,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,center_back|mid_low_block,ok,7601,0.19799789555989508,0.0,[1.0],11.047289776879856,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,center_back|defensive_transition,ok,3529,0.24009762259498948,0.0,[1.0],10.621669846032091,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,center_back|box_defense,ok,1109,0.5041798535981992,0.006394797798132933,[1.0],11.76978114531903,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,fullback,ok,11307,0.2192412761611385,6.99348600924227e-19,[1.0],10.52581997004169,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,fullback|high_press,ok,2385,0.14100390900885973,0.0,[1.0],7.230247178726131,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,fullback|mid_low_block,ok,5666,0.2106033644871457,0.0,[1.0],10.793434817442176,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,fullback|defensive_transition,ok,2556,0.21596497352191438,0.0,[1.0],12.426048642395472,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,fullback|box_defense,ok,700,0.39621691371983303,0.0030185553112910945,[1.0],11.073275419182513,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,midfielder,ok,20732,0.2213844821085911,0.0,[1.0],12.267255657404045,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,midfielder|high_press,ok,4246,0.18752169215326955,1.2116973610584244e-13,[1.0],11.398931022762858,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,midfielder|mid_low_block,ok,10257,0.20035273356481498,2.2014060217499942e-16,[1.0],12.10464430728492,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,midfielder|defensive_transition,ok,4790,0.26261645333555184,0.0,[1.0],13.619714403910317,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,midfielder|box_defense,ok,1439,0.35681368806014696,0.007997092862212257,[1.0],10.057047838055647,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,winger,ok,10591,0.24893537456396503,0.002716223439865407,[1.0],10.010133486344179,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,winger|high_press,ok,2307,0.22634111349517583,4.328517315550075e-14,[1.0],10.83019628407419,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,winger|mid_low_block,ok,5288,0.2333070791606324,0.003489725889131591,[1.0],9.262078268357678,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,winger|defensive_transition,ok,2364,0.32188133712554373,0.008402216152161296,[1.0],11.795196528163615,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,winger|box_defense,ok,632,0.271310728998523,0.0026081899698707873,[1.0],6.065960970469253,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,forward,ok,8291,0.2746821450217455,0.005829682392646433,[1.0],9.94894560960256,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,forward|high_press,ok,1600,0.23717495296487595,0.0033548657848418983,[1.0],13.232970939700257,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,forward|mid_low_block,ok,4228,0.22879645354433312,0.0037366725991159425,[1.0],8.335646845043206,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,forward|defensive_transition,ok,1910,0.3979441069323198,0.01429499079343492,[1.0],12.020622058994377,0,
+sample-game-2,sample-game-1+sample-game-3,ball_only,forward|box_defense,ok,553,0.2713517052330979,0.0017163737406494883,[1.0],4.910876676540283,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,center_back,ok,15732,0.23256482447571647,1.98249010676386e-16,[1.0],10.410530196192667,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,center_back|high_press,ok,3493,0.17231303728245245,3.4570602781771627e-16,[1.0],7.57031342098162,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,center_back|mid_low_block,ok,7601,0.19799788518908573,0.0,[1.0],11.047289776878946,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,center_back|defensive_transition,ok,3529,0.24009796748538753,0.0,[1.0],10.621669846026938,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,center_back|box_defense,ok,1109,0.5070596895924165,0.0,[1.0],11.813852044883484,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,fullback,ok,11307,0.21924132083767656,1.410717001992109e-16,[1.0],10.525819970040478,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,fullback|high_press,ok,2385,0.14100336531103375,0.0,[1.0],7.230247178729769,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,fullback|mid_low_block,ok,5666,0.21060372647821565,0.0,[1.0],10.79343481744066,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,fullback|defensive_transition,ok,2556,0.2152098904781212,0.002499050897794015,[1.0],12.422385109377501,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,fullback|box_defense,ok,700,0.3914727460329788,7.402720469843462e-19,[1.0],11.089699867935755,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,midfielder,ok,20732,0.22138410431858033,0.0,[1.0],12.267255657406773,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,midfielder|high_press,ok,4246,0.1875215429131586,0.0,[1.0],11.398931022757703,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,midfielder|mid_low_block,ok,10257,0.20035243840233843,7.720123065005678e-18,[1.0],12.104644307286435,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,midfielder|defensive_transition,ok,4790,0.2619661272407429,0.0008248937618044684,[1.0],13.619519922765903,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,midfielder|box_defense,ok,1439,0.33243086892682056,0.0,[1.0],10.164510648692461,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,winger,ok,10591,0.24069388512976433,0.0,[1.0],10.0303291643498,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,winger|high_press,ok,2307,0.226340995155079,6.488235609584505e-19,[1.0],10.830196284072978,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,winger|mid_low_block,ok,5288,0.2205991867111761,0.0,[1.0],9.293665650648714,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,winger|defensive_transition,ok,2364,0.288330659753667,0.013495834166287173,[1.0],11.896371328663614,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,winger|box_defense,ok,632,0.25261353519917035,1.276927505155976e-18,[1.0],6.090467229331504,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,forward,ok,8291,0.255976118355047,0.0007995297534390004,[1.0],10.020085079463266,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,forward|high_press,ok,1600,0.2283217922474807,0.004843948735588791,[1.0],13.244247513774704,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,forward|mid_low_block,ok,4228,0.2140382840094771,0.0,[1.0],8.364706572497198,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,forward|defensive_transition,ok,1910,0.3606352197414774,0.010116315524523386,[1.0],12.304469878759543,0,
+sample-game-2,sample-game-1+sample-game-3,opponent_only,forward|box_defense,ok,553,0.2576909500952893,1.2054735670198933e-17,[1.0],4.925896000125552,0,
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,center_back,ok,15732,0.23633729620597013,0.02307333183566588,"[0.8835692216782975, 0.11643077832170247, 2.0860062447551507e-17]",9.558377928723226,2,3.970455155376455
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,center_back|high_press,ok,3493,0.17860591290534186,0.018335773461065737,"[0.7574991799798935, 0.13890257718307694, 0.10359824283702967]",6.972440858795683,2,5.496493701420177
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,center_back|mid_low_block,ok,7601,0.21377849220686276,0.025046017407572944,"[0.9999999999999999, 2.4157794778756354e-17, 1.2355733621943644e-16]",10.2408715137326,2,3.052078179943218
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,center_back|defensive_transition,ok,3529,0.23910132783898097,0.022052473075250555,"[0.8819730977430047, 0.11802690225699537, 8.71967972418342e-19]",9.386605369046569,2,4.215918839473689
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,center_back|box_defense,ok,1109,0.38515321154152704,0.04403105097363334,"[1.0, 3.075203615333964e-17, 0.0]",10.790259426669158,2,1.8536128558802374
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,fullback,ok,11307,0.23070603676436208,0.013393547953882201,"[0.9999999999999999, 2.2969178542344615e-16, 0.0]",9.871571020813766,2,2.3980307531037135
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,fullback|high_press,ok,2385,0.1695171308621599,0.008692061447160894,"[1.0, 1.914111177157237e-18, 1.5279378662890062e-17]",6.815891702067954,2,3.123903375465984
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,fullback|mid_low_block,ok,5666,0.21572048294911741,0.010659672065636,"[0.9999999999999999, 2.3788879833960046e-16, 0.0]",10.531019889400946,2,1.6974172204226106
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,fullback|defensive_transition,ok,2556,0.24611971127069535,0.017627791653535854,"[0.9999999999999991, 8.764221927209013e-16, 3.943974261087692e-18]",10.727624444946438,2,2.9615445579126494
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,fullback|box_defense,ok,700,0.33561957574388146,0.01944722853582331,"[0.9999999999999998, 3.622210956788796e-16, 2.423047693670001e-17]",10.3721745141144,2,1.9994858965517346
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,midfielder,ok,20732,0.20310054098627195,0.017443873836159796,"[1.0, 0.0, 0.0]",11.483137387367302,2,2.143261477367082
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,midfielder|high_press,ok,4246,0.18500317733501348,0.018882947411639605,"[1.0, 3.0155968221182616e-17, 6.173318541045484e-17]",10.30272058593861,2,2.6773814091136314
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,midfielder|mid_low_block,ok,10257,0.18834391956053087,0.01407900408666453,"[0.9999999999999878, 1.1547327987439735e-14, 7.130181767778271e-16]",11.75930437802102,2,1.5054337692629638
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,midfielder|defensive_transition,ok,4790,0.24836710285537975,0.018870601138320828,"[1.0, 0.0, 6.784361736910177e-17]",12.461547902771903,2,2.538260410603066
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,midfielder|box_defense,ok,1439,0.2390614214388348,0.02274488277148843,"[0.8475865763958186, 0.15241342360418147, 3.955549058582902e-20]",8.744568704169675,2,3.1470889430894453
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,winger,ok,10591,0.22674335079625646,0.010832950537377973,"[0.9999999999999999, 3.2009425474886905e-18, 0.0]",9.683279846485675,2,1.9534856231321942
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,winger|high_press,ok,2307,0.22617364789151517,0.01878640574467219,"[0.9999999999999998, 2.975381920411836e-16, 0.0]",10.08137285203126,2,1.5418905454507417
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,winger|mid_low_block,ok,5288,0.2096929837916406,0.00703861667565677,"[1.0, 9.296229207367675e-18, 8.948514380591385e-18]",9.155417677819665,2,1.7965818505292224
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,winger|defensive_transition,ok,2364,0.2983176842115887,0.02279999167531941,"[0.6554660250548863, 0.14750178087991175, 0.19703219406520195]",11.187965436688197,2,2.2699338368476747
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,winger|box_defense,ok,632,0.19946639236627797,0.012023790770155985,"[0.768712551177413, 0.23128744882258698, 2.1919329448361135e-18]",5.576880463885573,2,3.5920597931918747
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,forward,ok,8291,0.2550231590155503,0.017172322245484553,"[0.7060364025838024, 0.2939635974161978, 0.0]",9.57239225646966,2,2.4864099291759616
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,forward|high_press,ok,1600,0.2323925272247565,0.03211489588562673,"[0.9999999999999999, 4.3421492218831377e-16, 0.0]",11.791820672430427,2,1.723511096402024
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,forward|mid_low_block,ok,4228,0.21283093440150758,0.008771645258616137,"[0.7116535064069449, 0.2883464935930551, 1.1202367328693048e-17]",8.239463027289275,2,2.303035146952496
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,forward|defensive_transition,ok,1910,0.3749005541861316,0.032680677613845105,"[0.6102899881667695, 0.3897100118332305, 0.0]",11.12914917724811,2,2.7175354998863575
+sample-game-2,sample-game-1+sample-game-3,multi_anchor,forward|box_defense,ok,553,0.2232000115059086,0.014228454743935028,"[0.6731610121215482, 0.32683898787845184, 2.2448238114797593e-19]",4.396252870663375,2,3.8566158656651353
+sample-game-3,sample-game-1+sample-game-2,region,center_back,ok,15543,0.21782080097905082,0.018746406990455208,[1.0],9.234200707041964,0,
+sample-game-3,sample-game-1+sample-game-2,region,center_back|high_press,ok,3055,0.14613940286708038,0.010629664336811624,[1.0],6.7708004784006635,0,
+sample-game-3,sample-game-1+sample-game-2,region,center_back|mid_low_block,ok,7679,0.18983492060256385,0.02517077339267075,[1.0],9.671023389865999,0,
+sample-game-3,sample-game-1+sample-game-2,region,center_back|defensive_transition,ok,3587,0.2290768875184297,0.018276448122284284,[1.0],8.918700619102006,0,
+sample-game-3,sample-game-1+sample-game-2,region,center_back|box_defense,ok,1222,0.39297169490041006,0.04947106525738931,[1.0],10.192349512515042,0,
+sample-game-3,sample-game-1+sample-game-2,region,fullback,ok,7820,0.21724974930515065,0.0131213845718446,[1.0],9.439106720918366,0,
+sample-game-3,sample-game-1+sample-game-2,region,fullback|high_press,ok,1375,0.17667679185384508,0.01008662594980453,[1.0],6.509277808568186,0,
+sample-game-3,sample-game-1+sample-game-2,region,fullback|mid_low_block,ok,4040,0.18888427578478176,0.010343238450392835,[1.0],10.056788211780562,0,
+sample-game-3,sample-game-1+sample-game-2,region,fullback|defensive_transition,ok,1812,0.21807745629281086,0.014920679112736186,[1.0],9.460506401531953,0,
+sample-game-3,sample-game-1+sample-game-2,region,fullback|box_defense,ok,593,0.39991498477659215,0.02120367182377764,[1.0],10.76139060644467,0,
+sample-game-3,sample-game-1+sample-game-2,region,midfielder,ok,22450,0.19523279234530921,0.014174953633808524,[1.0],10.497485636423031,0,
+sample-game-3,sample-game-1+sample-game-2,region,midfielder|high_press,ok,3963,0.1823468416680476,0.016519164410930334,[1.0],8.61795389720919,0,
+sample-game-3,sample-game-1+sample-game-2,region,midfielder|mid_low_block,ok,11443,0.16859828429170837,0.007650692939458071,[1.0],10.690953087395124,0,
+sample-game-3,sample-game-1+sample-game-2,region,midfielder|defensive_transition,ok,5295,0.25392485631287776,0.01867019710785563,[1.0],11.37470904648247,0,
+sample-game-3,sample-game-1+sample-game-2,region,midfielder|box_defense,ok,1749,0.2673441004242088,0.018715968326064997,[1.0],9.184515726664662,0,
+sample-game-3,sample-game-1+sample-game-2,region,winger,ok,5936,0.2147960355008496,0.01497012550647444,[1.0],7.674659959462891,0,
+sample-game-3,sample-game-1+sample-game-2,region,winger|high_press,ok,1130,0.22715351359062244,0.026048494621813315,[1.0],8.955026283735606,0,
+sample-game-3,sample-game-1+sample-game-2,region,winger|mid_low_block,ok,2992,0.18612913838408549,0.010569704763814828,[1.0],6.922640899220217,0,
+sample-game-3,sample-game-1+sample-game-2,region,winger|defensive_transition,ok,1377,0.2865513346481631,0.020601229398314835,[1.0],9.088989209480436,0,
+sample-game-3,sample-game-1+sample-game-2,region,winger|box_defense,ok,437,0.15645270936737912,0.007438485282741421,[1.0],3.264129311317447,0,
+sample-game-3,sample-game-1+sample-game-2,region,forward,ok,5339,0.23774108096294957,0.01187829063716634,[1.0],8.713487840120555,0,
+sample-game-3,sample-game-1+sample-game-2,region,forward|high_press,ok,841,0.23997229949842708,0.035492042088027816,[1.0],10.658475309117117,0,
+sample-game-3,sample-game-1+sample-game-2,region,forward|mid_low_block,ok,2777,0.20216538065731782,0.006312401277598483,[1.0],7.12394062519373,0,
+sample-game-3,sample-game-1+sample-game-2,region,forward|defensive_transition,ok,1294,0.3443481846857816,0.02232417712919411,[1.0],11.32759672819399,0,
+sample-game-3,sample-game-1+sample-game-2,region,forward|box_defense,ok,427,0.1429742264370958,0.006993491961987451,[1.0],3.4966952498753017,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,center_back,ok,15543,0.2127142410147586,0.0,[1.0],10.189421715574705,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,center_back|high_press,ok,3055,0.1355491888819538,0.0,[1.0],7.409722281705399,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,center_back|mid_low_block,ok,7679,0.17310715077894814,0.0,[1.0],10.536481721628055,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,center_back|defensive_transition,ok,3587,0.22723444593223824,0.0,[1.0],10.371543462115975,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,center_back|box_defense,ok,1222,0.5216652095589097,0.008125452109503228,[1.0],11.33038523075902,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,fullback,ok,7820,0.2121121164032335,1.0840674277434442e-15,[1.0],10.039245985563866,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,fullback|high_press,ok,1375,0.14798278859681627,0.0,[1.0],7.052981034859537,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,fullback|mid_low_block,ok,4040,0.18769241187874147,9.088671483429518e-15,[1.0],10.306683215784687,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,fullback|defensive_transition,ok,1812,0.19702789622386274,0.0,[1.0],10.625245322129862,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,fullback|box_defense,ok,593,0.4802221521279401,0.004478215603972007,[1.0],11.473717340170273,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,midfielder,ok,22450,0.20799768713045375,8.178655680035106e-17,[1.0],11.137231480986278,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,midfielder|high_press,ok,3963,0.1665924772824673,0.0,[1.0],9.537677417039959,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,midfielder|mid_low_block,ok,11443,0.17532331068879003,1.0764322683895486e-16,[1.0],10.831856953689263,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,midfielder|defensive_transition,ok,5295,0.2528620206296941,0.0,[1.0],12.727862304539181,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,midfielder|box_defense,ok,1749,0.40417040734745224,0.006747776810431393,[1.0],10.402194422071261,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,winger,ok,5936,0.24275419512418478,0.00420584359622175,[1.0],8.16054690537112,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,winger|high_press,ok,1130,0.2277212906957293,0.0,[1.0],10.251962685550401,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,winger|mid_low_block,ok,2992,0.21538835251371166,0.0044483284217551105,[1.0],7.108527888475692,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,winger|defensive_transition,ok,1377,0.32188385183822016,0.00944289089066578,[1.0],10.00761075939287,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,winger|box_defense,ok,437,0.23490306654557316,0.0018417045981243467,[1.0],3.4802031327644727,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,forward,ok,5339,0.2729443867796114,0.0057646717180604296,[1.0],9.03048013598891,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,forward|high_press,ok,841,0.23125995739178476,0.0,[1.0],12.179808549271305,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,forward|mid_low_block,ok,2777,0.22899973694453019,0.003652634539714788,[1.0],7.207687657170936,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,forward|defensive_transition,ok,1294,0.384574211678154,0.015514411228747553,[1.0],12.184694288065051,0,
+sample-game-3,sample-game-1+sample-game-2,ball_only,forward|box_defense,ok,427,0.23058720368476157,0.0016958540172654845,[1.0],3.781987879150923,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,center_back,ok,15543,0.2127143209763493,6.90559879664725e-17,[1.0],10.189421715574099,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,center_back|high_press,ok,3055,0.1355492818549501,0.0,[1.0],7.409722281705399,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,center_back|mid_low_block,ok,7679,0.17310742672382165,8.763042690974955e-19,[1.0],10.536481721632905,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,center_back|defensive_transition,ok,3587,0.22723421658763082,3.6490113926854446e-14,[1.0],10.37154346211355,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,center_back|box_defense,ok,1222,0.5213021824279234,0.0020535834570121337,[1.0],11.405075733636295,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,fullback,ok,7820,0.2121122572447522,1.298118535005854e-15,[1.0],10.03924598556417,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,fullback|high_press,ok,1375,0.14798243082090448,0.0,[1.0],7.052981034850745,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,fullback|mid_low_block,ok,4040,0.1876924426028974,2.9077588843932077e-15,[1.0],10.306683215784384,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,fullback|defensive_transition,ok,1812,0.19702773043185762,0.0,[1.0],10.625245322130771,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,fullback|box_defense,ok,593,0.46687736740037816,0.008892502378373947,[1.0],11.493250438929559,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,midfielder,ok,22450,0.2079978008941464,1.385475354720777e-17,[1.0],11.13723148098658,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,midfielder|high_press,ok,3963,0.1665927889202053,3.386276334350975e-19,[1.0],9.537677417039959,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,midfielder|mid_low_block,ok,11443,0.17532349066486227,0.0,[1.0],10.831856953689567,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,midfielder|defensive_transition,ok,5295,0.2496552568126539,0.004786888206594719,[1.0],12.720411858457132,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,midfielder|box_defense,ok,1749,0.3839830989766282,0.0,[1.0],10.477841703092054,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,winger,ok,5936,0.2275723499026248,0.000341907796411464,[1.0],8.204435182427005,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,winger|high_press,ok,1130,0.22772161763070856,4.7672462402701674e-17,[1.0],10.251962685549188,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,winger|mid_low_block,ok,2992,0.19502751451915498,4.331341044736237e-18,[1.0],7.1511273110027105,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,winger|defensive_transition,ok,1377,0.2889833699435223,0.013538151344900906,[1.0],10.148762319033873,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,winger|box_defense,ok,437,0.20942663413544238,0.0023068605268801055,[1.0],3.493214493134777,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,forward,ok,5339,0.2537359719696716,0.0007989355208663356,[1.0],9.097393740591238,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,forward|high_press,ok,841,0.22973127131273408,0.002035247492370178,[1.0],12.178856768562582,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,forward|mid_low_block,ok,2777,0.21432420999594853,2.2866734777986363e-18,[1.0],7.23262026795237,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,forward|defensive_transition,ok,1294,0.34585886711067443,0.012937092765286675,[1.0],12.516601644685275,0,
+sample-game-3,sample-game-1+sample-game-2,opponent_only,forward|box_defense,ok,427,0.20661114209775983,7.84433992084031e-19,[1.0],3.793864060698373,0,
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,center_back,ok,15543,0.21879318948407583,0.020818491766991735,"[0.94110681547338, 0.05889318452661987, 2.4526824356688776e-17]",9.229424544620088,2,3.777197442460979
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,center_back|high_press,ok,3055,0.14823911233073683,0.013337472048402023,"[0.8979300960510384, 0.10206990394896168, 0.0]",6.762737771844513,2,5.169412338611439
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,center_back|mid_low_block,ok,7679,0.18983493883352007,0.02517075045840394,"[0.9999999999999998, 1.6009725157091313e-16, 0.0]",9.67102338986721,2,2.918407205986163
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,center_back|defensive_transition,ok,3587,0.2358173137850634,0.022012203204092463,"[0.892505213268142, 0.10749478673185799, 0.0]",8.901862521294484,2,4.0832979902944695
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,center_back|box_defense,ok,1222,0.3933825167564319,0.04995992846949681,"[0.9854822996452689, 0.014517700354731248, 0.0]",10.19169718796426,2,1.958717375463516
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,fullback,ok,7820,0.2172495420507158,0.013121373864134419,"[1.0, 0.0, 1.2079542758856834e-16]",9.439106720921094,2,2.509092647176881
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,fullback|high_press,ok,1375,0.1766769070892469,0.010086632091515953,"[1.0, 1.117027280147925e-18, 1.14344528434646e-16]",6.5092778085791,2,3.210295808492688
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,fullback|mid_low_block,ok,4040,0.18888449829268808,0.010343250933426973,"[1.0, 0.0, 0.0]",10.05678821178814,2,1.8076089072861776
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,fullback|defensive_transition,ok,1812,0.21807753515345057,0.014920663553361486,"[1.0, 5.2956806647289146e-17, 1.0909415671724142e-17]",9.460506401526496,2,3.1154463286951057
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,fullback|box_defense,ok,593,0.3999152715851929,0.021203669081749393,"[1.0, 6.731212966096851e-18, 6.554882822482995e-17]",10.761390606436786,2,2.0267665391613736
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,midfielder,ok,22450,0.1952331079608254,0.014174956713324728,"[0.9999999999999999, 1.0619026358836967e-16, 2.1104341956919295e-16]",10.497485636400901,2,1.997616043382189
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,midfielder|high_press,ok,3963,0.18234634315698692,0.01651917441413405,"[0.9999999999999999, 6.405623255161054e-16, 0.0]",8.617953897208281,2,2.41910959681348
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,midfielder|mid_low_block,ok,11443,0.16859888570438028,0.0076506778925118785,"[0.999999999999966, 5.830932615931567e-14, 1.950437652460465e-13]",10.690953087382695,2,1.4607451941507064
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,midfielder|defensive_transition,ok,5295,0.2539246338357649,0.01867017937906652,"[1.0, 7.478715991268678e-18, 3.4635343190587686e-19]",11.374709046455186,2,2.44811426479343
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,midfielder|box_defense,ok,1749,0.26734410555705634,0.018715969457173517,"[0.9999999999999999, 5.3144782581775e-18, 5.9779180270715416e-18]",9.184515726676787,2,3.1751144032402308
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,winger,ok,5936,0.22332306386524944,0.017142994022315512,"[0.8623868168372983, 0.1376131831627018, 0.0]",7.66084835538004,2,2.2658113788531073
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,winger|high_press,ok,1130,0.2271537981068491,0.02604850265016433,"[1.0, 1.9102889336135204e-18, 5.219006423768709e-18]",8.955026283733787,2,2.2262062527364477
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,winger|mid_low_block,ok,2992,0.19411321340732088,0.011831853876899919,"[0.8586413146346717, 0.1413586853653284, 5.2998995225003715e-18]",6.916944291090658,2,1.9696761730913248
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,winger|defensive_transition,ok,1377,0.29996495409137697,0.025725440402882122,"[0.7786800589639712, 0.22131994103602878, 1.020836422987396e-17]",9.023745189358428,2,2.481120997223177
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,winger|box_defense,ok,437,0.18323728895619235,0.015445847571136885,"[0.5222442658502683, 0.15396300745347627, 0.32379272669625564]",3.2294719836881995,2,3.2019549115728343
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,forward,ok,5339,0.25738752874071374,0.018702013276006988,"[0.6603393414801356, 0.336892603290505, 0.002768055229359317]",8.632715011808008,2,2.7819665346601905
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,forward|high_press,ok,841,0.23997275267454762,0.03549209983489794,"[1.0, 4.361305992108388e-17, 0.0]",10.65847530911075,2,1.7958409528070942
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,forward|mid_low_block,ok,2777,0.21519518216815461,0.00946026087007386,"[0.6600740506899291, 0.339925949310071, 2.1161865913718853e-19]",7.104369799235428,2,2.680525119679116
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,forward|defensive_transition,ok,1294,0.3691780171678904,0.03782229171352279,"[0.6019875523119103, 0.39801244768808974, 4.230255184411101e-18]",10.994813470660725,2,2.8690780419818087
+sample-game-3,sample-game-1+sample-game-2,multi_anchor,forward|box_defense,ok,427,0.1939740156783451,0.013290412722170176,"[0.6484365381201789, 0.3515634618798211, 2.780297673696253e-20]",3.4112823937305925,2,3.998961399803634

@@ -1,0 +1,166 @@
+{
+  "schema_version": "coverage-audit-v2",
+  "source": "SkillCorner",
+  "match_id": "1886347",
+  "frames": 59042,
+  "fps": 10.0,
+  "roster_players_including_substitutes": 36,
+  "on_pitch_expected_count": null,
+  "on_pitch_expected_status": "unavailable",
+  "parameters": {
+    "pitch_length": 105.0,
+    "pitch_width": 68.0,
+    "min_pairs": 32
+  },
+  "observation_status": "provider_reported",
+  "cohorts": {
+    "all_loaded_frames": 59042,
+    "player_coordinates_available": 43458,
+    "no_player_coordinates": 15584,
+    "player_and_ball_coordinates_available": 43458,
+    "ball_coordinates_available": 43458
+  },
+  "coverage_available": {
+    "all_frames": {
+      "frames": 59042,
+      "mean": 16.193150638528504,
+      "median": 22.0,
+      "p05": 0.0,
+      "histogram": {
+        "0": 15584,
+        "22": 43458
+      }
+    },
+    "available_frames": {
+      "frames": 43458,
+      "mean": 22.0,
+      "median": 22.0,
+      "p05": 22.0,
+      "histogram": {
+        "22": 43458
+      }
+    }
+  },
+  "coverage_detected": {
+    "status": "provider_reported",
+    "all_frames": {
+      "frames": 59042,
+      "mean": 9.599573185190204,
+      "median": 13.0,
+      "p05": 0.0,
+      "histogram": {
+        "0": 21491,
+        "1": 14,
+        "2": 9,
+        "3": 27,
+        "4": 74,
+        "5": 69,
+        "6": 183,
+        "7": 346,
+        "8": 548,
+        "9": 697,
+        "10": 1341,
+        "11": 1931,
+        "12": 2527,
+        "13": 3266,
+        "14": 3505,
+        "15": 4071,
+        "16": 4345,
+        "17": 4618,
+        "18": 4920,
+        "19": 3507,
+        "20": 1553
+      }
+    },
+    "available_frames": {
+      "frames": 43458,
+      "mean": 13.041971558746376,
+      "median": 15.0,
+      "p05": 0.0,
+      "histogram": {
+        "0": 5907,
+        "1": 14,
+        "2": 9,
+        "3": 27,
+        "4": 74,
+        "5": 69,
+        "6": 183,
+        "7": 346,
+        "8": 548,
+        "9": 697,
+        "10": 1341,
+        "11": 1931,
+        "12": 2527,
+        "13": 3266,
+        "14": 3505,
+        "15": 4071,
+        "16": 4345,
+        "17": 4618,
+        "18": 4920,
+        "19": 3507,
+        "20": 1553
+      }
+    },
+    "detected_share_of_finite": 0.5928168890339262,
+    "flagged_detected_without_finite_xy": 0
+  },
+  "team_available_counts": {
+    "status": "ok",
+    "frames": 43458,
+    "team_order": [
+      "Away",
+      "Home"
+    ],
+    "per_team_mean": {
+      "Away": 11.0,
+      "Home": 11.0
+    },
+    "signed_mean_gap": 0.0,
+    "absolute_mean_gap": 0.0,
+    "mean_absolute_frame_gap": 0.0,
+    "p95_absolute_frame_gap": 0.0
+  },
+  "team_detected_counts": {
+    "status": "ok",
+    "frames": 43458,
+    "team_order": [
+      "Away",
+      "Home"
+    ],
+    "per_team_mean": {
+      "Away": 6.708799300474021,
+      "Home": 6.333172258272355
+    },
+    "signed_mean_gap": 0.375627042201666,
+    "absolute_mean_gap": 0.375627042201666,
+    "mean_absolute_frame_gap": 1.632334667955267,
+    "p95_absolute_frame_gap": 4.0
+  },
+  "missingness_associations": {
+    "status": "computed",
+    "count_basis": "provider_detected_with_finite_xy",
+    "cohort": "player_and_ball_coordinates_available",
+    "count_vs_ball_to_nearest_goal": {
+      "rho": 0.16680487874019478,
+      "pairs": 43458,
+      "status": "ok"
+    },
+    "count_vs_ball_distance_from_centre_x": {
+      "rho": -0.20161872873274186,
+      "pairs": 43458,
+      "status": "ok"
+    }
+  },
+  "admission": {
+    "status": "not_evaluated",
+    "reason": "Requires a separately frozen valid protocol"
+  },
+  "limitations": [
+    "Coverage is descriptive; a small correlation does not establish random missingness.",
+    "No admission decision or prediction error is computed by this audit.",
+    "Roster includes substitutes; active-player and full-team coverage are unknown.",
+    "Provider detection is not error-free ground truth; smoothing settings are not audited.",
+    "Correlations condition on available player and ball coordinates, not all match time.",
+    "Ball coordinate availability does not establish provider detection of the ball."
+  ]
+}

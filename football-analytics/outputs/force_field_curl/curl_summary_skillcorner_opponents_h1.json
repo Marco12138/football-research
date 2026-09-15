@@ -1,0 +1,37 @@
+{
+  "source": "SkillCorner",
+  "target": "opponents",
+  "horizon_seconds": 1.0,
+  "scale_index": 2,
+  "max_radius_metres": 20.0,
+  "cell_metres": 2.0,
+  "ridge_alpha": 50.0,
+  "min_bin_count": 200.0,
+  "anchors": 354464,
+  "matches": 10,
+  "supported_bins": 400,
+  "observed": {
+    "solenoidal_fraction": 0.16316605043341517,
+    "curl_free_fraction": 0.8368339495665849,
+    "field_energy": 0.20425345519861995
+  },
+  "conservative_null": {
+    "replicates": 200,
+    "noise_strata": 10,
+    "stratified_by": "in-radius opponent count",
+    "mean": 0.13705076752532272,
+    "p05": 0.12230716305620348,
+    "p95": 0.15051951893559837,
+    "max": 0.16731687520522212
+  },
+  "match_bootstrap": {
+    "replicates": 200,
+    "p025": 0.1836634961257714,
+    "p975": 0.30187382339975416,
+    "note": "Upward-biased for this statistic; use the stratified conservative null."
+  },
+  "p_value_vs_conservative_null": 0.009950248756218905,
+  "verdict": "replicable circulation present; the field is mostly but not demonstrably fully conservative, so it may not be described as a potential-energy field without stating the residual circulation",
+  "runtime_seconds": 502.0,
+  "caveat": "Conditional on additive superposition of pairwise effects (docs/model-derivation.md step 2)."
+}

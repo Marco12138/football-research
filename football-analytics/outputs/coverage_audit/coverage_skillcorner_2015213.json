@@ -1,0 +1,41 @@
+{
+  "source": "SkillCorner",
+  "match_id": "2015213",
+  "frames": 59902,
+  "fps": 10.0,
+  "roster_players": 36,
+  "coverage_detected": {
+    "median_per_frame": 12.0,
+    "mean_per_frame": 9.366,
+    "p05_per_frame": 0.0,
+    "at_least_20_ratio": 0.0221,
+    "detected_share_of_finite": 0.5254
+  },
+  "coverage": {
+    "basis": "finite positions, i.e. what the model consumes",
+    "mean_observed_per_frame": 17.828,
+    "median_observed_per_frame": 22.0,
+    "p05_observed_per_frame": 0.0,
+    "full_roster_frame_ratio": 0.0,
+    "at_least_20_ratio": 0.8104,
+    "at_least_16_ratio": 0.8104,
+    "observed_cell_ratio": 0.4952,
+    "histogram": {
+      "0": 11360,
+      "22": 48542
+    }
+  },
+  "team_symmetry": {
+    "per_team_mean": {
+      "Away": 8.914,
+      "Home": 8.914
+    },
+    "max_team_gap": 0.0
+  },
+  "missing_at_random_checks": {
+    "spearman_count_vs_ball_to_nearest_goal": 0.0281,
+    "spearman_count_vs_ball_distance_from_centre": -0.0621,
+    "ball_observed_ratio": 0.8104,
+    "interpretation": "|rho| >= 0.15 means coverage tracks the ball; interaction sums are then biased in precisely the phases of play under study, and the match must not enter the primary test."
+  }
+}

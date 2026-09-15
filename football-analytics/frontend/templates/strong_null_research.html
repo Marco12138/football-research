@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 {% block title %}强运动学基线验证 · 足球交互分析平台{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/target-dynamics.css">{% endblock %}
 {% block content %}
 <section class="workspace-header compact strong-null-header">
   <div>
-    <p class="eyebrow">独立研究结果页 · 预注册检验</p>
+    <p class="eyebrow">独立研究结果页 · 历史检验与口径更正</p>
     <h1>空间交互能否越过强运动学基线？</h1>
     <p class="lede">先由历史速度与加速度解释球员位移，再检验持球人、对手、队友、球门侧和阵型因素是否增加留出比赛预测信息。</p>
   </div>
@@ -12,6 +13,8 @@
 <nav class="research-tabs" aria-label="研究结果页面">
   <a href="/research/marking-network">盯防网络</a>
   <a class="active" href="/research/strong-kinematic-null">强运动学基线</a>
+  <a href="#target-dynamics-workspace">目标点可行性</a>
+  <a href="#diagnostics-workspace">方向与轨迹诊断</a>
 </nav>
 
 <section class="status-strip subdued research-boundary">
@@ -20,22 +23,34 @@
   <span>作用项是行为代理，不是物理力或球员意图</span>
 </section>
 
+{% include "target_dynamics.html" %}
+
 <p id="strong-null-message" class="message" role="status">正在读取预注册结果…</p>
 
 <aside class="warning-banner prominent research-correction" id="strong-null-release" role="status">
-  <strong>当前结论：</strong><span>等待结果载入。</span>
+  <strong>口径更正：</strong><span>历史数字为 A 原规格口径；对齐诊断不是已完成的 P3 发布。正在核对结果。</span>
 </aside>
 
 <section class="metric-band research-metrics" aria-label="核心留出结果">
-  <div class="metric"><span>Metrica 净增量</span><strong id="strong-metrica-effect">--</strong></div>
-  <div class="metric"><span>SkillCorner 净增量</span><strong id="strong-skillcorner-effect">--</strong></div>
+  <div class="metric"><span>Metrica · A 原规格</span><strong id="strong-metrica-effect">--</strong></div>
+  <div class="metric"><span>SkillCorner · A 原规格</span><strong id="strong-skillcorner-effect">--</strong></div>
   <div class="metric"><span>留出折方向</span><strong id="strong-positive-folds">--</strong></div>
   <div class="metric"><span>严格总闸门</span><strong id="strong-gate">--</strong></div>
 </section>
 
+<section class="content-section" id="comparison-correction-section">
+  <div class="section-heading"><div><p class="eyebrow">P1 更正记录 · 1 秒整场留出</p><h2>同一问题，区分比较口径</h2>
+    <p class="section-note" id="comparison-correction-note">C 对齐结果尚未核验载入，不作为默认模型。</p></div></div>
+  <div class="table-wrap"><table><thead><tr><th>来源 / 口径</th><th>基线 → 候选</th><th>基线 RMSE</th><th>候选 RMSE</th><th>绝对改善</th><th>折均改善</th><th>比赛重采样区间</th></tr></thead><tbody id="comparison-correction-summary"></tbody></table></div>
+  <details><summary>查看逐场、逐状态与不足记录</summary>
+    <div class="table-wrap"><table><thead><tr><th>来源 / 比赛</th><th>状态 / 口径</th><th>基线 RMSE</th><th>候选 RMSE</th><th>绝对改善</th><th>改善率</th><th>状态 / 行数</th></tr></thead><tbody id="comparison-correction-rows"></tbody></table></div>
+  </details>
+  <ul id="comparison-correction-limitations" class="limitation-list"></ul>
+</section>
+
 <section class="content-section strong-control-section">
   <div class="section-heading">
-    <div><p class="eyebrow">同样本对照</p><h2>1 秒预测的基线阶梯</h2><p class="section-note">所有模型在相同球员帧上比较；数值越低越好。</p></div>
+    <div><p class="eyebrow">历史 A 原规格 · 下方原有图表均保留该口径</p><h2>预测基线阶梯</h2><p class="section-note">所有模型在相同球员帧上比较；数值越低越好。此区域不是 C 对齐结果。</p></div>
     <div class="research-inline-controls" role="group" aria-label="结果筛选">
       <label>数据来源<select id="strong-source"><option value="Metrica">Metrica</option><option value="SkillCorner">SkillCorner</option></select></label>
       <label>预测时距<select id="strong-horizon"><option value="0.2">0.2 秒</option><option value="0.4">0.4 秒</option><option value="0.7">0.7 秒</option><option value="1" selected>1.0 秒</option><option value="1.5">1.5 秒</option><option value="2">2.0 秒</option></select></label>
@@ -93,5 +108,6 @@
   </div>
   <ul id="strong-limitations" class="limitation-list"></ul>
 </details>
+{% include "research_diagnostics.html" %}
 {% endblock %}
-{% block scripts %}<script src="/static/js/strong_null_research.js"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/strong_null_research.js?v=20260912-p1"></script><script src="/static/js/research-diagnostics.js?v=20260914"></script><script src="/static/js/target-dynamics.js?v=20260915"></script>{% endblock %}

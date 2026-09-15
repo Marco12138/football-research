@@ -21,6 +21,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+research = ["scipy>=1.11", "pyarrow>=14"]
 test = [
   "pytest>=8.0",
   "httpx>=0.27",
