@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from threading import Lock
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier, Lock
 import time
 
 import pytest
@@ -160,3 +161,76 @@ def test_failed_chunk_offload_retains_local_copy(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError):
         _offload_saved_chunk(client, path, "analyses/a/chunk.json")
     assert path.read_text() == "{}"
+
+
+def test_concurrent_downloads_have_independent_atomic_files(tmp_path, monkeypatch):
+    """Two cold requests for one artifact cannot consume each other's temp file."""
+    barrier = Barrier(2)
+
+    class Response:
+        """Synchronize both downloads after their output files are opened."""
+        status_code = 200
+
+        def iter_content(self, chunk_size):
+            """Return identical immutable object bytes from overlapping requests."""
+            barrier.wait(timeout=5)
+            yield b"complete artifact"
+
+        def close(self):
+            """Match the streaming response cleanup interface."""
+
+    client = CloudPersistenceClient("https://storage.example", "secret")
+    monkeypatch.setattr(client, "_request", lambda *args, **kwargs: Response())
+    destination = tmp_path / "figure.png"
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        futures = [pool.submit(client.get_file, "figure.png", destination) for _ in range(2)]
+        assert all(future.result(timeout=10) for future in futures)
+    assert destination.read_bytes() == b"complete artifact"
+    assert list(tmp_path.iterdir()) == [destination]
+
+
+def test_failed_download_preserves_previous_artifact(tmp_path, monkeypatch):
+    """An interrupted stream leaves no partial artifact or orphan temp file."""
+    closed = []
+
+    class Response:
+        """Fail after one downloaded chunk."""
+        status_code = 200
+
+        def iter_content(self, chunk_size):
+            """Simulate a connection closing mid-object."""
+            yield b"partial"
+            raise RuntimeError("stream interrupted")
+
+        def close(self):
+            """Record cleanup of the failed streaming response."""
+            closed.append(True)
+
+    client = CloudPersistenceClient("https://storage.example", "secret")
+    monkeypatch.setattr(client, "_request", lambda *args, **kwargs: Response())
+    destination = tmp_path / "figure.png"
+    destination.write_bytes(b"previous artifact")
+    with pytest.raises(RuntimeError, match="stream interrupted"):
+        client.get_file("figure.png", destination)
+    assert destination.read_bytes() == b"previous artifact"
+    assert list(tmp_path.iterdir()) == [destination]
+    assert closed == [True]
+
+
+def test_absent_download_closes_response(tmp_path, monkeypatch):
+    """An R2 404 is explicit and does not create a local file."""
+    closed = []
+
+    class Response:
+        """Minimal absent-object streaming response."""
+        status_code = 404
+
+        def close(self):
+            """Record socket cleanup."""
+            closed.append(True)
+
+    client = CloudPersistenceClient("https://storage.example", "secret")
+    monkeypatch.setattr(client, "_request", lambda *args, **kwargs: Response())
+    assert client.get_file("missing.png", tmp_path / "missing.png") is False
+    assert not list(tmp_path.iterdir())
+    assert closed == [True]

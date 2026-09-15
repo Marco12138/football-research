@@ -8,6 +8,7 @@ import json
 import logging
 import mimetypes
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from types import SimpleNamespace
 from typing import Any
 from urllib.parse import quote
@@ -67,16 +68,28 @@ class CloudPersistenceClient:
         response = self._request(
             "GET", f"/objects/{quote(key, safe='/')}", allow_404=True, stream=True
         )
-        if response.status_code == 404:
-            return False
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        pending = destination.with_suffix(destination.suffix + ".cloud-pending")
-        with pending.open("wb") as handle:
-            for chunk in response.iter_content(chunk_size=1024 * 1024):
-                if chunk:
-                    handle.write(chunk)
-        pending.replace(destination)
-        return True
+        pending: Path | None = None
+        try:
+            if response.status_code == 404:
+                return False
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            # Cold requests may restore the same immutable object concurrently.
+            with NamedTemporaryFile(
+                dir=destination.parent,
+                prefix=f".{destination.name}.",
+                suffix=".cloud-pending",
+                delete=False,
+            ) as handle:
+                pending = Path(handle.name)
+                for chunk in response.iter_content(chunk_size=1024 * 1024):
+                    if chunk:
+                        handle.write(chunk)
+            pending.replace(destination)
+            return True
+        finally:
+            if pending is not None:
+                pending.unlink(missing_ok=True)
+            response.close()
 
     def list_objects(self, prefix: str) -> list[dict[str, Any]]:
         """List R2 object metadata under one controlled prefix."""
