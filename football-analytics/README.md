@@ -1006,7 +1006,7 @@ MVP 保留可读 JSON 以便科研复核，二进制格式和 Web Worker 只在�
 完整公式、逐场结果与未完成项见[实验说明](docs/target-dynamics-feasibility.md)，
 原始结果包见 `outputs/target_dynamics/20260915-target-feasibility-v1/`。
 新增只读 API `/api/football/evaluation/target-dynamics`，单案例与CSV分开加载并以内容哈希校验缓存。
-本轮完整测试 **276项通过**，另有桌面1440px、手机390px的真实页面交互验证。
+本轮完整测试 **277项通过**，另有桌面1440px、手机390px的真实页面交互验证。
 独立本地验证使用8015，不占用已有8012/8013。
 
 ### 2026-09-14 追加研究诊断

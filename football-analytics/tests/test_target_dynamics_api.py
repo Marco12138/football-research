@@ -18,6 +18,15 @@ RUN = ROOT / "outputs/target_dynamics/20260915-target-feasibility-v1"
 API = "/api/football/evaluation/target-dynamics"
 
 
+def test_deployment_artifact_rules_fit_platform_schema() -> None:
+    """Keep added research includes within Vercel's 256-character rule limit."""
+    config = json.loads((ROOT / "vercel.json").read_text())["functions"]["api/index.py"]
+    assert len(config["includeFiles"]) <= 256
+    assert len(config["excludeFiles"]) <= 256
+    assert "target_dynamics" in config["includeFiles"]
+    assert "paired_errors.parquet" in config["excludeFiles"]
+
+
 @pytest.fixture
 def research_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> TestClient:
     """Serve isolated, compact artifacts without any external storage writes."""
@@ -93,4 +102,3 @@ def test_real_run_integrity_and_paired_rows() -> None:
         item = json.loads((RUN / "cases" / (case["case_id"] + ".json")).read_text())
         assert item["human_review"] == "pending" and len(item["times"]) == 76
         np.testing.assert_allclose(np.diff(item["times"]), .04)
-
