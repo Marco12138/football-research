@@ -14,8 +14,18 @@ const path = require('node:path');
   try {
     for (const viewport of [{width: 1440, height: 1000}, {width: 390, height: 844}]) {
       const page = await browser.newPage({viewport});
+      if (process.env.FOOTBALL_TEST_COOKIE_JAR) {
+        const cookies = fs.readFileSync(process.env.FOOTBALL_TEST_COOKIE_JAR, 'utf8').split('\n')
+          .filter(line => line.startsWith('#HttpOnly_') || (line && !line.startsWith('#')))
+          .map(line => {
+            const [domain, , cookiePath, secure, , name, value] = line.replace('#HttpOnly_', '').split('\t');
+            return {domain, path: cookiePath, secure: secure === 'TRUE', httpOnly: line.startsWith('#HttpOnly_'), name, value};
+          });
+        await page.context().addCookies(cookies);
+      }
       const errors = [];
       page.on('pageerror', error => errors.push(String(error)));
+      page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
       await page.goto(base + '/research/strong-kinematic-null?lang=zh-CN#target-dynamics-workspace', {waitUntil: 'networkidle'});
       await page.locator('#target-case-select option').last().waitFor({state: 'attached'});
       assert.equal(await page.locator('#target-case-select option').count(), 12);
