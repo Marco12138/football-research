@@ -1,0 +1,24 @@
+<section class="content-section" id="target-diagnostics-workspace">
+  <div class="section-heading"><div><p class="eyebrow">追加诊断 · Metrica 整场留出</p><h2>目标动力学：差距来自哪里？</h2></div><a id="td-report" hidden>完整诊断报告</a></div>
+  <p id="td-status" role="status">正在读取诊断结果…</p>
+  <div id="td-results" hidden>
+    <div id="td-context" class="status-strip subdued"></div>
+    <h3>训练口径对照</h3>
+    <div class="target-case-controls">
+      <label>时距 <select id="td-horizon"><option value="1">1 秒</option><option value="2">2 秒</option><option value="3" selected>3 秒</option></select></label>
+      <label>目标 <select id="td-model"><option value="multi_anchor">多锚点</option><option value="region">阵型锚点</option></select></label>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>训练分支</th><th>强基线 RMSE</th><th>候选 RMSE</th><th>相对强基线</th><th>留出比赛</th></tr></thead><tbody id="td-training"></tbody></table></div>
+    <p class="section-note">误差单位：米。基线为状态条件化运动学＋截距，包含历史加速度；目标动力学没有该输入。归一化尺度仅由外折训练比赛内部验证确定。</p>
+    <h3>参数信息与合成恢复</h3>
+    <p id="td-profile"></p>
+    <div class="table-wrap"><table><thead><tr><th>真实 κ</th><th>真实权重</th><th>噪声标准差</th><th>权重 L1 误差</th><th>顶点解比例</th><th>完成 / 重复</th></tr></thead><tbody id="td-recovery"></tbody></table></div>
+    <p class="section-note">合成实验使用训练几何和预设噪声，不是供应商误差标定。剖面范围不是参数置信区间，权重不解释为注意力。</p>
+    <h3>未来环境辅助：离线诊断</h3>
+    <div class="table-wrap"><table><thead><tr><th>匹配参照</th><th>参照 RMSE</th><th>辅助 RMSE</th><th>相对参照</th><th>共同起点</th></tr></thead><tbody id="td-environment"></tbody></table></div>
+    <p class="section-note">读取未来外部球与球员位置，不重置被预测者，不属于预测能力或数学上界。</p>
+    <h3>起点几何分层</h3><p id="td-scenarios"></p>
+    <details><summary>图表与逐场结果</summary><div id="td-images"></div><div id="td-downloads" class="target-downloads"></div></details>
+    <details><summary>未完成验证与数据边界</summary><ul id="td-limitations"></ul></details>
+  </div>
+</section>

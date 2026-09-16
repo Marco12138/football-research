@@ -1,0 +1,1458 @@
+{
+  "horizons": [
+    2.0
+  ],
+  "cells": {
+    "center_back": {
+      "status": "ok",
+      "gamma": 0.1858418371157166,
+      "kappa": 0.01883594640144158,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 6.399989372311211,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 15543,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.185846008263966,
+            0.01883600383108025,
+            1.0
+          ],
+          "loss": 6.39998937260134
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.1858406862721131,
+            0.01883580197828388,
+            1.0
+          ],
+          "loss": 6.399989372355776
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.1858418371157166,
+            0.01883594640144158,
+            1.0
+          ],
+          "loss": 6.399989372311211
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.18584417307894233,
+            0.018836039124749755,
+            1.0
+          ],
+          "loss": 6.399989372405798
+        }
+      ]
+    },
+    "center_back|high_press": {
+      "status": "ok",
+      "gamma": 0.11634615984555487,
+      "kappa": 0.010308153933779074,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 4.442719933092121,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 3055,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.11634332564834854,
+            0.010308108733804097,
+            1.0
+          ],
+          "loss": 4.442719933225362
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.11634615984555487,
+            0.010308153933779074,
+            1.0
+          ],
+          "loss": 4.442719933092121
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.11634611849339033,
+            0.010308171367621907,
+            1.0
+          ],
+          "loss": 4.4427199330934855
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.11634725494269468,
+            0.010308168725029546,
+            1.0
+          ],
+          "loss": 4.442719933101671
+        }
+      ]
+    },
+    "center_back|mid_low_block": {
+      "status": "ok",
+      "gamma": 0.15671270694242323,
+      "kappa": 0.024555490494084693,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 6.590585222344998,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 7679,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.15671087593495567,
+            0.024555542845405513,
+            1.0
+          ],
+          "loss": 6.590585222440495
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.15671270694242323,
+            0.024555490494084693,
+            1.0
+          ],
+          "loss": 6.590585222344998
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.1567113445718515,
+            0.024555618322021185,
+            1.0
+          ],
+          "loss": 6.5905852224041155
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.15671217613649535,
+            0.0245557268867134,
+            1.0
+          ],
+          "loss": 6.590585222368645
+        }
+      ]
+    },
+    "center_back|defensive_transition": {
+      "status": "ok",
+      "gamma": 0.20175806673748997,
+      "kappa": 0.019214094135888926,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 6.2562202932149376,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 3587,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.20175469260212728,
+            0.019214111746035895,
+            1.0
+          ],
+          "loss": 6.256220293344086
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.20175691201437915,
+            0.019214110493129245,
+            1.0
+          ],
+          "loss": 6.2562202932185755
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.20175806673748997,
+            0.019214094135888926,
+            1.0
+          ],
+          "loss": 6.2562202932149376
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.20175603353723973,
+            0.01921411631718964,
+            1.0
+          ],
+          "loss": 6.256220293250408
+        }
+      ]
+    },
+    "center_back|box_defense": {
+      "status": "ok",
+      "gamma": 0.34955296663497526,
+      "kappa": 0.051462094119135195,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 8.338072109665518,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 1222,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.3495534453138944,
+            0.051462492219421445,
+            1.0
+          ],
+          "loss": 8.33807210968098
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.3495487611043194,
+            0.05146238154996163,
+            1.0
+          ],
+          "loss": 8.338072109964742
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.34955296663497526,
+            0.051462094119135195,
+            1.0
+          ],
+          "loss": 8.338072109665518
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.3495544580894277,
+            0.05146239619106249,
+            1.0
+          ],
+          "loss": 8.33807210969917
+        }
+      ]
+    },
+    "fullback": {
+      "status": "ok",
+      "gamma": 0.18519270201610114,
+      "kappa": 0.013264618936998615,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 6.520574096522978,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 7820,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.18519382995683792,
+            0.013264602158723703,
+            1.0
+          ],
+          "loss": 6.52057409655572
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.18519270201610114,
+            0.013264618936998615,
+            1.0
+          ],
+          "loss": 6.520574096522978
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.18519219097253412,
+            0.013264541695052744,
+            1.0
+          ],
+          "loss": 6.520574096533892
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.18519199279710957,
+            0.01326456782200721,
+            1.0
+          ],
+          "loss": 6.520574096532073
+        }
+      ]
+    },
+    "fullback|high_press": {
+      "status": "ok",
+      "gamma": 0.14853543754465454,
+      "kappa": 0.00958822861633399,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 4.316553761782416,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 1375,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.14853626716110566,
+            0.009587982784196215,
+            1.0
+          ],
+          "loss": 4.316553761963405
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.14853543754465454,
+            0.00958822861633399,
+            1.0
+          ],
+          "loss": 4.316553761782416
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.14853592459347145,
+            0.00958815789508254,
+            1.0
+          ],
+          "loss": 4.316553761796968
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.14853458540697032,
+            0.009588044106622784,
+            1.0
+          ],
+          "loss": 4.316553761852447
+        }
+      ]
+    },
+    "fullback|mid_low_block": {
+      "status": "ok",
+      "gamma": 0.154769037772355,
+      "kappa": 0.010384722410902016,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 6.848425721438616,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 4040,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.154769037772355,
+            0.010384722410902016,
+            1.0
+          ],
+          "loss": 6.848425721438616
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.1547696439262216,
+            0.010384787800272782,
+            1.0
+          ],
+          "loss": 6.848425721447711
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.15477096508698066,
+            0.010384767044728953,
+            1.0
+          ],
+          "loss": 6.848425721527747
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.1547693529256117,
+            0.010384899812697329,
+            1.0
+          ],
+          "loss": 6.8484257214613535
+        }
+      ]
+    },
+    "fullback|defensive_transition": {
+      "status": "ok",
+      "gamma": 0.18845357458388196,
+      "kappa": 0.015595998326023602,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 6.55447164191537,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 1812,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.18845203769061322,
+            0.015596003000663591,
+            1.0
+          ],
+          "loss": 6.554471641949021
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.18845357458388196,
+            0.015595998326023602,
+            1.0
+          ],
+          "loss": 6.55447164191537
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.1884557447589354,
+            0.015595980945077026,
+            1.0
+          ],
+          "loss": 6.554471642008139
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.18844954693282295,
+            0.015595908917808137,
+            1.0
+          ],
+          "loss": 6.554471642157296
+        }
+      ]
+    },
+    "fullback|box_defense": {
+      "status": "ok",
+      "gamma": 0.354569258449453,
+      "kappa": 0.021815990648109674,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 8.550030468105433,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 593,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.35456715179684295,
+            0.021816028267085695,
+            1.0
+          ],
+          "loss": 8.550030468220939
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.35456950128488807,
+            0.021815922587476676,
+            1.0
+          ],
+          "loss": 8.550030468108162
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.3545703641996771,
+            0.02181588967532317,
+            1.0
+          ],
+          "loss": 8.55003046811089
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.354569258449453,
+            0.021815990648109674,
+            1.0
+          ],
+          "loss": 8.550030468105433
+        }
+      ]
+    },
+    "midfielder": {
+      "status": "ok",
+      "gamma": 0.167420159779487,
+      "kappa": 0.014556347154895354,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 7.198143380697729,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 22450,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.167420159779487,
+            0.014556347154895354,
+            1.0
+          ],
+          "loss": 7.198143380697729
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.16742207631728215,
+            0.014556473216533129,
+            1.0
+          ],
+          "loss": 7.198143380833244
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.1674197123721446,
+            0.014556234666041801,
+            1.0
+          ],
+          "loss": 7.198143380705915
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.1674226210585712,
+            0.014556350973383906,
+            1.0
+          ],
+          "loss": 7.1981433808377915
+        }
+      ]
+    },
+    "midfielder|high_press": {
+      "status": "ok",
+      "gamma": 0.15284364467892908,
+      "kappa": 0.016277941406668977,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 5.805911112267495,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 3963,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.15284435750926073,
+            0.016277958441671812,
+            1.0
+          ],
+          "loss": 5.805911112273861
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.15284449529892982,
+            0.01627792596658152,
+            1.0
+          ],
+          "loss": 5.805911112274771
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.15284364467892908,
+            0.016277941406668977,
+            1.0
+          ],
+          "loss": 5.805911112267495
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.1528452441188571,
+            0.016277957120484125,
+            1.0
+          ],
+          "loss": 5.805911112305694
+        }
+      ]
+    },
+    "midfielder|mid_low_block": {
+      "status": "ok",
+      "gamma": 0.14076625888562277,
+      "kappa": 0.007845072600433232,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 7.210314495088824,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 11443,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.14076625888562277,
+            0.007845072600433232,
+            1.0
+          ],
+          "loss": 7.210314495088824
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.14076423972409197,
+            0.007845005157142008,
+            1.0
+          ],
+          "loss": 7.210314495177954
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.14076542707027145,
+            0.007845084684825771,
+            1.0
+          ],
+          "loss": 7.2103144950979186
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.14076544693299095,
+            0.007845059549877537,
+            1.0
+          ],
+          "loss": 7.2103144950979186
+        }
+      ]
+    },
+    "midfielder|defensive_transition": {
+      "status": "ok",
+      "gamma": 0.22473857068969263,
+      "kappa": 0.019339892746595103,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 8.033229427852348,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 5295,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.22473857068969263,
+            0.019339892746595103,
+            1.0
+          ],
+          "loss": 8.033229427852348
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.22473630302500583,
+            0.0193397946126789,
+            1.0
+          ],
+          "loss": 8.033229427943297
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.22473871433377104,
+            0.019339933759361605,
+            1.0
+          ],
+          "loss": 8.033229427855076
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.22473959794692244,
+            0.019339923695489578,
+            1.0
+          ],
+          "loss": 8.033229427873266
+        }
+      ]
+    },
+    "midfielder|box_defense": {
+      "status": "ok",
+      "gamma": 0.23309428402471113,
+      "kappa": 0.019153973427114078,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 6.78725728457448,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 1749,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.2330917248401188,
+            0.019154004113721954,
+            1.0
+          ],
+          "loss": 6.7872572847245465
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.23309414896489392,
+            0.01915399817203549,
+            1.0
+          ],
+          "loss": 6.787257284577208
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.2330940421517292,
+            0.01915395907781349,
+            1.0
+          ],
+          "loss": 6.787257284581756
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.23309428402471113,
+            0.019153973427114078,
+            1.0
+          ],
+          "loss": 6.78725728457448
+        }
+      ]
+    },
+    "winger": {
+      "status": "ok",
+      "gamma": 0.18796056190571758,
+      "kappa": 0.01547751432589218,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 5.226091248438934,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 5936,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.18796056190571758,
+            0.01547751432589218,
+            1.0
+          ],
+          "loss": 5.226091248438934
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.1879608013163113,
+            0.015477460848115961,
+            1.0
+          ],
+          "loss": 5.2260912484453
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.18796062658429633,
+            0.015477403909783893,
+            1.0
+          ],
+          "loss": 5.226091248444391
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.18795765991679875,
+            0.01547749210763356,
+            1.0
+          ],
+          "loss": 5.226091248490775
+        }
+      ]
+    },
+    "winger|high_press": {
+      "status": "ok",
+      "gamma": 0.19328247565643525,
+      "kappa": 0.026044752517974043,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 6.2239407940751335,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 1130,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.19328129304948571,
+            0.026044864262765616,
+            1.0
+          ],
+          "loss": 6.223940794082409
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.19328247565643525,
+            0.026044752517974043,
+            1.0
+          ],
+          "loss": 6.2239407940751335
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.19328205710993218,
+            0.026044703512979894,
+            1.0
+          ],
+          "loss": 6.223940794079681
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.1932854739233738,
+            0.026044916876776396,
+            1.0
+          ],
+          "loss": 6.223940794293412
+        }
+      ]
+    },
+    "winger|mid_low_block": {
+      "status": "ok",
+      "gamma": 0.1622257665058713,
+      "kappa": 0.011030335416947317,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 4.597159094557355,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 2992,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.16222349039424908,
+            0.011030200096975083,
+            1.0
+          ],
+          "loss": 4.5971590946901415
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.1622257665058713,
+            0.011030335416947317,
+            1.0
+          ],
+          "loss": 4.597159094557355
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.1622272167504749,
+            0.011030414363145584,
+            1.0
+          ],
+          "loss": 4.597159094576455
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.16222627438950848,
+            0.011030524170198541,
+            1.0
+          ],
+          "loss": 4.5971590946055585
+        }
+      ]
+    },
+    "winger|defensive_transition": {
+      "status": "ok",
+      "gamma": 0.25849457932972725,
+      "kappa": 0.021539768495786614,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 6.43785337733334,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 1377,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.2585020493436789,
+            0.021539813647199188,
+            1.0
+          ],
+          "loss": 6.437853378211912
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.25849457932972725,
+            0.021539768495786614,
+            1.0
+          ],
+          "loss": 6.43785337733334
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.2584931476096908,
+            0.021539494430094203,
+            1.0
+          ],
+          "loss": 6.437853377377905
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.2584950993049122,
+            0.02153962443904855,
+            1.0
+          ],
+          "loss": 6.437853377339707
+        }
+      ]
+    },
+    "winger|box_defense": {
+      "status": "ok",
+      "gamma": 0.14551916979740728,
+      "kappa": 0.00692779954808639,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 2.095608846790128,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 437,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.14551843598003633,
+            0.006927744031785821,
+            1.0
+          ],
+          "loss": 2.0956088467964946
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.1455115403312791,
+            0.006927930067603914,
+            1.0
+          ],
+          "loss": 2.0956088472039482
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.14551610727911002,
+            0.00692757608879795,
+            1.0
+          ],
+          "loss": 2.095608847042058
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.14551916979740728,
+            0.00692779954808639,
+            1.0
+          ],
+          "loss": 2.095608846790128
+        }
+      ]
+    },
+    "forward": {
+      "status": "ok",
+      "gamma": 0.2106884933041554,
+      "kappa": 0.012323622249168888,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 6.061995791370464,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 5339,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.21069051041044326,
+            0.012323625670941724,
+            1.0
+          ],
+          "loss": 6.061995791465961
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.21068565265153985,
+            0.012323588244642508,
+            1.0
+          ],
+          "loss": 6.061995791455047
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.2106884933041554,
+            0.012323622249168888,
+            1.0
+          ],
+          "loss": 6.061995791370464
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.2106883601583929,
+            0.012323680530592789,
+            1.0
+          ],
+          "loss": 6.061995791372283
+        }
+      ]
+    },
+    "forward|high_press": {
+      "status": "ok",
+      "gamma": 0.2190206261972187,
+      "kappa": 0.03623386946183846,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 7.5072619562997716,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 841,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.21902110339855355,
+            0.03623385456288879,
+            1.0
+          ],
+          "loss": 7.5072619563015905
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.2190206261972187,
+            0.03623386946183846,
+            1.0
+          ],
+          "loss": 7.5072619562997716
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.21902216636418018,
+            0.03623367249304272,
+            1.0
+          ],
+          "loss": 7.507261956377988
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.21902034739816245,
+            0.03623375084721697,
+            1.0
+          ],
+          "loss": 7.5072619563070475
+        }
+      ]
+    },
+    "forward|mid_low_block": {
+      "status": "ok",
+      "gamma": 0.17319864978368596,
+      "kappa": 0.006646569365265402,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 4.818580941315304,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 2777,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.1731995541898255,
+            0.006646573874917191,
+            1.0
+          ],
+          "loss": 4.818580941332584
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.17319864978368596,
+            0.006646569365265402,
+            1.0
+          ],
+          "loss": 4.818580941315304
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.17319815571196304,
+            0.0066465611833519435,
+            1.0
+          ],
+          "loss": 4.818580941315304
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.17319820937563207,
+            0.0066465392326240024,
+            1.0
+          ],
+          "loss": 4.818580941316213
+        }
+      ]
+    },
+    "forward|defensive_transition": {
+      "status": "ok",
+      "gamma": 0.3142290288062573,
+      "kappa": 0.023070546272418273,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 8.235557437854368,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 1294,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.3142283159300417,
+            0.023070494101431024,
+            1.0
+          ],
+          "loss": 8.235557437871648
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.3142302567456628,
+            0.023070616724709905,
+            1.0
+          ],
+          "loss": 8.235557437875286
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.3142290288062573,
+            0.023070546272418273,
+            1.0
+          ],
+          "loss": 8.235557437854368
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.31423050207921993,
+            0.02307051795681803,
+            1.0
+          ],
+          "loss": 8.2355574378862
+        }
+      ]
+    },
+    "forward|box_defense": {
+      "status": "ok",
+      "gamma": 0.13116156436081688,
+      "kappa": 0.0066311294798320755,
+      "weights": [
+        1.0
+      ],
+      "training_mse": 2.3301800772305796,
+      "horizon_weights": [
+        1.0
+      ],
+      "sample_count": 427,
+      "anchor_indices": [
+        0
+      ],
+      "trials": [
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.13116333039506906,
+            0.006630961671123365,
+            1.0
+          ],
+          "loss": 2.3301800773278956
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.13116156436081688,
+            0.0066311294798320755,
+            1.0
+          ],
+          "loss": 2.3301800772305796
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.13117717001616327,
+            0.006630887388867825,
+            1.0
+          ],
+          "loss": 2.3301800792032736
+        },
+        {
+          "success": true,
+          "message": "Optimization terminated successfully",
+          "parameters": [
+            0.13117044481892154,
+            0.006631185088825693,
+            1.0
+          ],
+          "loss": 2.3301800780718622
+        }
+      ]
+    }
+  },
+  "fallbacks": []
+}

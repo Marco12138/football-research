@@ -1,0 +1,386 @@
+{
+  "run_id": "20260916-target-diagnostics-v1b",
+  "status": "completed",
+  "nature": "exploratory",
+  "source": "Metrica",
+  "protocol_commit": "82f04428f1c5d32de1056f13dd174dba78c9f132",
+  "default_model_changed": false,
+  "scientific_gate_passed": false,
+  "training": [
+    {
+      "model": "multi_anchor",
+      "branch": "independent_raw",
+      "horizon_seconds": 1.0,
+      "baseline_rmse": 0.7276278636,
+      "candidate_rmse": 0.8717301565,
+      "gain_pct": -19.877844733,
+      "folds": 3
+    },
+    {
+      "model": "multi_anchor",
+      "branch": "independent_raw",
+      "horizon_seconds": 2.0,
+      "baseline_rmse": 2.3444318318,
+      "candidate_rmse": 2.6216030524,
+      "gain_pct": -11.8266942265,
+      "folds": 3
+    },
+    {
+      "model": "multi_anchor",
+      "branch": "independent_raw",
+      "horizon_seconds": 3.0,
+      "baseline_rmse": 4.3872681867,
+      "candidate_rmse": 4.7027434819,
+      "gain_pct": -7.1889237411,
+      "folds": 3
+    },
+    {
+      "model": "multi_anchor",
+      "branch": "shared_normalized",
+      "horizon_seconds": 1.0,
+      "baseline_rmse": 0.7276278636,
+      "candidate_rmse": 0.8744002433,
+      "gain_pct": -20.2614792972,
+      "folds": 3
+    },
+    {
+      "model": "multi_anchor",
+      "branch": "shared_normalized",
+      "horizon_seconds": 2.0,
+      "baseline_rmse": 2.3444318318,
+      "candidate_rmse": 2.6216712663,
+      "gain_pct": -11.8298280852,
+      "folds": 3
+    },
+    {
+      "model": "multi_anchor",
+      "branch": "shared_normalized",
+      "horizon_seconds": 3.0,
+      "baseline_rmse": 4.3872681867,
+      "candidate_rmse": 4.7182471087,
+      "gain_pct": -7.5323605324,
+      "folds": 3
+    },
+    {
+      "model": "multi_anchor",
+      "branch": "shared_raw",
+      "horizon_seconds": 1.0,
+      "baseline_rmse": 0.7276278636,
+      "candidate_rmse": 0.8785201985,
+      "gain_pct": -20.838409498,
+      "folds": 3
+    },
+    {
+      "model": "multi_anchor",
+      "branch": "shared_raw",
+      "horizon_seconds": 2.0,
+      "baseline_rmse": 2.3444318318,
+      "candidate_rmse": 2.6245713226,
+      "gain_pct": -11.9616031874,
+      "folds": 3
+    },
+    {
+      "model": "multi_anchor",
+      "branch": "shared_raw",
+      "horizon_seconds": 3.0,
+      "baseline_rmse": 4.3872681867,
+      "candidate_rmse": 4.7038215646,
+      "gain_pct": -7.2109580056,
+      "folds": 3
+    },
+    {
+      "model": "region",
+      "branch": "independent_raw",
+      "horizon_seconds": 1.0,
+      "baseline_rmse": 0.7276278636,
+      "candidate_rmse": 0.872027789,
+      "gain_pct": -19.9193388072,
+      "folds": 3
+    },
+    {
+      "model": "region",
+      "branch": "independent_raw",
+      "horizon_seconds": 2.0,
+      "baseline_rmse": 2.3444318318,
+      "candidate_rmse": 2.6224844744,
+      "gain_pct": -11.8654075299,
+      "folds": 3
+    },
+    {
+      "model": "region",
+      "branch": "independent_raw",
+      "horizon_seconds": 3.0,
+      "baseline_rmse": 4.3872681867,
+      "candidate_rmse": 4.7040708978,
+      "gain_pct": -7.2203738539,
+      "folds": 3
+    },
+    {
+      "model": "region",
+      "branch": "shared_normalized",
+      "horizon_seconds": 1.0,
+      "baseline_rmse": 0.7276278636,
+      "candidate_rmse": 0.874702197,
+      "gain_pct": -20.3038588222,
+      "folds": 3
+    },
+    {
+      "model": "region",
+      "branch": "shared_normalized",
+      "horizon_seconds": 2.0,
+      "baseline_rmse": 2.3444318318,
+      "candidate_rmse": 2.622581046,
+      "gain_pct": -11.8696960574,
+      "folds": 3
+    },
+    {
+      "model": "region",
+      "branch": "shared_normalized",
+      "horizon_seconds": 3.0,
+      "baseline_rmse": 4.3872681867,
+      "candidate_rmse": 4.7194644656,
+      "gain_pct": -7.5613531582,
+      "folds": 3
+    },
+    {
+      "model": "region",
+      "branch": "shared_raw",
+      "horizon_seconds": 1.0,
+      "baseline_rmse": 0.7276278636,
+      "candidate_rmse": 0.8788069344,
+      "gain_pct": -20.8787325595,
+      "folds": 3
+    },
+    {
+      "model": "region",
+      "branch": "shared_raw",
+      "horizon_seconds": 2.0,
+      "baseline_rmse": 2.3444318318,
+      "candidate_rmse": 2.6254989076,
+      "gain_pct": -12.0022286703,
+      "folds": 3
+    },
+    {
+      "model": "region",
+      "branch": "shared_raw",
+      "horizon_seconds": 3.0,
+      "baseline_rmse": 4.3872681867,
+      "candidate_rmse": 4.7051051603,
+      "gain_pct": -7.2414338683,
+      "folds": 3
+    }
+  ],
+  "environment": [
+    {
+      "mode": "offline_future_environment",
+      "baseline": "K_gs,b",
+      "horizon_seconds": 1.0,
+      "baseline_rmse": 0.7222168216,
+      "candidate_rmse": 0.8772637618,
+      "gain_pct": -21.5722524166,
+      "sample_count": 84545,
+      "folds": 3
+    },
+    {
+      "mode": "offline_future_environment",
+      "baseline": "K_gs,b",
+      "horizon_seconds": 2.0,
+      "baseline_rmse": 2.3474981722,
+      "candidate_rmse": 2.6357827517,
+      "gain_pct": -12.3003406096,
+      "sample_count": 84545,
+      "folds": 3
+    },
+    {
+      "mode": "offline_future_environment",
+      "baseline": "K_gs,b",
+      "horizon_seconds": 3.0,
+      "baseline_rmse": 4.4267206508,
+      "candidate_rmse": 4.7440472884,
+      "gain_pct": -7.171479187,
+      "sample_count": 84545,
+      "folds": 3
+    },
+    {
+      "mode": "offline_future_environment",
+      "baseline": "matched_frozen_excluding_self",
+      "horizon_seconds": 1.0,
+      "baseline_rmse": 0.8781898445,
+      "candidate_rmse": 0.8772637618,
+      "gain_pct": 0.1049848774,
+      "sample_count": 84545,
+      "folds": 3
+    },
+    {
+      "mode": "offline_future_environment",
+      "baseline": "matched_frozen_excluding_self",
+      "horizon_seconds": 2.0,
+      "baseline_rmse": 2.6437617294,
+      "candidate_rmse": 2.6357827517,
+      "gain_pct": 0.3005125579,
+      "sample_count": 84545,
+      "folds": 3
+    },
+    {
+      "mode": "offline_future_environment",
+      "baseline": "matched_frozen_excluding_self",
+      "horizon_seconds": 3.0,
+      "baseline_rmse": 4.7708265265,
+      "candidate_rmse": 4.7440472884,
+      "gain_pct": 0.559141657,
+      "sample_count": 84545,
+      "folds": 3
+    },
+    {
+      "mode": "self_exclusion_definition_control",
+      "baseline": "original_frozen",
+      "horizon_seconds": 1.0,
+      "baseline_rmse": 0.8772979461,
+      "candidate_rmse": 0.8781898445,
+      "gain_pct": -0.1027613123,
+      "sample_count": 84545,
+      "folds": 3
+    },
+    {
+      "mode": "self_exclusion_definition_control",
+      "baseline": "original_frozen",
+      "horizon_seconds": 2.0,
+      "baseline_rmse": 2.6392990541,
+      "candidate_rmse": 2.6437617294,
+      "gain_pct": -0.1709967157,
+      "sample_count": 84545,
+      "folds": 3
+    },
+    {
+      "mode": "self_exclusion_definition_control",
+      "baseline": "original_frozen",
+      "horizon_seconds": 3.0,
+      "baseline_rmse": 4.7593518088,
+      "candidate_rmse": 4.7708265265,
+      "gain_pct": -0.2435794127,
+      "sample_count": 84545,
+      "folds": 3
+    }
+  ],
+  "recovery": [
+    {
+      "kappa_true": 0.017,
+      "weights_true": "[0.5, 0.3, 0.2]",
+      "noise_sigma_m": 0.0,
+      "runs": 24,
+      "completed": 24,
+      "weight_l1_mean": 0.0001494516,
+      "vertex_rate": 0.0,
+      "clean_rmse_m": 2.73616e-05
+    },
+    {
+      "kappa_true": 0.017,
+      "weights_true": "[0.5, 0.3, 0.2]",
+      "noise_sigma_m": 0.08,
+      "runs": 24,
+      "completed": 24,
+      "weight_l1_mean": 0.2232209932,
+      "vertex_rate": 0.0,
+      "clean_rmse_m": 0.9136277506
+    },
+    {
+      "kappa_true": 0.017,
+      "weights_true": "[1.0, 0.0, 0.0]",
+      "noise_sigma_m": 0.0,
+      "runs": 24,
+      "completed": 24,
+      "weight_l1_mean": 7.3272e-06,
+      "vertex_rate": 1.0,
+      "clean_rmse_m": 5.0853e-06
+    },
+    {
+      "kappa_true": 0.017,
+      "weights_true": "[1.0, 0.0, 0.0]",
+      "noise_sigma_m": 0.08,
+      "runs": 24,
+      "completed": 24,
+      "weight_l1_mean": 0.1263967246,
+      "vertex_rate": 0.1666666667,
+      "clean_rmse_m": 0.9093795489
+    },
+    {
+      "kappa_true": 0.2,
+      "weights_true": "[0.5, 0.3, 0.2]",
+      "noise_sigma_m": 0.0,
+      "runs": 24,
+      "completed": 24,
+      "weight_l1_mean": 2.4989e-06,
+      "vertex_rate": 0.0,
+      "clean_rmse_m": 6.8859e-06
+    },
+    {
+      "kappa_true": 0.2,
+      "weights_true": "[0.5, 0.3, 0.2]",
+      "noise_sigma_m": 0.08,
+      "runs": 24,
+      "completed": 24,
+      "weight_l1_mean": 0.0190688749,
+      "vertex_rate": 0.0,
+      "clean_rmse_m": 0.7449463354
+    },
+    {
+      "kappa_true": 0.2,
+      "weights_true": "[1.0, 0.0, 0.0]",
+      "noise_sigma_m": 0.0,
+      "runs": 24,
+      "completed": 24,
+      "weight_l1_mean": 5.064e-07,
+      "vertex_rate": 1.0,
+      "clean_rmse_m": 3.6489e-06
+    },
+    {
+      "kappa_true": 0.2,
+      "weights_true": "[1.0, 0.0, 0.0]",
+      "noise_sigma_m": 0.08,
+      "runs": 24,
+      "completed": 24,
+      "weight_l1_mean": 0.0225769887,
+      "vertex_rate": 0.0,
+      "clean_rmse_m": 0.763428723
+    }
+  ],
+  "profile_summary": {
+    "cells": 60,
+    "fit_failures": 0,
+    "median_3s_range_m": 0.20538791035327075
+  },
+  "scenario_summary": {
+    "rows": 405,
+    "insufficient_rows": 42,
+    "positive_rows": 32,
+    "interpretation": "descriptive_no_significance_selection"
+  },
+  "limitations": [
+    "Metrica三场已反复使用；本轮为探索性整场留出，不是确认性证据。",
+    "强基线含历史加速度和状态条件化截距；目标模型仅用位置、速度、锚点。",
+    "剖面留出误差仅展示，不用于选权重；低敏感或顶点解不是心理注意力证据。",
+    "未来环境辅助读取未来外部位置，仅为离线参照，不是预测能力或数学上界。",
+    "合成噪声为预先指定压力测试，非供应商误差标定；Metrica预处理未知。",
+    "时间块区间为比赛内部描述，三场外折训练集重叠；场景不进行显著性筛选。",
+    "原投入门槛和P5未解除，不自动启用新模型；未使用SkillCorner或九场保留数据。"
+  ],
+  "downloads": [
+    "anchor_sensitivity.csv",
+    "environment_comparison.csv",
+    "environment_coverage.csv",
+    "normalization.csv",
+    "profile_loss.csv",
+    "profile_ranges.csv",
+    "scenario_summary.csv",
+    "synthetic_recovery.csv",
+    "training_comparison.csv",
+    "report.md",
+    "manifest.json"
+  ],
+  "figures": [
+    "training_comparison.png",
+    "environment_comparison.png",
+    "profile_ranges.png"
+  ],
+  "data_revision": "8ae3854de928189e6393ebfe567903ad"
+}
