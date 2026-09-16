@@ -19,6 +19,8 @@
 #td-context, #td-downloads a { overflow-wrap: anywhere; }
 #td-downloads a { max-width: 100%; }
 @media (max-width: 600px) {
+  #target-diagnostics-workspace > .section-heading { flex-direction: column; align-items: flex-start; gap: 8px; }
+  #td-report { white-space: nowrap; }
   .target-case-controls > label { width: 100%; }
   #target-case-select { width: 100%; }
 }
