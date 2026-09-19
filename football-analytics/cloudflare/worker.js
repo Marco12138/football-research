@@ -12,7 +12,8 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/health") {
-      return json({ status: "ok", storage: "cloudflare-r2-d1" });
+      return json({ status: "ok", storage: "cloudflare-r2-d1",
+        capabilities: { feedback_read_limit: 1000, immutable_offball_reviews: true } });
     }
     if (!authorized(request, env)) {
       return json({ error: "unauthorized" }, 401);
@@ -46,9 +47,14 @@ export default {
     if (feedbackList && request.method === "GET") {
       const analysisId = decodeURIComponent(feedbackList[1]);
       const revision = url.searchParams.get("revision");
+      const requestedLimit = Number(url.searchParams.get("limit") || 100);
+      if (!Number.isInteger(requestedLimit) || requestedLimit < 1) {
+        return json({ error: "invalid_limit" }, 400);
+      }
+      const limit = Math.min(requestedLimit, 1000);
       const query = revision
-        ? env.DB.prepare("SELECT payload FROM feedback WHERE analysis_id = ? AND revision = ? ORDER BY created_at DESC LIMIT 100").bind(analysisId, Number(revision))
-        : env.DB.prepare("SELECT payload FROM feedback WHERE analysis_id = ? ORDER BY created_at DESC LIMIT 100").bind(analysisId);
+        ? env.DB.prepare("SELECT payload FROM feedback WHERE analysis_id = ? AND revision = ? ORDER BY created_at DESC, feedback_id LIMIT ?").bind(analysisId, Number(revision), limit)
+        : env.DB.prepare("SELECT payload FROM feedback WHERE analysis_id = ? ORDER BY created_at DESC, feedback_id LIMIT ?").bind(analysisId, limit);
       const rows = await query.all();
       return json({ feedback: rows.results.map((row) => JSON.parse(row.payload)) });
     }
@@ -56,9 +62,11 @@ export default {
     if (feedbackItem && request.method === "PUT") {
       const feedbackId = decodeURIComponent(feedbackItem[1]);
       const payload = await request.json();
-      await env.DB.prepare(
+      const immutableReview = Boolean(payload.model_params_json?.offball_review);
+      const result = await env.DB.prepare(
         "INSERT INTO feedback (feedback_id, analysis_id, revision, payload, created_at) VALUES (?, ?, ?, ?, ?) " +
-        "ON CONFLICT(feedback_id) DO UPDATE SET payload=excluded.payload"
+        (immutableReview ? "ON CONFLICT(feedback_id) DO NOTHING"
+          : "ON CONFLICT(feedback_id) DO UPDATE SET payload=excluded.payload")
       ).bind(
         feedbackId,
         payload.analysis_id,
@@ -66,6 +74,9 @@ export default {
         JSON.stringify(payload),
         payload.created_at || new Date().toISOString(),
       ).run();
+      if (immutableReview && result.meta.changes === 0) {
+        return json({ error: "review_already_exists" }, 409);
+      }
       return json({ stored: true, feedback_id: feedbackId });
     }
 

@@ -86,3 +86,35 @@ def test_page_reuses_existing_research_workspace(residual_client):
     response = client.get("/research/strong-kinematic-null")
     assert response.status_code == 200
     assert all(id in response.text for id in ("rd-canvas", "tr-results", "diag-case-canvas", "target-case-select"))
+
+
+@pytest.mark.parametrize("cloud_status,expected", [(409, 409), (500, 503)])
+def test_cloud_write_error_is_not_reported_as_saved(residual_client, monkeypatch, cloud_status, expected):
+    """Concurrent durable-store conflicts and network failures have actionable outcomes."""
+    from requests import HTTPError, Response
+    client, _, aid, cid = residual_client
+    response = Response(); response.status_code = cloud_status
+
+    def fail(*args, **kwargs):
+        """Simulate a competing review or an unavailable gateway."""
+        raise HTTPError(response=response)
+
+    monkeypatch.setattr(client.app.state.analysis_service.repository, "create_feedback", fail)
+    body = {"analysis_id": aid, "revision": 1, "reviewer_id": "reviewer_1", "chosen_opponent_id": "A",
+            "relation": "clear", "possession": "supported", "category": "none", "evidence_time": 10.,
+            "notes": "Synthetic isolated API test", "overinterpretation": "uncertain"}
+    result = client.post(f"/api/football/evaluation/residual-diagnostics/qa-residual/cases/{cid}/reviews", json=body)
+    assert result.status_code == expected and result.json().get("status") != "saved"
+
+
+def test_outdated_gateway_disables_new_blind_reviews(residual_client, monkeypatch):
+    """A successful old health response does not prove 120-record and immutable support."""
+    from types import SimpleNamespace
+    from backend.app.api.residual_diagnostics import review_storage
+    client, _, _, _ = residual_client
+    cloud = SimpleNamespace(health=lambda: {"status": "ok"})
+    monkeypatch.setattr(client.app.state.analysis_service.repository, "cloud", cloud)
+    request = SimpleNamespace(app=client.app)
+    assert review_storage(request)["enabled"] is False
+    cloud.health = lambda: {"capabilities": {"feedback_read_limit": 1000, "immutable_offball_reviews": True}}
+    assert review_storage(request)["enabled"] is True

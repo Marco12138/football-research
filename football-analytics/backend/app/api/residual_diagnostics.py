@@ -14,6 +14,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
+from requests import HTTPError, RequestException
 from sqlalchemy.exc import IntegrityError
 
 from football_analytics.offball_review import CATEGORIES, review_summary
@@ -68,6 +69,21 @@ def records(request: Request, manifest: dict) -> list[dict]:
             and row.model_params_json["offball_review"].get("run_id") == manifest["run_id"]]
 
 
+def review_storage(request: Request) -> dict:
+    """Fail closed while the durable gateway lacks full-read and first-review guarantees."""
+    settings = request.app.state.settings
+    cloud = request.app.state.analysis_service.repository.cloud
+    if cloud is None:
+        enabled = not settings.serverless
+        return {"enabled": enabled, "message": "本地持久化已就绪。" if enabled else "云端持久化尚未启用，初评提交暂不可用。"}
+    try:
+        capabilities = cloud.health().get("capabilities", {})
+        enabled = capabilities.get("feedback_read_limit", 0) >= 120 and capabilities.get("immutable_offball_reviews") is True
+    except (RequestException, ValueError, TypeError):
+        enabled = False
+    return {"enabled": enabled, "message": "云端初评存储已就绪。" if enabled else "云端评价存储待升级或暂不可用；案例可查看，初评提交暂停。"}
+
+
 @router.get("")
 def summary(request: Request, run_id: str | None = None) -> Response:
     """Cache research results by content; keep changing human reviews separate."""
@@ -82,6 +98,7 @@ def reviews(request: Request, run_id: str, reviewer_id: Literal["reviewer_1", "r
     strata = table(path/"strata.csv")
     summary = review_summary(cases, strata, rows)
     payload = {"run_id": run_id, "summary": summary | completed_disagreements(summary, rows), "design_audit": audit_review_design(strata),
+               "review_storage": review_storage(request),
                "cases": [{k: c[k] for k in ("case_id", "source", "match_id", "player_id", "period", "timestamp", "start_time", "end_time")}
                          | {"submitted": any(r["case_id"] == c["case_id"] and r["reviewer_id"] == reviewer_id for r in rows)} for c in cases]}
     return JSONResponse(payload, headers={"Cache-Control": "private, no-store"})
@@ -127,6 +144,9 @@ def save_review(request: Request, run_id: str, case_id: str, payload: ReviewRequ
     settings = request.app.state.settings
     if settings.serverless and not settings.cloud_writes_enabled:
         raise HTTPException(503, "持久化存储未启用，未保存评价。请联系管理员。")
+    storage = review_storage(request)
+    if not storage["enabled"]:
+        raise HTTPException(503, storage["message"])
     if payload.analysis_id != value["analysis_id"] or payload.revision != value["revision"]:
         raise HTTPException(409, "分析或revision不一致。")
     if payload.category not in CATEGORIES or any(c not in CATEGORIES for c in payload.secondary_categories):
@@ -149,6 +169,12 @@ def save_review(request: Request, run_id: str, case_id: str, payload: ReviewRequ
             value["start_time"], value["end_time"], {"offball_review": row}, "offball_review", payload.notes)
     except IntegrityError as exc:
         raise HTTPException(409, "初评已存在，请刷新。") from exc
+    except HTTPError as exc:
+        if exc.response is not None and exc.response.status_code == 409:
+            raise HTTPException(409, "云端初评已存在，不能覆盖。请刷新核对。") from exc
+        raise HTTPException(503, "尚未确认云端保存，请刷新核对后再试。") from exc
+    except RequestException as exc:
+        raise HTTPException(503, "尚未确认云端保存，请刷新核对后再试。") from exc
     return {"status": "saved", "feedback_id": feedback_id, "gate_changed": False}
 
 

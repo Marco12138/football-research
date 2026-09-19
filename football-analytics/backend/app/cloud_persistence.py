@@ -45,9 +45,11 @@ class CloudPersistenceClient:
         """Upsert one qualitative review in D1."""
         self._request("PUT", f"/feedback/{quote(payload['feedback_id'])}", json=payload)
 
-    def list_feedback(self, analysis_id: str, revision: int | None) -> list[dict[str, Any]]:
+    def list_feedback(self, analysis_id: str, revision: int | None, limit: int = 100) -> list[dict[str, Any]]:
         """Return cloud feedback for one analysis and optional revision."""
-        params = {"revision": revision} if revision is not None else None
+        params = {"limit": max(1, min(int(limit), 1000))}
+        if revision is not None:
+            params["revision"] = revision
         return self._request(
             "GET", f"/analyses/{quote(analysis_id)}/feedback", params=params
         ).json()["feedback"]

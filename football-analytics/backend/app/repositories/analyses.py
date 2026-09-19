@@ -136,9 +136,15 @@ class AnalysisRepository:
                 notes=notes,
             )
             session.add(record)
+            immutable_cloud_review = self.cloud is not None and "offball_review" in model_params
+            if immutable_cloud_review:
+                # A failed cloud write must not leave a local duplicate blocking retries.
+                session.flush()
+                session.refresh(record)
+                self.cloud.put_feedback(feedback_to_cloud_payload(record))
             session.commit()
             session.refresh(record)
-            if self.cloud:
+            if self.cloud and not immutable_cloud_review:
                 self.cloud.put_feedback(feedback_to_cloud_payload(record))
             return record
 
@@ -152,7 +158,7 @@ class AnalysisRepository:
         if self.cloud is not None:
             return [
                 cloud_payload_to_feedback(payload)
-                for payload in self.cloud.list_feedback(analysis_id, revision)
+                for payload in self.cloud.list_feedback(analysis_id, revision, limit=limit)
             ]
         with self.session_factory() as session:
             statement = select(ModelFeedbackRecord).where(

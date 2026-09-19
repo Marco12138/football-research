@@ -123,9 +123,10 @@
       if (requestId !== ticket) return;
       current = c; frame = c.frames.reduce((best, f, i) => Math.abs(f.timestamp-c.timestamp) < Math.abs(c.frames[best].timestamp-c.timestamp) ? i : best, 0);
       el('rd-form').reset(); el('rd-reveal-result').hidden = true;
-      el('rd-form-fields').disabled = c.review_submitted || c.status !== 'ready';
+      el('rd-form-fields').disabled = c.review_submitted || c.status !== 'ready' || reviewData.review_storage?.enabled === false;
       el('rd-reveal').hidden = !c.review_submitted || reveal;
       el('rd-form-status').textContent = c.review_submitted ? '该复核者的独立初评已保存，不可覆盖。' : '初评尚未提交，算法选择未揭示。';
+      if (reviewData.review_storage?.enabled === false) el('rd-form-status').textContent = reviewData.review_storage.message;
       el('rd-opponent').replaceChildren(new Option('未选择 / 无法判断', ''));
       c.opponents.forEach(p => el('rd-opponent').append(new Option(p.id, p.id)));
       el('rd-evidence').min = c.start_time; el('rd-evidence').max = c.end_time-.001; el('rd-evidence').value = c.timestamp;

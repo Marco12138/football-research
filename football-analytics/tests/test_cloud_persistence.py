@@ -13,6 +13,65 @@ from backend.app.cloud_persistence import CloudPersistenceClient
 from backend.app.settings import Settings
 
 
+def test_review_limit_is_forwarded_through_repository(monkeypatch):
+    """All 120 judgments must reach the aggregate rather than a truncated first 100."""
+    from backend.app.repositories.analyses import AnalysisRepository
+    calls = []
+
+    def fake_request(method, url, **kwargs):
+        """Model the gateway's explicit response limit."""
+        calls.append(kwargs["params"])
+        return _Response({"feedback": [{"feedback_id": str(i), "created_at": "2026-09-20T00:00:00"}
+                                      for i in range(min(120, kwargs["params"]["limit"]))]})
+
+    monkeypatch.setattr("backend.app.cloud_persistence.requests.request", fake_request)
+    cloud = CloudPersistenceClient("https://storage.example", "secret")
+    repo = AnalysisRepository(None, cloud)
+    assert len(repo.list_feedback("qa", 1, limit=1000)) == 120
+    assert calls == [{"revision": 1, "limit": 1000}]
+    cloud.list_feedback("qa", None, limit=9000)
+    assert calls[-1] == {"limit": 1000}
+
+
+def test_failed_cloud_review_does_not_block_retry(tmp_path, monkeypatch):
+    """A cloud failure rolls back the ephemeral record instead of creating a false duplicate."""
+    import requests
+    from backend.app.database import create_database
+    from backend.app.repositories.analyses import AnalysisRepository
+    engine, sessions = create_database(f"sqlite:///{tmp_path / 'qa.db'}")
+    cloud = CloudPersistenceClient("https://storage.example", "secret")
+    repo = AnalysisRepository(sessions, cloud)
+
+    def fail(payload):
+        """Simulate an unavailable durable store."""
+        raise requests.ConnectionError("test unavailable")
+
+    monkeypatch.setattr(cloud, "put_feedback", fail)
+    args = ("unique", "qa", 1, "case", 0., 6., {"offball_review": {}}, "offball_review", "test")
+    with pytest.raises(requests.ConnectionError):
+        repo.create_feedback(*args)
+    assert AnalysisRepository(sessions).list_feedback("qa") == []
+    monkeypatch.setattr(cloud, "put_feedback", lambda payload: None)
+    assert repo.create_feedback(*args).feedback_id == "unique"
+    assert len(AnalysisRepository(sessions).list_feedback("qa")) == 1
+    engine.dispose()
+
+
+def test_cloud_gateway_sql_contracts():
+    """Run the actual Worker against local SQLite without touching cloud research records."""
+    import os
+    from pathlib import Path
+    import shutil
+    import subprocess
+    node = os.environ.get("NODE_BINARY") or shutil.which("node")
+    if not node:
+        pytest.skip("Set NODE_BINARY for gateway JavaScript contracts")
+    root = Path(__file__).resolve().parents[1]
+    result = subprocess.run([node, "--test", str(root / "tests/cloud_feedback.test.cjs")],
+                            capture_output=True, text=True, timeout=30, cwd=root)
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
 @dataclass
 class _Response:
     """Minimal requests response used by pagination tests."""
