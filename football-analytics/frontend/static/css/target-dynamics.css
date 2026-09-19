@@ -18,7 +18,14 @@
 #target-diagnostics-workspace th, #target-diagnostics-workspace td { white-space: nowrap; }
 #td-context, #td-downloads a { overflow-wrap: anywhere; }
 #td-downloads a { max-width: 100%; }
+#temporal-response-workspace { scroll-margin-top: 24px; }
+#temporal-response-workspace h3 { font-size: 18px; margin: 24px 0 12px; }
+#temporal-response-workspace th, #temporal-response-workspace td { white-space: nowrap; }
+#tr-context, #tr-downloads a { overflow-wrap: anywhere; }
+#tr-downloads a { max-width: 100%; }
 @media (max-width: 600px) {
+  #temporal-response-workspace > .section-heading { flex-direction: column; align-items: flex-start; gap: 8px; }
+  #tr-report { white-space: nowrap; }
   #target-diagnostics-workspace > .section-heading { flex-direction: column; align-items: flex-start; gap: 8px; }
   #td-report { white-space: nowrap; }
   .target-case-controls > label { width: 100%; }

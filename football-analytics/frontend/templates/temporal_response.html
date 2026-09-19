@@ -1,0 +1,19 @@
+<section class="content-section" id="temporal-response-workspace">
+  <div class="section-heading"><div><p class="eyebrow">单因子时间响应 · 探索性</p><h2>同一作用项，随时间怎样积累？</h2></div><a id="tr-report" hidden>完整诊断报告</a></div>
+  <p id="tr-status" role="status">正在读取时间响应结果…</p>
+  <div id="tr-results" hidden>
+    <div class="status-strip subdued" id="tr-context"></div>
+    <div class="target-case-controls">
+      <label>时距<select id="tr-horizon"><option value="1">1 秒</option><option value="2">2 秒</option><option value="3" selected>3 秒</option></select></label>
+      <label>状态<select id="tr-state"><option value="all">全部状态</option><option value="high_press">高位区域</option><option value="mid_low_block">中低位区域</option><option value="defensive_transition">防守转换</option><option value="box_defense">禁区侧区域</option></select></label>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>比较口径</th><th>参照 RMSE</th><th>候选 RMSE</th><th>折均改善</th><th>正折 / 留出折</th><th>状态</th></tr></thead><tbody id="tr-summary"></tbody></table></div>
+    <p class="section-note">单位：米。强基线为位置组×状态运动学＋球门坐标系截距；五个空间特征与样本不变，只改变 h 或 h²/2 的时间响应。两臂系数跨三个时距共享，默认模型未改变。</p>
+    <details><summary>逐场结果与配对区块区间</summary><div class="table-wrap"><table><thead><tr><th>比赛</th><th>比较</th><th>参照 / 候选 RMSE</th><th>ΔRMSE 区间</th><th>样本量</th><th>状态</th></tr></thead><tbody id="tr-folds"></tbody></table></div></details>
+    <h3>无球近邻资格清单</h3><p id="tr-offball-note"></p>
+    <div class="table-wrap"><table><thead><tr><th>比赛</th><th>共同防守起点</th><th>合格起点</th><th>多候选起点</th></tr></thead><tbody id="tr-offball"></tbody></table></div>
+    <p class="section-note">防守者和对手均距球超过15米、两者相距不足5米；多个候选按距离与标识确定唯一对象。这是邻近对位代理，不是真实盯防或独立事件计数，未用于筛选本轮模型评估。</p>
+    <details><summary>图表与完整下载</summary><div id="tr-images"></div><div id="tr-downloads" class="target-downloads"></div></details>
+    <details><summary>证据边界与暂缓事项</summary><ul id="tr-limitations"></ul></details>
+  </div>
+</section>
