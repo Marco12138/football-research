@@ -122,3 +122,11 @@ def test_reviews_pending_until_both_sets_complete_and_not_pooled_as_2n():
     assert result["cohen_kappa"] is None and result["case_count"] == 4
     records[0]["relation"] = "insufficient"
     assert review_summary(cases, strata, records)["statistics"]["reviewer_1"]["weighted_support"] == .75
+
+
+def test_review_precision_audit_does_not_invent_reviews_or_relax_threshold():
+    """A severely stratified pilot cannot claim a gate it cannot attain even ideally."""
+    from football_analytics.review_design import audit_review_design
+    audit = audit_review_design([{"population_size": 100, "sample_size": 2, "game_type_shortage": 0}]*24)
+    assert audit["best_possible_lower"] < .7
+    assert not audit["engineering_gate_reachable"] and not audit["is_human_evaluation"] and not audit["threshold_changed"]

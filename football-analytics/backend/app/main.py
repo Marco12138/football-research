@@ -17,6 +17,7 @@ from .api.research_diagnostics import router as diagnostics_router
 from .api.target_dynamics import router as target_dynamics_router
 from .api.target_diagnostics import router as target_diagnostics_router
 from .api.temporal_response import router as temporal_response_router
+from .api.residual_diagnostics import router as residual_diagnostics_router
 from .build_info import APP_VERSION, collect_build_info
 from .database import create_database
 from .cloud_seed import SEED_ANALYSES, bootstrap_cloud_seed
@@ -69,6 +70,7 @@ app.include_router(diagnostics_router)
 app.include_router(target_dynamics_router)
 app.include_router(target_diagnostics_router)
 app.include_router(temporal_response_router)
+app.include_router(residual_diagnostics_router)
 
 frontend_root = settings.project_root / "frontend"
 templates = Jinja2Templates(directory=str(frontend_root / "templates"))

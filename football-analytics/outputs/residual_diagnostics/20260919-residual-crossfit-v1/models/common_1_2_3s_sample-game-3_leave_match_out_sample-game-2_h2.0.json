@@ -1,0 +1,301 @@
+{
+  "feature_names": [
+    "velocity_shrinkage",
+    "past_acceleration",
+    "goal_intercept",
+    "lateral_intercept"
+  ],
+  "group_coefficients": {
+    "center_back": [
+      -0.2506839627837058,
+      0.43349462614435624,
+      0.4448732780756374,
+      0.09252675250933448
+    ],
+    "fullback": [
+      -0.23979529785050985,
+      0.4819367772521718,
+      0.4198827749117116,
+      0.03560442624094764
+    ],
+    "midfielder": [
+      -0.22893339528986167,
+      0.4714280752365785,
+      0.4293499277135924,
+      0.05157719722671102
+    ],
+    "winger": [
+      -0.23096132859067497,
+      0.5181311233650803,
+      0.2954013559211205,
+      0.08976093472355066
+    ],
+    "forward": [
+      -0.2669805780285429,
+      0.45634398005673243,
+      0.4183316292806809,
+      0.06876263891014184
+    ]
+  },
+  "state_coefficients": {
+    "center_back|high_press": [
+      -0.19771692965723445,
+      0.4614433139914526,
+      0.384181884776107,
+      0.12033111669147728
+    ],
+    "center_back|mid_low_block": [
+      -0.2279527332656227,
+      0.45937222339110656,
+      0.5668857468057376,
+      0.047512181279679294
+    ],
+    "center_back|defensive_transition": [
+      -0.2488210767088742,
+      0.4031223958442424,
+      0.45197960879645266,
+      0.10401003933768296
+    ],
+    "center_back|box_defense": [
+      -0.38784074338728536,
+      0.31693668314047657,
+      0.10573422549150209,
+      0.122257002167516
+    ],
+    "fullback|high_press": [
+      -0.1746157533734512,
+      0.5544914075447541,
+      0.3727395627435292,
+      0.05033279366205373
+    ],
+    "fullback|mid_low_block": [
+      -0.23411828875476282,
+      0.487324998026931,
+      0.5227371613504914,
+      0.017211732873229184
+    ],
+    "fullback|defensive_transition": [
+      -0.2448795366462944,
+      0.496504731422824,
+      0.3355919436284785,
+      0.03861522607081928
+    ],
+    "fullback|box_defense": [
+      -0.3245556499142664,
+      0.33632526499441034,
+      0.14985286870852133,
+      -0.029353081396362
+    ],
+    "midfielder|high_press": [
+      -0.20324149739766526,
+      0.5339727646073917,
+      0.43801819808385273,
+      0.11355675552833158
+    ],
+    "midfielder|mid_low_block": [
+      -0.21450316479379755,
+      0.4630451548272814,
+      0.5142901043256054,
+      0.032378519740436706
+    ],
+    "midfielder|defensive_transition": [
+      -0.2485290359700529,
+      0.46188992758760317,
+      0.412138346396077,
+      0.030732299355861106
+    ],
+    "midfielder|box_defense": [
+      -0.2642111187283339,
+      0.35805803465143354,
+      -0.2117530813805606,
+      0.011486153092106105
+    ],
+    "winger|high_press": [
+      -0.23676214844891666,
+      0.5863436629752189,
+      0.37922012389273735,
+      0.14332780386288155
+    ],
+    "winger|mid_low_block": [
+      -0.20839440191658595,
+      0.5309745305705459,
+      0.2335583834881433,
+      0.1010816489211693
+    ],
+    "winger|defensive_transition": [
+      -0.2705343717429805,
+      0.4461176561931294,
+      0.2856130963349409,
+      0.012449427067675477
+    ],
+    "forward|high_press": [
+      -0.26153921654278756,
+      0.3812773345950583,
+      0.7570548415998761,
+      0.28950913922282523
+    ],
+    "forward|mid_low_block": [
+      -0.23399544522900476,
+      0.4993121255550333,
+      0.2917897855567936,
+      -0.009847735798901427
+    ],
+    "forward|defensive_transition": [
+      -0.31262808333859066,
+      0.4334454846516029,
+      0.49575239732794135,
+      0.14110274983014628
+    ]
+  },
+  "fallbacks": [
+    {
+      "cell": "winger|box_defense",
+      "sample_count": 226
+    },
+    {
+      "cell": "forward|box_defense",
+      "sample_count": 228
+    }
+  ],
+  "diagnostics": [
+    {
+      "cell": "center_back",
+      "rows": 8064,
+      "rank": 4,
+      "condition_number": 1.5015408427646404
+    },
+    {
+      "cell": "center_back|high_press",
+      "rows": 1839,
+      "rank": 4,
+      "condition_number": 1.4856396935538942
+    },
+    {
+      "cell": "center_back|mid_low_block",
+      "rows": 3673,
+      "rank": 4,
+      "condition_number": 1.6916717751618846
+    },
+    {
+      "cell": "center_back|defensive_transition",
+      "rows": 1849,
+      "rank": 4,
+      "condition_number": 1.5919222348034412
+    },
+    {
+      "cell": "center_back|box_defense",
+      "rows": 703,
+      "rank": 4,
+      "condition_number": 2.0869995054597243
+    },
+    {
+      "cell": "fullback",
+      "rows": 3639,
+      "rank": 4,
+      "condition_number": 1.5106139339134501
+    },
+    {
+      "cell": "fullback|high_press",
+      "rows": 731,
+      "rank": 4,
+      "condition_number": 1.457164916476108
+    },
+    {
+      "cell": "fullback|mid_low_block",
+      "rows": 1738,
+      "rank": 4,
+      "condition_number": 1.6467249525582646
+    },
+    {
+      "cell": "fullback|defensive_transition",
+      "rows": 876,
+      "rank": 4,
+      "condition_number": 1.5123480718987745
+    },
+    {
+      "cell": "fullback|box_defense",
+      "rows": 294,
+      "rank": 4,
+      "condition_number": 2.132988370476395
+    },
+    {
+      "cell": "midfielder",
+      "rows": 11190,
+      "rank": 4,
+      "condition_number": 1.4573418745091165
+    },
+    {
+      "cell": "midfielder|high_press",
+      "rows": 2146,
+      "rank": 4,
+      "condition_number": 1.47087253179013
+    },
+    {
+      "cell": "midfielder|mid_low_block",
+      "rows": 5386,
+      "rank": 4,
+      "condition_number": 1.6283898298189166
+    },
+    {
+      "cell": "midfielder|defensive_transition",
+      "rows": 2706,
+      "rank": 4,
+      "condition_number": 1.4947342644605164
+    },
+    {
+      "cell": "midfielder|box_defense",
+      "rows": 952,
+      "rank": 4,
+      "condition_number": 2.213800563710458
+    },
+    {
+      "cell": "winger",
+      "rows": 2923,
+      "rank": 4,
+      "condition_number": 1.3391504145429192
+    },
+    {
+      "cell": "winger|high_press",
+      "rows": 653,
+      "rank": 4,
+      "condition_number": 1.4096665175071736
+    },
+    {
+      "cell": "winger|mid_low_block",
+      "rows": 1360,
+      "rank": 4,
+      "condition_number": 1.561534989682388
+    },
+    {
+      "cell": "winger|defensive_transition",
+      "rows": 684,
+      "rank": 4,
+      "condition_number": 1.3512175449312858
+    },
+    {
+      "cell": "forward",
+      "rows": 2497,
+      "rank": 4,
+      "condition_number": 1.3646414816122763
+    },
+    {
+      "cell": "forward|high_press",
+      "rows": 392,
+      "rank": 4,
+      "condition_number": 1.4586351124638022
+    },
+    {
+      "cell": "forward|mid_low_block",
+      "rows": 1243,
+      "rank": 4,
+      "condition_number": 1.5790056291131487
+    },
+    {
+      "cell": "forward|defensive_transition",
+      "rows": 634,
+      "rank": 4,
+      "condition_number": 1.4179314975651223
+    }
+  ],
+  "alpha": 10.0
+}

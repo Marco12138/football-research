@@ -1,0 +1,88 @@
+"""Isolated API checks; synthetic reviews never enter the published human-review pool."""
+
+import csv
+import json
+import uuid
+
+from fastapi.testclient import TestClient
+import pytest
+
+
+@pytest.fixture
+def residual_client(tmp_path, monkeypatch):
+    """Create a small separate run with a unique analysis identity."""
+    from backend.app.main import app
+    root = tmp_path/"qa-residual"; (root/"cases").mkdir(parents=True)
+    monkeypatch.setenv("FOOTBALL_RESIDUAL_DIAGNOSTICS_DIR", str(tmp_path))
+    aid, cid = str(uuid.uuid4()), "b"*20
+    manifest = {"run_id": "qa-residual", "analysis_id": aid, "revision": 1, "status": "completed"}
+    (root/"manifest.json").write_text(json.dumps(manifest))
+    (root/"public_summary.json").write_text(json.dumps({"run_id": "qa-residual", "data_revision": "test1", "baseline": "K_gs,b"}))
+    case = manifest | {"case_id": cid, "protocol_id": "qa", "source": "synthetic_qa", "match_id": "qa", "player_id": "D",
+        "period": 1, "timestamp": 10., "start_time": 6., "end_time": 12., "possession_team": "Away", "possession_source": "event_rule",
+        "frames": [], "opponents": [{"id": "A", "team": "Away"}], "quality": {}, "status": "ready", "opponent_id": "A",
+        "candidate_count": 2, "candidate_type": "multiple", "stratum": "s", "pair_distance_m": 3.}
+    (root/"cases"/(cid+".json")).write_text(json.dumps(case))
+    for name, rows in (("sampling_manifest", [case]), ("strata", [{"stratum": "s", "population_size": 1, "sample_size": 1, "game_type_shortage": 0}])):
+        with (root/(name+".csv")).open("w") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0])); writer.writeheader(); writer.writerows(rows)
+    with TestClient(app) as client:
+        yield client, root, aid, cid
+
+
+def test_content_cache_and_exports(residual_client):
+    """Result ETags depend on data, not request paths; sampling answers are not exports."""
+    client, path, _, _ = residual_client
+    base = "/api/football/evaluation/residual-diagnostics"
+    response = client.get(base)
+    assert response.status_code == 200
+    assert client.get(base, headers={"If-None-Match": response.headers["etag"]}).status_code == 304
+    (path/"public_summary.json").write_text('{"data_revision":"test2"}')
+    assert client.get(base, headers={"If-None-Match": response.headers["etag"]}).status_code == 200
+    assert client.get(base+"?run_id=absent").status_code == 404
+    assert client.get(base+"?run_id=../qa-residual").status_code == 404
+    assert client.get(base+"/qa-residual/files/sampling_manifest.csv").status_code == 404
+    assert client.get(base+"/qa-residual/files/review_pool.csv").status_code == 404
+
+
+def test_blind_first_choice_and_no_other_reviewer_answers(residual_client):
+    """No algorithm choice, candidate type or private opinion leaks into the first view."""
+    client, _, _, cid = residual_client
+    base = "/api/football/evaluation/residual-diagnostics/qa-residual"
+    response = client.get(base+f"/cases/{cid}")
+    assert response.status_code == 200 and response.headers["cache-control"] == "private, no-store"
+    data = response.json()
+    assert data["blinded"]
+    assert not {"opponent_id", "candidate_count", "candidate_type", "stratum"}.intersection(data)
+    assert client.get(base+f"/cases/{cid}?reveal=true").status_code == 403
+    summary = client.get(base+"/reviews").json()
+    assert summary["summary"]["statistics"] is None
+    assert "opponent_id" not in summary["cases"][0]
+
+
+def test_review_is_bound_validated_persisted_and_immutable(residual_client):
+    """Persist one synthetic review, reopen it and preserve reviewer independence."""
+    client, _, aid, cid = residual_client
+    base = f"/api/football/evaluation/residual-diagnostics/qa-residual/cases/{cid}"
+    body = {"analysis_id": aid, "revision": 1, "reviewer_id": "reviewer_1", "chosen_opponent_id": "A",
+            "relation": "clear", "possession": "supported", "category": "none", "evidence_time": 10.,
+            "notes": "Synthetic isolated API test", "overinterpretation": "uncertain"}
+    assert client.post(base+"/reviews", json=body | {"revision": 2}).status_code == 409
+    assert client.post(base+"/reviews", json=body | {"evidence_time": 12.}).status_code == 422
+    assert client.post(base+"/reviews", json=body | {"chosen_opponent_id": "missing"}).status_code == 422
+    assert client.post(base+"/reviews", json=body | {"chosen_opponent_id": None}).status_code == 422
+    assert client.post(base+"/reviews", json=body | {"category": "made_up"}).status_code == 422
+    assert client.post(base+"/reviews", json=body).status_code == 201
+    assert client.post(base+"/reviews", json=body).status_code == 409
+    assert client.get(base+"?reveal=true").json()["algorithm"]["opponent_id"] == "A"
+    assert client.get(base+"?reviewer_id=reviewer_2&reveal=true").status_code == 403
+    summary = client.get("/api/football/evaluation/residual-diagnostics/qa-residual/reviews").json()
+    assert summary["summary"]["submitted_reviews"] == 1 and summary["summary"]["statistics"] is None
+
+
+def test_page_reuses_existing_research_workspace(residual_client):
+    """The old temporal and target tools stay available alongside the small new section."""
+    client, _, _, _ = residual_client
+    response = client.get("/research/strong-kinematic-null")
+    assert response.status_code == 200
+    assert all(id in response.text for id in ("rd-canvas", "tr-results", "diag-case-canvas", "target-case-select"))

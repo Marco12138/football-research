@@ -16,6 +16,7 @@
   <a href="#target-dynamics-workspace">目标点可行性</a>
   <a href="#target-diagnostics-workspace">目标点诊断</a>
   <a href="#temporal-response-workspace">时间响应对照</a>
+  <a href="#residual-diagnostics-workspace">残差与无球复核</a>
   <a href="#diagnostics-workspace">方向与轨迹诊断</a>
 </nav>
 
@@ -28,6 +29,8 @@
 {% include "target_dynamics.html" %}
 {% include "target_diagnostics.html" %}
 {% include "temporal_response.html" %}
+<link rel="stylesheet" href="/static/css/residual-diagnostics.css?v=20260919">
+{% include "residual_diagnostics.html" %}
 
 <p id="strong-null-message" class="message" role="status">正在读取预注册结果…</p>
 
@@ -114,4 +117,4 @@
 </details>
 {% include "research_diagnostics.html" %}
 {% endblock %}
-{% block scripts %}<script src="/static/js/strong_null_research.js?v=20260912-p1"></script><script src="/static/js/research-diagnostics.js?v=20260914"></script><script src="/static/js/target-dynamics.js?v=20260915"></script><script src="/static/js/target-diagnostics.js?v=20260916"></script><script src="/static/js/temporal-response.js?v=20260919"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/strong_null_research.js?v=20260912-p1"></script><script src="/static/js/research-diagnostics.js?v=20260914"></script><script src="/static/js/target-dynamics.js?v=20260915"></script><script src="/static/js/target-diagnostics.js?v=20260916"></script><script src="/static/js/temporal-response.js?v=20260919"></script><script src="/static/js/residual-diagnostics.js?v=20260919"></script>{% endblock %}

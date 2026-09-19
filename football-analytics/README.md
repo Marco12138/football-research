@@ -1043,4 +1043,18 @@ StatsBomb 22 人补位字段及双门槛加载保护，以及防守交互 Phase 
 对齐审计和 API 数据源隔离，并覆盖配对时间块 bootstrap、控球标签错位敏感性、
 严格因果经验范围和回顾性触球重置边界，并覆盖动作链隔离、xT 收敛、整场
 留出排序、事件价值 API 与页面接入，并覆盖强运动学零假设、训练内尺度选择、
-逐场区块 bootstrap、公开证据哈希与缓存契约。当前版本通过 179 项测试。
+逐场区块 bootstrap、公开证据哈希与缓存契约。该历史阶段通过 179 项测试。
+
+### 2026-09-20 残差交叉拟合与无球复核
+
+现有[研究页新增残差与无球复核区](https://football-research-neon.vercel.app/research/strong-kinematic-null?lang=zh-CN#residual-diagnostics-workspace)，
+不替换旧结果或默认模型。仅Metrica三场整场留出；半场交叉残差的共享二次修正相对强基线K_gs,b，
+在1/2/3秒的RMSE改善为 **0.3917% / 0.7514% / 1.0580%**；原训练内方式为0.3939% / 0.7534% / 1.0602%。
+这是残差分布敏感性检查，不是新的科学通过结论。
+
+- 数值结果：`outputs/residual_diagnostics/20260919-residual-crossfit-v1/`；945个完整比较记录、45个旧E记录。
+- 60个预先冻结无球片段、两人独立初评、保存后揭示算法选择，沿用既有反馈存储。
+- **设计不足已明示**：24层保守区间即使全支持，下界最多19.6%，无法达到冻结的70%工程门。
+  因此60例是代理定义诊断试点，不宣称可通过有效性门槛；没有伪造人工意见或事后下调门槛。
+- [完整迭代说明](docs/reports/2026-09-20-residual-crossfit-review.md)与[追加精度审计](docs/preregistration/2026-09-20-review-precision-audit.md)。
+- 新API前缀：`/api/football/evaluation/residual-diagnostics`，数值、单案例、动态复核及CSV分开加载。
