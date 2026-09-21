@@ -1,0 +1,27 @@
+{
+  "run_id": "20260921-cover-ratio-v1",
+  "analysis_id": "11befd1e-2134-59fa-a8d1-cc0cfaab029a",
+  "revision": 1,
+  "review_design": "finite_pool_srs_v2",
+  "status": "sampling_frozen_pending_commit",
+  "created_at": "2026-09-21T14:28:49.773161+00:00",
+  "protocol_commits": {
+    "2026-09-21-s1-review-design-v2": "f105fb74e315a83563d61012f965a4508e0ab486",
+    "2026-09-21-s2-cover-ratio-v1": "f105fb74e315a83563d61012f965a4508e0ab486"
+  },
+  "protocol_commit": "f105fb74e315a83563d61012f965a4508e0ab486",
+  "case_count": 90,
+  "pool_size": 1886,
+  "seed": 20260921,
+  "old_case_overlap": 3,
+  "prior_exposure": "Old 60 cases were public; no genuine mentor reviews reported at protocol freeze. Not adversarially blind.",
+  "protocol_hashes": {
+    "docs/preregistration/2026-09-21-s1-review-design-v2.md": "ceb9820766379c2de2094b384ee3f37a9eaa7cf2c7f073c616981170a7b5b5f4",
+    "docs/preregistration/2026-09-21-s2-cover-ratio-v1.md": "921f391dcdc620fc2d4e4104283bb60a47700afe4bc00155dfbeae6aed5d1c2d"
+  },
+  "pool_sha256": "d58998b5661ef0a1df91e7b1b4af4de05096148ea214f431086e43670848a568",
+  "files": {
+    "sampling_manifest.csv": "97725e827364f0345240d034fb206b75fa6f75f8b7ebdfeb2453576e292410cd",
+    "review_template.csv": "9720b4a94d0b40d8ee98ea764d890e623ec5ebeb948d4aff010c5e4a471356a0"
+  }
+}
