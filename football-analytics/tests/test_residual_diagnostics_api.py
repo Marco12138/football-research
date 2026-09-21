@@ -118,3 +118,70 @@ def test_outdated_gateway_disables_new_blind_reviews(residual_client, monkeypatc
     assert review_storage(request)["enabled"] is False
     cloud.health = lambda: {"capabilities": {"feedback_read_limit": 1000, "immutable_offball_reviews": True}}
     assert review_storage(request)["enabled"] is True
+
+
+@pytest.fixture
+def srs_client(residual_client):
+    """Reuse the isolated run with one preassigned primary, never published identities."""
+    from football_analytics.review_srs import DESIGN, precision_budget
+    client, root, aid, cid = residual_client
+    manifest = json.loads((root/"manifest.json").read_text())
+    manifest.update(review_design=DESIGN, pool_size=1)
+    (root/"manifest.json").write_text(json.dumps(manifest))
+    value = json.loads((root/"public_summary.json").read_text())
+    (root/"public_summary.json").write_text(json.dumps(value | {"kind": "cover_ratio"}))
+    path = root/"cases"/(cid+".json")
+    case = json.loads(path.read_text()) | {"primary_reviewer": "reviewer_2", "double_review": False}
+    path.write_text(json.dumps(case))
+    with (root/"sampling_manifest.csv").open("w") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(case)); writer.writeheader(); writer.writerow(case)
+    (root/"precision_budget.json").write_text(json.dumps(precision_budget(1, 1)))
+    return client, root, aid, cid
+
+
+def test_srs_assignment_is_enforced_and_primary_reviews_start_pending(srs_client):
+    """Unassigned reviewers cannot view or substitute a primary judgment."""
+    client, _, aid, cid = srs_client
+    base = "/api/football/evaluation/residual-diagnostics/qa-residual"
+    assert client.get(base+f"/cases/{cid}").status_code == 403
+    assert client.get(base+f"/cases/{cid}?reviewer_id=reviewer_2").json()["blinded"]
+    summary = client.get(base+"/reviews").json()
+    assert summary["cases"] == [] and summary["summary"]["submitted_reviews"] == 0
+    assert summary["summary"]["statistics"] is None
+    body = {"analysis_id": aid, "revision": 1, "reviewer_id": "reviewer_1", "chosen_opponent_id": "A",
+            "relation": "clear", "possession": "supported", "category": "none", "evidence_time": 10.,
+            "notes": "Synthetic assignment check only", "overinterpretation": "uncertain"}
+    assert client.post(base+f"/cases/{cid}/reviews", json=body).status_code == 403
+    body["reviewer_id"] = "reviewer_2"
+    assert client.post(base+f"/cases/{cid}/reviews", json=body).status_code == 201
+    assert client.post(base+f"/cases/{cid}/reviews", json=body).status_code == 409
+    result = client.get(base+"/reviews?reviewer_id=reviewer_2").json()
+    assert result["summary"]["primary_submitted"] == 1
+    assert result["summary"]["statistics"]["support"] == 1
+    assert result["summary"]["scientific_gate_changed"] is False
+    assert "primary_reviewer" not in result["cases"][0]
+
+
+def test_srs_requires_complete_gateway_read_capacity(srs_client, monkeypatch):
+    """Legacy 120-record capability is insufficient for the new frozen design."""
+    from types import SimpleNamespace
+    from backend.app.api.residual_diagnostics import review_storage
+    client, _, _, _ = srs_client
+    cloud = SimpleNamespace(health=lambda: {"capabilities": {"feedback_read_limit": 120, "immutable_offball_reviews": True}})
+    monkeypatch.setattr(client.app.state.analysis_service.repository, "cloud", cloud)
+    request = SimpleNamespace(app=client.app)
+    assert review_storage(request)["enabled"]
+    assert not review_storage(request, 1000)["enabled"]
+    cloud.health = lambda: {"capabilities": {"feedback_read_limit": 1000, "immutable_offball_reviews": True}}
+    assert review_storage(request, 1000)["enabled"]
+
+
+def test_completed_run_index_keeps_legacy_runs_and_hides_partial_runs(srs_client):
+    """The version picker never exposes an unfinished evaluation."""
+    client, root, _, _ = srs_client
+    pending = root.parent/"unfinished"; pending.mkdir()
+    (pending/"manifest.json").write_text('{"status":"running"}')
+    (pending/"public_summary.json").write_text('{"run_id":"unfinished"}')
+    response = client.get("/api/football/evaluation/residual-diagnostics/runs")
+    assert response.status_code == 200
+    assert response.json()["runs"] == [{"run_id": "qa-residual", "kind": "cover_ratio"}]

@@ -1,0 +1,4552 @@
+{
+  "source": "Metrica",
+  "match_id": "sample-game-3",
+  "period": 2,
+  "frame_index": 95450,
+  "timestamp": 3818.04,
+  "player_id": "Away-Player32",
+  "opponent_id": "Home-Player3",
+  "state": "mid_low_block",
+  "position_group": "forward",
+  "possession_source": "event_rule",
+  "candidate_count": 1,
+  "pair_distance_m": 3.3703810640489924,
+  "defender_ball_distance_m": 22.302912204931896,
+  "opponent_ball_distance_m": 24.079636785167672,
+  "start_time": 3816.0,
+  "end_time": 3822.0,
+  "candidate_type": "single",
+  "pool_priority": "381e769b87ae4f858b23cafcd457ea5b2d314715ca18fd0fda7612f4480feadb",
+  "case_id": "7729d895cec2ff9ef30c",
+  "stratum": "sample-game-3|mid_low_block|single",
+  "primary_reviewer": "reviewer_1",
+  "double_review": true,
+  "analysis_id": "11befd1e-2134-59fa-a8d1-cc0cfaab029a",
+  "revision": 1,
+  "protocol_id": "2026-09-21-s1-review-design-v2",
+  "run_id": "20260921-cover-ratio-v1",
+  "possession_team": "Home",
+  "frames": [
+    {
+      "timestamp": 3816.0,
+      "frame_index": 95399,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.962549999999999,
+          "y": 34.11152
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 69.94154999999999,
+          "y": 66.75492
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 52.40025,
+          "y": 38.823240000000006
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 57.06435,
+          "y": 25.03624
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 75.93599999999999,
+          "y": 63.95128
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 67.4898,
+          "y": 57.149919999999995
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 81.7257,
+          "y": 59.767920000000004
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 88.2525,
+          "y": 57.2764
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 102.95565,
+          "y": 36.06992
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 89.29515,
+          "y": 44.4992
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 89.03580000000001,
+          "y": 57.253280000000004
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 85.2768,
+          "y": 61.75896
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 68.3004,
+          "y": 27.08508
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 85.344,
+          "y": 55.845
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 55.65944999999999,
+          "y": 53.1284
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.2228,
+          "y": 53.082840000000004
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 77.40599999999999,
+          "y": 45.985679999999995
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 82.8198,
+          "y": 26.20584
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 73.81395,
+          "y": 21.139159999999997
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 77.3745,
+          "y": 60.86816
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 53.802,
+          "y": 38.85316
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 79.8588,
+          "y": 47.446999999999996
+        }
+      ],
+      "ball": [
+        75.68504999999999,
+        64.1682
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3816.2,
+      "frame_index": 95404,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.9573,
+          "y": 34.11832
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 70.2303,
+          "y": 66.82563999999999
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 52.4895,
+          "y": 38.7124
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 57.342600000000004,
+          "y": 25.06684
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 75.3207,
+          "y": 63.981880000000004
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 67.5633,
+          "y": 57.222
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 81.102,
+          "y": 59.412279999999996
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 88.14750000000001,
+          "y": 56.67868
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 102.858,
+          "y": 36.00736
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 89.05995,
+          "y": 44.32444
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 88.8657,
+          "y": 56.66984
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 85.1403,
+          "y": 61.71136
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 68.75609999999999,
+          "y": 27.14356
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 84.80955,
+          "y": 55.76
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 56.0301,
+          "y": 53.169200000000004
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.2459,
+          "y": 53.34872
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 77.5362,
+          "y": 45.42128
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.1999,
+          "y": 26.35136
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 73.97565,
+          "y": 20.907960000000003
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 76.6605,
+          "y": 61.259840000000004
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 53.986799999999995,
+          "y": 38.768159999999995
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 79.89975,
+          "y": 47.077079999999995
+        }
+      ],
+      "ball": [
+        75.10965,
+        64.21104
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3816.4,
+      "frame_index": 95409,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.951,
+          "y": 34.125119999999995
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 70.46340000000001,
+          "y": 66.89024
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 52.5462,
+          "y": 38.59272
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 57.611399999999996,
+          "y": 25.08316
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 74.6424,
+          "y": 64.09272
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 67.61685,
+          "y": 57.28116
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 80.4552,
+          "y": 59.019920000000006
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 87.99735,
+          "y": 56.10612
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 102.70785,
+          "y": 35.98084
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 88.7838,
+          "y": 44.15988
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 88.6788,
+          "y": 56.096599999999995
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 84.93345,
+          "y": 61.63588
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 69.17505,
+          "y": 27.16464
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 84.2394,
+          "y": 55.678399999999996
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 56.431200000000004,
+          "y": 53.20932
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.25535,
+          "y": 53.58536
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 77.6349,
+          "y": 44.87184
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.48445,
+          "y": 26.4928
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.09325,
+          "y": 20.662480000000002
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 75.87405,
+          "y": 61.57196
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 54.1653,
+          "y": 38.64508
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 79.88295,
+          "y": 46.662960000000005
+        }
+      ],
+      "ball": [
+        74.53425,
+        64.25388
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3816.6,
+      "frame_index": 95414,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.94575,
+          "y": 34.13192
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 70.62615,
+          "y": 66.95008
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 52.571400000000004,
+          "y": 38.50024
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 57.86445,
+          "y": 25.007679999999997
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 73.9263,
+          "y": 64.25319999999999
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 67.65885,
+          "y": 57.325359999999996
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 79.80315,
+          "y": 58.62756
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 87.8031,
+          "y": 55.5832
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 102.5409,
+          "y": 35.97064
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 88.47615,
+          "y": 44.04224
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 88.49085000000001,
+          "y": 55.54512
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 84.6636,
+          "y": 61.55836
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 69.54465,
+          "y": 27.170759999999998
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 83.63985,
+          "y": 55.62196
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 56.86275,
+          "y": 53.23856
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.2501,
+          "y": 53.78664
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 77.72205000000001,
+          "y": 44.295880000000004
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.67240000000001,
+          "y": 26.58596
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.1594,
+          "y": 20.413600000000002
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 75.06345,
+          "y": 61.7984
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 54.3396,
+          "y": 38.52064
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 79.8231,
+          "y": 46.227759999999996
+        }
+      ],
+      "ball": [
+        73.95885000000001,
+        64.2974
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3816.8,
+      "frame_index": 95419,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.940500000000001,
+          "y": 34.138720000000006
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 70.7028,
+          "y": 67.031
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 52.57035,
+          "y": 38.4506
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 58.1049,
+          "y": 24.924719999999997
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 73.2102,
+          "y": 64.42048
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 67.6935,
+          "y": 57.33352
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 79.1511,
+          "y": 58.27192
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 87.58995,
+          "y": 55.13168
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 102.35925,
+          "y": 35.98424
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 88.17165,
+          "y": 43.93004
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 88.29555,
+          "y": 55.05552
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 84.33915,
+          "y": 61.50668
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 69.8544,
+          "y": 27.18436
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 83.01615000000001,
+          "y": 55.59136
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 57.3258,
+          "y": 53.253519999999995
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.230149999999995,
+          "y": 53.95664
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 77.7945,
+          "y": 43.71176
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.7774,
+          "y": 26.600240000000003
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.16255,
+          "y": 20.228640000000002
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 74.26965,
+          "y": 61.929640000000006
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 54.504450000000006,
+          "y": 38.411840000000005
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 79.72545,
+          "y": 45.774879999999996
+        }
+      ],
+      "ball": [
+        73.12515,
+        63.6378
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3817.0,
+      "frame_index": 95424,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.93525,
+          "y": 34.1462
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 70.66815,
+          "y": 67.11736
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 52.5357,
+          "y": 38.382600000000004
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 58.323299999999996,
+          "y": 24.77512
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 72.48465,
+          "y": 64.57348
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 67.71765,
+          "y": 57.28524
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 78.47595,
+          "y": 57.951640000000005
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 87.35685,
+          "y": 54.727759999999996
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 102.16395,
+          "y": 35.98764
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 87.85454999999999,
+          "y": 43.81104
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 88.05720000000001,
+          "y": 54.60264
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 83.96325,
+          "y": 61.4516
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.09695,
+          "y": 27.217
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 82.33365,
+          "y": 55.573
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 57.806700000000006,
+          "y": 53.250119999999995
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.1976,
+          "y": 54.09536
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 77.8386,
+          "y": 43.13172
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.79735,
+          "y": 26.587320000000002
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.12790000000001,
+          "y": 20.04572
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 73.5021,
+          "y": 61.954119999999996
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 54.65565000000001,
+          "y": 38.2976
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 79.5774,
+          "y": 45.31587999999999
+        }
+      ],
+      "ball": [
+        71.96804999999999,
+        62.101679999999995
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3817.2,
+      "frame_index": 95429,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.930000000000001,
+          "y": 34.153
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 70.53795,
+          "y": 67.17652
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 52.479,
+          "y": 38.30032
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 58.52069999999999,
+          "y": 24.6092
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 71.76854999999999,
+          "y": 64.71016
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 67.73864999999999,
+          "y": 57.16964
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 77.79554999999999,
+          "y": 57.65176
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 87.1605,
+          "y": 54.27216000000001
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.98965,
+          "y": 35.963840000000005
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 87.5385,
+          "y": 43.650560000000006
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 87.78945,
+          "y": 54.150439999999996
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 83.559,
+          "y": 61.41216
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.2849,
+          "y": 27.214280000000002
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 81.606,
+          "y": 55.54512
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 58.30755,
+          "y": 53.229040000000005
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.164,
+          "y": 54.20552
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 77.85645,
+          "y": 42.562560000000005
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.74905000000001,
+          "y": 26.551959999999998
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.07854999999999,
+          "y": 19.84648
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 72.79650000000001,
+          "y": 61.846680000000006
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 54.80160000000001,
+          "y": 38.15956
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 79.38945000000001,
+          "y": 44.852799999999995
+        }
+      ],
+      "ball": [
+        70.81095,
+        60.56488
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3817.4,
+      "frame_index": 95434,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.9237,
+          "y": 34.1598
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 70.32690000000001,
+          "y": 67.23772
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 52.40235,
+          "y": 38.25544
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 58.69500000000001,
+          "y": 24.460279999999997
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 71.0934,
+          "y": 64.8142
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 67.767,
+          "y": 56.9976
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 77.13719999999999,
+          "y": 57.334199999999996
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 86.93684999999999,
+          "y": 53.80092
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.83425,
+          "y": 35.9108
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 87.2361,
+          "y": 43.44928
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 87.49544999999999,
+          "y": 53.67648
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 83.1348,
+          "y": 61.39176
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.42875,
+          "y": 27.18572
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 80.8416,
+          "y": 55.50772
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 58.83885,
+          "y": 53.20252
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.13775,
+          "y": 54.3184
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 77.85015,
+          "y": 42.026039999999995
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.664,
+          "y": 26.5132
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.0313,
+          "y": 19.63568
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 72.19275,
+          "y": 61.5944
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 54.9381,
+          "y": 38.03784
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 79.16475,
+          "y": 44.42712
+        }
+      ],
+      "ball": [
+        69.65385,
+        59.02876
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3817.6,
+      "frame_index": 95439,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.91845,
+          "y": 34.166599999999995
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 70.0518,
+          "y": 67.31592
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 52.304700000000004,
+          "y": 38.211240000000004
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 58.842,
+          "y": 24.33244
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 70.48125,
+          "y": 64.85296
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 67.82685000000001,
+          "y": 56.763
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 76.5366,
+          "y": 56.93300000000001
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 86.688,
+          "y": 53.33036
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.70825,
+          "y": 35.8054
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 86.93265000000001,
+          "y": 43.23372
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 87.17835,
+          "y": 53.18484
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 82.719,
+          "y": 61.36932
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.5432,
+          "y": 27.112280000000002
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 80.06355,
+          "y": 55.42816
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 59.397450000000006,
+          "y": 53.1556
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.11045,
+          "y": 54.4136
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 77.8197,
+          "y": 41.49496
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.56635,
+          "y": 26.45744
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 73.97565,
+          "y": 19.4378
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.70555,
+          "y": 61.19864
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 55.077749999999995,
+          "y": 37.926320000000004
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 78.9222,
+          "y": 44.02116
+        }
+      ],
+      "ball": [
+        68.49674999999999,
+        57.49264
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3817.8,
+      "frame_index": 95444,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.9132,
+          "y": 34.1734
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 69.75045,
+          "y": 67.3948
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 52.1892,
+          "y": 38.165
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 58.96275,
+          "y": 24.1604
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 69.95205,
+          "y": 64.84072
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 67.9455,
+          "y": 56.483520000000006
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 76.01474999999999,
+          "y": 56.44272
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 86.41709999999999,
+          "y": 52.898559999999996
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.6043,
+          "y": 35.685719999999996
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 86.63340000000001,
+          "y": 43.00524
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 86.82765,
+          "y": 52.74896
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 82.35464999999999,
+          "y": 61.3462
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.63245,
+          "y": 27.034080000000003
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 79.29915,
+          "y": 55.271080000000005
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 59.98650000000001,
+          "y": 53.065839999999994
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.0863,
+          "y": 54.46324
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 77.7567,
+          "y": 40.98768
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.46555000000001,
+          "y": 26.36428
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 73.92105000000001,
+          "y": 19.20116
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.3391,
+          "y": 60.696799999999996
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 55.2153,
+          "y": 37.82296
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 78.68595,
+          "y": 43.60568000000001
+        }
+      ],
+      "ball": [
+        67.9812,
+        56.445440000000005
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3818.0,
+      "frame_index": 95449,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.9079500000000005,
+          "y": 34.18088
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 69.4575,
+          "y": 67.44444
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 52.06425,
+          "y": 38.1208
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 59.0625,
+          "y": 23.97
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 69.49425000000001,
+          "y": 64.76864
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 68.11665,
+          "y": 56.17072
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 75.5454,
+          "y": 55.90076
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 86.12100000000001,
+          "y": 52.49396
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.51504999999999,
+          "y": 35.56944
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 86.35935,
+          "y": 42.74684
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 86.44125000000001,
+          "y": 52.357960000000006
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 82.0428,
+          "y": 61.316959999999995
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.707,
+          "y": 26.97084
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 78.55785,
+          "y": 55.03172
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 60.6039,
+          "y": 52.94276
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.06635,
+          "y": 54.48908
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 77.67060000000001,
+          "y": 40.46952
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.3511,
+          "y": 26.271800000000002
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 73.8927,
+          "y": 18.91488
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.09025,
+          "y": 60.097719999999995
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 55.353899999999996,
+          "y": 37.71756
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 78.45705000000001,
+          "y": 43.19224
+        }
+      ],
+      "ball": [
+        68.23215,
+        55.98304
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3818.04,
+      "frame_index": 95450,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.9069,
+          "y": 34.18224
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 69.4029,
+          "y": 67.4526
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 52.03695,
+          "y": 38.11672
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 59.081399999999995,
+          "y": 23.92648
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 69.41025,
+          "y": 64.7462
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 68.15655,
+          "y": 56.10544
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 75.46035,
+          "y": 55.78312
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 86.05695,
+          "y": 52.4178
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.50035,
+          "y": 35.54972
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 86.3079,
+          "y": 42.69244
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 86.35935,
+          "y": 52.28452
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 81.98715,
+          "y": 61.3122
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.7217,
+          "y": 26.96404
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 78.41295,
+          "y": 54.97392000000001
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 60.732,
+          "y": 52.91896
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.06215,
+          "y": 54.489760000000004
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 77.65065,
+          "y": 40.36344
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.33115,
+          "y": 26.24868
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 73.88745,
+          "y": 18.862520000000004
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.0556,
+          "y": 59.97192
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 55.3812,
+          "y": 37.69784
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 78.4119,
+          "y": 43.114720000000005
+        }
+      ],
+      "ball": [
+        68.28255,
+        55.89056
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3818.2,
+      "frame_index": 95454,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.9027,
+          "y": 34.18768
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 69.20235000000001,
+          "y": 67.47708
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 51.9246,
+          "y": 38.1072
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 59.147549999999995,
+          "y": 23.758519999999997
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 69.10365,
+          "y": 64.62108
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 68.32875,
+          "y": 55.82052
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 75.1422,
+          "y": 55.287400000000005
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 85.80284999999999,
+          "y": 52.11044
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.45205,
+          "y": 35.47152
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 86.11575,
+          "y": 42.46736
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 86.0328,
+          "y": 51.989399999999996
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 81.78869999999999,
+          "y": 61.30608
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.78365,
+          "y": 26.930039999999998
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 77.84385,
+          "y": 54.7128
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 61.25805,
+          "y": 52.82648
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.047450000000005,
+          "y": 54.48432
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 77.56455,
+          "y": 39.94524
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.2587,
+          "y": 26.153480000000002
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 73.87695000000001,
+          "y": 18.64424
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 70.96005,
+          "y": 59.4354
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 55.4946,
+          "y": 37.6346
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 78.23445000000001,
+          "y": 42.824360000000006
+        }
+      ],
+      "ball": [
+        68.48310000000001,
+        55.52064
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3818.4,
+      "frame_index": 95459,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.89745,
+          "y": 34.19448
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 69.01755,
+          "y": 67.48116
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 51.7818,
+          "y": 38.09972
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 59.22105,
+          "y": 23.578319999999998
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 68.7687,
+          "y": 64.41028
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 68.55975000000001,
+          "y": 55.3928
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 74.79884999999999,
+          "y": 54.581559999999996
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 85.47105,
+          "y": 51.72148
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.40270000000001,
+          "y": 35.389920000000004
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 85.8963,
+          "y": 42.1362
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 85.61175,
+          "y": 51.63104
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 81.60810000000001,
+          "y": 61.28432
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.8645,
+          "y": 26.86272
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 77.16029999999999,
+          "y": 54.29528
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 61.9437,
+          "y": 52.69456
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.03695,
+          "y": 54.4544
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 77.42490000000001,
+          "y": 39.42436
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.18520000000001,
+          "y": 26.011360000000003
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 73.8696,
+          "y": 18.37972
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 70.9275,
+          "y": 58.723440000000004
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 55.63005,
+          "y": 37.53396
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 78.01395000000001,
+          "y": 42.43948
+        }
+      ],
+      "ball": [
+        68.7351,
+        55.05824
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3818.6,
+      "frame_index": 95464,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.89115,
+          "y": 34.20128
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 68.93145,
+          "y": 67.44036
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 51.6306,
+          "y": 38.086800000000004
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 59.287200000000006,
+          "y": 23.387240000000002
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 68.46945,
+          "y": 64.19539999999999
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 68.8086,
+          "y": 54.901160000000004
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 74.52165,
+          "y": 53.788000000000004
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 85.1277,
+          "y": 51.331160000000004
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.3922,
+          "y": 35.301520000000004
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 85.70519999999999,
+          "y": 41.754039999999996
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 85.19279999999999,
+          "y": 51.2754
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 81.52199999999999,
+          "y": 61.22992
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.9464,
+          "y": 26.8022
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 76.5177,
+          "y": 53.79548
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 62.66085,
+          "y": 52.51232
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.0401,
+          "y": 54.41224
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 77.26635,
+          "y": 38.91028
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.1432,
+          "y": 25.85904
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 73.88220000000001,
+          "y": 18.05944
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 70.9758,
+          "y": 57.989039999999996
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 55.7613,
+          "y": 37.38436
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 77.80395,
+          "y": 42.05936
+        }
+      ],
+      "ball": [
+        68.98604999999999,
+        54.59584
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3818.8,
+      "frame_index": 95469,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.8859,
+          "y": 34.208079999999995
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 68.9577,
+          "y": 67.3676
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 51.4773,
+          "y": 38.07252
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 59.356500000000004,
+          "y": 23.17304
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 68.2227,
+          "y": 63.949239999999996
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 69.09105,
+          "y": 54.34764
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 74.32005000000001,
+          "y": 52.90264
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 84.7161,
+          "y": 50.98028
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.39325,
+          "y": 35.20836
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 85.5267,
+          "y": 41.35624000000001
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 84.76335,
+          "y": 50.94696
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 81.52095,
+          "y": 61.11976
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 71.0262,
+          "y": 26.75324
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 75.9423,
+          "y": 53.22632
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 63.4242,
+          "y": 52.25324
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.05375,
+          "y": 54.34628
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 77.09415,
+          "y": 38.38804
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.1369,
+          "y": 25.6564
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 73.92735,
+          "y": 17.71604
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.1039,
+          "y": 57.208400000000005
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 55.90515,
+          "y": 37.2266
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 77.5992,
+          "y": 41.65748
+        }
+      ],
+      "ball": [
+        69.237,
+        54.134119999999996
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3819.0,
+      "frame_index": 95474,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.88065,
+          "y": 34.21488
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 69.09525000000001,
+          "y": 67.2996
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 51.3261,
+          "y": 38.0732
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 59.4342,
+          "y": 22.93436
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 68.0274,
+          "y": 63.66568
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 69.40185,
+          "y": 53.802279999999996
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 74.17935,
+          "y": 51.96084
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 84.20475,
+          "y": 50.74296
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.41425,
+          "y": 35.1288
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 85.36605,
+          "y": 40.9666
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 84.30975000000001,
+          "y": 50.68108
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 81.59235000000001,
+          "y": 60.94636
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 71.10075,
+          "y": 26.7274
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 75.46875,
+          "y": 52.59256
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 64.2285,
+          "y": 51.93976000000001
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.0779,
+          "y": 54.26332
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 76.91250000000001,
+          "y": 37.87056
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.15265000000001,
+          "y": 25.46532
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 73.99875,
+          "y": 17.34408
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.2845,
+          "y": 56.431839999999994
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 56.0511,
+          "y": 37.08992
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 77.37345,
+          "y": 41.25628
+        }
+      ],
+      "ball": [
+        69.48795,
+        53.67172
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3819.2,
+      "frame_index": 95479,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.8754,
+          "y": 34.22236
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 69.34935,
+          "y": 67.21596
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 51.177,
+          "y": 38.07524
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 59.5287,
+          "y": 22.6916
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 67.8762,
+          "y": 63.35356
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 69.72525,
+          "y": 53.270520000000005
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 74.07645,
+          "y": 50.98572
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 83.6598,
+          "y": 50.585879999999996
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.44155,
+          "y": 35.08528
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 85.218,
+          "y": 40.60892
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 83.8341,
+          "y": 50.45328
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 81.7299,
+          "y": 60.717200000000005
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 71.16795,
+          "y": 26.703599999999998
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 75.10545,
+          "y": 51.93228
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 65.05905,
+          "y": 51.601119999999995
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.10625,
+          "y": 54.154520000000005
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 76.7214,
+          "y": 37.33744
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.1789,
+          "y": 25.282400000000003
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.0775,
+          "y": 16.9966
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.484,
+          "y": 55.69744
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 56.2044,
+          "y": 36.941
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 77.11305,
+          "y": 40.82652
+        }
+      ],
+      "ball": [
+        69.73995,
+        53.20932
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3819.4,
+      "frame_index": 95484,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.870150000000001,
+          "y": 34.22916
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 69.69795,
+          "y": 67.10716000000001
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 51.04365,
+          "y": 38.092240000000004
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 59.6421,
+          "y": 22.43524
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 67.75439999999999,
+          "y": 63.03464
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 70.01715,
+          "y": 52.76188
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 73.98405,
+          "y": 49.9732
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 83.07075,
+          "y": 50.49068
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.4594,
+          "y": 35.074400000000004
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 85.09620000000001,
+          "y": 40.21792
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 83.3196,
+          "y": 50.258120000000005
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 81.90944999999999,
+          "y": 60.4316
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 71.20155,
+          "y": 26.64648
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 74.84295,
+          "y": 51.22916
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 65.8854,
+          "y": 51.248200000000004
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.1388,
+          "y": 54.00492
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 76.49459999999999,
+          "y": 36.822680000000005
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.1978,
+          "y": 25.08384
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.15835,
+          "y": 16.65456
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.652,
+          "y": 54.99364
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 56.35245,
+          "y": 36.764199999999995
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 76.80225,
+          "y": 40.3682
+        }
+      ],
+      "ball": [
+        69.9909,
+        52.74692
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3819.6,
+      "frame_index": 95489,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.863849999999999,
+          "y": 34.23596
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 70.12950000000001,
+          "y": 66.99088
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 50.92395,
+          "y": 38.104479999999995
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 59.770199999999996,
+          "y": 22.171400000000002
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 67.65255,
+          "y": 62.71096
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 70.27754999999999,
+          "y": 52.26344
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 73.88535,
+          "y": 48.95184
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 82.44915,
+          "y": 50.44784
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.47935000000001,
+          "y": 35.070319999999995
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 84.99645000000001,
+          "y": 39.82488
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 82.76729999999999,
+          "y": 50.11668
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 82.1226,
+          "y": 60.10656
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 71.1879,
+          "y": 26.60704
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 74.6676,
+          "y": 50.4968
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 66.68655,
+          "y": 50.90684
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.17135,
+          "y": 53.83152
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 76.23315,
+          "y": 36.34464
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.21985,
+          "y": 24.890719999999998
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.23815,
+          "y": 16.37168
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.76015,
+          "y": 54.29596
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 56.5005,
+          "y": 36.57788
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 76.44314999999999,
+          "y": 39.92552
+        }
+      ],
+      "ball": [
+        70.24185,
+        52.28452
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3819.8,
+      "frame_index": 95494,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.8586,
+          "y": 34.24276
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 70.6125,
+          "y": 66.88956
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 50.8137,
+          "y": 38.11264
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 59.899350000000005,
+          "y": 21.88784
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 67.5612,
+          "y": 62.4138
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 70.5201,
+          "y": 51.75412
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 73.7646,
+          "y": 47.931839999999994
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 81.8034,
+          "y": 50.4526
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.50035,
+          "y": 35.070319999999995
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 84.91455,
+          "y": 39.39512
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 82.19925,
+          "y": 50.009240000000005
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 82.3494,
+          "y": 59.75976
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 71.12385,
+          "y": 26.579159999999998
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 74.5584,
+          "y": 49.7624
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 67.4478,
+          "y": 50.580439999999996
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.2018,
+          "y": 53.64928
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 75.93074999999999,
+          "y": 35.918279999999996
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.22405,
+          "y": 24.72276
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.30535,
+          "y": 16.12892
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.8011,
+          "y": 53.615280000000006
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 56.63385,
+          "y": 36.37524
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 76.0347,
+          "y": 39.51752
+        }
+      ],
+      "ball": [
+        70.49279999999999,
+        51.822120000000005
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3820.0,
+      "frame_index": 95499,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.85335,
+          "y": 34.249559999999995
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 71.11125,
+          "y": 66.81
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 50.7234,
+          "y": 38.108560000000004
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 60.022200000000005,
+          "y": 21.602919999999997
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 67.50450000000001,
+          "y": 62.1486
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 70.75845,
+          "y": 51.231880000000004
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 73.60395,
+          "y": 46.932919999999996
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 81.13875,
+          "y": 50.48796
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.50665,
+          "y": 35.070319999999995
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 84.82634999999999,
+          "y": 38.94496
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 81.61965,
+          "y": 49.93716
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 82.56045,
+          "y": 59.41024
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 71.01675,
+          "y": 26.529519999999998
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 74.5038,
+          "y": 49.04228
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 68.1429,
+          "y": 50.24112
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.230149999999995,
+          "y": 53.480639999999994
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 75.6063,
+          "y": 35.49192
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.22614999999999,
+          "y": 24.52148
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.3631,
+          "y": 15.865079999999999
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.7801,
+          "y": 52.96588
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 56.7588,
+          "y": 36.169200000000004
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 75.59895,
+          "y": 39.14964
+        }
+      ],
+      "ball": [
+        70.74374999999999,
+        51.3604
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3820.2,
+      "frame_index": 95504,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.8481,
+          "y": 34.25636
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 71.6037,
+          "y": 66.77668
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 50.6394,
+          "y": 38.08408
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 60.1335,
+          "y": 21.289440000000003
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 67.5192,
+          "y": 61.91536
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 71.01465,
+          "y": 50.774919999999995
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 73.4055,
+          "y": 45.998599999999996
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 80.46885,
+          "y": 50.53352
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.5035,
+          "y": 35.07984
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 84.74235,
+          "y": 38.498200000000004
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 81.0369,
+          "y": 49.927640000000004
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 82.75785,
+          "y": 59.0852
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.87395,
+          "y": 26.481920000000002
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 74.5059,
+          "y": 48.37316
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 68.7624,
+          "y": 49.904520000000005
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.2417,
+          "y": 53.31744
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 75.2745,
+          "y": 35.0234
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.2209,
+          "y": 24.33652
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.4198,
+          "y": 15.612119999999999
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.71815000000001,
+          "y": 52.41372
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 56.867999999999995,
+          "y": 35.98492
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 75.17580000000001,
+          "y": 38.7974
+        }
+      ],
+      "ball": [
+        70.99575,
+        50.898
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3820.4,
+      "frame_index": 95509,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.84285,
+          "y": 34.26384
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 72.0741,
+          "y": 66.79232
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 50.56275,
+          "y": 38.03104
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 60.2385,
+          "y": 20.988879999999998
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 67.6053,
+          "y": 61.7236
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 71.2887,
+          "y": 50.39208000000001
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 73.1745,
+          "y": 45.12412
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 79.8,
+          "y": 50.580439999999996
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.4972,
+          "y": 35.075759999999995
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 84.65625,
+          "y": 38.0766
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 80.47305,
+          "y": 49.99156
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 82.92795,
+          "y": 58.806400000000004
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.70385,
+          "y": 26.4248
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 74.5626,
+          "y": 47.763200000000005
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 69.2895,
+          "y": 49.62844
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.2417,
+          "y": 53.15152
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 74.91329999999999,
+          "y": 34.54876
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.1957,
+          "y": 24.188280000000002
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.47335,
+          "y": 15.366639999999999
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.62995,
+          "y": 51.98056
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 56.961450000000006,
+          "y": 35.857079999999996
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 74.79044999999999,
+          "y": 38.436319999999995
+        }
+      ],
+      "ball": [
+        71.24565,
+        50.54168
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3820.6,
+      "frame_index": 95514,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.83655,
+          "y": 34.27064
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 72.5361,
+          "y": 66.85692
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 50.4966,
+          "y": 37.99772
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 60.3456,
+          "y": 20.74748
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 67.75335,
+          "y": 61.625
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 71.5827,
+          "y": 50.07996
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 72.95505,
+          "y": 44.29656
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 79.2246,
+          "y": 50.56208
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.5161,
+          "y": 35.06284
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 84.588,
+          "y": 37.72028
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 79.98585,
+          "y": 50.09288
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 83.0802,
+          "y": 58.57452
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.5432,
+          "y": 26.38196
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 74.67705,
+          "y": 47.19472
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 69.72315,
+          "y": 49.4598
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.2438,
+          "y": 53.020959999999995
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 74.529,
+          "y": 34.13736
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.17365,
+          "y": 24.076079999999997
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.51745000000001,
+          "y": 15.13612
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.547,
+          "y": 51.72964
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 57.020250000000004,
+          "y": 35.8224
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 74.46390000000001,
+          "y": 38.15344
+        }
+      ],
+      "ball": [
+        71.47139999999999,
+        52.20564
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3820.8,
+      "frame_index": 95519,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.831300000000001,
+          "y": 34.27744
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 72.96135,
+          "y": 66.93512
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 50.4273,
+          "y": 37.97596
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 60.454800000000006,
+          "y": 20.5292
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 67.9497,
+          "y": 61.63996
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 71.9061,
+          "y": 49.79436
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 72.7818,
+          "y": 43.491440000000004
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 78.7206,
+          "y": 50.5002
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.51715,
+          "y": 35.06352
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 84.54285,
+          "y": 37.41428
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 79.59945,
+          "y": 50.196239999999996
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 83.20304999999999,
+          "y": 58.39431999999999
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.41614999999999,
+          "y": 26.33028
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 74.82825,
+          "y": 46.68132
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 70.0539,
+          "y": 49.3918
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.24275,
+          "y": 52.921679999999995
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 74.1321,
+          "y": 33.78716
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.15894999999999,
+          "y": 23.97952
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.5584,
+          "y": 14.918520000000001
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.4798,
+          "y": 51.652800000000006
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 57.050700000000006,
+          "y": 35.858439999999995
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 74.22345,
+          "y": 37.95692
+        }
+      ],
+      "ball": [
+        71.6982,
+        53.868919999999996
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3821.0,
+      "frame_index": 95524,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.8260499999999995,
+          "y": 34.28424
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 73.2984,
+          "y": 66.99224
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 50.359049999999996,
+          "y": 37.960319999999996
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 60.564,
+          "y": 20.32112
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 68.17125,
+          "y": 61.78208
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 72.2568,
+          "y": 49.51216
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 72.66,
+          "y": 42.746159999999996
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 78.2733,
+          "y": 50.424040000000005
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.50035,
+          "y": 35.08936
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 84.5124,
+          "y": 37.14976
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 79.3212,
+          "y": 50.32952
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 83.27025,
+          "y": 58.308640000000004
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.31745,
+          "y": 26.275879999999997
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 74.9889,
+          "y": 46.23252
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 70.29015,
+          "y": 49.39452
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.2459,
+          "y": 52.853
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 73.71945,
+          "y": 33.49408
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.1537,
+          "y": 23.91424
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.60355,
+          "y": 14.63904
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.4504,
+          "y": 51.7174
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 57.04965,
+          "y": 35.96452
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 74.07435000000001,
+          "y": 37.859680000000004
+        }
+      ],
+      "ball": [
+        71.92395,
+        55.532880000000006
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3821.2,
+      "frame_index": 95529,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.8208,
+          "y": 34.291039999999995
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 73.5504,
+          "y": 67.02624
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 50.28135,
+          "y": 37.90864
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 60.681599999999996,
+          "y": 20.14024
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 68.4348,
+          "y": 62.037079999999996
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 72.6411,
+          "y": 49.265319999999996
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 72.62010000000001,
+          "y": 42.11172
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 77.91525,
+          "y": 50.322720000000004
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.48775,
+          "y": 35.14512
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 84.50085,
+          "y": 36.97092
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 79.18155,
+          "y": 50.471639999999994
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 83.31645,
+          "y": 58.30728
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.27019999999999,
+          "y": 26.27384
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 75.1737,
+          "y": 45.87416
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 70.4571,
+          "y": 49.45232
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.25115,
+          "y": 52.8292
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 73.3236,
+          "y": 33.2554
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.17365,
+          "y": 23.8884
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.655,
+          "y": 14.3582
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.50395,
+          "y": 51.930240000000005
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 57.0234,
+          "y": 36.16784
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 74.0376,
+          "y": 37.85832
+        }
+      ],
+      "ball": [
+        72.15075,
+        57.19684
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3821.4,
+      "frame_index": 95534,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.815549999999999,
+          "y": 34.29784
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 73.71315,
+          "y": 67.04936000000001
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 50.20155,
+          "y": 37.84676
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 60.81285,
+          "y": 20.00016
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 68.7666,
+          "y": 62.385239999999996
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 73.04115,
+          "y": 49.04772
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 72.6915,
+          "y": 41.565
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 77.658,
+          "y": 50.165639999999996
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.47409999999999,
+          "y": 35.21244
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 84.50925,
+          "y": 36.864160000000005
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 79.1931,
+          "y": 50.560719999999996
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 83.3427,
+          "y": 58.36032
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.29015,
+          "y": 26.256839999999997
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 75.3879,
+          "y": 45.60283999999999
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 70.56734999999999,
+          "y": 49.55024
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.2606,
+          "y": 52.8462
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 72.975,
+          "y": 33.00312
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.2209,
+          "y": 23.88568
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.7075,
+          "y": 14.126999999999999
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.66355,
+          "y": 52.29336
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 56.97195,
+          "y": 36.465
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 74.11005,
+          "y": 37.917480000000005
+        }
+      ],
+      "ball": [
+        72.37650000000001,
+        58.860119999999995
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3821.6,
+      "frame_index": 95539,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.8092500000000005,
+          "y": 34.30532
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 73.78875,
+          "y": 67.07112
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 50.1291,
+          "y": 37.77808
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 60.9735,
+          "y": 19.86892
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 69.1845,
+          "y": 62.7742
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 73.4244,
+          "y": 48.86616
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 72.86895,
+          "y": 41.14816
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 77.4963,
+          "y": 49.96776
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.46465,
+          "y": 35.28724
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 84.5292,
+          "y": 36.88048
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 79.3254,
+          "y": 50.61716
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 83.3553,
+          "y": 58.4596
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.37835,
+          "y": 26.242559999999997
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 75.63465000000001,
+          "y": 45.41516
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 70.62405000000001,
+          "y": 49.69032
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.2795,
+          "y": 52.896519999999995
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 72.67365000000001,
+          "y": 32.75696
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.30595000000001,
+          "y": 23.89792
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.7621,
+          "y": 13.905999999999999
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 71.9271,
+          "y": 52.79044
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 56.90895,
+          "y": 36.89612
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 74.298,
+          "y": 38.01472
+        }
+      ],
+      "ball": [
+        72.60329999999999,
+        60.52408
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    },
+    {
+      "timestamp": 3821.8,
+      "frame_index": 95544,
+      "players": [
+        {
+          "id": "Home-Player11",
+          "team": "Home",
+          "x": 6.803999999999999,
+          "y": 34.31212
+        },
+        {
+          "id": "Home-Player1",
+          "team": "Home",
+          "x": 73.79085,
+          "y": 67.11396
+        },
+        {
+          "id": "Home-Player3",
+          "team": "Home",
+          "x": 50.0703,
+          "y": 37.74
+        },
+        {
+          "id": "Home-Player4",
+          "team": "Home",
+          "x": 61.1625,
+          "y": 19.753999999999998
+        },
+        {
+          "id": "Home-Player5",
+          "team": "Home",
+          "x": 69.6696,
+          "y": 63.19784
+        },
+        {
+          "id": "Home-Player6",
+          "team": "Home",
+          "x": 73.7688,
+          "y": 48.75396
+        },
+        {
+          "id": "Home-Player7",
+          "team": "Home",
+          "x": 73.13985,
+          "y": 40.865280000000006
+        },
+        {
+          "id": "Home-Player10",
+          "team": "Home",
+          "x": 77.42385,
+          "y": 49.7522
+        },
+        {
+          "id": "Away-Player28",
+          "team": "Away",
+          "x": 101.46465,
+          "y": 35.345040000000004
+        },
+        {
+          "id": "Away-Player19",
+          "team": "Away",
+          "x": 84.57015,
+          "y": 36.98928
+        },
+        {
+          "id": "Away-Player20",
+          "team": "Away",
+          "x": 79.56269999999999,
+          "y": 50.63824
+        },
+        {
+          "id": "Away-Player21",
+          "team": "Away",
+          "x": 83.37735,
+          "y": 58.59764
+        },
+        {
+          "id": "Away-Player22",
+          "team": "Away",
+          "x": 70.53165,
+          "y": 26.25208
+        },
+        {
+          "id": "Away-Player24",
+          "team": "Away",
+          "x": 75.9171,
+          "y": 45.31656
+        },
+        {
+          "id": "Away-Player27",
+          "team": "Away",
+          "x": 70.6419,
+          "y": 49.86984
+        },
+        {
+          "id": "Home-Player12",
+          "team": "Home",
+          "x": 52.30785,
+          "y": 52.9958
+        },
+        {
+          "id": "Home-Player13",
+          "team": "Home",
+          "x": 72.41430000000001,
+          "y": 32.5652
+        },
+        {
+          "id": "Away-Player29",
+          "team": "Away",
+          "x": 83.41935,
+          "y": 23.961840000000002
+        },
+        {
+          "id": "Home-Player14",
+          "team": "Home",
+          "x": 74.8335,
+          "y": 13.702679999999999
+        },
+        {
+          "id": "Away-Player31",
+          "team": "Away",
+          "x": 72.2799,
+          "y": 53.391560000000005
+        },
+        {
+          "id": "Away-Player32",
+          "team": "Away",
+          "x": 56.834399999999995,
+          "y": 37.444199999999995
+        },
+        {
+          "id": "Away-Player30",
+          "team": "Away",
+          "x": 74.5857,
+          "y": 38.1242
+        }
+      ],
+      "ball": [
+        72.82905,
+        62.18736
+      ],
+      "possession_team": "Home",
+      "is_observed": true
+    }
+  ],
+  "opponents": [
+    {
+      "id": "Home-Player11",
+      "team": "Home"
+    },
+    {
+      "id": "Home-Player1",
+      "team": "Home"
+    },
+    {
+      "id": "Home-Player3",
+      "team": "Home"
+    },
+    {
+      "id": "Home-Player4",
+      "team": "Home"
+    },
+    {
+      "id": "Home-Player5",
+      "team": "Home"
+    },
+    {
+      "id": "Home-Player6",
+      "team": "Home"
+    },
+    {
+      "id": "Home-Player7",
+      "team": "Home"
+    },
+    {
+      "id": "Home-Player10",
+      "team": "Home"
+    },
+    {
+      "id": "Home-Player12",
+      "team": "Home"
+    },
+    {
+      "id": "Home-Player13",
+      "team": "Home"
+    },
+    {
+      "id": "Home-Player14",
+      "team": "Home"
+    }
+  ],
+  "quality": {
+    "native_fps": 25.0,
+    "display_fps": 5,
+    "extra_anchor_frame": true,
+    "interpolated": false,
+    "provider_smoothing": "unknown",
+    "missing_player_entries": 403,
+    "video_available": false,
+    "stable_ids_anonymized": true
+  },
+  "status": "ready"
+}

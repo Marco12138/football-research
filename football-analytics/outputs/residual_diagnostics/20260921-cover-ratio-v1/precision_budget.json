@@ -1,0 +1,20 @@
+{
+  "population": 1886,
+  "sample_size": 90,
+  "critical_support_count": 71,
+  "best_possible_lower": 0.968186638388123,
+  "engineering_gate_reachable": true,
+  "power": {
+    "0.8": {
+      "supportive_population": 1509,
+      "true_fraction": 0.8001060445387063,
+      "power": 0.6656124865328954
+    },
+    "0.85": {
+      "supportive_population": 1603,
+      "true_fraction": 0.8499469777306469,
+      "power": 0.9603283649368816
+    }
+  },
+  "interval": "finite_population_one_sided_95_bounds"
+}

@@ -5,7 +5,7 @@
   if (!el('rd-status')) return;
   const api = '/api/football/evaluation/residual-diagnostics';
   const modes = {in_sample:'训练内残差', leave_half_out:'半场交叉残差', leave_match_out:'整场交叉残差'};
-  const models = {linear:'共享 h', quadratic:'共享 h²/2', per_horizon:'各时距独立'};
+  const models = {linear:'共享 h', quadratic:'共享 h²/2', per_horizon:'各时距独立', fixed:'固定比例 0.62', learned:'训练选择比例'};
   const number = x => Number.isFinite(x) ? x.toFixed(4) : '不可用';
   let data, reviewData, current, frame = 0, playing = false, timer, ticket = 0, busy = false;
   const canvas = el('rd-canvas'), ctx = canvas.getContext('2d');
@@ -28,10 +28,12 @@
   }
   function renderResults() {
     const h = Number(el('rd-horizon').value), state = el('rd-state').value;
+    const cover = data.kind === 'cover_ratio', comparison = cover ? el('rd-comparison').value : 'vs_K_gs_b';
+    el('rd-comparison-heading').textContent = comparison === 'vs_fixed' ? '相对固定 0.62' : '相对强基线';
     const selected = r => r.horizon_seconds === h && r.state === state;
-    rows('rd-table', data.summary.filter(r => selected(r) && r.comparison === 'vs_K_gs_b').map(r =>
+    rows('rd-table', data.summary.filter(r => selected(r) && r.comparison === comparison).map(r =>
       [modes[r.residual_mode], models[r.model], number(r.baseline_rmse), number(r.candidate_rmse), `${number(r.gain_pct)}%`, `${r.positive_folds}/${r.folds}`]));
-    rows('rd-folds', data.folds.filter(r => r.horizon_seconds === h && r.model === 'quadratic' && r.comparison === 'vs_K_gs_b').map(r =>
+    rows('rd-folds', data.folds.filter(r => r.horizon_seconds === h && r.model === (cover ? 'learned' : 'quadratic') && r.comparison === comparison).map(r =>
       [`${r.test_match} / ${modes[r.residual_mode]}（全状态）`, `${number(r.baseline_rmse)} / ${number(r.candidate_rmse)}`, `[${number(r.rmse_difference_ci_low)}, ${number(r.rmse_difference_ci_high)}]`, r.sample_count]));
     rows('rd-alignment', data.alignment.filter(r => r.first_horizon === 1 && r.second_horizon === 3).map(r =>
       [`${r.test_match} / ${modes[r.residual_mode]}`, `${number(r.median_angle_degrees)}°`, `${number(100*r.coverage)}%`, number(r.median_norm_ratio)]));
@@ -100,10 +102,14 @@
       el('rd-disagreements').textContent = `至少一项判断存在分歧：${summary.disagreements.length}例。`;
     }
     const design = result.design_audit;
-    el('rd-design-audit').textContent = design.engineering_gate_reachable ? '当前抽样精度允许检验工程推进门，尚需真实独立评价。' :
+    const srs = summary.design === 'finite_pool_srs_v2';
+    el('rd-design-audit').textContent = srs ? `设计预算：90个主评价样本，至少${design.critical_support_count}个支持才满足单侧下界70%的工程条件。${summary.statistics ? '主评价已完成' : '尚无实际支持率'}；30个重复评价只用于一致性。` : design.engineering_gate_reachable ? '当前抽样精度允许检验工程推进门，尚需真实独立评价。' :
       `设计审计：按冻结的保守区间，即使全部支持，下界最多${(design.best_possible_lower*100).toFixed(1)}%，达不到70%推进门。这60例用于问题诊断；未下调门槛，也不是已获得的支持率。`;
-    el('rd-review-status').textContent = `已保存 ${summary.submitted_reviews}/${summary.required_reviews} 条独立初评 · ${summary.case_count}例 · ${summary.status === 'pending' ? '待复核，尚无支持率或一致率结论' : '双人复核完成'}`;
-    if (summary.statistics) el('rd-review-status').textContent += ` · 复核者1 ${number(summary.statistics.reviewer_1.weighted_support*100)}% [${number(summary.statistics.reviewer_1.lower*100)}, ${number(summary.statistics.reviewer_1.upper*100)}] · 复核者2 ${number(summary.statistics.reviewer_2.weighted_support*100)}% [${number(summary.statistics.reviewer_2.lower*100)}, ${number(summary.statistics.reviewer_2.upper*100)}] · 一致率 ${number(summary.agreement*100)}% · κ ${number(summary.cohen_kappa)}`;
+    el('rd-review-status').textContent = `已保存 ${summary.submitted_reviews}/${summary.required_reviews} 条独立初评 · ${summary.case_count}例 · ${summary.status === 'pending' ? '待复核，尚无主支持率结论' : summary.status === 'primary_complete' ? '主评价完成，重复评价仍待完成' : '复核完成'}`;
+    if (summary.statistics && srs) {
+      const s = summary.statistics;
+      el('rd-review-status').textContent += ` · 主支持率${number(s.support*100)}% · 单侧95%下界${number(s.lower*100)}%、上界${number(s.upper*100)}% · 一致率${summary.agreement === null ? '待完成' : number(summary.agreement*100)+'%'} · κ ${number(summary.cohen_kappa)}`;
+    } else if (summary.statistics) el('rd-review-status').textContent += ` · 复核者1 ${number(summary.statistics.reviewer_1.weighted_support*100)}% [${number(summary.statistics.reviewer_1.lower*100)}, ${number(summary.statistics.reviewer_1.upper*100)}] · 复核者2 ${number(summary.statistics.reviewer_2.weighted_support*100)}% [${number(summary.statistics.reviewer_2.lower*100)}, ${number(summary.statistics.reviewer_2.upper*100)}] · 一致率 ${number(summary.agreement*100)}% · κ ${number(summary.cohen_kappa)}`;
     const selected = keepCase || el('rd-case-select').value;
     el('rd-case-select').replaceChildren();
     result.cases.forEach((c, i) => {
@@ -123,6 +129,7 @@
       if (requestId !== ticket) return;
       current = c; frame = c.frames.reduce((best, f, i) => Math.abs(f.timestamp-c.timestamp) < Math.abs(c.frames[best].timestamp-c.timestamp) ? i : best, 0);
       el('rd-form').reset(); el('rd-reveal-result').hidden = true;
+      el('rd-opponent').disabled = true;
       el('rd-form-fields').disabled = c.review_submitted || c.status !== 'ready' || reviewData.review_storage?.enabled === false;
       el('rd-reveal').hidden = !c.review_submitted || reveal;
       el('rd-form-status').textContent = c.review_submitted ? '该复核者的独立初评已保存，不可覆盖。' : '初评尚未提交，算法选择未揭示。';
@@ -161,10 +168,24 @@
     try {
       const requested = new URLSearchParams(location.search).get('residual_run');
       data = await fetchJSON(api+(requested ? `?run_id=${encodeURIComponent(requested)}` : ''));
+      const index = await fetchJSON(`${api}/runs`);
+      el('rd-run-select').replaceChildren(...index.runs.map(r => new Option(`${r.run_id} · ${r.kind === 'cover_ratio' ? '比例实验 / 90例复核' : '历史交叉拟合 / 60例复核'}`, r.run_id)));
+      el('rd-run-select').value = data.run_id;
       el('rd-context').textContent = `Metrica · ${data.run_id} · 协议${data.protocol_commit.slice(0,7)} · 抽样${data.sampling_commit.slice(0,7)} · 3场整场留出`;
+      if (data.kind === 'cover_ratio') {
+        el('rd-title').textContent = '保护点比例与独立复核';
+        el('rd-fold-caption').textContent = '逐场留出结果与配对区间';
+        el('rd-comparison-label').hidden = false; el('rd-legacy-section').hidden = true; el('rd-cover-audit').hidden = false;
+        el('rd-model-note').textContent = '单位：米；三场整场留出、等折平均。主比较为3秒训练选择比例对固定0.62；两臂均保留强基线K_gs,b与半场交叉残差。没有升级默认模型。';
+        el('rd-cover-gate').textContent = data.investment_criterion_met ? '达到本轮预定工程投入条件，但S1人工门尚待完成，M2未启动，科学门槛未改变。' : '未达到预定工程投入条件；负面结果完整保留，不据此断言0.62最优，M2未启动。';
+        rows('rd-cover-parameters', data.selected_parameters.map(r => [r.test_match, r.selected_lambda.toFixed(2), '仅外层训练比赛的3秒内层MSE']));
+        rows('rd-cover-checks', data.offball_checks.map(r => [r.match_id, r.case_count, `${number(r.stable_all_frames*100)}%`, `${number(r.mutual_nearest*100)}%`]));
+        rows('rd-engagement-checks', data.engagement_checks.map(r => [r.match_id, r.subset === 'target_detected' ? '执行者 / 目标均探测' : '全部可比位置', `${r.comparable ?? 0}/${r.events ?? 0}`, Number.isFinite(r.agreement) ? `${number(r.agreement*100)}%` : '不可用']));
+        el('rd-design-note').textContent = `从1886个固定片段简单随机无放回抽90例，预分配主评价者；其中30例再由另一人独立评价。与旧60例重合${data.old_case_overlap}例，旧结果不合并。主评价全部完成后报告有限总体单侧95%界；下界≥70%可推进，上界<70%提示修定义，其余证据不足。重复30例单独报告一致性。没有同步视频或认证身份，不是战术意图真值或模型有效证明。`;
+      }
       const url = name => `${base()}/files/${encodeURIComponent(name)}`;
       el('rd-report').href = url('report.md'); el('rd-report').hidden = false;
-      data.figures.forEach(name => { const image = document.createElement('img'); image.src = url(name); image.loading = 'lazy'; image.alt = name === 'residual_comparison.png' ? '三种残差训练方式的留出误差对照' : '独立时距修正方向诊断'; el('rd-images').append(image); });
+      data.figures.forEach(name => { const image = document.createElement('img'); image.src = url(name); image.loading = 'lazy'; image.alt = name === 'cover_ratio.png' ? '保护比例的逐场留出结果' : name === 'residual_comparison.png' ? '三种残差训练方式的留出误差对照' : '独立时距修正方向诊断'; el('rd-images').append(image); });
       data.downloads.forEach(name => { const a = document.createElement('a'); a.href = url(name); a.textContent = name; el('rd-downloads').append(a); });
       data.limitations.forEach(text => { const li = document.createElement('li'); li.textContent = text; el('rd-limitations').append(li); });
       renderResults(); el('rd-results').hidden = false; el('rd-status').textContent = '真实数据诊断完成；人工支持证据单独记录。';
@@ -172,6 +193,8 @@
     } catch (error) { el('rd-status').textContent = error.message; }
   }
   el('rd-horizon').addEventListener('change', renderResults); el('rd-state').addEventListener('change', renderResults);
+  el('rd-comparison').addEventListener('change', renderResults);
+  el('rd-run-select').addEventListener('change', () => { const url = new URL(location.href); url.searchParams.set('residual_run', el('rd-run-select').value); url.hash = 'residual-diagnostics-workspace'; location.href = url; });
   el('rd-case-select').addEventListener('change', () => loadCase());
   el('rd-reviewer').addEventListener('change', async () => { ++ticket; stop(); el('rd-case-workspace').hidden = true; try { if (await loadReviews()) await loadCase(); } catch (e) { el('rd-review-status').textContent = e.message; } });
   el('rd-prev').addEventListener('click', () => { stop(); frame = Math.max(0, frame-1); draw(); });

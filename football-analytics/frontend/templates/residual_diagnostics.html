@@ -1,20 +1,28 @@
 <section class="content-section residual-workspace" id="residual-diagnostics-workspace">
-  <div class="section-heading"><div><p class="eyebrow">追加诊断 · 探索性</p><h2>残差交叉拟合与独立复核</h2></div><a id="rd-report" hidden>完整报告</a></div>
+  <div class="section-heading"><div><p class="eyebrow">追加诊断 · 探索性</p><h2 id="rd-title">残差交叉拟合与独立复核</h2></div><a id="rd-report" hidden>完整报告</a></div>
+  <label>研究批次<select id="rd-run-select" aria-label="研究批次"></select></label>
   <p id="rd-status" role="status">正在读取诊断结果…</p>
   <div id="rd-results" hidden>
     <div id="rd-context" class="status-strip subdued"></div>
     <div class="target-case-controls">
       <label>时距<select id="rd-horizon"><option value="1">1 秒</option><option value="2">2 秒</option><option value="3" selected>3 秒</option></select></label>
       <label>防守状态<select id="rd-state"><option value="all">全部</option><option value="high_press">高位区域</option><option value="mid_low_block">中低位区域</option><option value="defensive_transition">防守转换</option><option value="box_defense">禁区侧区域</option></select></label>
+      <label id="rd-comparison-label" hidden>比较参照<select id="rd-comparison"><option value="vs_fixed">固定比例 0.62</option><option value="vs_K_gs_b">强基线 K_gs,b</option></select></label>
     </div>
-    <div class="table-wrap"><table><thead><tr><th>残差来源</th><th>修正形式</th><th>基线 RMSE</th><th>候选 RMSE</th><th>相对强基线</th><th>正折</th></tr></thead><tbody id="rd-table"></tbody></table></div>
-    <p class="section-note">单位：米；三场整场留出、等折平均。K_gs,b 为位置组×状态运动学＋球门坐标系截距。外层基线不变，仅替换训练修正所用的残差。默认模型与科学门槛不变。</p>
-    <details><summary>逐场二次修正、方向诊断与旧 E</summary>
+    <div class="table-wrap"><table><thead><tr><th>残差来源</th><th>修正形式</th><th>参照 RMSE</th><th>候选 RMSE</th><th id="rd-comparison-heading">相对强基线</th><th>正折</th></tr></thead><tbody id="rd-table"></tbody></table></div>
+    <p id="rd-model-note" class="section-note">单位：米；三场整场留出、等折平均。K_gs,b 为位置组×状态运动学＋球门坐标系截距。外层基线不变，仅替换训练修正所用的残差。默认模型与科学门槛不变。</p>
+    <details><summary id="rd-fold-caption">逐场二次修正、方向诊断与旧 E</summary>
       <div class="table-wrap"><table><thead><tr><th>比赛 / 残差</th><th>基线 / 候选 RMSE</th><th>ΔRMSE 区块区间</th><th>样本量</th></tr></thead><tbody id="rd-folds"></tbody></table></div>
-      <h3>独立时距的修正方向</h3><p class="section-note">1秒与3秒修正均至少0.01米的起点；夹角不是物理作用方向的证明。</p>
+      <div id="rd-legacy-section"><h3>独立时距的修正方向</h3><p class="section-note">1秒与3秒修正均至少0.01米的起点；夹角不是物理作用方向的证明。</p>
       <div class="table-wrap"><table><thead><tr><th>比赛 / 残差</th><th>夹角中位数</th><th>纳入比例</th><th>3秒 / 1秒模长比</th></tr></thead><tbody id="rd-alignment"></tbody></table></div>
-      <h3>旧 E：1秒原样本与逐行权重</h3><div class="table-wrap"><table><thead><tr><th>残差</th><th>相对其强基线改善</th><th>正折</th></tr></thead><tbody id="rd-legacy"></tbody></table></div>
+      <h3>旧 E：1秒原样本与逐行权重</h3><div class="table-wrap"><table><thead><tr><th>残差</th><th>相对其强基线改善</th><th>正折</th></tr></thead><tbody id="rd-legacy"></tbody></table></div></div>
     </details>
+    <div id="rd-cover-audit" hidden>
+      <h3>训练侧选择与零标注检查</h3><p id="rd-cover-gate" class="section-note"></p>
+      <div class="table-wrap"><table><thead><tr><th>留出比赛</th><th>训练选择的保护比例</th><th>选择依据</th></tr></thead><tbody id="rd-cover-parameters"></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Metrica 比赛</th><th>六秒片段数</th><th>保持起点对手 / 全部帧</th><th>起点互为最近</th></tr></thead><tbody id="rd-cover-checks"></tbody></table></div>
+      <details><summary>SkillCorner 有球标签间接参照</summary><p class="section-note">只核对施压事件的目标，不包含传球接收者；供应商标签并非独立人工真值。探测子集只要求执行者和目标被探测，其他球员仍可能为重建位置。</p><div class="table-wrap"><table><thead><tr><th>比赛</th><th>子集</th><th>可比较 / 全部</th><th>一致率</th></tr></thead><tbody id="rd-engagement-checks"></tbody></table></div></details>
+    </div>
     <h3>无球对位 · 人工独立复核</h3>
     <p id="rd-review-status" role="status">正在读取复核进度…</p>
     <p id="rd-design-audit" class="section-note"></p>
@@ -48,7 +56,7 @@
         </form>
       </div>
     </div>
-    <details><summary>复核总体、独立性与推进门</summary><p>60例来自1,886个六秒去重审查片段，单候选40例、多候选20例。复核完成前，算法选择与候选类型不显示。两名复核者各自提交不可覆盖的初评后才揭示对照；当前编号不是登录认证。</p><p>这是匿名追踪站位复核，没有同步视频，不能认定真实盯防指令。完整双人评价后才报告按抽样层加权的支持率和有限总体区间。两位下界均达到70%仅支持下一工程步骤，不改变模型科学门槛。</p></details>
+    <details><summary>复核总体、独立性与推进门</summary><div id="rd-design-note"><p>60例来自1,886个六秒去重审查片段，单候选40例、多候选20例。复核完成前，算法选择与候选类型不显示。两名复核者各自提交不可覆盖的初评后才揭示对照；当前编号不是登录认证。</p><p>这是匿名追踪站位复核，没有同步视频，不能认定真实盯防指令。完整双人评价后才报告按抽样层加权的支持率和有限总体区间。两位下界均达到70%仅支持下一工程步骤，不改变模型科学门槛。</p></div></details>
     <details><summary>图表、完整下载与暂缓事项</summary><div id="rd-images"></div><div id="rd-downloads" class="target-downloads"></div><ul id="rd-limitations"></ul></details>
   </div>
 </section>

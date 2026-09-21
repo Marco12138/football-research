@@ -19,12 +19,15 @@ from sqlalchemy.exc import IntegrityError
 
 from football_analytics.offball_review import CATEGORIES, review_summary
 from football_analytics.review_design import audit_review_design, completed_disagreements
+from football_analytics.review_srs import DESIGN, assigned_reviewers, summarize_reviews
 from .target_dynamics import cached_json
 
 router = APIRouter(prefix="/api/football/evaluation/residual-diagnostics", tags=["residual diagnostics"])
 EXPORTS = {"evaluation.csv", "summary.csv", "legacy_e.csv", "inner_baseline.csv", "fit_cells.csv", "correction_alignment.csv",
            "sample_audit.csv", "review_template.csv", "sampling_freeze.json", "execution_freeze.json", "manifest.json", "report.md"}
-FIGURES = {"residual_comparison.png", "correction_alignment.png"}
+EXPORTS |= {"inner_selection.csv", "selected_parameters.csv", "crossfit_audit.csv", "precision_budget.json",
+            "offball_checks_summary.csv", "engagement_summary.csv"}
+FIGURES = {"residual_comparison.png", "correction_alignment.png", "cover_ratio.png"}
 
 
 def completed(request: Request, run_id: str | None = None) -> Path:
@@ -69,7 +72,7 @@ def records(request: Request, manifest: dict) -> list[dict]:
             and row.model_params_json["offball_review"].get("run_id") == manifest["run_id"]]
 
 
-def review_storage(request: Request) -> dict:
+def review_storage(request: Request, minimum_read_limit: int = 120) -> dict:
     """Fail closed while the durable gateway lacks full-read and first-review guarantees."""
     settings = request.app.state.settings
     cloud = request.app.state.analysis_service.repository.cloud
@@ -78,7 +81,7 @@ def review_storage(request: Request) -> dict:
         return {"enabled": enabled, "message": "本地持久化已就绪。" if enabled else "云端持久化尚未启用，初评提交暂不可用。"}
     try:
         capabilities = cloud.health().get("capabilities", {})
-        enabled = capabilities.get("feedback_read_limit", 0) >= 120 and capabilities.get("immutable_offball_reviews") is True
+        enabled = capabilities.get("feedback_read_limit", 0) >= minimum_read_limit and capabilities.get("immutable_offball_reviews") is True
     except (RequestException, ValueError, TypeError):
         enabled = False
     return {"enabled": enabled, "message": "云端初评存储已就绪。" if enabled else "云端评价存储待升级或暂不可用；案例可查看，初评提交暂停。"}
@@ -90,17 +93,39 @@ def summary(request: Request, run_id: str | None = None) -> Response:
     return cached_json(request, read(completed(request, run_id)/"public_summary.json"))
 
 
+@router.get("/runs")
+def runs(request: Request) -> dict:
+    """List completed append-only runs so older research stays directly accessible."""
+    latest = completed(request)
+    items = []
+    for path in sorted(latest.parent.glob("*"), reverse=True):
+        try:
+            value = read(completed(request, path.name)/"public_summary.json")
+            items.append({"run_id": value["run_id"], "kind": value.get("kind", "residual_crossfit")})
+        except (HTTPException, OSError, ValueError, KeyError):
+            continue
+    return {"runs": items}
+
+
 @router.get("/{run_id}/reviews")
 def reviews(request: Request, run_id: str, reviewer_id: Literal["reviewer_1", "reviewer_2"] = "reviewer_1") -> JSONResponse:
     """Expose completion counts but no opinions until both independent sets are complete."""
     path = completed(request, run_id); manifest = read(path/"manifest.json")
     rows, cases = records(request, manifest), table(path/"sampling_manifest.csv")
-    strata = table(path/"strata.csv")
-    summary = review_summary(cases, strata, rows)
-    payload = {"run_id": run_id, "summary": summary | completed_disagreements(summary, rows), "design_audit": audit_review_design(strata),
-               "review_storage": review_storage(request),
+    srs = manifest.get("review_design") == DESIGN
+    if srs:
+        summary = summarize_reviews(cases, rows, manifest["pool_size"])
+        design = read(path/"precision_budget.json")
+        visible_cases = [c for c in cases if reviewer_id in assigned_reviewers(c)]
+    else:
+        strata = table(path/"strata.csv")
+        summary = review_summary(cases, strata, rows)
+        summary |= completed_disagreements(summary, rows)
+        design, visible_cases = audit_review_design(strata), cases
+    payload = {"run_id": run_id, "summary": summary, "design_audit": design,
+               "review_storage": review_storage(request, 1000 if srs else 120),
                "cases": [{k: c[k] for k in ("case_id", "source", "match_id", "player_id", "period", "timestamp", "start_time", "end_time")}
-                         | {"submitted": any(r["case_id"] == c["case_id"] and r["reviewer_id"] == reviewer_id for r in rows)} for c in cases]}
+                         | {"submitted": any(r["case_id"] == c["case_id"] and r["reviewer_id"] == reviewer_id for r in rows)} for c in visible_cases]}
     return JSONResponse(payload, headers={"Cache-Control": "private, no-store"})
 
 
@@ -109,6 +134,8 @@ def case(request: Request, run_id: str, case_id: str,
          reviewer_id: Literal["reviewer_1", "reviewer_2"] = "reviewer_1", reveal: bool = False) -> JSONResponse:
     """Strip algorithm identity and candidate strata server-side before the first review."""
     path = completed(request, run_id); value = get_case_data(path, case_id)
+    if "primary_reviewer" in value and reviewer_id not in assigned_reviewers(value):
+        raise HTTPException(403, "该案例未分配给此复核者。")
     existing = records(request, read(path/"manifest.json"))
     submitted = any(r["case_id"] == case_id and r["reviewer_id"] == reviewer_id for r in existing)
     if reveal and not submitted:
@@ -144,7 +171,9 @@ def save_review(request: Request, run_id: str, case_id: str, payload: ReviewRequ
     settings = request.app.state.settings
     if settings.serverless and not settings.cloud_writes_enabled:
         raise HTTPException(503, "持久化存储未启用，未保存评价。请联系管理员。")
-    storage = review_storage(request)
+    if "primary_reviewer" in value and payload.reviewer_id not in assigned_reviewers(value):
+        raise HTTPException(403, "该案例未分配给此复核者，不能代替主评价。")
+    storage = review_storage(request, 1000 if "primary_reviewer" in value else 120)
     if not storage["enabled"]:
         raise HTTPException(503, storage["message"])
     if payload.analysis_id != value["analysis_id"] or payload.revision != value["revision"]:

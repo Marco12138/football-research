@@ -1058,3 +1058,30 @@ StatsBomb 22 人补位字段及双门槛加载保护，以及防守交互 Phase 
   因此60例是代理定义诊断试点，不宣称可通过有效性门槛；没有伪造人工意见或事后下调门槛。
 - [完整迭代说明](docs/reports/2026-09-20-residual-crossfit-review.md)与[追加精度审计](docs/preregistration/2026-09-20-review-precision-audit.md)。
 - 新API前缀：`/api/football/evaluation/residual-diagnostics`，数值、单案例、动态复核及CSV分开加载。
+
+### 2026-09-21 S1复核设计与S2保护点比例
+
+[本轮研究入口](https://football-research-neon.vercel.app/research/strong-kinematic-null?lang=zh-CN&residual_run=20260921-cover-ratio-v1#residual-diagnostics-workspace)
+保留历史批次切换，不改变比赛页默认模型。结果是探索性，不是确认性结论。
+
+- **S2主比较未达到投入条件**：Metrica三场整场留出，3秒训练选择比例相对固定0.62的等折RMSE改善为 **−0.0211%**，仅1/3折为正。
+  两臂均采用强基线`K_gs,b`、半场交叉残差和各时距独立修正；不是相对CV比较，也不证明0.62最优。
+- 95,428个共同起点；训练内层所选比例依留出场为0.45、0.75、0.45。135条完整比较记录、训练分折和回退审计均可下载。
+- **S1新设计**：1,886个固定片段无放回抽90例，预分配主评价者，其中30例再由另一人独立判断，总计120次。
+  90次主评价全部完成后才计算有限总体单侧95%上下界；至少71个支持才能使下界达到70%的工程门。旧60例不混合。
+- 本轮没有导师真实评价。公网存储未通过完整读取与不可覆盖验收时，只提供查看，不开放初评提交；本地测试评价使用独立合成案例。
+- Metrica稳定性/互为最近与SkillCorner有球标签一致性是零标注检查，不代替人工真值；时间不匹配记录完整保留。
+- [完整迭代报告](docs/reports/2026-09-21-cover-ratio-review.md)；产物：`outputs/residual_diagnostics/20260921-cover-ratio-v1/`。
+
+复现需本地已有三场Metrica、十场SkillCorner输入及旧冻结产物。脚本只接受已提交的协议和抽样，拒绝覆盖已执行批次：
+
+```bash
+python scripts/run_cover_ratio.py --phase sample --run-id <new-run-id>
+# 审核并提交该批次的sampling_manifest.csv、review_template.csv、sampling_freeze.json
+python scripts/run_cover_ratio.py --phase evaluate --run-id <new-run-id>
+python -m pytest tests
+```
+
+新增`GET /api/football/evaluation/residual-diagnostics/runs`列出完成批次。
+继续使用既有`?run_id=...`摘要、案例、评价和文件接口；案例仍绑定`analysis_id`、revision与预分配复核者。
+研究API增加`kind=cover_ratio`、`selected_parameters`、`investment_criterion_met`及`review_design`，旧响应字段保留。

@@ -1,5 +1,6 @@
 .residual-workspace { scroll-margin-top: 20px; }
 .residual-workspace .status-strip { overflow-wrap: anywhere; }
+#rd-run-select { display: block; max-width: 100%; min-width: 0; margin: 6px 0 12px; }
 .rd-case-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(240px, 1fr); gap: 24px; align-items: start; }
 .rd-observation, #rd-form { min-width: 0; }
 #rd-canvas { display: block; width: 100%; height: auto; aspect-ratio: 105 / 68; border: 1px solid #bccbc5; background: #f4f8f5; }

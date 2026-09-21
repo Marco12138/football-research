@@ -7,6 +7,8 @@ const path = require('node:path');
 
 (async () => {
   const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:8017';
+  const cover = process.env.TEST_COVER_RATIO === '1';
+  const run = cover ? '20260921-cover-ratio-v1' : '20260919-residual-crossfit-v1';
   const output = process.env.BROWSER_OUTPUT || 'var/residual-browser-qa/screenshots';
   fs.mkdirSync(output, { recursive: true });
   const browser = await chromium.launch({ headless: true, channel: 'chrome' });
@@ -17,14 +19,26 @@ const path = require('node:path');
       const errors = [];
       page.on('pageerror', e => errors.push(String(e)));
       page.on('console', e => { if (e.type() === 'error') errors.push(e.text()); });
-      await page.goto(base+'/research/strong-kinematic-null?lang=zh-CN&residual_run=20260919-residual-crossfit-v1#residual-diagnostics-workspace', {waitUntil:'networkidle'});
+      await page.goto(base+`/research/strong-kinematic-null?lang=zh-CN&residual_run=${run}#residual-diagnostics-workspace`, {waitUntil:'networkidle'});
       await page.locator('#rd-case-workspace').waitFor({state:'visible'});
-      assert.equal(await page.locator('#rd-table tr').count(), 9);
-      assert.equal(await page.locator('#rd-case-select option').count(), 60);
+      assert.equal(await page.locator('#rd-table tr').count(), cover ? 1 : 9);
+      if (cover) {
+        const endpoint = base+`/api/football/evaluation/residual-diagnostics/${run}/reviews`;
+        const first = await (await page.request.get(endpoint+'?reviewer_id=reviewer_1')).json();
+        const second = await (await page.request.get(endpoint+'?reviewer_id=reviewer_2')).json();
+        assert.equal(new Set([...first.cases, ...second.cases].map(c => c.case_id)).size, 90);
+        assert.equal(first.cases.length+second.cases.length, 120);
+        assert.equal(await page.locator('#rd-case-select option').count(), first.cases.length);
+        assert.match(await page.locator('#rd-comparison-heading').innerText(), /0.62/);
+        await page.selectOption('#rd-comparison', 'vs_K_gs_b');
+        assert.equal(await page.locator('#rd-table tr').count(), 2);
+        assert.equal(await page.locator('#rd-comparison-heading').innerText(), '相对强基线');
+        await page.selectOption('#rd-comparison', 'vs_fixed');
+      } else assert.equal(await page.locator('#rd-case-select option').count(), 60);
       assert.equal(await page.locator('#tr-summary tr').count(), 3);
       const original = await page.locator('#rd-table').innerText();
       await page.selectOption('#rd-horizon', '1'); assert.notEqual(await page.locator('#rd-table').innerText(), original);
-      await page.selectOption('#rd-state', 'box_defense'); assert.equal(await page.locator('#rd-table tr').count(), 9);
+      await page.selectOption('#rd-state', 'box_defense'); assert.equal(await page.locator('#rd-table tr').count(), cover ? 1 : 9);
       await page.selectOption('#rd-horizon', '3'); await page.selectOption('#rd-state', 'all');
       const oldTime = await page.locator('#rd-frame-time').innerText();
       await page.locator('#rd-next').click(); assert.notEqual(await page.locator('#rd-frame-time').innerText(), oldTime);
@@ -52,6 +66,13 @@ const path = require('node:path');
       await page.waitForFunction(() => [...document.querySelectorAll('#rd-images img')].every(i => i.complete && i.naturalWidth > 500));
       const csv = await page.locator('#rd-downloads a').filter({hasText:/^evaluation.csv$/}).getAttribute('href');
       const response = await page.request.get(base+csv); assert.equal(response.status(), 200); assert.match(await response.text(), /residual_mode/);
+      if (cover) {
+        await page.selectOption('#rd-run-select', '20260919-residual-crossfit-v1');
+        await page.waitForURL(/residual_run=20260919-residual-crossfit-v1/);
+        await page.waitForFunction(() => !document.querySelector('#rd-case-workspace').hidden);
+        assert.equal(await page.locator('#rd-table tr').count(), 9);
+        assert.equal(await page.locator('#rd-case-select option').count(), 60);
+      }
       assert.deepEqual(errors, []);
       results.push({viewport, canvasColoredPixels:pixelStats, errors, result:'passed'});
       await page.close();
