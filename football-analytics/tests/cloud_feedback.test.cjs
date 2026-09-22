@@ -27,19 +27,19 @@ function fixture() {
   } };
 }
 
-test('all 120 reviewer records are returned with a bounded explicit limit', async () => {
+test('all 1000 synthetic reviewer records are returned with a bounded explicit limit', async () => {
   const f = fixture();
   try {
     assert.deepEqual((await (await f.request('/health')).json()).capabilities,
       { feedback_read_limit: 1000, immutable_offball_reviews: true });
-    for (let i = 0; i < 125; i++) {
+    for (let i = 0; i < 1005; i++) {
       f.db.prepare('INSERT INTO feedback VALUES (?, ?, ?, ?, ?)').run(
-        String(i), 'qa', i < 120 ? 1 : 2, JSON.stringify({ id: i }), '2026-09-20'
+        String(i), 'qa', i < 1000 ? 1 : 2, JSON.stringify({ id: i }), '2026-09-22'
       );
     }
-    assert.equal((await (await f.request('/analyses/qa/feedback?revision=1&limit=1000')).json()).feedback.length, 120);
+    assert.equal((await (await f.request('/analyses/qa/feedback?revision=1&limit=1000')).json()).feedback.length, 1000);
     assert.equal((await (await f.request('/analyses/qa/feedback')).json()).feedback.length, 100);
-    assert.equal((await (await f.request('/analyses/qa/feedback?limit=9999')).json()).feedback.length, 125);
+    assert.equal((await (await f.request('/analyses/qa/feedback?limit=9999')).json()).feedback.length, 1000);
     for (const value of ['nan', '2.5', '-1', '0']) {
       assert.equal((await f.request('/analyses/qa/feedback?limit=' + value)).status, 400);
     }

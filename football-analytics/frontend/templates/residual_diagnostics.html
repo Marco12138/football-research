@@ -21,6 +21,7 @@
       <h3>训练侧选择与零标注检查</h3><p id="rd-cover-gate" class="section-note"></p>
       <div class="table-wrap"><table><thead><tr><th>留出比赛</th><th>训练选择的保护比例</th><th>选择依据</th></tr></thead><tbody id="rd-cover-parameters"></tbody></table></div>
       <div class="table-wrap"><table><thead><tr><th>Metrica 比赛</th><th>六秒片段数</th><th>保持起点对手 / 全部帧</th><th>起点互为最近</th></tr></thead><tbody id="rd-cover-checks"></tbody></table></div>
+      <p class="section-note">旧表原样保留：全帧保持率混合了候选失去资格与对象切换，不是错配率。<a href="#clock-audit-workspace">查看追加的三分母表与时间语义审计</a>；旧 SkillCorner 标签检查不自动改算。</p>
       <details><summary>SkillCorner 有球标签间接参照</summary><p class="section-note">只核对施压事件的目标，不包含传球接收者；供应商标签并非独立人工真值。探测子集只要求执行者和目标被探测，其他球员仍可能为重建位置。</p><div class="table-wrap"><table><thead><tr><th>比赛</th><th>子集</th><th>可比较 / 全部</th><th>一致率</th></tr></thead><tbody id="rd-engagement-checks"></tbody></table></div></details>
     </div>
     <h3>无球对位 · 人工独立复核</h3>

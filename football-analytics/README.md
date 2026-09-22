@@ -17,6 +17,21 @@ in the top navigation or open any page with `?lang=en` / `?lang=zh-CN`.）
 
 ## 已完成能力
 
+### 2026-09-22：时间语义与统计分母审计
+
+在现有[研究页](https://football-research-neon.vercel.app/research/strong-kinematic-null?lang=zh-CN&residual_run=20260921-cover-ratio-v1#clock-audit-workspace)新增只读审计区，保留旧结果与人工复核入口。
+十场 SkillCorner 的 8,911 条有球对抗中，5,961 条接触起点匹配，另外2,950条仅身体动作起点匹配；未自动更换研究起点或重算旧一致率。
+动态事件字段扰动后，十场加载输入与5,300个抽检球员锚点特征不变。但阶段终点缺失回退、半场转换残留、出界球距离控球回退仍需处理，供应商标签在线因果性未知，**S4未自动获准**。
+Metrica旧无球表补充 `S/N=(V/N)*(S/V)` 三种分母，内层比例选择的有限网格包络不称为外层数学上界。
+
+- [完整审计与可复现结果](outputs/skillcorner_clock_audit/20260922-clock-semantics-v1/report.md)
+- [本轮实现、验证和未完成项](docs/reports/2026-09-22-clock-audit.md)
+- 接口：`GET /api/football/evaluation/clock-audit?run_id=20260922-clock-semantics-v1`；逐行CSV与图表通过该运行的 `/exports/{filename}`、`/figures/{filename}` 获取。
+- 摘要与下载使用内容哈希和ETag；变更字节需同步更新不可变运行记录，校验不符时拒绝展示。旧结果API不变。
+- 复现：`python scripts/audit_skillcorner_clock_semantics.py --run-id <new-run-id>`。需本地十场官方配套文件，并在运行前提交协议及审计代码；目标目录必须不存在。原始数据未随发布上传。
+
+### 比赛分析与研究功能
+
 - 比赛导入采用“来源筛选 → 搜索比赛 → 核对配套文件 → 导入并分析”的流程。
   `/datasets` 列出可分析比赛；也可粘贴官方 Metrica / SkillCorner 的比赛
   文件或文件夹 GitHub 链接，自动匹配整场配套文件，不必下载后逐个上传。

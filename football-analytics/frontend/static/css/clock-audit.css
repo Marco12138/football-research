@@ -1,0 +1,19 @@
+#clock-audit-workspace { scroll-margin-top: 88px; }
+#clock-audit-workspace .metric-band { margin: 1rem 0; }
+#clock-audit-workspace .metric strong { font-size: 1.25rem; overflow-wrap: anywhere; }
+#clock-audit-workspace h3 { margin-top: 1.5rem; }
+#clock-audit-workspace details { margin: 1rem 0; }
+#clock-audit-workspace summary { cursor: pointer; padding: .7rem 0; font-weight: 600; }
+#clock-audit-workspace caption { text-align: left; font-weight: 600; padding: .7rem 0; }
+#clock-audit-workspace .ca-figure { margin: 1rem 0; max-width: 850px; }
+#clock-audit-workspace .ca-figure img { display: block; width: 100%; height: auto; aspect-ratio: 1445 / 680; }
+#clock-audit-workspace figcaption { margin-top: .4rem; color: var(--muted, #5c6463); font-size: .85rem; }
+.ca-downloads { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin: 1rem 0; }
+.ca-downloads a { font-size: .88rem; min-height: 30px; display: inline-flex; align-items: center; }
+#ca-context { overflow-wrap: anywhere; }
+#ca-status { color: var(--muted, #5c6463); padding-left: 0; }
+@media (max-width: 640px) {
+  #clock-audit-workspace .metric-band { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #clock-audit-workspace .section-heading { align-items: flex-start; gap: .7rem; flex-direction: column; }
+  #clock-audit-workspace .metric { min-width: 0; }
+}

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}强运动学基线验证 · 足球交互分析平台{% endblock %}
-{% block head %}<link rel="stylesheet" href="/static/css/target-dynamics.css">{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/target-dynamics.css"><link rel="stylesheet" href="/static/css/clock-audit.css?v=20260922">{% endblock %}
 {% block content %}
 <section class="workspace-header compact strong-null-header">
   <div>
@@ -17,6 +17,7 @@
   <a href="#target-diagnostics-workspace">目标点诊断</a>
   <a href="#temporal-response-workspace">时间响应对照</a>
   <a href="#residual-diagnostics-workspace">残差与无球复核</a>
+  <a href="#clock-audit-workspace">时间与分母审计</a>
   <a href="#diagnostics-workspace">方向与轨迹诊断</a>
 </nav>
 
@@ -26,6 +27,7 @@
   <span>作用项是行为代理，不是物理力或球员意图</span>
 </section>
 
+{% include "clock_audit.html" %}
 {% include "target_dynamics.html" %}
 {% include "target_diagnostics.html" %}
 {% include "temporal_response.html" %}
@@ -117,4 +119,4 @@
 </details>
 {% include "research_diagnostics.html" %}
 {% endblock %}
-{% block scripts %}<script src="/static/js/strong_null_research.js?v=20260912-p1"></script><script src="/static/js/research-diagnostics.js?v=20260914"></script><script src="/static/js/target-dynamics.js?v=20260915"></script><script src="/static/js/target-diagnostics.js?v=20260916"></script><script src="/static/js/temporal-response.js?v=20260919"></script><script src="/static/js/residual-diagnostics.js?v=20260919"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/strong_null_research.js?v=20260912-p1"></script><script src="/static/js/research-diagnostics.js?v=20260914"></script><script src="/static/js/target-dynamics.js?v=20260915"></script><script src="/static/js/target-diagnostics.js?v=20260916"></script><script src="/static/js/temporal-response.js?v=20260919"></script><script src="/static/js/residual-diagnostics.js?v=20260919"></script><script src="/static/js/clock-audit.js?v=20260922"></script>{% endblock %}

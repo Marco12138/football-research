@@ -1,0 +1,897 @@
+{
+  "run_id": "20260922-clock-semantics-v1",
+  "kind": "clock_semantics_audit",
+  "nature": "exploratory_read_only_audit",
+  "protocol_commit": "8dc1ad76489ee41d779a08bdc32e71d8e8699075",
+  "reference_run": "20260921-cover-ratio-v1",
+  "models_refitted": false,
+  "default_model_changed": false,
+  "s4_authorized": false,
+  "matches": [
+    {
+      "match_id": "1886347",
+      "source": "SkillCorner",
+      "native_rows": 59061,
+      "loaded_rows": 59042,
+      "discarded_rows": 19,
+      "provider_detected_ratio": 0.592817,
+      "dependency_unchanged": true,
+      "feature_anchors": 520,
+      "dependency_status": "passed",
+      "phase_count": 454,
+      "phase_issues": 1,
+      "phase_missing_end_collapses": 1,
+      "phase_interior_conflicts": 0,
+      "phase_shared_boundaries": 142,
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 31877,
+        "distance_fallback_frames": 6346,
+        "unknown_frames": 20819,
+        "provider_distance_agreement_frames": 18208,
+        "provider_distance_disagreement_frames": 2945,
+        "fallback_radius_metres": 2.5
+      },
+      "horizons": [
+        {
+          "seconds": 0.2,
+          "pairs": 59038,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 7.275846591880963e-13
+        },
+        {
+          "seconds": 0.4,
+          "pairs": 59034,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 5.456746166032644e-13
+        },
+        {
+          "seconds": 1.0,
+          "pairs": 59022,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 2.0,
+          "pairs": 59002,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 3.0,
+          "pairs": 58982,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        }
+      ],
+      "events": 937,
+      "engagement_start_matches": 612,
+      "physical_start_only": 325,
+      "neither_start_matches": 0,
+      "unavailable": 0,
+      "end_time_mismatches": 0,
+      "end_time_unavailable": 0,
+      "state_frames": 37712,
+      "state_known_after_unknown": 217,
+      "state_turnover_from_previous_period": 60,
+      "state_active_transition_from_previous_period": 2,
+      "state_invalid_elapsed": 0,
+      "state_same_period_turnover_comparable": 37545,
+      "state_row_elapsed_disagreement": 0,
+      "state_outside_pitch_ball_frames": 2266,
+      "state_outside_pitch_distance_fallback": 1915
+    },
+    {
+      "match_id": "1899585",
+      "source": "SkillCorner",
+      "native_rows": 60530,
+      "loaded_rows": 60511,
+      "discarded_rows": 19,
+      "provider_detected_ratio": 0.551879,
+      "dependency_unchanged": true,
+      "feature_anchors": 540,
+      "dependency_status": "passed",
+      "phase_count": 460,
+      "phase_issues": 1,
+      "phase_missing_end_collapses": 1,
+      "phase_interior_conflicts": 0,
+      "phase_shared_boundaries": 180,
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 30101,
+        "distance_fallback_frames": 5842,
+        "unknown_frames": 24568,
+        "provider_distance_agreement_frames": 16247,
+        "provider_distance_disagreement_frames": 3374,
+        "fallback_radius_metres": 2.5
+      },
+      "horizons": [
+        {
+          "seconds": 0.2,
+          "pairs": 60507,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 7.275846591880963e-13
+        },
+        {
+          "seconds": 0.4,
+          "pairs": 60503,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 5.456746166032644e-13
+        },
+        {
+          "seconds": 1.0,
+          "pairs": 60491,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 2.0,
+          "pairs": 60471,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 3.0,
+          "pairs": 60451,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        }
+      ],
+      "events": 929,
+      "engagement_start_matches": 641,
+      "physical_start_only": 288,
+      "neither_start_matches": 0,
+      "unavailable": 0,
+      "end_time_mismatches": 0,
+      "end_time_unavailable": 0,
+      "state_frames": 34759,
+      "state_known_after_unknown": 218,
+      "state_turnover_from_previous_period": 2,
+      "state_active_transition_from_previous_period": 0,
+      "state_invalid_elapsed": 0,
+      "state_same_period_turnover_comparable": 34491,
+      "state_row_elapsed_disagreement": 0,
+      "state_outside_pitch_ball_frames": 2062,
+      "state_outside_pitch_distance_fallback": 1672
+    },
+    {
+      "match_id": "1925299",
+      "source": "SkillCorner",
+      "native_rows": 61301,
+      "loaded_rows": 61282,
+      "discarded_rows": 19,
+      "provider_detected_ratio": 0.578784,
+      "dependency_unchanged": true,
+      "feature_anchors": 560,
+      "dependency_status": "passed",
+      "phase_count": 492,
+      "phase_issues": 1,
+      "phase_missing_end_collapses": 1,
+      "phase_interior_conflicts": 0,
+      "phase_shared_boundaries": 169,
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 35591,
+        "distance_fallback_frames": 5591,
+        "unknown_frames": 20100,
+        "provider_distance_agreement_frames": 19869,
+        "provider_distance_disagreement_frames": 3067,
+        "fallback_radius_metres": 2.5
+      },
+      "horizons": [
+        {
+          "seconds": 0.2,
+          "pairs": 61278,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 7.275846591880963e-13
+        },
+        {
+          "seconds": 0.4,
+          "pairs": 61274,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 5.456746166032644e-13
+        },
+        {
+          "seconds": 1.0,
+          "pairs": 61262,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 2.0,
+          "pairs": 61242,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 3.0,
+          "pairs": 61222,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        }
+      ],
+      "events": 930,
+      "engagement_start_matches": 630,
+      "physical_start_only": 300,
+      "neither_start_matches": 0,
+      "unavailable": 0,
+      "end_time_mismatches": 0,
+      "end_time_unavailable": 0,
+      "state_frames": 40299,
+      "state_known_after_unknown": 242,
+      "state_turnover_from_previous_period": 126,
+      "state_active_transition_from_previous_period": 0,
+      "state_invalid_elapsed": 0,
+      "state_same_period_turnover_comparable": 40094,
+      "state_row_elapsed_disagreement": 0,
+      "state_outside_pitch_ball_frames": 2148,
+      "state_outside_pitch_distance_fallback": 1946
+    },
+    {
+      "match_id": "1953632",
+      "source": "SkillCorner",
+      "native_rows": 59250,
+      "loaded_rows": 59231,
+      "discarded_rows": 19,
+      "provider_detected_ratio": 0.621138,
+      "dependency_unchanged": true,
+      "feature_anchors": 550,
+      "dependency_status": "passed",
+      "phase_count": 431,
+      "phase_issues": 1,
+      "phase_missing_end_collapses": 1,
+      "phase_interior_conflicts": 0,
+      "phase_shared_boundaries": 129,
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 33147,
+        "distance_fallback_frames": 5125,
+        "unknown_frames": 20959,
+        "provider_distance_agreement_frames": 18547,
+        "provider_distance_disagreement_frames": 2282,
+        "fallback_radius_metres": 2.5
+      },
+      "horizons": [
+        {
+          "seconds": 0.2,
+          "pairs": 59227,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 7.275846591880963e-13
+        },
+        {
+          "seconds": 0.4,
+          "pairs": 59223,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 5.456746166032644e-13
+        },
+        {
+          "seconds": 1.0,
+          "pairs": 59211,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 2.0,
+          "pairs": 59191,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 3.0,
+          "pairs": 59171,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        }
+      ],
+      "events": 782,
+      "engagement_start_matches": 482,
+      "physical_start_only": 300,
+      "neither_start_matches": 0,
+      "unavailable": 0,
+      "end_time_mismatches": 0,
+      "end_time_unavailable": 0,
+      "state_frames": 37086,
+      "state_known_after_unknown": 207,
+      "state_turnover_from_previous_period": 58,
+      "state_active_transition_from_previous_period": 0,
+      "state_invalid_elapsed": 0,
+      "state_same_period_turnover_comparable": 36551,
+      "state_row_elapsed_disagreement": 0,
+      "state_outside_pitch_ball_frames": 1998,
+      "state_outside_pitch_distance_fallback": 1783
+    },
+    {
+      "match_id": "1996435",
+      "source": "SkillCorner",
+      "native_rows": 57621,
+      "loaded_rows": 57602,
+      "discarded_rows": 19,
+      "provider_detected_ratio": 0.65799,
+      "dependency_unchanged": true,
+      "feature_anchors": 570,
+      "dependency_status": "passed",
+      "phase_count": 448,
+      "phase_issues": 1,
+      "phase_missing_end_collapses": 1,
+      "phase_interior_conflicts": 0,
+      "phase_shared_boundaries": 152,
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 32702,
+        "distance_fallback_frames": 5150,
+        "unknown_frames": 19750,
+        "provider_distance_agreement_frames": 18635,
+        "provider_distance_disagreement_frames": 3259,
+        "fallback_radius_metres": 2.5
+      },
+      "horizons": [
+        {
+          "seconds": 0.2,
+          "pairs": 57598,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 7.275846591880963e-13
+        },
+        {
+          "seconds": 0.4,
+          "pairs": 57594,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 5.456746166032644e-13
+        },
+        {
+          "seconds": 1.0,
+          "pairs": 57582,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 2.0,
+          "pairs": 57562,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 3.0,
+          "pairs": 57542,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        }
+      ],
+      "events": 1055,
+      "engagement_start_matches": 702,
+      "physical_start_only": 353,
+      "neither_start_matches": 0,
+      "unavailable": 0,
+      "end_time_mismatches": 0,
+      "end_time_unavailable": 0,
+      "state_frames": 36975,
+      "state_known_after_unknown": 198,
+      "state_turnover_from_previous_period": 183,
+      "state_active_transition_from_previous_period": 0,
+      "state_invalid_elapsed": 0,
+      "state_same_period_turnover_comparable": 36632,
+      "state_row_elapsed_disagreement": 0,
+      "state_outside_pitch_ball_frames": 1288,
+      "state_outside_pitch_distance_fallback": 1109
+    },
+    {
+      "match_id": "2006229",
+      "source": "SkillCorner",
+      "native_rows": 59270,
+      "loaded_rows": 59251,
+      "discarded_rows": 19,
+      "provider_detected_ratio": 0.629248,
+      "dependency_unchanged": true,
+      "feature_anchors": 540,
+      "dependency_status": "passed",
+      "phase_count": 438,
+      "phase_issues": 1,
+      "phase_missing_end_collapses": 1,
+      "phase_interior_conflicts": 0,
+      "phase_shared_boundaries": 136,
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 31865,
+        "distance_fallback_frames": 5964,
+        "unknown_frames": 21422,
+        "provider_distance_agreement_frames": 18277,
+        "provider_distance_disagreement_frames": 2712,
+        "fallback_radius_metres": 2.5
+      },
+      "horizons": [
+        {
+          "seconds": 0.2,
+          "pairs": 59247,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 7.275846591880963e-13
+        },
+        {
+          "seconds": 0.4,
+          "pairs": 59243,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 5.456746166032644e-13
+        },
+        {
+          "seconds": 1.0,
+          "pairs": 59231,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 2.0,
+          "pairs": 59211,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 3.0,
+          "pairs": 59191,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        }
+      ],
+      "events": 900,
+      "engagement_start_matches": 588,
+      "physical_start_only": 312,
+      "neither_start_matches": 0,
+      "unavailable": 0,
+      "end_time_mismatches": 0,
+      "end_time_unavailable": 0,
+      "state_frames": 37454,
+      "state_known_after_unknown": 238,
+      "state_turnover_from_previous_period": 2,
+      "state_active_transition_from_previous_period": 0,
+      "state_invalid_elapsed": 0,
+      "state_same_period_turnover_comparable": 37369,
+      "state_row_elapsed_disagreement": 0,
+      "state_outside_pitch_ball_frames": 1710,
+      "state_outside_pitch_distance_fallback": 1518
+    },
+    {
+      "match_id": "2011166",
+      "source": "SkillCorner",
+      "native_rows": 71851,
+      "loaded_rows": 59292,
+      "discarded_rows": 12559,
+      "provider_detected_ratio": 0.52418,
+      "dependency_unchanged": true,
+      "feature_anchors": 520,
+      "dependency_status": "passed",
+      "phase_count": 429,
+      "phase_issues": 0,
+      "phase_missing_end_collapses": 0,
+      "phase_interior_conflicts": 0,
+      "phase_shared_boundaries": 168,
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 27151,
+        "distance_fallback_frames": 5532,
+        "unknown_frames": 26609,
+        "provider_distance_agreement_frames": 14953,
+        "provider_distance_disagreement_frames": 3398,
+        "fallback_radius_metres": 2.5
+      },
+      "horizons": [
+        {
+          "seconds": 0.2,
+          "pairs": 59288,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 7.275846591880963e-13
+        },
+        {
+          "seconds": 0.4,
+          "pairs": 59284,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 5.456746166032644e-13
+        },
+        {
+          "seconds": 1.0,
+          "pairs": 59272,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 2.0,
+          "pairs": 59252,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 3.0,
+          "pairs": 59232,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        }
+      ],
+      "events": 770,
+      "engagement_start_matches": 555,
+      "physical_start_only": 215,
+      "neither_start_matches": 0,
+      "unavailable": 0,
+      "end_time_mismatches": 0,
+      "end_time_unavailable": 0,
+      "state_frames": 32098,
+      "state_known_after_unknown": 243,
+      "state_turnover_from_previous_period": 0,
+      "state_active_transition_from_previous_period": 0,
+      "state_invalid_elapsed": 0,
+      "state_same_period_turnover_comparable": 31351,
+      "state_row_elapsed_disagreement": 0,
+      "state_outside_pitch_ball_frames": 3063,
+      "state_outside_pitch_distance_fallback": 2682
+    },
+    {
+      "match_id": "2013725",
+      "source": "SkillCorner",
+      "native_rows": 70251,
+      "loaded_rows": 56792,
+      "discarded_rows": 13459,
+      "provider_detected_ratio": 0.539503,
+      "dependency_unchanged": true,
+      "feature_anchors": 500,
+      "dependency_status": "passed",
+      "phase_count": 486,
+      "phase_issues": 0,
+      "phase_missing_end_collapses": 0,
+      "phase_interior_conflicts": 0,
+      "phase_shared_boundaries": 214,
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 31976,
+        "distance_fallback_frames": 6886,
+        "unknown_frames": 17930,
+        "provider_distance_agreement_frames": 16668,
+        "provider_distance_disagreement_frames": 3724,
+        "fallback_radius_metres": 2.5
+      },
+      "horizons": [
+        {
+          "seconds": 0.2,
+          "pairs": 56788,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 7.275846591880963e-13
+        },
+        {
+          "seconds": 0.4,
+          "pairs": 56784,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 5.456746166032644e-13
+        },
+        {
+          "seconds": 1.0,
+          "pairs": 56772,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 2.0,
+          "pairs": 56752,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 3.0,
+          "pairs": 56732,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        }
+      ],
+      "events": 954,
+      "engagement_start_matches": 653,
+      "physical_start_only": 301,
+      "neither_start_matches": 0,
+      "unavailable": 0,
+      "end_time_mismatches": 0,
+      "end_time_unavailable": 0,
+      "state_frames": 37815,
+      "state_known_after_unknown": 233,
+      "state_turnover_from_previous_period": 0,
+      "state_active_transition_from_previous_period": 0,
+      "state_invalid_elapsed": 0,
+      "state_same_period_turnover_comparable": 37418,
+      "state_row_elapsed_disagreement": 0,
+      "state_outside_pitch_ball_frames": 2684,
+      "state_outside_pitch_distance_fallback": 2365
+    },
+    {
+      "match_id": "2015213",
+      "source": "SkillCorner",
+      "native_rows": 72101,
+      "loaded_rows": 59902,
+      "discarded_rows": 12199,
+      "provider_detected_ratio": 0.525357,
+      "dependency_unchanged": true,
+      "feature_anchors": 510,
+      "dependency_status": "passed",
+      "phase_count": 506,
+      "phase_issues": 0,
+      "phase_missing_end_collapses": 0,
+      "phase_interior_conflicts": 0,
+      "phase_shared_boundaries": 198,
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 30360,
+        "distance_fallback_frames": 8237,
+        "unknown_frames": 21305,
+        "provider_distance_agreement_frames": 16022,
+        "provider_distance_disagreement_frames": 3616,
+        "fallback_radius_metres": 2.5
+      },
+      "horizons": [
+        {
+          "seconds": 0.2,
+          "pairs": 59898,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 7.275846591880963e-13
+        },
+        {
+          "seconds": 0.4,
+          "pairs": 59894,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 5.456746166032644e-13
+        },
+        {
+          "seconds": 1.0,
+          "pairs": 59882,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 2.0,
+          "pairs": 59862,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 3.0,
+          "pairs": 59842,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        }
+      ],
+      "events": 833,
+      "engagement_start_matches": 528,
+      "physical_start_only": 305,
+      "neither_start_matches": 0,
+      "unavailable": 0,
+      "end_time_mismatches": 0,
+      "end_time_unavailable": 0,
+      "state_frames": 37943,
+      "state_known_after_unknown": 304,
+      "state_turnover_from_previous_period": 0,
+      "state_active_transition_from_previous_period": 0,
+      "state_invalid_elapsed": 0,
+      "state_same_period_turnover_comparable": 37814,
+      "state_row_elapsed_disagreement": 0,
+      "state_outside_pitch_ball_frames": 2538,
+      "state_outside_pitch_distance_fallback": 2246
+    },
+    {
+      "match_id": "2017461",
+      "source": "SkillCorner",
+      "native_rows": 71451,
+      "loaded_rows": 58452,
+      "discarded_rows": 12999,
+      "provider_detected_ratio": 0.511555,
+      "dependency_unchanged": true,
+      "feature_anchors": 490,
+      "dependency_status": "passed",
+      "phase_count": 437,
+      "phase_issues": 0,
+      "phase_missing_end_collapses": 0,
+      "phase_interior_conflicts": 0,
+      "phase_shared_boundaries": 203,
+      "possession": {
+        "primary_source": "SkillCorner phases_of_play",
+        "provider_phase_frames": 28351,
+        "distance_fallback_frames": 4748,
+        "unknown_frames": 25353,
+        "provider_distance_agreement_frames": 14956,
+        "provider_distance_disagreement_frames": 3656,
+        "fallback_radius_metres": 2.5
+      },
+      "horizons": [
+        {
+          "seconds": 0.2,
+          "pairs": 58448,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 7.275846591880963e-13
+        },
+        {
+          "seconds": 0.4,
+          "pairs": 58444,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 5.456746166032644e-13
+        },
+        {
+          "seconds": 1.0,
+          "pairs": 58432,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 2.0,
+          "pairs": 58412,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        },
+        {
+          "seconds": 3.0,
+          "pairs": 58392,
+          "incorrect_duration_pairs": 0,
+          "maximum_error_seconds": 4.547473508864641e-13
+        }
+      ],
+      "events": 821,
+      "engagement_start_matches": 570,
+      "physical_start_only": 251,
+      "neither_start_matches": 0,
+      "unavailable": 0,
+      "end_time_mismatches": 0,
+      "end_time_unavailable": 0,
+      "state_frames": 32272,
+      "state_known_after_unknown": 201,
+      "state_turnover_from_previous_period": 0,
+      "state_active_transition_from_previous_period": 0,
+      "state_invalid_elapsed": 0,
+      "state_same_period_turnover_comparable": 32209,
+      "state_row_elapsed_disagreement": 0,
+      "state_outside_pitch_ball_frames": 2100,
+      "state_outside_pitch_distance_fallback": 1894
+    }
+  ],
+  "totals": {
+    "events": 8911,
+    "engagement_start_matches": 5961,
+    "physical_start_only": 2950,
+    "neither_start_matches": 0,
+    "unavailable": 0,
+    "phase_count": 4581,
+    "phase_issues": 6,
+    "phase_missing_end_collapses": 6,
+    "phase_interior_conflicts": 0,
+    "phase_shared_boundaries": 1691,
+    "state_frames": 364413,
+    "state_row_elapsed_disagreement": 0,
+    "state_active_transition_from_previous_period": 2,
+    "state_outside_pitch_distance_fallback": 19130,
+    "feature_anchors": 5300,
+    "native_rows": 642687,
+    "loaded_rows": 591357,
+    "discarded_rows": 51330,
+    "dependency_passed_matches": 10,
+    "incorrect_duration_pairs_1s": 0
+  },
+  "offball_denominators": [
+    {
+      "source": "Metrica",
+      "match_id": "sample-game-1",
+      "case_count": 588,
+      "total_frames": 88200,
+      "eligible_frames": 46617,
+      "same_frames": 44496,
+      "same_over_all": 0.5044897959183674,
+      "eligible_over_all": 0.5285374149659864,
+      "same_over_eligible": 0.9545015766780359,
+      "status": "ok"
+    },
+    {
+      "source": "Metrica",
+      "match_id": "sample-game-2",
+      "case_count": 578,
+      "total_frames": 86692,
+      "eligible_frames": 44579,
+      "same_frames": 42828,
+      "same_over_all": 0.49402482351312693,
+      "eligible_over_all": 0.5142227656531168,
+      "same_over_eligible": 0.9607214159133224,
+      "status": "ok"
+    },
+    {
+      "source": "Metrica",
+      "match_id": "sample-game-3",
+      "case_count": 720,
+      "total_frames": 108000,
+      "eligible_frames": 59043,
+      "same_frames": 56805,
+      "same_over_all": 0.5259722222222222,
+      "eligible_over_all": 0.5466944444444445,
+      "same_over_eligible": 0.9620954219805904,
+      "status": "ok"
+    }
+  ],
+  "inner_grid_envelope": [
+    {
+      "source": "Metrica",
+      "outer_test": "sample-game-1",
+      "inner_validation": "sample-game-2",
+      "inner_train": "sample-game-3",
+      "best_lambda": 0.45,
+      "gain_percent": 0.014539439607852422,
+      "scope": "observed_inner_validation_grid_not_outer_upper_bound"
+    },
+    {
+      "source": "Metrica",
+      "outer_test": "sample-game-1",
+      "inner_validation": "sample-game-3",
+      "inner_train": "sample-game-2",
+      "best_lambda": 0.62,
+      "gain_percent": 0.0,
+      "scope": "observed_inner_validation_grid_not_outer_upper_bound"
+    },
+    {
+      "source": "Metrica",
+      "outer_test": "sample-game-2",
+      "inner_validation": "sample-game-1",
+      "inner_train": "sample-game-3",
+      "best_lambda": 0.75,
+      "gain_percent": 0.001738528298012021,
+      "scope": "observed_inner_validation_grid_not_outer_upper_bound"
+    },
+    {
+      "source": "Metrica",
+      "outer_test": "sample-game-2",
+      "inner_validation": "sample-game-3",
+      "inner_train": "sample-game-1",
+      "best_lambda": 0.9,
+      "gain_percent": 0.041318547977964304,
+      "scope": "observed_inner_validation_grid_not_outer_upper_bound"
+    },
+    {
+      "source": "Metrica",
+      "outer_test": "sample-game-3",
+      "inner_validation": "sample-game-1",
+      "inner_train": "sample-game-2",
+      "best_lambda": 0.3,
+      "gain_percent": 0.009131548656748922,
+      "scope": "observed_inner_validation_grid_not_outer_upper_bound"
+    },
+    {
+      "source": "Metrica",
+      "outer_test": "sample-game-3",
+      "inner_validation": "sample-game-2",
+      "inner_train": "sample-game-1",
+      "best_lambda": 0.45,
+      "gain_percent": 0.009073896626010658,
+      "scope": "observed_inner_validation_grid_not_outer_upper_bound"
+    }
+  ],
+  "semantic_mapping_status": "review_required_no_automatic_mapping",
+  "supplier_label_online_causality": "unknown",
+  "limitations": [
+    "本轮是十场既有 SkillCorner 的只读探索性审计，不是训练或留出预测成绩；Metrica 三场仅复算旧 CSV。",
+    "身体活动开始与对抗接触开始属于不同事件语义；不逐行选择较小差值，也未修正旧标签一致率。",
+    "动态事件字段扰动不变仅验证本项目客户端依赖；供应商阶段标签生成的在线因果性仍为 unknown。",
+    "原生时间、阶段边界或回退问题只登记影响范围，本轮不修改预处理、标签、预测目标或旧模型。",
+    "同一对象/有资格帧衡量规则条件下连续性，不是盯防真值；失去资格不等于换人或身份错误。",
+    "六格内层包络只适用于已见训练/验证组合与有限网格，不是外层重拟合或连续参数空间的上界。",
+    "90主例含85单候选与5多候选；旧60例不合并，没有人工判断就不计算有效率。",
+    "没有运行 S3/S4、P3/P5 或九场保留集，没有升级默认模型或改变任何工程/科学门槛。"
+  ],
+  "review_sample": {
+    "main_cases": 90,
+    "single_candidate": 85,
+    "multiple_candidate": 5,
+    "repeat_judgments": 30,
+    "old_sample_combined": false,
+    "assessment": "pending_human_review"
+  },
+  "figures": [
+    "event_clock_semantics.png",
+    "offball_denominators.png"
+  ],
+  "downloads": [
+    "event_clock_checks.csv",
+    "event_clock_summary.csv",
+    "phase_checks.csv",
+    "timestamp_quality.csv",
+    "state_checks.csv",
+    "state_dependency.json",
+    "offball_denominators.csv",
+    "inner_grid_envelope.csv",
+    "inner_grid_profile.csv",
+    "execution_freeze.json",
+    "manifest.json",
+    "report.md"
+  ],
+  "data_revision": "d3672c7eeb74418c2390852c6ebc280ab1cc65c844da220e9b13ea4e71249d71"
+}

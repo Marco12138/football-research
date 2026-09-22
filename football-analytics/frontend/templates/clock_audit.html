@@ -1,0 +1,38 @@
+<section class="content-section" id="clock-audit-workspace" aria-labelledby="clock-audit-title">
+  <div class="section-heading">
+    <div><p class="eyebrow">R0 / R1 · 只读研究审计</p><h2 id="clock-audit-title">时间语义与统计分母</h2></div>
+    <a id="ca-report-link" class="text-link" hidden>下载审计报告</a>
+  </div>
+  <p id="ca-status" class="message" role="status">正在读取审计结果…</p>
+  <div id="ca-results" hidden>
+    <p id="ca-context" class="section-note"></p>
+    <div class="metric-band research-metrics" aria-label="时间审计概览">
+      <div class="metric"><span>有球对抗事件</span><strong id="ca-events">--</strong></div>
+      <div class="metric"><span>仅身体起点匹配</span><strong id="ca-physical">--</strong></div>
+      <div class="metric"><span>动态事件扰动不变</span><strong id="ca-invariance">--</strong></div>
+      <div class="metric"><span>S4 跨源拟合</span><strong>尚未授权</strong></div>
+    </div>
+    <p id="ca-finding" class="research-finding"></p>
+    <p id="ca-risk" class="warning-banner" role="note"></p>
+    <div class="table-wrap"><table><caption>SkillCorner 十场 · 起点字段分别核对</caption>
+      <thead><tr><th>比赛</th><th>事件数</th><th>对抗起点匹配</th><th>仅身体起点匹配</th><th>两者不匹配</th><th>不可比较</th></tr></thead>
+      <tbody id="ca-clocks"></tbody></table></div>
+    <details><summary>阶段边界、原生时距与状态依赖</summary>
+      <p class="section-note">控球来自供应商阶段帧区间及距离回退。动态事件字段不影响客户端特征，不等于供应商标签已通过在线因果审计。</p>
+      <div class="table-wrap"><table><thead><tr><th>比赛</th><th>阶段问题 / 总数</th><th>缺终点单帧回退</th><th>内部异队重叠</th><th>共享换控端点</th><th>1秒端点时长不符</th><th>3秒转换窗不符</th></tr></thead><tbody id="ca-phases"></tbody></table></div>
+      <p id="ca-time-note" class="section-note"></p>
+    </details>
+    <h3>S1：保持率的三种分母</h3>
+    <p class="section-note">同一对象 / 全部帧 = 有资格帧 / 全部帧 × 同一对象 / 有资格帧。失去资格不等于身份切换；条件保持率也不是真实盯防准确率。</p>
+    <div class="table-wrap"><table><thead><tr><th>Metrica 比赛</th><th>全部帧 N</th><th>有资格 V</th><th>同一对象 S</th><th>S / N</th><th>V / N</th><th>S / V</th></tr></thead><tbody id="ca-denominators"></tbody></table></div>
+    <figure class="ca-figure"><img id="ca-denominator-figure" alt="Metrica三场同一对象、候选资格和条件保持率对比" loading="lazy" width="1445" height="680"><figcaption>轨迹规则的描述性统计，不是人工有效性结论。</figcaption></figure>
+    <details><summary>S2：有限网格的已见敏感性</summary>
+      <p id="ca-grid-note" class="section-note"></p>
+      <div class="table-wrap"><table><thead><tr><th>外层留出</th><th>内层训练</th><th>内层验证</th><th>该格最优比例</th><th>相对固定0.62</th></tr></thead><tbody id="ca-grid"></tbody></table></div>
+      <p class="section-note">一场训练 / 一场验证的有限网格描述，不是外层两场重拟合的数学上界。原S2负结果与0.5%工程门保持不变。</p>
+    </details>
+    <p class="section-note">人工复核仍使用90主案例（85单候选、5多候选）与30重复判断；旧60例不合并。正式有效率等待真实导师评价。</p>
+    <div class="ca-downloads" id="ca-downloads" aria-label="审计文件下载"></div>
+    <details><summary>审计范围与未完成事项</summary><ul id="ca-limitations" class="limitation-list"></ul></details>
+  </div>
+</section>
