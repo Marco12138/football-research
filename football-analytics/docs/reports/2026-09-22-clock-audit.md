@@ -35,15 +35,15 @@ N为全帧、V为有资格帧、S为保持起点对象帧；后一式只描述�
 
 |文件|职责|
 |---|---|
-|`analytics/football_analytics/clock_audit.py`|时间解析、失败保留、阶段/状态检查、精确哈希与分母计算|
-|`scripts/audit_skillcorner_clock_semantics.py`|只读原文件，调用实际研究加载链并做字段扰动检查|
-|`scripts/summarize_clock_audit.py`|生成完整CSV、两张图、中文报告和有界摘要|
-|`backend/app/api/clock_audit.py`、`backend/app/main.py`|新增只读审计API，不改原分析响应|
-|`frontend/templates/clock_audit.html`、`frontend/static/js/clock-audit.js`、`frontend/static/css/clock-audit.css`|研究者可查十场语义、分母、失败记录及下载|
-|`frontend/templates/strong_null_research.html`、`frontend/templates/residual_diagnostics.html`|原研究页追加入口；旧全帧保持率增加分母说明链接|
-|`vercel.json`、`README.md`|打包仅2.3MB派生审计产物，记录运行与发布入口|
-|`tests/test_clock_audit.py`、`tests/test_clock_audit_publication.py`、`tests/clock_audit_browser.cjs`|合成规则、真实产物/API/缓存、桌面手机回归|
-|`tests/cloud_feedback.test.cjs`|隔离SQLite模拟D1，完整1000条读取与原子不可覆盖检查|
+|`analytics/football_analytics/clock_audit.py:64`|时间解析、失败保留、阶段/状态检查、精确哈希与分母计算|
+|`scripts/audit_skillcorner_clock_semantics.py:98`|只读原文件，调用实际研究加载链并做字段扰动检查|
+|`scripts/summarize_clock_audit.py:81`|生成完整CSV、两张图、中文报告和有界摘要|
+|`backend/app/api/clock_audit.py:23`、`backend/app/main.py:21`|新增只读审计API，不改原分析响应|
+|`frontend/templates/clock_audit.html:1`、`frontend/static/js/clock-audit.js:1`、`frontend/static/css/clock-audit.css:1`|研究者可查十场语义、分母、失败记录及下载|
+|`frontend/templates/strong_null_research.html:20`、`frontend/templates/residual_diagnostics.html:24`|原研究页追加入口；旧全帧保持率增加分母说明链接|
+|`vercel.json:6`、`README.md:20`|打包仅2.3MB派生审计产物，记录运行与发布入口|
+|`tests/test_clock_audit.py:1`、`tests/test_clock_audit_publication.py:1`、`tests/clock_audit_browser.cjs:1`|合成规则、真实产物/API/缓存、桌面手机回归|
+|`tests/cloud_feedback.test.cjs:30`、`tests/residual_diagnostics_browser.cjs:11`|完整1000条读取、原子不可覆盖；显式记录公网浏览器等待预算|
 
 接口为`GET /api/football/evaluation/clock-audit`，可选`run_id`；下载位于`/{run_id}/exports/{filename}`与`/{run_id}/figures/{filename}`。
 摘要不携带8911条事件明细；下载白名单不暴露原始tracking。内容哈希驱动ETag/304，摘要或文件哈希不一致返回409，未完成运行不发布。
@@ -106,6 +106,7 @@ TEST_BASE_URL=http://127.0.0.1:8019 TEST_COVER_RATIO=1 TEST_REVIEW_WRITES=1 node
 - 没有把供应商标签视作独立真值、在线可得性证据或连续位置无噪声证明。
 - 没有替导师评价、合并旧60例、将5例多候选推论为子群有效性。
 - 云端1000条读取和原子写入尚未实机验收，本地合成SQL测试不能替代它。
+- 旧复核页整套公网回归未完成：两次30秒等待超时，90秒预算重测又出现连接超时。新增页与旧案例跳转已实测通过，但不能据此宣称公网所有旧交互均已复验。
 - 未覆盖用户正在修订的09-21计划或其他未提交文件。
 
 ## 六、下一步
@@ -114,3 +115,14 @@ TEST_BASE_URL=http://127.0.0.1:8019 TEST_COVER_RATIO=1 TEST_REVIEW_WRITES=1 node
 2. 明确接触开始与身体活动开始的供应商字段约定，另版标签一致性检验；禁止逐行择优校时。
 3. 网关认证与能力恢复后做隔离实机1000条及并发不可覆盖验收，随后安排90主例+30重复独立导师复核。
 4. 完成上述输入口径后再冻结S4，S3低优先级，九场继续保留。审计结果没有自动解除这些门槛。
+
+## 发布核验
+
+- GitHub：先提交协议/审计实现`8dc1ad7`，实跑后提交产物/界面`e875494`，两者均已推送`main`；用户其他未提交文件未纳入。
+- Vercel：GitHub部署状态为success，部署`5ZRH1Y7ZVaAzvtLaUoRpSQq8UkZm`；公网版本接口返回`git_commit=e8754944f970`、`model_code_digest=6f7359a307f0`。
+- [公开审计页](https://football-research-neon.vercel.app/research/strong-kinematic-null?lang=zh-CN&residual_run=20260921-cover-ratio-v1#clock-audit-workspace)已实测桌面1440×1000与手机390×844，十场表、S1三分母、S2六格、图片、CSV下载、旧案例逐帧跳转均通过，控制台无错误且页面无横向溢出。
+- 公网摘要HTTP200、21,210字节，完整JSON与本地一致；ETag重验HTTP304。12个导出文件全部HTTP200、SHA-256与本地一致。
+- 数据版本：`d3672c7eeb74418c2390852c6ebc280ab1cc65c844da220e9b13ea4e71249d71`。
+- [下载核验](../verification/20260922-clock-audit/publication-check.json)、[新增页浏览器记录](../verification/20260922-clock-audit/audit-browser.json)、[旧页公网回归未完成记录](../verification/20260922-clock-audit/legacy-browser-limitations.json)。截图：[桌面](../verification/20260922-clock-audit/audit-1440.png)、[手机](../verification/20260922-clock-audit/audit-390.png)。
+- 旧复核页公网全套脚本三次未完成：首次等待networkidle超30秒；第二次等历史图片超30秒；90秒预算第三次连接ERR_TIMED_OUT。单独检查图片返回HTTP200，并在真实浏览器中确认1700像素图片已渲染。根因未定位，不将它归结为已解决的冷启动问题，也不以提高等待时间宣称性能通过。
+- 正式复核0/120，云端存储门仍关闭，未向正式案例写入任何合成评价。本轮发布的是审计结果，不是新模型、网关升级或人工有效性结论。

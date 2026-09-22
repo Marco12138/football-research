@@ -1,0 +1,16 @@
+{
+  "deployment_commit": "e875494",
+  "scope": "full legacy residual browser regression on public website",
+  "status": "incomplete",
+  "local_full_regression": "passed_desktop_mobile_and_isolated_synthetic_review",
+  "new_public_audit_and_old_case_navigation": "passed_desktop_mobile",
+  "attempts": [
+    {"timeout_ms": 30000, "failure": "page.goto timeout while waiting for networkidle"},
+    {"timeout_ms": 30000, "failure": "historical image waitForFunction timeout"},
+    {"timeout_ms": 90000, "failure": "page.goto net::ERR_TIMED_OUT"}
+  ],
+  "independent_image_check": {"http_status": 200, "bytes": 84103, "browser_natural_width": 1700, "visible": true},
+  "root_cause": "not_established",
+  "formal_human_reviews_written": 0,
+  "model_gate_changed": false
+}

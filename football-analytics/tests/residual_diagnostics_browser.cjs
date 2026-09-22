@@ -10,12 +10,15 @@ const path = require('node:path');
   const cover = process.env.TEST_COVER_RATIO === '1';
   const run = cover ? '20260921-cover-ratio-v1' : '20260919-residual-crossfit-v1';
   const output = process.env.BROWSER_OUTPUT || 'var/residual-browser-qa/screenshots';
+  const timeout = Number(process.env.BROWSER_TIMEOUT_MS || 30000);
+  assert.ok(Number.isFinite(timeout) && timeout >= 1000 && timeout <= 120000);
   fs.mkdirSync(output, { recursive: true });
   const browser = await chromium.launch({ headless: true, channel: 'chrome' });
   const results = [];
   try {
     for (const viewport of [{width:1440, height:1000}, {width:390, height:844}]) {
       const page = await browser.newPage({ viewport });
+      page.setDefaultTimeout(timeout); page.setDefaultNavigationTimeout(timeout);
       const errors = [];
       page.on('pageerror', e => errors.push(String(e)));
       page.on('console', e => { if (e.type() === 'error') errors.push(e.text()); });
@@ -98,7 +101,7 @@ const path = require('node:path');
       results.push({syntheticOnlyReviewPersistence:'passed'});
       await page.close();
     }
-    fs.writeFileSync(path.join(output,'result.json'), JSON.stringify({base, results}, null, 2));
-    console.log(JSON.stringify({base, results}));
+    fs.writeFileSync(path.join(output,'result.json'), JSON.stringify({base, timeout, results}, null, 2));
+    console.log(JSON.stringify({base, timeout, results}));
   } finally { await browser.close(); }
 })().catch(error => { console.error(error.stack); process.exitCode = 1; });
