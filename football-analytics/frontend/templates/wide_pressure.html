@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}边路持球 · 场景与标签复核{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/wide-pressure.css?v=20260930-reading">{% endblock %}
+{% block content %}
+<div class="wide-workspace">
+  <nav class="research-tabs" aria-label="研究模块"><a href="/research/marking-network?lang=zh-CN">盯防网络</a><a href="/research/strong-kinematic-null?lang=zh-CN">运动学与交互诊断</a><a href="/research/wide-pressure?lang=zh-CN" aria-current="page">边路持球决策</a><a href="/research/player-view?lang=zh-CN">球员视角</a></nav>
+  <section class="content-section">
+    <div class="section-heading"><div><p class="eyebrow">Metrica · 第一阶段 · 探索性</p><h1>边路持球 · 双人对位</h1></div><a id="wp-report" hidden>下载研究报告</a></div>
+    <p id="wp-status" role="status">正在读取三场筛选结果…</p>
+    <p id="wp-publication" class="section-note" role="status"></p>
+    <p><a href="/research/pressing-lab?lang=zh-CN">打开动态逼抢线路：先判断，再看结果</a></p>
+    <p class="section-note">数据：<a href="https://github.com/metrica-sports/sample-data" target="_blank" rel="noopener">Metrica Sports Sample Data</a> · Games 1–3</p>
+    <details class="wp-provenance"><summary>研究批次与来源</summary><div id="wp-context" class="status-strip subdued"></div></details>
+  </section>
+  <div id="wp-results" hidden>
+    <section class="content-section" id="wp-review-section">
+      <div class="section-heading"><h2>持球者怎样移动，防守者是否跟随？</h2><span id="wp-review-count" role="status"></span></div>
+      <p class="wp-research-question"><strong>研究问题：</strong>边路持球时，起点的防守距离、接应位置和接近速度，能否预测下一项动作？<span>本阶段先核实场景与动作标签，尚无预测结论。</span></p>
+      <div class="wp-controls"><label>复核者<select id="wp-reviewer"><option value="mentor_1">导师 1</option><option value="mentor_2">导师 2</option></select></label><label class="wp-case-choice">案例<select id="wp-case-select" aria-label="冻结案例"></select></label></div>
+      <div id="wp-case-workspace" hidden>
+        <p id="wp-case-context"></p>
+        <div class="wp-case-grid">
+          <div class="wp-observation">
+            <div class="wp-pair-heading"><div class="wp-pair-identities"><span class="wp-carrier">● <strong id="wp-carrier-id"></strong><small>起点持球者</small></span><span class="wp-defender">■ <strong id="wp-defender-id"></strong><small>起点最近防守者</small></span></div><canvas id="wp-minimap" width="158" height="102" aria-label="双人对位全场定位"></canvas></div>
+            <div class="wp-view-controls"><div class="wp-segments" role="group" aria-label="球场视野"><button id="wp-focus" type="button" aria-pressed="true">对位近景</button><button id="wp-full" type="button" aria-pressed="false">全场位置</button></div><label><input id="wp-full-trail" type="checkbox" checked>全片段轨迹</label><span class="wp-observed-label">事后观测 · 非预测</span></div>
+            <canvas id="wp-canvas" width="1000" height="640" aria-label="持球者与固定防守者的原生轨迹"></canvas>
+            <div class="wp-live-metrics"><div><span>双方间距</span><strong id="wp-distance">—</strong></div><div><span>球距起点持球者</span><strong id="wp-ball-distance">—</strong></div><div><span id="wp-phase">起点</span><strong id="wp-relative-time">0.00 s</strong></div></div>
+            <div class="wp-ball-context"><span id="wp-ball-context"></span><span id="wp-play-state" role="status"></span></div>
+            <p id="wp-defender-context" class="section-note" role="status"></p>
+            <details><summary>身份与距离排序核对</summary><p id="wp-identity-audit"></p><p class="section-note">固定追踪起点的两人，不随最近距离切换身份。0.10米仅为敏感性探针，不是数据精度估计；距离排序不证明实际盯防。窗口统计属于事后观测，初评仍需独立判断。</p></details>
+            <p id="wp-ball-warning" class="wp-ball-warning" role="status"></p>
+            <div class="wp-playback"><button id="wp-prev" type="button" aria-label="上一帧" title="上一帧">←</button><button id="wp-play" type="button" aria-label="播放" title="播放 / 暂停"><img src="/static/icons/play.svg" width="18" height="18" alt=""></button><button id="wp-next" type="button" aria-label="下一帧" title="下一帧">→</button><input id="wp-timeline" type="range" min="0" max="0" step="1" value="0" aria-label="观测时间轴"><select id="wp-speed" aria-label="播放速度"><option value="0.5" selected>0.5×</option><option value="1">1×</option><option value="2">2×</option></select></div>
+            <div class="wp-play-options"><button id="wp-origin" type="button">回到持球起点</button><label><input id="wp-loop" type="checkbox">循环片段</label><label><input id="wp-stop-issues" type="checkbox" checked>球坐标异常时暂停</label></div>
+            <div class="wp-chart-heading"><h3>双方间距 <span>米</span></h3><span>浅色区：起点后 3 秒动作观察窗</span></div><canvas id="wp-distance-chart" width="1000" height="150" aria-label="双方距离随时间变化，点击跳转观测帧"></canvas>
+            <div class="wp-legend"><span class="wp-carrier">━ 持球者轨迹</span><span class="wp-defender">━ 防守者轨迹</span><span>空心点：起点</span><span>浅色线：片段其余观测</span><span>黑色：球与最近 0.8 秒球路</span></div>
+            <p id="wp-frame-time" class="section-note"></p><p id="wp-quality" class="section-note"></p>
+            <details><summary id="wp-ball-audit-title">球坐标质量</summary><p class="section-note">只提示原始坐标缺测及相邻位移，不自动判定传球、失球或真实球速。无同步视频，不能确定跳变原因。</p><div id="wp-ball-audit" class="wp-issues"></div></details>
+            <details><summary>起点信息及参数来源</summary><dl id="wp-features"></dl></details>
+            <button id="wp-reveal" type="button" hidden>查看动作标签与原始依据</button><div id="wp-evidence" hidden></div>
+          </div>
+          <form id="wp-form">
+            <section id="wp-findings" aria-label="本例可以分析什么">
+              <h3>这例具体看什么？</h3>
+              <p class="wp-reading-time" id="wp-reading-time">起点观测</p>
+              <dl class="wp-reading">
+                <dt>01 · 两人是在靠近，还是拉开？</dt><dd><strong id="wp-read-distance"></strong><p>间距变化不等于施压成功或成功摆脱。</p></dd>
+                <dt>02 · 起点持球者向哪里移动？</dt><dd><strong id="wp-read-movement"></strong><p>区分沿进攻方向与向中路的位移；不自动称为带球突破。</p></dd>
+                <dt>03 · 球还在这个人附近吗？</dt><dd><strong id="wp-read-ball"></strong><p>人球分离后，传球、失球或追球仍需对照原始事件与独立初评。</p></dd>
+              </dl>
+              <p id="wp-pair-warning" class="wp-ball-warning is-warning" hidden></p>
+              <div class="wp-reading-jumps"><button id="wp-read-origin" type="button">起点</button><button id="wp-read-end" type="button">观察窗末</button></div>
+              <p class="wp-reading-boundary">上方是观测读数，下面才是你的战术判断。不会自动填写评价。</p>
+            </section>
+            <fieldset id="wp-fields"><legend>独立初评</legend>
+              <p class="section-note wp-review-note">复核起点是否持球、是否受压，以及随后动作。双方身份固定，不随球转移；初评保存后才揭示算法标签。</p>
+              {% for id,label in [('is_possession','是否实际持球'),('is_pressure','是否真实受压'),('is_one_v_one','是否近似局部 1 对 1'),('action_clear','下一项动作是否清楚')] %}
+              <label>{{ label }}<select id="wp-{{ id }}" required><option value="">待判断</option><option value="yes">是</option><option value="no">否</option><option value="uncertain">无法判断</option></select></label>
+              {% endfor %}
+              <label>下一项动作<select id="wp-manual_action" required><option value="">待判断</option><option value="pass">传球（包括失败）</option><option value="carry">持球推进，不自动等于过人</option><option value="other">其他明确动作</option><option value="no_action">窗口内无目标动作</option><option value="unknown">无法判断</option></select></label>
+              <label>原始子类型 / 其他动作<input id="wp-subtype" maxlength="200" placeholder="如射门、出界、犯规、失球"></label>
+              <label>证据时间（秒）<input id="wp-evidence-time" type="number" step="0.001" required></label>
+              <label>简短依据<textarea id="wp-notes" rows="3" minlength="3" maxlength="2000" required></textarea></label>
+              <button id="wp-save" type="submit">保存独立初评</button>
+            </fieldset>
+            <p id="wp-form-status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+    <section class="content-section"><details><summary>筛选漏斗与标签缺口</summary>
+      <div class="table-wrap"><table><thead><tr><th>比赛</th><th>原始候选帧</th><th>稳定持球帧</th><th>方向有效帧</th><th>去重起点</th></tr></thead><tbody id="wp-funnel"></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>比赛</th><th>传球</th><th>推进代理</th><th>其他</th><th>无目标动作</th><th>无法判断</th><th>传球方向可用</th></tr></thead><tbody id="wp-labels"></tbody></table></div>
+      <p class="section-note">计数单位先是帧、去重后才是持球过程。推进代理不等于过人；失球与未知均保留。</p>
+      <details><summary>事件类型、对齐和失败原因</summary><div id="wp-audits"></div></details>
+    </details></section>
+    <section class="content-section"><h2>研究记录</h2><p>当前能描述几何变化、核查标签和数据缺口。人工复核后，才检验起点信息能否预测实际的传球、持球推进或其他动作；不把回放后的观察当作起点预测特征，也不评价未选择动作的收益或球员球商。</p><details><summary>规则、来源边界与下载</summary><ul id="wp-limitations"></ul><div id="wp-downloads" class="wp-downloads"></div></details></section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/observed-replay.js?v=20260928"></script><script src="/static/js/wide-pressure-replay.js?v=20260930-reading"></script><script src="/static/js/wide-pressure.js?v=20261009-identity"></script><script src="/static/js/player-view-entry.js"></script>{% endblock %}

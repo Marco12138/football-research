@@ -1,0 +1,16 @@
+.pv-workspace{box-sizing:border-box;padding:24px 28px}
+.pv-heading nav a{color:#245d51;font-size:13px}
+.pv-heading>div{flex:1;min-width:0}
+.pv-heading nav{width:auto;order:initial;padding:0;overflow:visible;white-space:normal}
+.pv-heading h1{line-height:1.25}
+.pv-minimap{top:60px;bottom:auto}
+.pv-workspace button{border:1px solid #c5ceca;border-radius:4px;background:#fff;color:#253c34;padding:8px 12px;font:inherit;cursor:pointer}
+.pv-workspace button:hover:not(:disabled){background:#edf5f0;border-color:#579b82}
+.pv-workspace button:disabled{opacity:.45;cursor:not-allowed}
+.pv-workspace input[type=checkbox]{width:16px;height:16px;min-height:0;padding:0;margin:0;flex:0 0 16px;accent-color:#1b6855}
+.pv-options label{display:flex;flex-direction:row;font-weight:400;margin-right:10px}
+.pv-workspace input[type=range]{min-height:24px;accent-color:#1b6855;margin:0}
+.pv-decision textarea{border:1px solid #bfcac4;border-radius:4px;background:white}
+.pv-decision .primary{background:#1b6855;color:white}
+.pv-decision .primary:hover:not(:disabled){background:#145241;color:white}
+@media(max-width:600px){.pv-workspace{padding:16px 12px}.pv-heading h1{font-size:20px}.pv-heading nav{flex-shrink:0}.pv-workspace button{font-size:12px;padding:8px}.pv-options{gap:10px}.pv-decision section{padding:18px 0}}

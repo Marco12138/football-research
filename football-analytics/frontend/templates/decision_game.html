@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}这一脚，你来选 | FIA{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/decision-game.css">{% endblock %}
+{% block content %}
+<div class="dg-workspace">
+  <header class="dg-heading"><div><p class="eyebrow">DECISION PLAY · 传球选择练习</p><h1>这一脚，你来选</h1></div><div class="dg-header-actions"><button id="dg-new" disabled>新一局</button><a href="/research/player-view?lang=zh-CN">球员视角</a></div></header>
+  <div class="dg-session"><div id="dg-progress" aria-label="本局进度"></div><p id="dg-round">准备题目</p><p id="dg-score">本局一致 —</p><button id="dg-export" disabled>导出本局</button></div>
+  <div id="dg-error" role="alert" hidden></div>
+  <div class="dg-layout" id="dg-playground">
+    <section class="dg-field" aria-label="决策回放"><div class="dg-match"><strong id="dg-carrier">正在载入追踪片段…</strong><span id="dg-context"></span></div><iframe id="dg-scene" title="持球者三维观察视角" allow="fullscreen"></iframe><div class="dg-field-toolbar"><span id="dg-phase" role="status">观察局面</span><button id="dg-aid" disabled>打开全局辅助</button><button id="dg-after" hidden>回放实际后续</button></div><p class="dg-boundary">真实追踪位置 · 名义镜头与跑姿 · 已看过的练习片段</p></section>
+    <aside class="dg-decision">
+      <div id="dg-pick"><p class="eyebrow">你的回合</p><h2>你会传给谁？</h2><div id="dg-options" role="group" aria-label="当前队友选项"></div><div class="dg-alternatives"><button data-choice="hold" disabled>暂不传球</button><button data-choice="uncertain" disabled>无法判断</button></div><label class="dg-note">选择依据 <span>可选</span><textarea id="dg-reason" rows="2" maxlength="1000" placeholder="例如：他身前有空间，但线路正在收窄"></textarea></label><button id="dg-submit" class="primary" disabled>锁定选择，揭晓后续</button><p id="dg-selection" role="status">先看这一刻的局面。</p></div>
+      <section id="dg-result" hidden aria-live="polite"><p class="eyebrow">本轮对照</p><h2 id="dg-verdict"></h2><dl id="dg-actual"></dl><div id="dg-readings"></div><details><summary>逐项比较与数据依据</summary><div id="dg-details"></div></details><button id="dg-next" class="primary">下一回合</button><p class="dg-boundary">选得不同不等于选错。未选择的动作没有真实结果。</p></section>
+    </aside>
+  </div>
+  <section class="dg-finish" id="dg-finish" hidden><p class="eyebrow">本局完成</p><h2>你的选择与比赛，哪里相同？</h2><p id="dg-finish-summary"></p><div id="dg-history"></div><button id="dg-again" class="primary">再来一局</button></section>
+  <section class="dg-board"><div><h2>本局对照</h2><p>只比较本局同一批已作传球选择的题。不是能力评分。</p></div><div id="dg-board"></div></section>
+  <p class="dg-boundary" id="dg-privacy">个人练习记录不会公开。</p>
+  <details class="dg-method"><summary>题目来源与记录范围</summary><p>首版固定使用已有8个SkillCorner原型案例，来自同一场比赛；它们曾按既有结果挑选，不是代表性样本。每局5题，不重复；新一局的重复案例会标记。</p><p>选项仅来自暂停时刻有坐标的全部同队球员，按球衣号与ID固定排序，不使用未来接球标签筛选。对照只有实际标签、当前几何与均匀随机参照，不把厂商威胁值作为答案。</p><p>作答前不展示几何分数、排序或未来帧。全局辅助、看过的题和无法判断分别记录。公网仅在个人浏览器保存练习，本地版另存本机独立目录；均不进入科研评价。按比赛实际选择计算的一致性，不说明最佳决策、成功概率或球商。</p><button id="dg-clear-history">清除此浏览器的练习历史</button></details>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/decision-game.js"></script>{% endblock %}

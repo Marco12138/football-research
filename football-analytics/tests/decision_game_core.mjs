@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {roundOrder,scoreboard,personalComparison} from '../frontend/static/js/decision-game-core.mjs';
+const ids=Array.from({length:8},(_,i)=>String(i));
+assert.deepEqual(roundOrder(ids,123),roundOrder(ids,123));
+assert.equal(new Set(roundOrder(ids,123)).size,5);
+const make=(agreement,random,assisted=false)=>({assisted,seen_before:false,result:{scored:agreement!=null,agreement,random_credit:random,rules:[{id:'distance_m',label:'最近接应人',agreement_credit:.5}]}});
+const s=scoreboard([make(true,.2),make(false,.1,true),make(null,.1)]);
+assert.equal(s.n,2);assert.equal(s.rows[0].value,.5);assert.ok(Math.abs(s.rows.at(-1).value-.15)<1e-10);
+assert.equal(s.abstained,1);assert.equal(s.assisted,1);assert.equal(s.rows[1].value,null);
+assert.equal(scoreboard([]).rows[0].value,null);
+const evidence={options:[{id:'one'},{id:'two'}],status:'comparable',actual_player_id:'one'};
+assert.equal(personalComparison(evidence,'one').agreement,true);
+assert.equal(personalComparison(evidence,'two').agreement,false);
+assert.equal(personalComparison(evidence,'hold').scored,false);
+assert.equal(personalComparison(evidence,'uncertain').agreement,null);
+assert.equal(personalComparison({...evidence,status:'unavailable'},'one').scored,false);
+assert.throws(()=>personalComparison(evidence,'unknown'));
+assert.equal('selected_id' in evidence,false);

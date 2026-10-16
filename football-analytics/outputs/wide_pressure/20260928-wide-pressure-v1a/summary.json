@@ -1,0 +1,749 @@
+{
+  "run_id": "20260928-wide-pressure-v1a",
+  "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+  "revision": 1,
+  "status": "completed",
+  "source": "Metrica",
+  "phase": "scene_extraction_and_label_audit",
+  "model_training": "not_started",
+  "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+  "sample_sha256": "74a28a7e0923c198162fbe2a6245601e3d45523e3fe003716ee595b82c08aa65",
+  "candidate_count": 955,
+  "review_case_count": 24,
+  "review_status": "pending",
+  "funnel": [
+    {
+      "match_id": "sample-game-1",
+      "raw_candidate_frames": 9496,
+      "stable_candidate_frames": 7203,
+      "coordinate_direction_clock_valid_frames": 6642,
+      "deduplicated_episodes": 250,
+      "reasons": {
+        "opening_calibration": 561,
+        "insufficient_stable_history": 2293,
+        "accepted": 250,
+        "same_possession_episode": 6209,
+        "origin_spacing": 183
+      },
+      "label_counts": {
+        "pass": 82,
+        "carry": 83,
+        "other": 16,
+        "no_action": 1,
+        "unknown": 68
+      },
+      "label_reasons": {
+        "possession_proxy_interrupted": 215,
+        "failed_pass_or_receiving_duel": 12,
+        "tracking_gap_or_missing_coordinates": 9
+      },
+      "failed_passes": 4,
+      "possible_failed_passes": 17,
+      "direction_available": 76
+    },
+    {
+      "match_id": "sample-game-2",
+      "raw_candidate_frames": 12854,
+      "stable_candidate_frames": 9749,
+      "coordinate_direction_clock_valid_frames": 8979,
+      "deduplicated_episodes": 307,
+      "reasons": {
+        "opening_calibration": 770,
+        "insufficient_stable_history": 3105,
+        "accepted": 307,
+        "same_possession_episode": 8204,
+        "origin_spacing": 468
+      },
+      "label_counts": {
+        "pass": 108,
+        "carry": 90,
+        "other": 17,
+        "no_action": 0,
+        "unknown": 92
+      },
+      "label_reasons": {
+        "possession_proxy_interrupted": 278,
+        "failed_pass_or_receiving_duel": 13,
+        "event_alignment_or_semantic_ambiguity": 4,
+        "simultaneous_action_conflict": 4,
+        "tracking_gap_or_missing_coordinates": 9
+      },
+      "failed_passes": 0,
+      "possible_failed_passes": 13,
+      "direction_available": 102
+    },
+    {
+      "match_id": "sample-game-3",
+      "raw_candidate_frames": 12776,
+      "stable_candidate_frames": 8280,
+      "coordinate_direction_clock_valid_frames": 8262,
+      "deduplicated_episodes": 398,
+      "reasons": {
+        "opening_calibration": 18,
+        "accepted": 398,
+        "same_possession_episode": 7179,
+        "insufficient_stable_history": 4496,
+        "origin_spacing": 685
+      },
+      "label_counts": {
+        "pass": 132,
+        "carry": 62,
+        "other": 36,
+        "no_action": 1,
+        "unknown": 167
+      },
+      "label_reasons": {
+        "possession_proxy_interrupted": 380,
+        "failed_pass_or_receiving_duel": 18,
+        "tracking_gap_or_missing_coordinates": 10,
+        "event_alignment_or_semantic_ambiguity": 1,
+        "simultaneous_action_conflict": 5
+      },
+      "failed_passes": 3,
+      "possible_failed_passes": 21,
+      "direction_available": 115
+    }
+  ],
+  "tracking_audit": [
+    {
+      "match_id": "sample-game-1",
+      "status": "ok",
+      "errors": [],
+      "native_fps": 25.0,
+      "rows": 145006,
+      "periods": [
+        {
+          "period": 1,
+          "rows": 71268,
+          "median_dt_seconds": 0.03999999999996362,
+          "duplicates": 0,
+          "reversed": 0,
+          "gaps": 0,
+          "start": 0.04,
+          "end": 2850.72
+        },
+        {
+          "period": 2,
+          "rows": 73738,
+          "median_dt_seconds": 0.03999999999996362,
+          "duplicates": 0,
+          "reversed": 0,
+          "gaps": 0,
+          "start": 2850.76,
+          "end": 5800.24
+        }
+      ],
+      "ball_finite_rows": 88251,
+      "visible_players_min": 22,
+      "visible_players_max": 23,
+      "provider_smoothing": "unknown",
+      "provider_detection_flags": "unknown",
+      "stable_identity_scope": "match_local",
+      "synchronized_video": false,
+      "team_clock_check": {
+        "status": "identical",
+        "rows": 145006
+      },
+      "context": {
+        "role_source": "opening_tracking_geometry",
+        "role_calibration_seconds": 300.0,
+        "direction_source": "opening_goalkeeper_geometry",
+        "direction_calibration_seconds": 30.0,
+        "calibration_period": 1,
+        "calibration_end_timestamp": 300.04,
+        "evaluated_frames_exclude_calibration": true,
+        "calibrated_player_count": 22,
+        "roster_player_count": 28,
+        "missing_role_player_ids": [
+          "Away-26",
+          "Away-27",
+          "Away-28",
+          "Home-12",
+          "Home-13",
+          "Home-14"
+        ],
+        "missing_goal_side_teams": [],
+        "future_frames_used": 0
+      },
+      "event_count": 1745,
+      "event_types": {
+        "SET PIECE": 77,
+        "PASS": 799,
+        "BALL LOST": 257,
+        "RECOVERY": 278,
+        "CHALLENGE": 233,
+        "BALL OUT": 51,
+        "SHOT": 24,
+        "FAULT RECEIVED": 22,
+        "CARD": 4
+      },
+      "event_alignment": {
+        "ok": 1745
+      },
+      "events_without_actor": 0,
+      "mapped_actor_share": 1.0
+    },
+    {
+      "match_id": "sample-game-2",
+      "status": "ok",
+      "errors": [],
+      "native_fps": 25.0,
+      "rows": 141156,
+      "periods": [
+        {
+          "period": 1,
+          "rows": 67941,
+          "median_dt_seconds": 0.03999999999996362,
+          "duplicates": 0,
+          "reversed": 0,
+          "gaps": 0,
+          "start": 0.04,
+          "end": 2717.64
+        },
+        {
+          "period": 2,
+          "rows": 73215,
+          "median_dt_seconds": 0.03999999999996362,
+          "duplicates": 0,
+          "reversed": 0,
+          "gaps": 0,
+          "start": 2717.68,
+          "end": 5646.24
+        }
+      ],
+      "ball_finite_rows": 83272,
+      "visible_players_min": 22,
+      "visible_players_max": 23,
+      "provider_smoothing": "unknown",
+      "provider_detection_flags": "unknown",
+      "stable_identity_scope": "match_local",
+      "synchronized_video": false,
+      "team_clock_check": {
+        "status": "identical",
+        "rows": 141156
+      },
+      "context": {
+        "role_source": "opening_tracking_geometry",
+        "role_calibration_seconds": 300.0,
+        "direction_source": "opening_goalkeeper_geometry",
+        "direction_calibration_seconds": 30.0,
+        "calibration_period": 1,
+        "calibration_end_timestamp": 300.04,
+        "evaluated_frames_exclude_calibration": true,
+        "calibrated_player_count": 22,
+        "roster_player_count": 26,
+        "missing_role_player_ids": [
+          "Away-26",
+          "Home-12",
+          "Home-13",
+          "Home-14"
+        ],
+        "missing_goal_side_teams": [],
+        "future_frames_used": 0
+      },
+      "event_count": 1935,
+      "event_types": {
+        "SET PIECE": 80,
+        "PASS": 964,
+        "BALL LOST": 233,
+        "CHALLENGE": 311,
+        "RECOVERY": 248,
+        "BALL OUT": 49,
+        "SHOT": 24,
+        "FAULT RECEIVED": 20,
+        "CARD": 6
+      },
+      "event_alignment": {
+        "ok": 1935
+      },
+      "events_without_actor": 23,
+      "mapped_actor_share": 0.9881136950904392
+    },
+    {
+      "match_id": "sample-game-3",
+      "status": "ok",
+      "errors": [],
+      "native_fps": 25.0,
+      "rows": 143761,
+      "periods": [
+        {
+          "period": 1,
+          "rows": 69661,
+          "median_dt_seconds": 0.03999999999996362,
+          "duplicates": 0,
+          "reversed": 0,
+          "gaps": 0,
+          "start": 0.04,
+          "end": 2786.44
+        },
+        {
+          "period": 2,
+          "rows": 74100,
+          "median_dt_seconds": 0.03999999999996362,
+          "duplicates": 0,
+          "reversed": 0,
+          "gaps": 0,
+          "start": 2786.48,
+          "end": 5750.44
+        }
+      ],
+      "ball_finite_rows": 97436,
+      "visible_players_min": 22,
+      "visible_players_max": 22,
+      "provider_smoothing": "unknown",
+      "provider_detection_flags": "unknown",
+      "stable_identity_scope": "match_local",
+      "synchronized_video": false,
+      "team_clock_check": {
+        "status": "not_applicable_epts_shared_clock"
+      },
+      "context": {
+        "role_source": "provider_roster",
+        "role_calibration_seconds": 0.0,
+        "direction_source": "opening_goalkeeper_geometry",
+        "direction_calibration_seconds": 30.0,
+        "calibration_period": 1,
+        "calibration_end_timestamp": 30.04,
+        "evaluated_frames_exclude_calibration": true,
+        "calibrated_player_count": 35,
+        "roster_player_count": 35,
+        "missing_role_player_ids": [],
+        "missing_goal_side_teams": [],
+        "future_frames_used": 0
+      },
+      "event_count": 3620,
+      "event_types": {
+        "SET PIECE": 90,
+        "PASS": 1121,
+        "CARRY": 1395,
+        "BALL OUT": 64,
+        "BALL LOST": 288,
+        "RECOVERY": 294,
+        "CHALLENGE": 335,
+        "FAULT RECEIVED": 12,
+        "SHOT": 20,
+        "CARD": 1
+      },
+      "event_alignment": {
+        "ok": 3620
+      },
+      "events_without_actor": 0,
+      "mapped_actor_share": 1.0
+    }
+  ],
+  "strata": [
+    {
+      "match_id": "sample-game-1",
+      "side": "left",
+      "population": 130,
+      "sampled": 4,
+      "shortage": 0
+    },
+    {
+      "match_id": "sample-game-1",
+      "side": "right",
+      "population": 120,
+      "sampled": 4,
+      "shortage": 0
+    },
+    {
+      "match_id": "sample-game-2",
+      "side": "left",
+      "population": 147,
+      "sampled": 4,
+      "shortage": 0
+    },
+    {
+      "match_id": "sample-game-2",
+      "side": "right",
+      "population": 160,
+      "sampled": 4,
+      "shortage": 0
+    },
+    {
+      "match_id": "sample-game-3",
+      "side": "left",
+      "population": 178,
+      "sampled": 4,
+      "shortage": 0
+    },
+    {
+      "match_id": "sample-game-3",
+      "side": "right",
+      "population": 220,
+      "sampled": 4,
+      "shortage": 0
+    }
+  ],
+  "cases": [
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "cecc6fa52f43f46b97f7",
+      "match_id": "sample-game-1",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Away-21",
+      "timestamp": 5028.24,
+      "period": 2,
+      "side": "left",
+      "team": "Away",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "cb08b5b8cc1b1be7b5f6",
+      "match_id": "sample-game-1",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Away-21",
+      "timestamp": 3791.68,
+      "period": 2,
+      "side": "left",
+      "team": "Away",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "4740086d89b21507183d",
+      "match_id": "sample-game-1",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Home-8",
+      "timestamp": 4677.52,
+      "period": 2,
+      "side": "left",
+      "team": "Home",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "5829151443f57eb45e86",
+      "match_id": "sample-game-1",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Away-22",
+      "timestamp": 1736.04,
+      "period": 1,
+      "side": "left",
+      "team": "Away",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "8138f198c4284b296d80",
+      "match_id": "sample-game-1",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Home-1",
+      "timestamp": 546.12,
+      "period": 1,
+      "side": "right",
+      "team": "Home",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "ffe091bcd56b299af68e",
+      "match_id": "sample-game-1",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Away-18",
+      "timestamp": 1896.4,
+      "period": 1,
+      "side": "right",
+      "team": "Away",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "33d90f90c760aa3b7ea8",
+      "match_id": "sample-game-1",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Home-7",
+      "timestamp": 1726.36,
+      "period": 1,
+      "side": "right",
+      "team": "Home",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "4afd83168e18ff46d7c7",
+      "match_id": "sample-game-1",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Home-10",
+      "timestamp": 1887.12,
+      "period": 1,
+      "side": "right",
+      "team": "Home",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "bfa5b3a3011d532e4575",
+      "match_id": "sample-game-2",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Home-4",
+      "timestamp": 1013.16,
+      "period": 1,
+      "side": "left",
+      "team": "Home",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "81f26dd0c73b35ecfbf8",
+      "match_id": "sample-game-2",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Home-6",
+      "timestamp": 570.12,
+      "period": 1,
+      "side": "left",
+      "team": "Home",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "e76dd8e0354500118a37",
+      "match_id": "sample-game-2",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Home-1",
+      "timestamp": 5169.64,
+      "period": 2,
+      "side": "left",
+      "team": "Home",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "1b40e8895a7d08f3e750",
+      "match_id": "sample-game-2",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Home-7",
+      "timestamp": 3841.4,
+      "period": 2,
+      "side": "left",
+      "team": "Home",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "ebce4a44ee8712aba2d7",
+      "match_id": "sample-game-2",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Home-8",
+      "timestamp": 3310.64,
+      "period": 2,
+      "side": "right",
+      "team": "Home",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "5f4b107b0c19b407aa3c",
+      "match_id": "sample-game-2",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Home-7",
+      "timestamp": 5337.08,
+      "period": 2,
+      "side": "right",
+      "team": "Home",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "dcf11b7d766b4cad80b6",
+      "match_id": "sample-game-2",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Away-15",
+      "timestamp": 5387.16,
+      "period": 2,
+      "side": "right",
+      "team": "Away",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "627fd35f40b5e57c1f0d",
+      "match_id": "sample-game-2",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Home-2",
+      "timestamp": 4184.16,
+      "period": 2,
+      "side": "right",
+      "team": "Home",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "fc542bf7e999699102c7",
+      "match_id": "sample-game-3",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Home-Player3",
+      "timestamp": 1428.48,
+      "period": 1,
+      "side": "left",
+      "team": "Home",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "a07a79f045f46a34e52c",
+      "match_id": "sample-game-3",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Home-Player5",
+      "timestamp": 4179.08,
+      "period": 2,
+      "side": "left",
+      "team": "Home",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "af29cb748fdf0e7888ac",
+      "match_id": "sample-game-3",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Away-Player20",
+      "timestamp": 1949.4,
+      "period": 1,
+      "side": "left",
+      "team": "Away",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "dcb0ea4630ec76ed567c",
+      "match_id": "sample-game-3",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Home-Player3",
+      "timestamp": 4736.72,
+      "period": 2,
+      "side": "left",
+      "team": "Home",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "9c53b184e4cc1a8463ab",
+      "match_id": "sample-game-3",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Away-Player30",
+      "timestamp": 5435.68,
+      "period": 2,
+      "side": "right",
+      "team": "Away",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "c361bbbb06db3cd0fdda",
+      "match_id": "sample-game-3",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Away-Player26",
+      "timestamp": 405.52,
+      "period": 1,
+      "side": "right",
+      "team": "Away",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "bb87229d5b5b317a2fd3",
+      "match_id": "sample-game-3",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Home-Player14",
+      "timestamp": 4788.76,
+      "period": 2,
+      "side": "right",
+      "team": "Home",
+      "review_status": "pending"
+    },
+    {
+      "run_id": "20260928-wide-pressure-v1a",
+      "case_id": "5ad41431ee0760790fb6",
+      "match_id": "sample-game-3",
+      "analysis_id": "9de3e272-fbfe-554b-970b-bade657e1ec8",
+      "revision": 1,
+      "protocol_sha256": "60f97bbd6da1a50cf9632ba1eecd5cda6dc497055293a408542f9c52d086b62c",
+      "player_id": "Away-Player19",
+      "timestamp": 850.68,
+      "period": 1,
+      "side": "right",
+      "team": "Away",
+      "review_status": "pending"
+    }
+  ],
+  "config": {
+    "pitch_length": 105.0,
+    "pitch_width": 68.0,
+    "wide_band_m": 12.0,
+    "possession_radius_m": 2.0,
+    "possession_margin_m": 0.25,
+    "stable_seconds": 0.4,
+    "pressure_radius_m": 5.0,
+    "second_defender_margin_m": 2.0,
+    "second_defender_far_m": 8.0,
+    "maximum_gap_seconds": 0.08000001,
+    "alignment_tolerance_seconds": 0.08000001,
+    "reentry_absence_seconds": 1.0,
+    "minimum_origin_spacing_seconds": 6.0,
+    "action_window_seconds": 3.0,
+    "carry_displacement_m": 3.0,
+    "context_before_seconds": 1.0,
+    "context_after_seconds": 4.0,
+    "velocity_history_seconds": 0.2,
+    "maximum_speed_mps": 12.0,
+    "samples_per_match_side": 4,
+    "seed": 20260928,
+    "parameter_source": "frozen_exploratory_engineering_rules"
+  },
+  "limitations": [
+    "持球与压力均为几何候选，尚无人工作证。",
+    "Metrica 1/2 无显式 CARRY 不等于没有带球。",
+    "持球推进为连续最近球代理加位移阈值，不等于过人；争抢和短暂球脚分离会增加无法判断。",
+    "PASS 定义偏向同队球权转移；仅明确的失败传球子类型可归并，INTERCEPTION 仍可能是接球争抢。",
+    "传球落点是事件终点，不是失败动作的意图落点。",
+    "无同步视频；姓名匿名、角色部分为开场因果估计；供应商平滑与探测标记 unknown。",
+    "三场反复研究，全部为探索性；未训练、未评分决策质量、未检验预测能力。"
+  ]
+}

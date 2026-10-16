@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}动态逼抢线路 · 观测与判断{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/pressing-lab.css?v=20261012">{% endblock %}
+{% block content %}
+<div class="pl-workspace">
+  <header class="pl-header"><div><p class="eyebrow">METRICA · {% if deployment.serverless %}公开只读{% else %}本地探索{% endif %} · 未训练</p><h1>这一步逼抢，封了谁，放了谁？</h1></div><a href="/research/player-view?lang=zh-CN">球员视角</a><a href="/research/wide-pressure?lang=zh-CN">返回双人对位</a></header>
+  <div class="pl-controls"><label>比赛片段<select id="pl-case" aria-label="比赛片段"></select></label><p id="pl-context"></p></div>
+  <p id="pl-status" role="status">正在读取起点观测…</p>
+  <main id="pl-workspace" hidden>
+    <section class="pl-origin" aria-label="起点线路比较">
+      <div class="pl-pitch-area">
+        <div class="pl-heading"><h2>01 · 起点判断</h2><span id="pl-cutoff"></span></div>
+        <div class="pl-modes" role="group" aria-label="假设防守位置"><button data-scenario="actual" aria-pressed="true">实际站位</button><button data-scenario="left" aria-pressed="false">左侧一步 · 1米</button><button data-scenario="right" aria-pressed="false">右侧一步 · 1米</button></div>
+        <canvas id="pl-pitch" width="1050" height="680" aria-label="起点持球者、防守者与接应线路"></canvas>
+        <div class="pl-legend"><span class="pl-carrier">● 起点持球者</span><span class="pl-presser">■ 主要防守者</span><span class="pl-support">● 接应者</span><span class="pl-near">红线：对手邻近</span><span class="pl-open">绿线：当前未邻近</span></div>
+        <p id="pl-focus"></p>
+        <p id="pl-scenario-note" class="pl-note"></p>
+      </div>
+      <aside class="pl-reading">
+        <p class="pl-stage">判断依据只截止到起点</p>
+        <h2 id="pl-pair"></h2><p id="pl-motion"></p>
+        <dl><dt>这名防守者靠近哪些线路？</dt><dd id="pl-blocked"></dd><dt>相对实际站位，新增 / 放开</dt><dd id="pl-changes"></dd><dt>如果随后选择传球</dt><dd id="pl-choice"></dd></dl>
+        <p class="pl-note">首选仅按起点线路和接应点净空排序，不是动作分类、成功概率或最佳战术。</p>
+        <button id="pl-lock" type="button">{% if deployment.serverless %}确认已存档起点判断{% else %}保存起点判断{% endif %}</button>
+        <button id="pl-reveal" type="button" disabled>揭示后续实际过程</button>
+        <p id="pl-lock-status" role="status">尚未保存 · 后续数据未加载</p>
+        <a id="pl-export" hidden download="pressing_origin_judgment.json">下载本次判断记录</a>
+      </aside>
+    </section>
+    <section class="pl-lanes"><div class="pl-heading"><h2>同一接应点，换一步有什么不同？</h2><label>关注接应者<select id="pl-receiver" aria-label="关注接应者"></select></label></div>
+      <div class="pl-comparison" id="pl-comparison"></div>
+      <details><summary>全部接应线路与读数</summary><div class="pl-table-wrap"><table><thead><tr><th>接应者</th><th>线路最近对手</th><th>接应点最近对手</th><th>向前 / 向中路</th></tr></thead><tbody id="pl-lanes"></tbody></table></div></details>
+    </section>
+    <section id="pl-after" hidden aria-label="后续观测与起点判断对照">
+      <div class="pl-heading"><h2>02 · 关键帧与动态线路</h2><span>起点判断不变 · 当前读数随观测更新</span></div>
+      <div id="pl-keyframes" class="pl-keyframes" role="group" aria-label="事后关键帧"></div>
+      <div class="pl-dynamic-controls"><label>当前快照方案<select id="pl-dynamic-scenario"><option value="actual">实际站位</option><option value="left">左侧一步 · 假设</option><option value="right">右侧一步 · 假设</option></select></label><label>关注线路<select id="pl-dynamic-receiver"></select></label><label>球场范围<select id="pl-view"><option value="lanes">所选线路近景</option><option value="full">全场线路</option><option value="focus">双人近景</option></select></label></div>
+      <div class="pl-outcome-grid"><div><canvas id="pl-replay" width="1000" height="640" aria-label="真实双人轨迹与逐帧线路几何"></canvas>
+        <div class="pl-playback"><button id="pl-prev" aria-label="上一帧" title="上一帧">←</button><button id="pl-play" aria-label="播放" title="播放 / 暂停"><img src="/static/icons/play.svg" width="18" height="18" alt=""></button><button id="pl-next" aria-label="下一帧" title="下一帧">→</button><input id="pl-timeline" type="range" min="0" max="0" value="0" step="1" aria-label="后续真实时间轴"><select id="pl-speed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+        <p id="pl-replay-status" role="status"></p><p id="pl-ball-status" class="pl-note"></p>
+        <h3 class="pl-chart-title">防守者距所选线路（米）</h3><canvas id="pl-dynamic-chart" width="1000" height="170" aria-label="线路距离随真实时间变化，点击定位帧"></canvas><div class="pl-legend"><span style="color:#236044">实际</span><span style="color:#914272">左一步</span><span style="color:#b16813">右一步</span><span>横虚线：1.5米邻近阈值 · 缺口不连线</span></div>
+      </div><div class="pl-reading"><p class="pl-stage">当前帧 · 非新增预测</p><p id="pl-dynamic-status" role="status"></p><dl><dt>当前邻近线路</dt><dd id="pl-dynamic-lanes"></dd><dt>所选线路距主要防守者</dt><dd id="pl-dynamic-distance"></dd><dt>相对当前实际站位</dt><dd id="pl-dynamic-changes"></dd></dl><hr><p id="pl-actual"></p><p id="pl-agreement"></p><p id="pl-label-source"></p><button id="pl-action-time" type="button">跳到动作时刻</button><p class="pl-note">一致只表示起点首选接应人和暂定事件记录一致，不能证明逼抢造成了该选择。球离开起点持球者后暂停其持球线路判断；保留真实轨迹。</p></div></div>
+      <p id="pl-public-note" class="pl-note" hidden>公开只读：机器判断已在发布批次中固定存档，不代表私人提交。人工意见仍仅在本地保存，不公开、不自动填写。</p>
+      <form id="pl-review"><h2>03 · 人工对照意见</h2><p class="pl-note">这是看过模型与结果后的探索性讨论，与原来的独立初评分开保存。</p><div class="pl-review-grid">
+        <label>复核者编号<input id="pl-reviewer" required pattern="[A-Za-z0-9_-]{1,40}" maxlength="40" placeholder="例如 mentor_1"></label>
+        <label>起点判断与后续观察<select id="pl-rating" required><option value="">待判断</option><option value="matches">符合</option><option value="partly">部分符合</option><option value="different">不符合</option><option value="insufficient">数据不足</option></select></label>
+        <label>证据时间（秒）<input id="pl-evidence" type="number" step="0.001" required></label>
+        <label class="pl-notes">依据<textarea id="pl-notes" rows="2" minlength="3" maxlength="2000" required></textarea></label></div>
+        <button id="pl-save" type="submit">保存对照意见</button><p id="pl-review-status" role="status">待人工复核 · 不自动填写</p>
+      </form>
+    </section>
+    <details class="pl-method"><summary>计算公式、假设与数据来源</summary><p>线路是球b到接应点r的直线。投影系数 u = ((d−b)·(r−b)) / ‖r−b‖²；仅当0 &lt; u &lt; 1时计算垂距 c = ‖d−b−u(r−b)‖。1.5米内标记邻近，不称为封死线路。</p><p>起点排序 S = min(线路净空，接应点净空，10米)，保留3–35米内接应点。动态模式在每个原始时刻独立重复这一几何计算，不外推未来位置，也不修改起点排名。</p><p>左 / 右按进攻方向向右定义为画面上 / 下。一步固定1米，其他人不动；越界方案不计算。近球代理要求起点持球者仍是2米内最近球员，且比第二近者至少近0.25米；不满足即暂停线路判断，不偷偷更换持球者。惯用脚、身体朝向和强弱侧能力均未知。</p><p>数据：Metrica Games 1–3，105×68米，稳定匿名编号；无同步视频，供应商平滑未知。缺球不补画，跳点不平滑。关键帧包含事后最接近点和暂定动作，用于回看，不用于起点预测。这些案例已经被查看，不是新的盲法或确认性试验。</p><a href="/api/football/research/pressing-lab/method">下载完整数学与建模说明</a><p id="pl-provenance"></p></details>
+  </main>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/observed-replay.js?v=20260928"></script><script src="/static/js/wide-pressure-replay.js?v=20260930-reading"></script><script src="/static/js/pressing-dynamics.js?v=20261012"></script><script src="/static/js/pressing-lab.js?v=20261012"></script><script src="/static/js/player-view-entry.js"></script>{% endblock %}

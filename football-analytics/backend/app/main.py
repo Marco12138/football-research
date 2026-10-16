@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
@@ -19,6 +19,10 @@ from .api.target_diagnostics import router as target_diagnostics_router
 from .api.temporal_response import router as temporal_response_router
 from .api.residual_diagnostics import router as residual_diagnostics_router
 from .api.clock_audit import router as clock_audit_router
+from .api.wide_pressure import router as wide_pressure_router
+from .api.pressing_lab import router as pressing_lab_router
+from .api.player_view import router as player_view_router
+from .api.decision_game import router as decision_game_router
 from .build_info import APP_VERSION, collect_build_info
 from .database import create_database
 from .cloud_seed import SEED_ANALYSES, bootstrap_cloud_seed
@@ -73,6 +77,10 @@ app.include_router(target_diagnostics_router)
 app.include_router(temporal_response_router)
 app.include_router(residual_diagnostics_router)
 app.include_router(clock_audit_router)
+app.include_router(wide_pressure_router)
+app.include_router(pressing_lab_router)
+app.include_router(player_view_router)
+app.include_router(decision_game_router)
 
 frontend_root = settings.project_root / "frontend"
 templates = Jinja2Templates(directory=str(frontend_root / "templates"))
@@ -105,6 +113,7 @@ def render_page(request: Request, name: str, **context):
                 "cloud_writes_enabled": settings.cloud_writes_enabled,
             },
             "build_info": build_info,
+            "decision_game_available": True,
             **context,
         },
     )
@@ -224,6 +233,31 @@ def marking_network_research_page(request: Request):
 def strong_kinematic_null_research_page(request: Request):
     """Render the preregistered strong-null validation workspace."""
     return render_page(request, "strong_null_research.html")
+
+
+@app.get("/research/wide-pressure", response_class=HTMLResponse)
+def wide_pressure_research_page(request: Request):
+    """Render published observations or local review without altering analysis views."""
+    return render_page(request, "wide_pressure.html")
+
+
+@app.get("/research/player-view", response_class=HTMLResponse)
+def player_view_page(request: Request):
+    """Render the bounded first-person observation workflow."""
+    game_embed = request.query_params.get("game") == "1"
+    return render_page(request, "player_view.html", game_embed=game_embed)
+
+
+@app.get("/research/decision-game", response_class=HTMLResponse)
+def decision_game_page(request: Request):
+    """Play practice without accepting personal records on the public deployment."""
+    return render_page(request, "decision_game.html")
+
+
+@app.get("/research/pressing-lab", response_class=HTMLResponse)
+def pressing_lab_page(request: Request):
+    """Render published machine judgments or local reviews with distinct storage states."""
+    return render_page(request, "pressing_lab.html")
 
 
 @app.get("/analyses/{analysis_id}", response_class=HTMLResponse)

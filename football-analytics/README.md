@@ -1,5 +1,17 @@
 # Football Interaction Analytics Platform
 
+## 决策小游戏
+
+新入口 `/research/decision-game?lang=zh-CN`，一局5题：第一人称观察、选择队友、锁定选择、揭晓实际传球与几何参照。题库使用现有8个SkillCorner原生时间案例，不使用旧原型的取整坐标；支持“暂不传球”“无法判断”和本局JSON导出。
+
+这是练习，不是决策优劣或球商评分。[在线开始一局](https://football-research-neon.vercel.app/research/decision-game?lang=zh-CN)。公网的选择、理由、用时和成绩只保存在个人浏览器，不提交服务器或公开排行榜；支持导出及清除浏览器历史。原本机练习记录不会上传。独立本地地址：`http://127.0.0.1:8028/research/decision-game?lang=zh-CN`。见[玩法、公式与验收](docs/decision-game-v1.md)。
+
+## 球员第一人称回放
+
+新入口 `/research/player-view?lang=zh-CN`，包含24个Metrica案例和8个SkillCorner案例；旧双人对位和逼抢页面均有同案例入口。支持切换球员、转头、原始帧/显示补间、先保存观察再揭晓。公网个人意见只保存在本浏览器，本地记录采用独立命名空间。名义镜头和程序跑姿不是真实头部或关节观测。
+
+数据批次：`outputs/player_view/20261014-player-view-v1b/`。数学、原始数据核对、接口与限制见[方法说明](docs/player-view-v1.md)。新页面不训练动作分类，不改变旧模型、旧线路公式或冻结门槛。
+
 一个面向教练赛后复盘、对手侦察、球员表现分析和科研验证的独立 Web 应用。项目把
 StatsBomb 事件数据读取、基础比赛指标、足球场图表、实验性
 Interaction Field（交互场）和结构化报告放进同一个可复现流程，并通过
@@ -16,6 +28,28 @@ API 字段保持原文不翻译。（The UI is bilingual: use the “中文 / EN
 in the top navigation or open any page with `?lang=en` / `?lang=zh-CN`.）
 
 ## 已完成能力
+
+### 2026-09-30：边路双人对位公开只读版
+
+[打开公开案例](https://football-research-neon.vercel.app/research/wide-pressure?lang=zh-CN&case_id=bfa5b3a3011d532e4575&replay=reading)。
+已同步24个固定案例、持球者/固定防守者轨迹、局部近景、距离曲线、球坐标异常提示与三项观测解读。
+公网允许浏览和下载；独立初评仍只在本地持久化，评价记录不公开，也不显示为零条已评。
+本轮没有训练模型、改变冻结结果或自动推送GitHub。
+发布号 `20260930-wide-pressure-reading`；[发布与验收记录](docs/reports/2026-09-30-wide-pressure-public.md)。
+
+### 2026-09-28：边路持球场景与标签审计（仅本地）
+
+新增 `/research/wide-pressure?lang=zh-CN`，只使用本地 Metrica Games 1–3。
+当前完成 955 个去重候选、逐场筛选/事件对齐审计和 24 个标签盲选复核案例，
+尚未获得真实人工评价，**没有训练动作预测模型**。压力和持球为几何代理，不能解释为决策质量。
+页面复用研究导航、原生观测回放与既有评价存储；不更改 Phase 2、旧协议或默认模型。
+
+- [方法、数据缺口与验收记录](docs/wide-pressure.md)
+- [本轮结果](outputs/wide_pressure/20260928-wide-pressure-v1a/report.md)
+- [固定复核清单](outputs/wide_pressure/20260928-wide-pressure-v1a/sample_manifest.csv)
+- 复现：先 `python scripts/run_wide_pressure.py --phase freeze --run-id <新标识>`，
+  再用同一标识运行 `--phase extract`。已开始的目录不能覆盖。
+- 本轮无 GitHub 推送、无公网部署；另行确认后才设计训练与留出评价。
 
 ### 2026-09-22：时间语义与统计分母审计
 
@@ -1100,3 +1134,57 @@ python -m pytest tests
 新增`GET /api/football/evaluation/residual-diagnostics/runs`列出完成批次。
 继续使用既有`?run_id=...`摘要、案例、评价和文件接口；案例仍绑定`analysis_id`、revision与预分配复核者。
 研究API增加`kind=cover_ratio`、`selected_parameters`、`investment_criterion_met`及`review_design`，旧响应字段保留。
+
+### 2026-10-09 测量与离散选择稳定性诊断（本地）
+
+本轮只审计，不训练或升级模型。参见[完整研究记录](docs/reports/2026-10-09-measurement-stability.md)和[RSA报告澄清](docs/reports/2026-10-09-rsa-transfer-corrections.md)。
+
+- 13场按来源隔离；SkillCorner旧缓存1秒评价资格354,740行中，16,244行的检测标记实际沿用了2秒终点。旧observed-only结果需另行修正批次，不据此改写旧全样本收益。
+- Metrica预先固定1,800行、28,800次单坐标探针，复用冻结留出系数。排序切换少见但尾部位移明显，未据此声称模型通过或失败。
+- 原955个边路起点与24个复核案例保持不变。案例API增加`identity_audit`；页面并列固定对位人与当前最近防守者，不重新绑定轨迹身份，不自动填写人工判断。
+- 产物：`outputs/measurement_audit/20261009-measurement-v1/`；本地入口：`http://127.0.0.1:8021/research/wide-pressure?lang=zh-CN`，预览采用独立库，不替换8012。
+- 完整测试407项通过；桌面/移动回放及合成案例评价保存通过，正式评价写入0。本轮未部署公网。
+
+```bash
+python scripts/run_measurement_audit.py --phase freeze --run-id <new-run-id>
+python scripts/run_measurement_audit.py --phase run --run-id <new-run-id>
+```
+
+需本地三场Metrica、既有十场SkillCorner及冻结残差/边路产物；先冻结哈希再运行，拒绝覆盖或中途改输入。
+检测标记、特征数值与样本成员分别留痕；供应商无检测标记时输出未知，不以有限坐标或默认True充当观测证据。
+
+### 2026-10-11 本地逼抢线路试验
+
+新增本地页面`/research/pressing-lab?lang=zh-CN`。复用24个Metrica片段，比较主要防守者的实际站位、左移1米、右移1米，展示邻近/放开的接应线路。先保存起点判断，再加载真实后续双人轨迹和事件；不是成功率、反事实胜率或球商评分。惯用脚与强弱侧未知，不补猜。
+
+```bash
+# 使用空闲端口与独立运行目录，不替换已有8012/8021
+FOOTBALL_ANALYTICS_PORT=8022 FOOTBALL_ANALYTICS_VAR_DIR="$PWD/var/pressing-lab-preview-20261011" python main.py
+python scripts/audit_pressing_lab.py --run-id <new-run-id>
+python -m pytest tests -o addopts='' -q -rs
+```
+
+当前本地地址：[逼抢线路试验](http://127.0.0.1:8022/research/pressing-lab?lang=zh-CN&case_id=bfa5b3a3011d532e4575)。
+24个起点通过未来扰乱不变性检查；415项测试通过，桌面/移动新页及旧回放检查通过。9个案例有可对照的原事件接球者，非传球及歧义案例仍保留。人工意见使用独立探索命名空间，不自动填写；serverless部署关闭此入口。
+
+本轮仅本地，未推送或部署。详见[完整记录与公式](docs/reports/2026-10-11-pressing-lanes-local.md)和[追加探索协议](docs/preregistration/2026-10-11-pressing-lanes-local-v1.md)。
+
+### 2026-10-12 关键帧联动与动态逼抢线路（已发布）
+
+[打开动态逼抢线路](https://football-research-neon.vercel.app/research/pressing-lab?lang=zh-CN&case_id=bfa5b3a3011d532e4575)。本节是后续发布记录，上节保留为当时的本地交付状态。
+
+- 起点判断先固定，再揭示后续；动态读数按当前原生帧计算，不改写原判断。
+- 支持起点、事后最接近点、动作前、暂定动作、片段末关键帧，以及接应人切换、逐帧、播放和线路垂距曲线联动。
+- 24个固定Metrica案例、3,024帧全部保留，不抽帧、不补球、不推断匿名身份。846帧可以计算当前线路，其余帧保留明确不可用原因。
+- 公网展示不可覆盖的已发布机器判断批次，不把点击确认当作私人持久存档；人工意见只保存在本地，不上传、不自动填写。
+- 这是几何敏感性与动态可视化，不是球员响应模拟，不提供逼抢因果、惯用脚、强弱侧能力或球商分数。
+
+[数学与建模说明](docs/pressing-lanes-method.md) / [公网下载](https://football-research-neon.vercel.app/api/football/research/pressing-lab/method) / [完整迭代与发布记录](docs/reports/2026-10-12-pressing-dynamics-public.md)。新增动态接口为`GET /api/football/research/pressing-lab/{run_id}/cases/{case_id}/dynamics`，按不超过25帧的连续块加载，内容ETag包括数据和算法版本。
+
+```bash
+python -m pytest tests -o addopts='' -q -rs
+python tests/verify_pressing_public.py
+TEST_BASE_URL=https://football-research-neon.vercel.app TEST_PUBLIC_READ_ONLY=1 node tests/pressing_lab_browser.cjs
+```
+
+完整测试420项通过；公开24案例/3,024帧与冻结输入一致，内容缓存返回304；桌面1440×1000和移动390×844的关键帧、线路切换与回放验证通过，无控制台错误或水平溢出。发布只包含明确白名单源码和机器产物，不含本地数据库或私人评价。

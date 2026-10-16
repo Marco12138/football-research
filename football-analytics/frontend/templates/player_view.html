@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}球员视角 | FIA{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/player-view.css"><link rel="stylesheet" href="/static/css/player-view-controls.css">{% if game_embed %}<link rel="stylesheet" href="/static/css/decision-game-scene.css">{% endif %}{% endblock %}
+{% block content %}
+<div class="pv-workspace" {% if game_embed %}data-game-embed="true"{% endif %}>
+  <header class="pv-heading"><div><p class="eyebrow">PLAYER VIEW · 探索性复核</p><h1>站在场上，看见选择</h1></div><nav>{% if decision_game_available %}<a href="/research/decision-game?lang=zh-CN">决策小游戏</a>{% endif %}<a href="/research/pressing-lab?lang=zh-CN">逼抢与出球</a><a href="/research/wide-pressure?lang=zh-CN">双人对位</a></nav></header>
+  <div class="pv-selectors"><label>数据来源<select id="pv-source"><option>Metrica</option><option>SkillCorner</option></select></label><label class="pv-case-label">片段<select id="pv-case"></select></label><label>观察球员<select id="pv-observer"></select></label></div>
+  <div id="pv-context" class="pv-context" role="status">正在读取原始片段…</div>
+  <div class="pv-layout">
+    <section class="pv-replay" aria-label="球员第一人称回放">
+      <div id="pv-scene" class="pv-scene"><canvas id="pv-fallback" hidden></canvas><div id="pv-labels"></div><div class="pv-hud"><span id="pv-time">--:--</span><span id="pv-mode">原始观测帧</span><span id="pv-view-name"></span></div><div id="pv-warning" role="status"></div><div class="pv-minimap"><canvas id="pv-map" width="315" height="204" aria-label="俯视球场"></canvas><span id="pv-map-label">有限视角</span></div></div>
+      <div class="pv-timeline"><input id="pv-timeline" type="range" min="0" max="0" value="0" aria-label="观测时间轴"><output id="pv-frame"></output></div>
+      <div class="pv-controls"><button id="pv-prev" title="上一观测帧" aria-label="上一观测帧">◀|</button><button id="pv-play" title="播放" aria-label="播放">▶</button><button id="pv-next" title="下一观测帧" aria-label="下一观测帧">|▶</button><select id="pv-speed" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><button id="pv-pause-point">复盘暂停点</button><button id="pv-direction" title="朝本队进攻方向">↑ 进攻方向</button><button id="pv-motion" title="朝历史运动方向">↗ 运动方向</button><button id="pv-look-ball" title="镜头转向本帧球坐标，不移动观察者">↓ 看球</button></div>
+      <div class="pv-options"><label title="仅球员的显示补间；球保持原始观测"><input type="checkbox" id="pv-interpolate">球员显示补间</label><label><input type="checkbox" id="pv-assist">全局辅助</label><label><input type="checkbox" id="pv-label-toggle" checked>姓名标记</label><span>眼高 1.70 m · 水平视角 90° · 示意跑姿</span></div>
+      <div id="pv-keyframes" class="pv-keyframes"></div><div id="pv-possession" class="pv-possession"></div>
+    </section>
+    <aside class="pv-decision">
+      <ol class="pv-stages"><li id="pv-stage-observe" class="active">1 观察</li><li id="pv-stage-rules">2 几何解释</li><li id="pv-stage-reveal">3 实际动作</li></ol>
+      <section id="pv-observation"><h2>你的观察</h2><p id="pv-storage"></p><form id="pv-form"><label>复核者<input id="pv-reviewer" maxlength="100" required autocomplete="off"></label><label>此刻倾向的选择<input id="pv-choice" maxlength="200" required placeholder="传向某人、保持、封堵某线，或无法判断"></label><label>依据<textarea id="pv-reason" maxlength="2000" rows="3" required></textarea></label><button id="pv-lock" class="primary" type="submit">保存观察</button></form><div id="pv-saved" hidden></div></section>
+      <section><h2>规则判断</h2><button id="pv-unlock" disabled>解锁几何解释</button><div id="pv-rules"></div></section>
+      <section><h2>实际动作</h2><button id="pv-reveal" disabled>揭晓后续</button><div id="pv-outcome"></div></section>
+      <div id="pv-error" role="alert"></div>
+    </aside>
+  </div>
+  <details class="pv-method"><summary>数据、公式与观看边界</summary><div id="pv-quality"></div><p>位置和时钟来自原始追踪；镜头不是头部朝向，跑姿不是观测动作。球不吸附到脚下；Metrica球高度未知。重建球员用半透明轮廓标记。显示补间不参与测量。人物为通用骨骼示意模型；草地、光照和场边设施不是实际场馆复原。</p><p>线路距离 c = ‖d − b − clip(((d−b)·(r−b))/‖r−b‖², 0, 1)(r−b)‖。本页为新版本；既有内部投影口径不变。1.5米线路邻近、2米接应邻近均为探索阈值；净空顺序不是决策质量。</p><p>有限视角隐藏镜头外及名义身体遮挡后的姓名。全局辅助视图会记录为辅助复核。已看过的32例不构成新准确率实验；没有同步视频、真实视线、触球脚或关节数据。</p></details>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/player-view.js"></script>{% endblock %}

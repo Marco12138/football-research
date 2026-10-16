@@ -1,0 +1,227 @@
+[
+  {
+    "match_id": "sample-game-1",
+    "status": "ok",
+    "errors": [],
+    "native_fps": 25.0,
+    "rows": 145006,
+    "periods": [
+      {
+        "period": 1,
+        "rows": 71268,
+        "median_dt_seconds": 0.03999999999996362,
+        "duplicates": 0,
+        "reversed": 0,
+        "gaps": 0,
+        "start": 0.04,
+        "end": 2850.72
+      },
+      {
+        "period": 2,
+        "rows": 73738,
+        "median_dt_seconds": 0.03999999999996362,
+        "duplicates": 0,
+        "reversed": 0,
+        "gaps": 0,
+        "start": 2850.76,
+        "end": 5800.24
+      }
+    ],
+    "ball_finite_rows": 88251,
+    "visible_players_min": 22,
+    "visible_players_max": 23,
+    "provider_smoothing": "unknown",
+    "provider_detection_flags": "unknown",
+    "stable_identity_scope": "match_local",
+    "synchronized_video": false,
+    "team_clock_check": {
+      "status": "identical",
+      "rows": 145006
+    },
+    "context": {
+      "role_source": "opening_tracking_geometry",
+      "role_calibration_seconds": 300.0,
+      "direction_source": "opening_goalkeeper_geometry",
+      "direction_calibration_seconds": 30.0,
+      "calibration_period": 1,
+      "calibration_end_timestamp": 300.04,
+      "evaluated_frames_exclude_calibration": true,
+      "calibrated_player_count": 22,
+      "roster_player_count": 28,
+      "missing_role_player_ids": [
+        "Away-26",
+        "Away-27",
+        "Away-28",
+        "Home-12",
+        "Home-13",
+        "Home-14"
+      ],
+      "missing_goal_side_teams": [],
+      "future_frames_used": 0
+    },
+    "event_count": 1745,
+    "event_types": {
+      "SET PIECE": 77,
+      "PASS": 799,
+      "BALL LOST": 257,
+      "RECOVERY": 278,
+      "CHALLENGE": 233,
+      "BALL OUT": 51,
+      "SHOT": 24,
+      "FAULT RECEIVED": 22,
+      "CARD": 4
+    },
+    "event_alignment": {
+      "ok": 1745
+    },
+    "events_without_actor": 0,
+    "mapped_actor_share": 1.0
+  },
+  {
+    "match_id": "sample-game-2",
+    "status": "ok",
+    "errors": [],
+    "native_fps": 25.0,
+    "rows": 141156,
+    "periods": [
+      {
+        "period": 1,
+        "rows": 67941,
+        "median_dt_seconds": 0.03999999999996362,
+        "duplicates": 0,
+        "reversed": 0,
+        "gaps": 0,
+        "start": 0.04,
+        "end": 2717.64
+      },
+      {
+        "period": 2,
+        "rows": 73215,
+        "median_dt_seconds": 0.03999999999996362,
+        "duplicates": 0,
+        "reversed": 0,
+        "gaps": 0,
+        "start": 2717.68,
+        "end": 5646.24
+      }
+    ],
+    "ball_finite_rows": 83272,
+    "visible_players_min": 22,
+    "visible_players_max": 23,
+    "provider_smoothing": "unknown",
+    "provider_detection_flags": "unknown",
+    "stable_identity_scope": "match_local",
+    "synchronized_video": false,
+    "team_clock_check": {
+      "status": "identical",
+      "rows": 141156
+    },
+    "context": {
+      "role_source": "opening_tracking_geometry",
+      "role_calibration_seconds": 300.0,
+      "direction_source": "opening_goalkeeper_geometry",
+      "direction_calibration_seconds": 30.0,
+      "calibration_period": 1,
+      "calibration_end_timestamp": 300.04,
+      "evaluated_frames_exclude_calibration": true,
+      "calibrated_player_count": 22,
+      "roster_player_count": 26,
+      "missing_role_player_ids": [
+        "Away-26",
+        "Home-12",
+        "Home-13",
+        "Home-14"
+      ],
+      "missing_goal_side_teams": [],
+      "future_frames_used": 0
+    },
+    "event_count": 1935,
+    "event_types": {
+      "SET PIECE": 80,
+      "PASS": 964,
+      "BALL LOST": 233,
+      "CHALLENGE": 311,
+      "RECOVERY": 248,
+      "BALL OUT": 49,
+      "SHOT": 24,
+      "FAULT RECEIVED": 20,
+      "CARD": 6
+    },
+    "event_alignment": {
+      "ok": 1935
+    },
+    "events_without_actor": 23,
+    "mapped_actor_share": 0.9881136950904392
+  },
+  {
+    "match_id": "sample-game-3",
+    "status": "ok",
+    "errors": [],
+    "native_fps": 25.0,
+    "rows": 143761,
+    "periods": [
+      {
+        "period": 1,
+        "rows": 69661,
+        "median_dt_seconds": 0.03999999999996362,
+        "duplicates": 0,
+        "reversed": 0,
+        "gaps": 0,
+        "start": 0.04,
+        "end": 2786.44
+      },
+      {
+        "period": 2,
+        "rows": 74100,
+        "median_dt_seconds": 0.03999999999996362,
+        "duplicates": 0,
+        "reversed": 0,
+        "gaps": 0,
+        "start": 2786.48,
+        "end": 5750.44
+      }
+    ],
+    "ball_finite_rows": 97436,
+    "visible_players_min": 22,
+    "visible_players_max": 22,
+    "provider_smoothing": "unknown",
+    "provider_detection_flags": "unknown",
+    "stable_identity_scope": "match_local",
+    "synchronized_video": false,
+    "team_clock_check": {
+      "status": "not_applicable_epts_shared_clock"
+    },
+    "context": {
+      "role_source": "provider_roster",
+      "role_calibration_seconds": 0.0,
+      "direction_source": "opening_goalkeeper_geometry",
+      "direction_calibration_seconds": 30.0,
+      "calibration_period": 1,
+      "calibration_end_timestamp": 30.04,
+      "evaluated_frames_exclude_calibration": true,
+      "calibrated_player_count": 35,
+      "roster_player_count": 35,
+      "missing_role_player_ids": [],
+      "missing_goal_side_teams": [],
+      "future_frames_used": 0
+    },
+    "event_count": 3620,
+    "event_types": {
+      "SET PIECE": 90,
+      "PASS": 1121,
+      "CARRY": 1395,
+      "BALL OUT": 64,
+      "BALL LOST": 288,
+      "RECOVERY": 294,
+      "CHALLENGE": 335,
+      "FAULT RECEIVED": 12,
+      "SHOT": 20,
+      "CARD": 1
+    },
+    "event_alignment": {
+      "ok": 3620
+    },
+    "events_without_actor": 0,
+    "mapped_actor_share": 1.0
+  }
+]
