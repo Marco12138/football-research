@@ -4,7 +4,7 @@
     "api/index.py": {
       "maxDuration": 300,
       "includeFiles": "{frontend/**,vercel_frontend/data/**,cloud_seed/**,data/processed/*.json,outputs/{defensive_forces*/**,evaluation/latest.*,strong_*/public_summary.json,*corrections/*,target_dynamics/**,*_diagnostics/**,*clock_audit/**,*pressure/**,*_lab/**,*view/**}}",
-      "excludeFiles": "{docs/**,tests/**,scripts/**,var/**,vercel_frontend/{research,figures}/**,outputs/{evaluation/evaluation-*,imputation/**,*/*/models/**,research_diagnostics/*/{paired_errors.parquet,candidate_manifest.json,fit_parameters.json,mask_manifest.json}}}"
+      "excludeFiles": "{docs/**,tests/**,scripts/**,var/**,vercel_frontend/{research,figures}/**,outputs/{evaluation/evaluation-*,imputation/**,**/models/**,research_diagnostics/*/{paired_errors.parquet,candidate_manifest.json,fit_parameters.json,mask_manifest.json}}}"
     }
   },
   "rewrites": [
