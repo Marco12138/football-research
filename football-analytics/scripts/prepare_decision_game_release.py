@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RELEASE = "20261016-decision-game-public-v1"
 CHANGES = (
     "analytics/football_analytics/decision_game.py",
-    "backend/app/api/decision_game.py", "backend/app/main.py",
+    "backend/app/api/decision_game.py", "backend/app/main.py", "vercel.json",
     "frontend/templates/decision_game.html", "frontend/templates/player_view.html", "frontend/templates/home.html",
     "frontend/static/js/decision-game.js", "frontend/static/js/decision-game-core.mjs",
     "frontend/static/js/player-view.js", "frontend/static/js/player-presentation.js", "frontend/static/js/player-presentation-core.mjs",
