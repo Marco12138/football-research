@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}勒沃库森 · 球队打法画像{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/team-style.css">{% endblock %}
+{% block content %}
+<section class="workspace-header compact ts-header">
+  <div><p class="eyebrow">BUNDESLIGA · 2023/24 · EVENT DATA</p><h1>勒沃库森 · 球队打法画像</h1><p id="ts-meta" class="muted">正在读取固定版本赛季数据…</p></div>
+  <a class="button secondary" href="/api/football/research/team-style/files/report.md">下载研究报告</a>
+</section>
+<nav class="research-tabs" aria-label="赛季画像"><a href="#ts-profile">打法与效率</a><a href="#ts-evidence">片段证据与反例</a><a href="#ts-validation">时间留出</a><a href="#ts-method">定义与数据质量</a></nav>
+<p id="ts-error" role="alert" hidden></p>
+<p id="ts-loading" role="status" hidden>正在核对与加载事件证据，首次打开一场比赛可能需要数秒…</p>
+<section class="content-section" id="ts-profile">
+  <div class="section-heading"><h2>本赛季的两张画像</h2><label>比赛情境 <select id="ts-context"><option value="all">全部情境</option><option value="score:drawing">平局时</option><option value="score:leading">领先时</option><option value="score:trailing">落后时</option><option value="venue:home">主场</option><option value="venue:away">客场</option><option value="phase:open_play">运动战来源</option><option value="phase:restart_origin">重启来源</option><option value="numbers:equal">人数相等</option><option value="numbers:advantage">人数占优</option><option value="numbers:disadvantage">人数处劣势</option></select></label></div>
+  <div class="ts-columns"><div><h3>打法 · 通常怎样踢</h3><div id="ts-style"></div></div><div><h3>效率 · 产生什么结果</h3><div id="ts-efficiency"></div></div></div>
+  <p class="muted">分母按所选情境重新计算；频率不等于质量。压力位置不是整队防线高度。被射门与被创造xG越低表示事件结果更少，不是因果防守评分。</p>
+  <div class="ts-chart-head"><label>逐场指标 <select id="ts-metric"></select></label><span>红点：前22场　蓝点：后12场</span></div>
+  <canvas id="ts-trend" aria-label="34场逐场指标与此前比赛参考值"></canvas>
+  <p class="muted">灰线为各场开赛前、仅此前比赛的累计值；圆点为该场实际统计。Data: StatsBomb Open Data</p>
+</section>
+<section class="content-section" id="ts-evidence">
+  <div class="section-heading"><h2>片段证据与反例</h2><label>复盘线索 <select id="ts-theme"><option value="long_sequence">长传递回合</option><option value="wide_entry">边路进入进攻三区</option><option value="high_pressure">高位压力事件</option></select></label></div>
+  <p id="ts-evidence-note" class="muted"></p>
+  <div class="ts-columns"><div><h3 id="ts-positive-title">形成射门</h3><div id="ts-positive" class="ts-cases"></div></div><div><h3 id="ts-negative-title">未形成射门 · 反例</h3><div id="ts-negative" class="ts-cases"></div></div></div>
+  <div id="ts-replay" class="ts-replay" hidden>
+    <div class="section-heading"><div><h3 id="ts-case-title"></h3><p id="ts-case-sub" class="muted"></p></div><a id="ts-event-source" target="_blank" rel="noopener">原始事件文件</a></div>
+    <div class="ts-replay-grid"><div><canvas id="ts-pitch" aria-label="原生事件坐标片段"></canvas><div class="ts-controls"><button id="ts-prev" title="上一事件" aria-label="上一事件">‹</button><button id="ts-play" title="播放或暂停" aria-label="播放或暂停">▶</button><button id="ts-next" title="下一事件" aria-label="下一事件">›</button><input id="ts-frame" type="range" min="0" value="0" aria-label="事件时间轴"><span id="ts-frame-label"></span></div><p id="ts-now" aria-live="polite"></p><p class="muted">勒沃库森进攻向右。实线为当前事件记录的起终点，不连接事件间缺口。没有同步视频或连续追踪。</p></div><ol id="ts-chain"></ol></div>
+  </div>
+  <details><summary>完整片段索引 · 保留所有失败与无射门回合</summary>
+    <div class="ts-filters"><label>比赛<select id="ts-match"></select></label><label>结果<select id="ts-outcome"><option value="">全部</option><option value="shot">形成射门</option><option value="no_shot">无射门</option><option value="own_action">5秒内本队控球动作</option><option value="no_own_action">5秒内未见本队控球动作</option><option value="incomplete">窗口不完整</option></select></label></div>
+    <div id="ts-index"></div><div class="ts-controls"><button id="ts-page-prev" aria-label="上一页">‹</button><span id="ts-page-label"></span><button id="ts-page-next" aria-label="下一页">›</button></div>
+  </details>
+</section>
+<section class="content-section" id="ts-validation"><h2>前22场画像与后12场实际表现</h2><p class="muted">历史数据探索性时间留出，不是预测准确率。区间按整场重采样，保留全部12项指标。</p><div class="table-wrap"><table><thead><tr><th>指标</th><th>前22场</th><th>后12场</th><th>变化</th><th>差值95%区间</th></tr></thead><tbody id="ts-validation-body"></tbody></table></div></section>
+<section class="content-section" id="ts-method"><h2>定义与数据质量</h2><p id="ts-quality"></p><ul id="ts-limitations"></ul><div class="entry-actions"><a href="/api/football/research/team-style/files/protocol.md">探索协议</a><a href="/api/football/research/team-style/files/match_metrics.csv">逐场与分层统计 CSV</a><a href="/api/football/research/team-style/files/episodes.csv">全部片段 CSV</a><a href="/api/football/research/team-style/files/stability.csv">时间留出与区间 CSV</a><a href="/api/football/research/team-style/files/manifest.json">版本与哈希</a></div><p>Data: <a href="https://github.com/statsbomb/open-data" target="_blank" rel="noopener">StatsBomb Open Data</a> · 不使用个人练习记录或人工意见。</p></section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/team-style.js"></script>{% endblock %}

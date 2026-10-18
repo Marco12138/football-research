@@ -1,5 +1,21 @@
 # Football Interaction Analytics Platform
 
+## 勒沃库森34场打法画像 · 2026-10-18
+
+[球队打法画像](https://football-research-neon.vercel.app/research/team-style?lang=zh-CN) / [定义、公式与复现说明](docs/team-style-v1.md)
+
+StatsBomb 2023/24德甲34场、137,765条事件、2,797个本队控球回合。6项风格和6项结果指标分开展示，支持比分、主客场、人数及比赛起源情境筛选。完整保留4,424条回合/压力索引，48个正反例展示位置可跳到原始事件坐标回放；不补造连续球路或无球跑动。
+
+前22场描述、后12场探索性时间留出。高位压力占比31.75%→38.41%，每100本队回合射门21.35→24.04；同时每100对手回合被射门11.16→12.32，不能只看有利方向或解释为因果改善。每场赛前参考线只使用此前比赛，比分和人数使用事件前状态；不训练或升级模型。
+
+```bash
+python scripts/build_team_style.py --run-id <new-run-id>
+python -m pytest tests/test_team_style.py
+FOOTBALL_ANALYTICS_PORT=8030 python main.py
+```
+
+固定官方数据版本、追加协议和源文件哈希保存在`outputs/team_style/20261018-leverkusen-style-v1a/`。首次运行需网络，后续复用校验过的本地缓存；拒绝覆盖已有批次。公网只读，不访问或发布个人练习记录。当前没有对手强弱校正、官方控球时长、连续tracking或阵型流动性结论。
+
 ## 决策小游戏
 
 新入口 `/research/decision-game?lang=zh-CN`，一局5题：第一人称观察、选择队友、锁定选择、揭晓实际传球与几何参照。题库使用现有8个SkillCorner原生时间案例，不使用旧原型的取整坐标；支持“暂不传球”“无法判断”和本局JSON导出。

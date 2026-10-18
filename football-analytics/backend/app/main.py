@@ -23,6 +23,7 @@ from .api.wide_pressure import router as wide_pressure_router
 from .api.pressing_lab import router as pressing_lab_router
 from .api.player_view import router as player_view_router
 from .api.decision_game import router as decision_game_router
+from .api.team_style import router as team_style_router
 from .build_info import APP_VERSION, collect_build_info
 from .database import create_database
 from .cloud_seed import SEED_ANALYSES, bootstrap_cloud_seed
@@ -81,6 +82,7 @@ app.include_router(wide_pressure_router)
 app.include_router(pressing_lab_router)
 app.include_router(player_view_router)
 app.include_router(decision_game_router)
+app.include_router(team_style_router)
 
 frontend_root = settings.project_root / "frontend"
 templates = Jinja2Templates(directory=str(frontend_root / "templates"))
@@ -252,6 +254,12 @@ def player_view_page(request: Request):
 def decision_game_page(request: Request):
     """Play practice without accepting personal records on the public deployment."""
     return render_page(request, "decision_game.html")
+
+
+@app.get("/research/team-style", response_class=HTMLResponse)
+def team_style_page(request: Request):
+    """Show the event-only season profile without changing existing analysis pages."""
+    return render_page(request, "team_style.html")
 
 
 @app.get("/research/pressing-lab", response_class=HTMLResponse)
