@@ -34,7 +34,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
     await page.selectOption('#ts-theme',theme);
     const button=page.locator('#ts-negative button').first(),id=await button.getAttribute('data-case-id');
     await button.click();
-    await page.waitForFunction(id=>document.getElementById('ts-case-sub').textContent.includes(id),id);
+    await page.waitForFunction(id=>document.getElementById('ts-case-sub').textContent.includes(id)
+      && document.getElementById('ts-frame-label').textContent.startsWith('1 / ')
+      && document.getElementById('ts-loading').hidden,id);
     const label=await page.locator('#ts-frame-label').innerText();
     await page.locator('#ts-next').click();
     assert.notEqual(await page.locator('#ts-frame-label').innerText(),label);
@@ -53,6 +55,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
    });
    assert.ok(pixels>20);
    await page.screenshot({path:`${out}/evidence-${viewport.width}.png`,fullPage:true});
+   await page.locator('#ts-replay').screenshot({path:`${out}/replay-${viewport.width}.png`});
    await page.locator('#ts-evidence details summary').click();
    const filtered=page.waitForResponse(r=>r.url().includes('/episodes?')&&r.url().includes('outcome=no_shot'));
    await page.selectOption('#ts-outcome','no_shot');await filtered;

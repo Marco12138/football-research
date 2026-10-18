@@ -55,11 +55,11 @@ def stage(previous: Path, destination: Path) -> dict:
     transport_path = app/"data/processed/team_style_transport.json"
     transport_path.parent.mkdir(parents=True, exist_ok=True)
     transport_path.write_text(json.dumps(transport, sort_keys=True)+"\n")
-    # Root-level rules apply to Git monorepo uploads as well as CLI staging.
+    # Unanchored artifact rules also match Vercel's Git project-root context.
     root_rules = ROOT.parent/".vercelignore"
     (destination/".vercelignore").write_text(root_rules.read_text()+
-        "\n/football-analytics/outputs/team_style/20261018-leverkusen-style-v1/\n"
-        "/football-analytics/outputs/team_style/*/matches/\n")
+        "\n**/outputs/team_style/20261018-leverkusen-style-v1/**\n"
+        "**/outputs/team_style/*/matches/**\n")
     (destination/".vercel").mkdir()
     shutil.copy2(previous/".vercel/project.json", destination/".vercel/project.json")
     files = {str(p.relative_to(app)): sha(p) for p in sorted(app.rglob("*")) if p.is_file()}
