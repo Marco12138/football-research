@@ -18,8 +18,10 @@ from football_analytics import team_style as ts
 from football_analytics import team_context as tc
 from football_analytics import league_events as le
 from .target_dynamics import cached_json
+from .event_geometry import router as event_geometry_router
 
 router = APIRouter(prefix="/api/football/research/team-style", tags=["team style"])
+router.include_router(event_geometry_router)
 RUN = "20261018-leverkusen-style-v1a"
 EXPORTS = {"report.md", "protocol.md", "manifest.json", "sources.json", "execution_freeze.json",
            "protocol_addendum.md", "match_metrics.csv", "stability.csv", "rolling_prior.csv", "episodes.csv", "data_quality.csv", "evidence_manifest.csv"}

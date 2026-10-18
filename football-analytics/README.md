@@ -1,5 +1,13 @@
 # Football Interaction Analytics Platform
 
+## 事件＋局部几何 · 配对留出实验
+
+[公开实验与16个起点/反例回放](https://football-research-neon.vercel.app/research/team-style?lang=zh-CN#eg-experiment) / [方法、全部边界与复现命令](docs/event-geometry-bridge.md)
+
+固定版本34场清点后，3场UUID失配完整保留并隔离；31场17,717个接球起点进入同一配对评分集。整场留出log-loss：仅事件1.041574、事件＋可见性＋局部几何0.979619；31/31场为正，按原赛程前22/后12切分后有效21场训练、10场测试也同向。可见性对照、少数类失败和4个几何恶化案例同时展示。射门/过人召回只有2.60%，不能称为可靠的完整决策识别，更不用于球商评分。旧模型与私人练习记录不变。
+
+结果：`outputs/event_geometry/20261018-event-geometry-v1a/`。训练依赖通过`pip install -e ".[bridge]"`安装；公网只读冻结结果，不训练。
+
 ## 全德甲事件对照 · IMPECT追加研究
 
 [公开球队画像](https://football-research-neon.vercel.app/research/team-style?lang=zh-CN#le-league) / [方法、许可边界与跨尺度验证路线](docs/impect-league-and-evidence-bridge.md)
