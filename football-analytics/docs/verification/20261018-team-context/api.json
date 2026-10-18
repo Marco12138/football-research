@@ -1,0 +1,40 @@
+{
+  "base": "https://football-research-neon.vercel.app",
+  "run_id": "20261018-leverkusen-context-v2",
+  "summary_exact": true,
+  "examples_exact": 96,
+  "league_rows": 72,
+  "context_rows": 12,
+  "etag_304": true,
+  "exports_exact": [
+    {
+      "file": "context_cells.csv",
+      "sha256": "319acc08f87d182018917d5b6fccadbc6da5370beea612acabf9c362f8710ee3"
+    },
+    {
+      "file": "context_standardization.csv",
+      "sha256": "3827cec8a51d84b3851d18cf6e18569bde64bd5649ebeacc524007a459014e5c"
+    },
+    {
+      "file": "cross_source_audit.csv",
+      "sha256": "0e29a681c1fcb1cb2f3af53bb0ba174c8d34bb4287ec7b3d58dd6cef99463015"
+    },
+    {
+      "file": "feature_cases.csv",
+      "sha256": "46a1aa6c5992ecfab1b4fc455d9568ea5e12ef0f6774c604cf3913c0acc0a276"
+    },
+    {
+      "file": "league_comparison.csv",
+      "sha256": "53b208cf70213a8d724a7f79efe136189a06bbda57df606fe870ec731b602973"
+    },
+    {
+      "file": "prematch_strength.csv",
+      "sha256": "1e8360cf101a1a2ebc0ad4ee406af4f3a69dd5f8f9534e8fd6eb82b104c470f0"
+    },
+    {
+      "file": "selection_audit.csv",
+      "sha256": "7ed96e64b70fee9747fd45b50be48fd627d419d717a68da97e12936dd52ac20d"
+    }
+  ],
+  "writes": 0
+}
