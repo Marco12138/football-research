@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}少数动作诊断与新比赛验证{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/team-style.css"><link rel="stylesheet" href="/static/css/event-geometry.css">{% endblock %}
+{% block content %}
+<section class="workspace-header compact"><div><p class="eyebrow">STATSBOMB · LOCKED MATCH TRANSFER</p><h1>少数动作诊断与新比赛验证</h1><p id="ra-status" role="status">正在读取固定研究批次…</p></div><a href="/research/team-style#eg-experiment">原始31场实验</a></section>
+<nav class="research-tabs"><a href="#ra-labels">标签与样本</a><a href="#ra-priors">频率与模型限制</a><a href="#ra-external">新比赛验证</a><a href="#ra-cases">失败片段</a></nav>
+<section class="content-section" id="ra-labels"><h2>2.60%究竟指什么？</h2><p>它是接球后五秒内首项射门或过人记录的召回，不是所有射门和过人的识别率。原四分类、17,717条评分行和测试集全部保留。</p><div id="ra-kpis" class="eg-kpis"></div>
+<div class="table-wrap"><table><thead><tr><th>原始事件类型</th><th>31场全部动作</th><th>进入共同样本</th><th>正确识别</th><th>召回率</th><th>预测成横回传</th></tr></thead><tbody id="ra-subtypes"></tbody></table></div>
+<p id="ra-label-reading"></p><p>本轮检查的是与供应商记录是否一致，不是人工确认球员意图。接球前提、五秒窗口、同一控球回合及360覆盖限制了可评分总体；带球不自动等于过人。不能把未纳入的动作算成模型漏判。</p></section>
+<section class="content-section" id="ra-priors"><h2>提高召回，会付出什么代价？</h2><p>只调整决策时的训练集类别频率，不重新选择测试集，不改模型概率或默认行为。调整后的数值是代价敏感读数，不是校准概率。</p>
+<div class="table-wrap"><table><thead><tr><th>同一几何模型</th><th>少数类召回</th><th>少数类精确率</th><th>误报率</th><th>预测为少数类</th></tr></thead><tbody id="ra-priors-body"></tbody></table></div>
+<p id="ra-model-reading"></p><p>类别不平衡影响最大概率决策，但不能解释全部错误。训练内与留出表现接近，提示当前输入与线性模型的可分性有限；不能据此证明复杂模型一定有效，也不能把未知意图归因为标签错误。</p>
+<details><summary>全部模型诊断与定义</summary><div class="table-wrap"><table><thead><tr><th>模型信息</th><th>决策口径</th><th>召回率</th><th>精确率</th><th>ROC AUC</th><th>Average precision</th></tr></thead><tbody id="ra-all"></tbody></table></div><p>Average precision的无信息参照为类别频率。训练内结果不当作验证结果。所有合并行指标是描述性统计，不把接球条数当作独立比赛数。</p></details></section>
+<section class="content-section" id="ra-external"><h2>先锁定比赛，再揭晓结果</h2><p>10场未进入已登记设计与案例资料的2024欧洲杯比赛，按日期与ID预选；不按结果替换。用原31场训练、仅训练侧选参。供应商、标签、坐标与筛选规则一致，但国家队赛事不等于德甲。</p><p id="ra-external-reading" class="eg-summary"></p>
+<div class="table-wrap"><table><thead><tr><th>模型信息</th><th>Log-loss ↓</th><th>Brier ↓</th><th>宏F1 ↑</th><th>射门／过人召回</th><th>留出比赛</th></tr></thead><tbody id="ra-external-scores"></tbody></table></div>
+<p id="ra-external-warning" class="eg-note eg-warning"></p><details><summary>锁定的每场结果，包括失败</summary><div class="table-wrap"><table><thead><tr><th>比赛ID</th><th>样本数</th><th>仅事件</th><th>事件＋几何</th><th>配对差</th><th>核验状态</th></tr></thead><tbody id="ra-folds"></tbody></table></div></details>
+<p>结果只支持这个窄任务的外部迁移观察，不是球商、最佳决策或连续轨迹验证。同一国家队多次出现，比赛数不等于独立球队数。没有升级默认模型。</p></section>
+<section class="content-section" id="ra-cases"><h2>先看起点，再揭晓真实动作</h2><p>保留射门漏判、过人漏判、误报和正确例。案例按固定随机规则抽取，属于失败富集诊断，不用于估计普遍有效率。人工复核尚未开展。</p>
+<label class="eg-choice">片段 <select id="eg-case" aria-label="几何实验片段"></select></label><p id="eg-case-meta"></p><p id="eg-error" role="alert" hidden></p>
+<div class="eg-grid"><div><canvas id="eg-pitch" class="eg-canvas" data-api="/api/football/research/rare-actions" aria-label="接球起点与后续真实事件快照"></canvas><div class="eg-legend"><span><i class="eg-dot"></i>起点球队</span><span><i class="eg-dot opponent"></i>对手</span><span><i class="eg-dot actor"></i>当前执行者</span></div>
+<div id="eg-playback" hidden><div class="eg-controls"><button id="eg-prev" title="上一事件" aria-label="上一事件">‹</button><button id="eg-play" title="播放或暂停" aria-label="播放片段">▶</button><button id="eg-next" title="下一事件" aria-label="下一事件">›</button><input id="eg-frame" type="range" min="0" value="0" aria-label="几何片段时间轴"><select id="eg-speed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div></div><p id="eg-now" aria-live="polite"></p><p class="eg-quality">起点球队向右进攻。只切换真实事件快照，不补间，不连接匿名球员；线段只表示当前事件起终点，并非球的连续轨迹。坐标为120×80供应商单位，不是米。</p></div>
+<div><h3>同一起点 · 留出预测</h3><table class="eg-probs"><thead><tr><th>下一记录动作</th><th>仅事件</th><th>＋可见性</th><th>＋几何</th></tr></thead><tbody id="eg-probabilities"></tbody></table><p id="eg-geometry"></p><button id="eg-reveal">揭晓后续</button><p id="eg-outcome" hidden></p><ol id="eg-chain" class="eg-chain" hidden></ol></div></div></section>
+<section class="content-section"><h2>可复查的研究产物</h2><div id="ra-exports" class="entry-actions"></div><p>Data: StatsBomb Open Data · 个人练习记录与人工意见不参与本研究，也不公开。</p></section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/event-geometry.js"></script><script src="/static/js/rare-action.js"></script>{% endblock %}

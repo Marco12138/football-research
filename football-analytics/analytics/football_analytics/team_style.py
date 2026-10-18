@@ -77,7 +77,7 @@ def native_seconds(event: dict) -> float | None:
         return None
 
 
-def normalize(raw: list[dict], match: dict) -> tuple[list[dict], dict]:
+def normalize(raw: list[dict], match: dict, reference_team: str = TEAM) -> tuple[list[dict], dict]:
     """Add strictly pre-event score and dismissal context to provider event data.
 
     Goal and dismissal updates happen after emitting the current event. Own Goal
@@ -85,7 +85,7 @@ def normalize(raw: list[dict], match: dict) -> tuple[list[dict], dict]:
     """
     home = match["home_team"]["home_team_name"]
     away = match["away_team"]["away_team_name"]
-    if TEAM not in {home, away}:
+    if reference_team not in {home, away}:
         raise ValueError("Match does not contain Bayer Leverkusen")
     score = {home: 0, away: 0}
     dismissed: dict[str, set] = {home: set(), away: set()}
@@ -105,7 +105,7 @@ def normalize(raw: list[dict], match: dict) -> tuple[list[dict], dict]:
             quality["unknown_teams"] += 1
             continue
         opponent = away if team == home else home
-        our_opponent = away if home == TEAM else home
+        our_opponent = away if home == reference_team else home
         period, seconds = e.get("period"), native_seconds(e)
         if seconds is None:
             quality["missing_timestamps"] += 1
@@ -121,8 +121,8 @@ def normalize(raw: list[dict], match: dict) -> tuple[list[dict], dict]:
         xg = finite(e.get("shot", {}).get("statsbomb_xg"))
         if typ == "Shot" and xg is None:
             quality["missing_shot_xg"] += 1
-        difference = score[TEAM] - score[our_opponent]
-        number_diff = len(dismissed[our_opponent]) - len(dismissed[TEAM])
+        difference = score[reference_team] - score[our_opponent]
+        number_diff = len(dismissed[our_opponent]) - len(dismissed[reference_team])
         row = {"event_id": eid, "index": e["index"], "period": period, "seconds": seconds,
                "timestamp": e.get("timestamp"), "minute": e.get("minute"), "second": e.get("second"),
                "type": typ, "team": team, "player": e.get("player", {}).get("name"),

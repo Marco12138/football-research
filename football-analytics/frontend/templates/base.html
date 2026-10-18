@@ -6,6 +6,7 @@
   <title>{% block title %}{{ t('site.name') }}{% endblock %}</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e2b429'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial' font-size='11' font-weight='700' fill='%2317232d'%3EFIA%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="stylesheet" href="/static/css/navigation.css">
   {% block head %}{% endblock %}
 </head>
 <body data-i18n-title-key="{% block title_key %}{% endblock %}">
@@ -14,12 +15,16 @@
       <span class="brand-mark">FIA</span>
       <span data-i18n="site.name">{{ t('site.name') }}</span>
     </a>
-    <nav aria-label="{{ t('nav.aria') }}" data-i18n-aria-label="nav.aria">
+    <nav class="primary-nav" aria-label="{{ t('nav.aria') }}" data-i18n-aria-label="nav.aria">
       <a href="/" data-i18n="nav.home">{{ t('nav.home') }}</a>
-      <a href="/datasets" data-i18n="nav.datasets">{{ t('nav.datasets') }}</a>
-      <a href="/research/marking-network" data-i18n="nav.research">{{ t('nav.research') }}</a>
-      <a href="/upload" data-i18n="nav.upload">{{ t('nav.upload') }}</a>
-      <a href="/docs" data-i18n="nav.docs">{{ t('nav.docs') }}</a>
+      <div class="nav-group"><button type="button" aria-expanded="false" aria-controls="nav-data">数据 <span aria-hidden="true">⌄</span></button>
+        <div class="nav-panel" id="nav-data" hidden><a href="/datasets">数据目录与比赛</a><a href="/upload">导入事件或位置数据</a><a href="/#history">已有分析</a><a href="/docs">API 文档</a></div></div>
+      <div class="nav-group"><button type="button" aria-expanded="false" aria-controls="nav-research">研究报告 <span aria-hidden="true">⌄</span></button>
+        <div class="nav-panel" id="nav-research" hidden><a href="/research/rare-actions">少数动作诊断与新比赛验证</a><a href="/research/team-style">球队打法与效率</a><a href="/research/team-style#le-league">同联赛球队对照</a><a href="/research/team-style#eg-experiment">事件信息与局部几何</a><a href="/research/marking-network">盯防网络与人工复核</a></div></div>
+      <div class="nav-group"><button type="button" aria-expanded="false" aria-controls="nav-model">模型与验证 <span aria-hidden="true">⌄</span></button>
+        <div class="nav-panel" id="nav-model" hidden><a href="/research/strong-kinematic-null">强运动学基线</a><a href="/research/strong-kinematic-null#target-dynamics-workspace">目标动力学</a><a href="/research/strong-kinematic-null#target-diagnostics-workspace">参数与环境诊断</a><a href="/research/strong-kinematic-null#temporal-response-workspace">时间响应实验</a><a href="/research/strong-kinematic-null#residual-diagnostics-workspace">残差与交叉拟合</a><a href="/research/strong-kinematic-null#diagnostics-workspace">轨迹与方向误差</a><a href="/research/strong-kinematic-null#clock-audit-workspace">数据时钟审计</a></div></div>
+      <div class="nav-group"><button type="button" aria-expanded="false" aria-controls="nav-replay">互动复盘 <span aria-hidden="true">⌄</span></button>
+        <div class="nav-panel" id="nav-replay" hidden><a href="/research/wide-pressure">边路受压与双人轨迹</a><a href="/research/pressing-lab">逼抢与出球选择</a><a href="/research/player-view">球员第一人称视角</a><a href="/research/decision-game">传球决策小游戏</a></div></div>
     </nav>
     <div class="lang-switch" role="group" aria-label="{{ t('nav.langSwitch') }}">
       <button type="button" data-lang="zh-CN">中文</button>
@@ -42,6 +47,8 @@
   </footer>
   <script>window.I18N_BOOTSTRAP = {{ i18n_payload | safe }};</script>
   <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/content-i18n.js"></script>
+  <script src="/static/js/navigation.js"></script>
   <script src="/static/js/api.js"></script>
   {% block scripts %}{% endblock %}
 </body>

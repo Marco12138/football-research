@@ -1,5 +1,13 @@
 # Football Interaction Analytics Platform
 
+## 2026-10-19：少数动作诊断与直接导航
+
+[中文诊断页](https://football-research-neon.vercel.app/research/rare-actions?lang=zh-CN) / [English diagnostics](https://football-research-neon.vercel.app/research/rare-actions?lang=en)。原31场射门/过人召回仍为17/654；新锁定10场欧洲杯的整体Log loss改善，但少数类仅2/190，不能称为可靠动作识别。
+
+导航现按“数据 / 研究报告 / 模型与验证 / 互动复盘”直接展开，支持悬停、键盘和手机点击。本轮补全球队画像及新诊断的动态英文正文；历史专项长报告的全量翻译仍未完成。12个诊断片段保留失败、反例及独立揭晓，不公开私人意见。
+
+[协议](docs/preregistration/2026-10-19-rare-action-audit.md) / [完整结果、公式与边界](docs/reports/2026-10-19-rare-action-and-navigation.md)。默认模型与旧产物不变。
+
 ## 事件＋局部几何 · 配对留出实验
 
 [公开实验与16个起点/反例回放](https://football-research-neon.vercel.app/research/team-style?lang=zh-CN#eg-experiment) / [方法、全部边界与复现命令](docs/event-geometry-bridge.md)

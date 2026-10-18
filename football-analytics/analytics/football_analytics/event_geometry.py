@@ -132,9 +132,10 @@ def next_label(anchor: dict, later: list[dict], period_end: float, config: Bridg
     return "no_recorded_target", None, None
 
 
-def extract_match(raw: list[dict], snapshots: list[dict], match: dict, config: BridgeConfig) -> tuple[list[dict], list[dict], dict]:
+def extract_match(raw: list[dict], snapshots: list[dict], match: dict, config: BridgeConfig,
+                  reference_team: str = ts.TEAM) -> tuple[list[dict], list[dict], dict]:
     """Audit all receipt candidates and retain identical complete-case rows for every arm."""
-    rows, original_quality = ts.normalize(raw, match)
+    rows, original_quality = ts.normalize(raw, match, reference_team=reference_team)
     frame_ids = [f.get("event_uuid") for f in snapshots]
     events = {e["id"]: e for e in raw}
     orphan = sorted(i for i in frame_ids if i not in events)

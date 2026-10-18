@@ -1,10 +1,11 @@
 /* Immutable, paired out-of-fold predictions and explicitly revealed snapshots. */
 (() => {
   "use strict";
-  const base="/api/football/research/team-style/bridge", $=id=>document.getElementById("eg-"+id);
+  const $=id=>document.getElementById("eg-"+id);
   if(!$("pitch"))return;
+  const base=$("pitch").dataset.api||"/api/football/research/team-style/bridge";
   const names={frequency:"训练动作频率",events:"仅事件 E",events_visibility:"事件＋可见性 E+Q",events_geometry:"事件＋可见性＋局部几何 E+Q+G"};
-  const groups={representative:"训练前抽样",geometry_helps:"几何增益极端例",geometry_hurts:"几何反例"};
+  const groups={representative:"训练前抽样",geometry_helps:"几何增益极端例",geometry_hurts:"几何反例",diagnostic:"诊断片段"};
   const types={"Ball Receipt*":"接球",Pass:"传球",Carry:"带球",Shot:"射门",Dribble:"过人",Pressure:"压迫","Ball Recovery":"夺回",Block:"封堵",Duel:"对抗"};
   let summary,current,chain=[],index=0,timer=null,requestId=0,playing=false;
   const number=(v,n=4)=>v===null||v===undefined?"—":Number(v).toFixed(n);
@@ -49,7 +50,7 @@
     rect(0,0,120,80);line([60,0],[60,80]);ctx.beginPath();ctx.arc(ox+60*s,oy+40*s,9.15*s,0,Math.PI*2);ctx.stroke();
     rect(0,18,18,44);rect(102,18,18,44);rect(0,30,6,20);rect(114,30,6,20);rect(-2,36,2,8);rect(120,36,2,8);
     const e=chain[index],same=e.team===current.origin.team,xy=p=>same?p:[120-p[0],80-p[1]],snap=e.snapshot;
-    ctx.font=`${11*dpr}px system-ui`;ctx.textAlign="left";ctx.fillStyle="#345747";ctx.fillText("起点球队进攻 →",ox,Math.max(14*dpr,oy-8*dpr));
+    ctx.font=`${11*dpr}px system-ui`;ctx.textAlign="left";ctx.fillStyle="#345747";ctx.fillText(window.uiText?.("起点球队进攻 →")||"起点球队进攻 →",ox,Math.max(14*dpr,oy-8*dpr));
     if(snap){
       const polygon=snap.visible_area||[];ctx.beginPath();
       for(let i=0;i<polygon.length;i+=2){const p=xy([polygon[i],polygon[i+1]]);if(i===0)ctx.moveTo(ox+p[0]*s,oy+p[1]*s);else ctx.lineTo(ox+p[0]*s,oy+p[1]*s);}
@@ -90,16 +91,18 @@
       chain=value.chain;index=Math.max(0,chain.findIndex(e=>e.event_id===id));$("frame").max=chain.length-1;
       $("playback").hidden=false;$("outcome").hidden=false;$("chain").hidden=false;
       text("outcome",`真实记录：${summary.class_names[value.label]}；${value.target_outcome||"没有结果字段"}。该例log-loss差 ${number(value.paired_improvement)}，${value.paired_improvement>0?"几何臂更低":"仅事件臂更低"}。`);
+      if(value.diagnostic_group){const labels={missed_shot:'射门漏判',missed_dribble:'过人漏判',false_positive:'少数类误报',true_positive:'少数类正确例',external_miss:'新比赛漏判'};const note=document.createElement('small');note.textContent=' 诊断组：'+(labels[value.diagnostic_group]||value.diagnostic_group);$("outcome").append(note);}
       $("chain").replaceChildren();chain.forEach((e,i)=>{const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.dataset.target=String(e.event_id===value.target_id);b.textContent=`${e.timestamp} · ${types[e.type]||e.type} · ${e.player||"未知"}${e.event_id===value.target_id?" · 目标动作":""}`;b.onclick=()=>{stop();setFrame(i);};li.append(b);$("chain").append(li);});
       text("reveal","已揭晓");setFrame(index);
     }catch(e){if(token===requestId){error(e);$("reveal").disabled=false;}}
   }
-  $("scheme").onchange=scores;$("case").onchange=selectCase;$("reveal").onclick=reveal;
+  if($("scheme"))$("scheme").onchange=scores;$("case").onchange=selectCase;$("reveal").onclick=reveal;
   $("prev").onclick=()=>{stop();setFrame(index-1);};$("next").onclick=()=>{stop();setFrame(index+1);};
   $("frame").oninput=()=>{stop();setFrame(Number($("frame").value));};$("play").onclick=()=>playing?stop():play();
   $("speed").onchange=()=>{if(playing){stop();play();}};new ResizeObserver(draw).observe($("pitch"));document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
   get("").then(value=>{
     summary=value;const g=value.eligibility;
+    if(!g){value.cases.forEach(c=>{const o=document.createElement('option');o.value=c.event_id;o.textContent=`[${groups[c.group]}] ${c.match} · ${c.timestamp} · ${c.player}`;$("case").append(o);});return selectCase();}
     text("status",`${value.run_id} · 样本准入通过；探索支持条件：${value.exploratory_support?"满足（不等于确认性证明）":"未满足，保留失败结果"}。拟合失败折 ${value.failures.length}。`);
     [["可评分比赛",g.matches+"/"+g.audited_matches],["共同接球起点",g.samples.toLocaleString()],["UUID失配隔离",g.unscorable_matches.length+"场"]].forEach(([label,n])=>{const d=document.createElement("div"),s=document.createElement("strong"),l=document.createElement("span");s.textContent=n;l.textContent=label;d.append(s,l);$("kpis").append(d);});
     value.inventory.forEach(r=>row($("inventory"),[r.source+" / "+r.match_id,r.events??"—",r.uuid_join_rate!=null?number(r.uuid_join_rate*100,1)+"% UUID":r.historical_alignment_rate!=null?number(r.historical_alignment_rate*100,1)+"% 历史审计":"不可用",r.quarantined?"UUID失配，整场隔离":r.scorable?r.scorable+"例":r.reason||r.experiment_status||"无评分样本"]));
@@ -107,4 +110,5 @@
     value.cases.filter(c=>c.status==="ready").forEach(c=>{const o=document.createElement("option");o.value=c.event_id;o.textContent=`[${groups[c.group]}] ${c.match} · ${c.timestamp} · ${c.player}`;$("case").append(o);});
     scores();return selectCase();
   }).catch(error);
+  window.addEventListener('i18n:changed',draw);
 })();
