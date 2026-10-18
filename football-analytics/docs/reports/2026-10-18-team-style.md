@@ -62,6 +62,9 @@ python scripts/build_team_style.py --run-id 20261018-leverkusen-style-v1a
 NODE_BINARY=<local-node> MPLCONFIGDIR=/private/tmp/fia-team-style-mpl python -m pytest tests/ -o addopts='' -q -rs
 FOOTBALL_ANALYTICS_PORT=8030 FOOTBALL_ANALYTICS_VAR_DIR=<isolated-qa-dir> python main.py
 node tests/team_style_browser.cjs
+python tests/verify_team_style_public.py https://football-research-neon.vercel.app
+TEST_BASE_URL=https://football-research-neon.vercel.app node tests/team_style_browser.cjs
+TEST_BASE_URL=https://football-research-neon.vercel.app TEST_PUBLIC_READ_ONLY=1 node tests/decision_game_browser.cjs
 ```
 
 测试与部署的最终数量见下方验收追加记录。桌面1440×1000、手机390×844通过34场/12指标/48个展示位置检查；三个主题的反例跳转、播放/暂停、逐事件、分页、下载与非空画布均通过，控制台错误0、页面横向溢出0、写入请求0。首次发布配置261字符超限被测试发现并修复。Vercel自动构建曾超出225MB上限，先保持已验证的手工隔离发布在线，再修复Git路径排除并压缩云端CSV副本；失败构建未替换正式页面。
@@ -85,3 +88,6 @@ node tests/team_style_browser.cjs
 - 首个已验证并提升到正式域名的部署：`dpl_2y7qXtsA2tABnTGw2sxxAnUv15bF`。
 - 正式域名逐一检查34场，分页累计4424条索引与本地冻结产物完全一致；48个展示位置的37个不同事件片段逐字段一致；内容ETag重请求返回304。
 - 旧小游戏在同一发布构建桌面/移动各完成5轮（4轮可评分）；导出、重置、未来信息屏障和WebGL降级通过，私人练习载荷发送为0。
+- 云端无损CSV发布修复提交：`9dd7d58`。GitHub自动构建`dpl_HGAL1zQKAjdpxaUHjvna8BvyJQXt`为Ready，正式域名已指向该构建；不再依赖手工发布才能构建成功。
+- 在该自动构建上重新完成34场全部索引、37个不同片段和6份CSV下载逐字节核对。桌面/手机各显示12指标、34场、48展示位置，画布非空，页面无横向溢出，控制台错误0、写入请求0。再次完成原小游戏桌面/手机、导出、重置、未来信息屏障及WebGL降级检查，私人载荷发送0。
+- 公开验收JSON保存在`docs/verification/20261018-team-style/`，只含公共地址、计数、通过状态及读取时长，不含凭据或个人练习内容。调用首次冷缓存仍可能因官方源网络失败返回明确503；本次正常访问不等于永久可用性保证。
