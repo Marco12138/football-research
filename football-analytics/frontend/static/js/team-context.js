@@ -57,7 +57,7 @@
    const v=el('div',null,'tc-stat');v.append(el('span',r.label),el('strong',f(r.standardized_a)),el('small',`其余17队 ${f(r.standardized_b)} ${r.unit}`),el('small',`差值 ${f(r.difference)}；95%区间 ${r.interval?.map(x=>f(x)).join(' 至 ')||'不可估计'}`),el('small',`参考覆盖${pct(r.reference_coverage)} · 有效抽样${r.valid_bootstrap}/1000`));$('tc-highlights').append(v);
   }
   for(const r of data.context){
-   const tr=el('tr'),td=el('td'),a=el('a',`${r.label} ↗`);a.href='#tc-features';a.onclick=e=>{e.preventDefault();selectFeature(r.metric);};td.append(a);tr.append(td);
+   const tr=el('tr'),td=el('td'),unit=r.unit==='%'?'百分点':r.unit,a=el('a',`${r.label} · ${unit} ↗`);a.href='#tc-features';a.onclick=e=>{e.preventDefault();selectFeature(r.metric);};td.append(a);tr.append(td);
    [f(r.raw_a==null||r.raw_b==null?null:r.raw_a-r.raw_b),f(r.difference),r.interval?.map(x=>f(x)).join(' 至 ')||'不可估计',pct(r.reference_coverage),`${r.valid_bootstrap}/1000`].forEach(v=>tr.append(el('td',v)));$('tc-context-body').append(tr);
   }
   for(const r of data.strengths){const tr=el('tr');[`${r.date} · ${r.team}`,r.prior_games,f(r.shrunk_ppg,3),tiers[r.tier],r.latest_input_date||'无历史'].forEach(v=>tr.append(el('td',v)));$('tc-strength-body').append(tr);}
