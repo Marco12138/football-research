@@ -6,7 +6,7 @@
   <div><p class="eyebrow">BUNDESLIGA · 2023/24 · EVENT DATA</p><h1>勒沃库森 · 球队打法画像</h1><p id="ts-meta" class="muted">正在读取固定版本赛季数据…</p></div>
   <a class="button secondary" href="/api/football/research/team-style/files/report.md">下载研究报告</a>
 </section>
-<nav class="research-tabs" aria-label="赛季画像"><a href="#ts-profile">打法与效率</a><a href="#tc-league">联赛参照</a><a href="#tc-context">赛程与比分</a><a href="#tc-features">逐特征切片</a><a href="#ts-evidence">完整证据</a><a href="#ts-method">数据质量</a></nav>
+<nav class="research-tabs" aria-label="赛季画像"><a href="#ts-profile">打法与效率</a><a href="#le-league">全联赛事件对照</a><a href="#tc-league">比赛统计参照</a><a href="#tc-context">赛程与比分</a><a href="#tc-features">逐特征切片</a><a href="#le-bridge">跨尺度验证</a><a href="#ts-method">数据质量</a></nav>
 <p id="ts-error" role="alert" hidden></p>
 <p id="ts-loading" role="status" hidden>正在核对与加载事件证据，首次打开一场比赛可能需要数秒…</p>
 <section class="content-section" id="ts-profile">
@@ -17,9 +17,28 @@
   <canvas id="ts-trend" aria-label="34场逐场指标与此前比赛参考值"></canvas>
   <p class="muted">灰线为各场开赛前、仅此前比赛的累计值；圆点为该场实际统计。Data: StatsBomb Open Data</p>
 </section>
+<section class="content-section" id="le-league">
+  <div class="section-heading"><div><h2>18队 · 同赛季事件对照</h2><p id="le-status" role="status">正在核对IMPECT全赛季…</p></div><a href="/api/football/research/team-style/league-events/files/report.md">追加报告</a></div>
+  <p class="tc-scope">新口径：18队全部用IMPECT重算。上方StatsBomb画像、下方Football-Data比赛统计均保留，不拼接供应商分母。</p>
+  <label>比较特征 <select id="le-metric" aria-label="全联赛事件特征"></select></label>
+  <div id="le-reading" class="tc-reading"></div>
+  <div class="table-wrap"><table><thead><tr><th>情境</th><th>勒沃库森</th><th>其余17队</th><th>差值</th><th>参考覆盖</th></tr></thead><tbody id="le-comparison"></tbody></table></div>
+  <p id="le-uncertainty" class="muted"></p><p id="le-definition" class="muted"></p>
+  <details><summary>18队原始赛季统计</summary><div class="table-wrap"><table><thead><tr><th>球队</th><th>特征值</th><th>分母</th><th>比赛数</th></tr></thead><tbody id="le-teams"></tbody></table></div></details>
+  <p><a href="#tc-features">查看已有StatsBomb事件切片与相反表现</a> · 切片是同类概念的例子，不冒充IMPECT指标的原始事件证据。</p>
+  <details><summary>哪些完整赛季能取得</summary><div class="table-wrap"><table><thead><tr><th>来源</th><th>赛季</th><th>覆盖</th><th>核验状态</th></tr></thead><tbody id="le-sources"></tbody></table></div></details>
+  <p class="muted">Data: <a href="https://github.com/ImpectAPI/open-data" target="_blank" rel="noopener">IMPECT Open Data</a> <img src="/static/img/impect-logo.svg" alt="IMPECT" width="90" height="24" style="vertical-align:middle;object-fit:contain"> · 原始数据只在本地研究，公开页面仅发布署名的衍生统计。</p>
+  <div class="entry-actions"><a href="/api/football/research/team-style/league-events/files/league_features.csv">18队统计 CSV</a><a href="/api/football/research/team-style/league-events/files/comparisons.csv">全部八项比较 CSV</a><a href="/api/football/research/team-style/league-events/files/protocol.md">计算前探索协议</a></div>
+</section>
+<section class="content-section" id="le-bridge">
+  <h2>把球队习惯与局部判断连接起来</h2>
+  <div class="ts-columns"><div><h3>事件层 · 更多比赛</h3><p>传球方向、推进方式、夺回位置和真实后续动作。球队画像只使用该比赛之前的数据，提供“通常怎样选择”的先验。</p></div><div><h3>位置层 · 更细局面</h3><p>在可对齐的同一事件上补充真实距离、线路净空和运动信息，检验这些局部信息有没有额外解释力。</p></div></div>
+  <p class="tc-scope">下一项实验：事件信息模型 vs 事件信息＋已观测几何，在完全相同的留出比赛上，用真实动作检验。当前仅完成设计，尚未训练。</p>
+  <p class="muted">模型与模型相互同意不等于独立证据。更多事件能扩大已验证任务的应用范围，但不能还原看不见的队员、跑动、真实视线或未选择动作的收益。匿名Metrica球队也不能直接替代勒沃库森。</p>
+</section>
 <section class="content-section" id="tc-league">
   <div class="section-heading"><div><h2>与同联赛球队相比</h2><p id="tc-coverage" class="muted">正在核对联赛覆盖…</p></div><a href="/api/football/research/team-style/context/files/report.md">下载追加报告</a></div>
-  <p class="tc-scope">联赛参照：306场、18队的比赛统计。详细打法：仅勒沃库森34场事件。传球、压迫与xG没有全联赛同口径排名。</p>
+  <p class="tc-scope">旧版参照保留：306场、18队的比赛统计。旧StatsBomb详细画像仍仅本队34场；新增IMPECT事件对照见上方，不提供跨供应商混合排名。</p>
   <div id="tc-highlights" class="tc-highlights"></div>
   <details><summary>展开18队同来源比较</summary><div class="ts-chart-head"><label>比较指标 <select id="tc-league-metric"></select></label><span>主客场 × 赛前对手强度 · 共同情境标准化</span></div>
   <div class="table-wrap"><table><thead><tr><th>球队</th><th>原始值</th><th>标准化值</th><th>其余球队参照</th><th>参考情境覆盖</th></tr></thead><tbody id="tc-league-body"></tbody></table></div>
@@ -56,4 +75,4 @@
 <section class="content-section" id="ts-validation"><h2>前22场画像与后12场实际表现</h2><p class="muted">历史数据探索性时间留出，不是预测准确率。区间按整场重采样，保留全部12项指标。</p><div class="table-wrap"><table><thead><tr><th>指标</th><th>前22场</th><th>后12场</th><th>变化</th><th>差值95%区间</th></tr></thead><tbody id="ts-validation-body"></tbody></table></div></section>
 <section class="content-section" id="ts-method"><h2>定义与数据质量</h2><p id="ts-quality"></p><ul id="ts-limitations"></ul><div class="entry-actions"><a href="/api/football/research/team-style/files/protocol.md">原探索协议</a><a href="/api/football/research/team-style/files/match_metrics.csv">原逐场 CSV</a><a href="/api/football/research/team-style/files/stability.csv">原时间留出 CSV</a><a href="/api/football/research/team-style/files/manifest.json">原版本与哈希</a><a href="/api/football/research/team-style/files/episodes.csv">全部片段 CSV</a><a href="/api/football/research/team-style/context/files/protocol.md">情境追加协议</a><a href="/api/football/research/team-style/context/files/league_comparison.csv">联赛参照 CSV</a><a href="/api/football/research/team-style/context/files/context_standardization.csv">比分强度标准化 CSV</a><a href="/api/football/research/team-style/context/files/feature_cases.csv">逐特征案例 CSV</a><a href="/api/football/research/team-style/context/files/manifest.json">追加版本与哈希</a></div><p>Data: <a href="https://github.com/statsbomb/open-data" target="_blank" rel="noopener">StatsBomb Open Data</a> / <a href="https://football-data.co.uk/germanym.php" target="_blank" rel="noopener">Football-Data.co.uk</a> · 不使用个人练习记录或人工意见。</p></section>
 {% endblock %}
-{% block scripts %}<script src="/static/js/team-style.js"></script><script src="/static/js/team-context.js"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/team-style.js"></script><script src="/static/js/team-context.js"></script><script src="/static/js/league-events.js"></script>{% endblock %}

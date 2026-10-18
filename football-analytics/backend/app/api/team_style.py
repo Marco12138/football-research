@@ -16,6 +16,7 @@ from fastapi.responses import FileResponse, Response
 
 from football_analytics import team_style as ts
 from football_analytics import team_context as tc
+from football_analytics import league_events as le
 from .target_dynamics import cached_json
 
 router = APIRouter(prefix="/api/football/research/team-style", tags=["team style"])
@@ -25,6 +26,41 @@ EXPORTS = {"report.md", "protocol.md", "manifest.json", "sources.json", "executi
 CONTEXT_EXPORTS = {"report.md", "protocol.md", "manifest.json", "execution_freeze.json",
     "league_comparison.csv", "prematch_strength.csv", "cross_source_audit.csv", "context_standardization.csv",
     "context_cells.csv", "feature_cases.csv", "selection_audit.csv"}
+
+
+def league_artifact(request: Request, filename: str) -> bytes:
+    """Verify derived aggregate insights; no raw IMPECT records are served."""
+    base = request.app.state.settings.project_root
+    directory = base/"outputs/team_style"/le.RUN
+    try:
+        manifest = json.loads((directory/"manifest.json").read_text())
+        if manifest["status"] != "completed" or manifest["run_id"] != le.RUN:
+            raise HTTPException(503, "全联赛事件审计尚未完成。")
+        if filename == "manifest.json":
+            return (directory/filename).read_bytes()
+        path = directory/filename
+        raw = path.read_bytes() if path.exists() else gzip.decompress(
+            (base/"data/processed/team_style_exports"/le.RUN/(filename+".gz")).read_bytes())
+        if hashlib.sha256(raw).hexdigest() != manifest["files"].get(filename):
+            raise HTTPException(409, "全联赛统计校验不一致。")
+        return raw
+    except (OSError, ValueError, KeyError, EOFError) as exc:
+        raise HTTPException(404, "该研究产物不存在。") from exc
+
+
+@router.get("/league-events")
+def league_events_summary(request: Request):
+    """Return source-isolated descriptive comparisons and the evidence bridge status."""
+    return cached_json(request, json.loads(league_artifact(request, "summary.json")))
+
+
+@router.get("/league-events/files/{filename}")
+def league_events_export(request: Request, filename: str):
+    """Allow only derived aggregate exports, never supplier event payloads."""
+    if filename not in {"league_features.csv", "comparisons.csv", "report.md", "protocol.md", "manifest.json"}:
+        raise HTTPException(404, "仅开放衍生统计；不提供供应商原始数据。")
+    return Response(league_artifact(request, filename), media_type="text/csv" if filename.endswith(".csv") else "text/plain",
+        headers={"Cache-Control": "no-cache", "Content-Disposition": f'attachment; filename="{filename}"'})
 
 
 def context_artifact(request: Request, filename: str) -> bytes:

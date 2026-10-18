@@ -1,5 +1,20 @@
 # Football Interaction Analytics Platform
 
+## 全德甲事件对照 · IMPECT追加研究
+
+[公开球队画像](https://football-research-neon.vercel.app/research/team-style?lang=zh-CN#le-league) / [方法、许可边界与跨尺度验证路线](docs/impect-league-and-evidence-bridge.md)
+
+已核实并在本地读取IMPECT官方2023/24德甲306场、18队各34场、939,200条事件。八项特征在IMPECT内部统一重算，不与StatsBomb数值拼接。事件前比分、主客场、严格赛前对手积分率标准化后，短传倾向与较靠前的夺回位置仍有描述性差异；边路入三区和射门距离区间含零。所有八项仍未满足预设展示稳定性条件：有效重采样548–619/1000，后段共同支持约32%–35%，不可声称已确认独有打法。
+
+原StatsBomb96个特征案例位置、失败与反例、旧模型均保留。IMPECT原始文件不上传GitHub或公网，只发布署名衍生统计；原数据请从[官方仓库](https://github.com/ImpectAPI/open-data)取得并遵守其许可。新跨尺度路线是设计，不报告新的训练或预测成绩。
+
+```bash
+python scripts/download_impect_open.py
+python scripts/build_league_events.py  # 拒绝覆盖已经存在的批次
+python -m pytest tests/test_league_events.py
+FOOTBALL_ANALYTICS_PORT=8034 python main.py
+```
+
 ## 对手强度、联赛参照与逐特征切片 · v2
 
 [公开画像](https://football-research-neon.vercel.app/research/team-style?lang=zh-CN) / [方法与复现](docs/team-context-v2.md) / [本轮记录](docs/reports/2026-10-18-team-context.md)
@@ -8,7 +23,7 @@
 
 十二项各有前后阶段A/B案例，共96个展示位置、61段不同事件切片；点击指标可看原生坐标动画、相关动作高亮、完整失败与反例。全部来自已冻结34场，不补造无球位置。原画像与旧模型保持不变，私人练习记录不发布。
 
-目前联赛参照中标准化每场射门17.97、其余球队13.34；被射门8.58、参照13.93。事件层十二项前后变化区间均包含零；参考情境覆盖65.8%–72.8%，不可计算重采样205/1000。两个来源本队射门数仅14/34场相同，绝不混算。全联赛没有逐事件比分或全队事件数据，不能宣称已确认勒沃库森独有的压迫/传递风格。
+原v2联赛参照中标准化每场射门17.97、其余球队13.34；被射门8.58、参照13.93。事件层十二项前后变化区间均包含零；参考情境覆盖65.8%–72.8%，不可计算重采样205/1000。两个来源本队射门数仅14/34场相同，绝不混算。该批StatsBomb/Football-Data组合没有全联赛逐事件数据；本轮独立追加的IMPECT对照不改写这些冻结结果。
 
 ```bash
 # 依赖已冻结的34场v1a包与方法文档中的两个公开CSV/说明缓存
