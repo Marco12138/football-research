@@ -1,5 +1,22 @@
 # Football Interaction Analytics Platform
 
+## 对手强度、联赛参照与逐特征切片 · v2
+
+[公开画像](https://football-research-neon.vercel.app/research/team-style?lang=zh-CN) / [方法与复现](docs/team-context-v2.md) / [本轮记录](docs/reports/2026-10-18-team-context.md)
+
+新增Football-Data同一来源306场、18队的四项赛程标准化参照；StatsBomb十二项详细特征独立做事件前比分与赛前对手强度标准化。对手强度只读取开赛前日期的结果，不用最终排名。不是消除全部混杂或独有打法证明。
+
+十二项各有前后阶段A/B案例，共96个展示位置、61段不同事件切片；点击指标可看原生坐标动画、相关动作高亮、完整失败与反例。全部来自已冻结34场，不补造无球位置。原画像与旧模型保持不变，私人练习记录不发布。
+
+目前联赛参照中标准化每场射门17.97、其余球队13.34；被射门8.58、参照13.93。事件层十二项前后变化区间均包含零；参考情境覆盖65.8%–72.8%，不可计算重采样205/1000。两个来源本队射门数仅14/34场相同，绝不混算。全联赛没有逐事件比分或全队事件数据，不能宣称已确认勒沃库森独有的压迫/传递风格。
+
+```bash
+# 依赖已冻结的34场v1a包与方法文档中的两个公开CSV/说明缓存
+python scripts/build_team_context.py --run-id <new-run-id>
+python -m pytest tests/test_team_context.py -o addopts='' -q
+FOOTBALL_ANALYTICS_PORT=8032 python main.py
+```
+
 ## 勒沃库森34场打法画像 · 2026-10-18
 
 [球队打法画像](https://football-research-neon.vercel.app/research/team-style?lang=zh-CN) / [定义、公式与复现说明](docs/team-style-v1.md)
@@ -14,7 +31,7 @@ python -m pytest tests/test_team_style.py
 FOOTBALL_ANALYTICS_PORT=8030 python main.py
 ```
 
-固定官方数据版本、追加协议和源文件哈希保存在`outputs/team_style/20261018-leverkusen-style-v1a/`。首次运行需网络，后续复用校验过的本地缓存；拒绝覆盖已有批次。公网只读，不访问或发布个人练习记录。当前没有对手强弱校正、官方控球时长、连续tracking或阵型流动性结论。
+固定官方数据版本、追加协议和源文件哈希保存在`outputs/team_style/20261018-leverkusen-style-v1a/`。首次运行需网络，后续复用校验过的本地缓存；拒绝覆盖已有批次。公网只读，不访问或发布个人练习记录。v1不含对手强弱校正，后续v2独立追加；没有官方控球时长、连续tracking或阵型流动性结论。
 
 ## 决策小游戏
 

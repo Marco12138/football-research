@@ -15,12 +15,68 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import FileResponse, Response
 
 from football_analytics import team_style as ts
+from football_analytics import team_context as tc
 from .target_dynamics import cached_json
 
 router = APIRouter(prefix="/api/football/research/team-style", tags=["team style"])
 RUN = "20261018-leverkusen-style-v1a"
 EXPORTS = {"report.md", "protocol.md", "manifest.json", "sources.json", "execution_freeze.json",
            "protocol_addendum.md", "match_metrics.csv", "stability.csv", "rolling_prior.csv", "episodes.csv", "data_quality.csv", "evidence_manifest.csv"}
+CONTEXT_EXPORTS = {"report.md", "protocol.md", "manifest.json", "execution_freeze.json",
+    "league_comparison.csv", "prematch_strength.csv", "cross_source_audit.csv", "context_standardization.csv",
+    "context_cells.csv", "feature_cases.csv", "selection_audit.csv"}
+
+
+def context_artifact(request: Request, filename: str) -> bytes:
+    """Serve only the explicit additive context release and verify content hashes."""
+    base = request.app.state.settings.project_root
+    directory = Path(os.getenv("FOOTBALL_TEAM_CONTEXT_DIR", str(base/"outputs/team_style"/tc.RUN)))
+    try:
+        manifest = json.loads((directory/"manifest.json").read_text())
+        if manifest["status"] != "completed" or manifest["run_id"] != tc.RUN:
+            raise HTTPException(503, "情境比较尚未完成。")
+        if filename == "manifest.json":
+            return (directory/filename).read_bytes()
+        path = directory/filename
+        raw = path.read_bytes() if path.exists() else gzip.decompress(
+            (base/"data/processed/team_style_exports"/tc.RUN/(filename+".gz")).read_bytes())
+        if hashlib.sha256(raw).hexdigest() != manifest["files"].get(filename):
+            raise HTTPException(409, "情境比较校验不一致，暂停展示。")
+        return raw
+    except (OSError, ValueError, KeyError, EOFError) as exc:
+        raise HTTPException(404, "情境比较产物不存在。") from exc
+
+
+@router.get("/context")
+def context_summary(request: Request):
+    """Separate full-league match totals from team-only event comparisons."""
+    return cached_json(request, json.loads(context_artifact(request, "summary.json")))
+
+
+@router.get("/context/cases/{case_id}")
+def feature_case(request: Request, case_id: str):
+    """Resolve only frozen per-feature cases to unchanged native event records."""
+    cases = json.loads(context_artifact(request, "cases.json"))
+    if case_id not in cases:
+        raise HTTPException(404, "未知特征片段。")
+    item = cases[case_id]
+    package = match_package(request, item["match"]["match_id"])
+    events = [e for e in package["events"] if e["period"] == item["period"]
+              and item["index"] <= e["index"] <= item["end_index"]]
+    if len(events) != item["event_count"] or not set(item["focus_ids"]) <= {e["event_id"] for e in events}:
+        raise HTTPException(409, "片段事件与冻结清单不符。")
+    return cached_json(request, {"run_id": tc.RUN, "version": tc.VERSION, "source_commit": ts.SOURCE_COMMIT,
+        "match": package["match"], "case": item, "events": events, "data_mode": "event_sequence",
+        "is_interpolated": False, "limitation": item["limitation"]})
+
+
+@router.get("/context/files/{filename}")
+def context_download(request: Request, filename: str):
+    """Export derived context tables, never raw uploads or personal opinions."""
+    if filename not in CONTEXT_EXPORTS:
+        raise HTTPException(404, "不支持的下载。")
+    return Response(context_artifact(request, filename), media_type="text/csv" if filename.endswith(".csv") else "text/plain",
+        headers={"Cache-Control": "no-cache", "Content-Disposition": f'attachment; filename="{filename}"'})
 
 
 def root(request: Request) -> Path:
