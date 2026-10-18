@@ -12,7 +12,7 @@ from tempfile import NamedTemporaryFile
 import requests
 
 from fastapi import APIRouter, HTTPException, Query, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 
 from football_analytics import team_style as ts
 from .target_dynamics import cached_json
@@ -35,11 +35,18 @@ def verified(request: Request, relative: str) -> bytes:
         manifest = json.loads((path/"manifest.json").read_text())
         if manifest["status"] != "completed":
             raise HTTPException(503, "画像尚未完成。")
-        raw = (path/relative).read_bytes()
+        artifact = path/relative
+        if artifact.exists():
+            raw = artifact.read_bytes()
+        elif relative.endswith(".csv") and relative in EXPORTS:
+            packed = request.app.state.settings.project_root/"data/processed/team_style_exports"/RUN/(relative+".gz")
+            raw = gzip.decompress(packed.read_bytes())
+        else:
+            raise HTTPException(404, "画像或比赛证据不存在。")
         if hashlib.sha256(raw).hexdigest() != manifest["files"].get(relative):
             raise HTTPException(409, "画像数据校验不一致，暂停展示。")
         return raw
-    except (OSError, ValueError, KeyError) as exc:
+    except (OSError, ValueError, KeyError, EOFError) as exc:
         raise HTTPException(404, "画像或比赛证据不存在。") from exc
 
 
@@ -127,5 +134,8 @@ def download(request: Request, filename: str):
     if filename not in EXPORTS:
         raise HTTPException(404, "不支持的下载。")
     if filename != "manifest.json":
-        verified(request, filename)
+        content = verified(request, filename)
+        if filename.endswith(".csv"):
+            return Response(content, media_type="text/csv", headers={"Cache-Control": "no-cache",
+                "Content-Disposition": f'attachment; filename="{filename}"'})
     return FileResponse(root(request)/filename, filename=filename, headers={"Cache-Control": "no-cache"})

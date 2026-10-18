@@ -52,9 +52,15 @@ def verify(base: str, cookies: Path | None, output: Path) -> dict:
             assert result[key] == value
     response = session.get(prefix, timeout=90)
     assert session.get(prefix, headers={"If-None-Match": response.headers["etag"]}, timeout=90).status_code == 304
+    exports = []
+    for path in sorted(root.glob("*.csv")):
+        response = session.get(prefix+"/files/"+path.name, timeout=90)
+        response.raise_for_status()
+        assert response.content == path.read_bytes()
+        exports.append(path.name)
     report = {"base": base, "matches": 34, "episodes": checked, "example_slots": len(expected["examples"]),
               "unique_examples": len({e["case_id"] for e in expected["examples"]}), "content_cache": 304,
-              "private_writes": 0, "match_load_times": timings, "status": "passed"}
+              "private_writes": 0, "exact_csv_exports": exports, "match_load_times": timings, "status": "passed"}
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2)+"\n")
     return report

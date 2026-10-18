@@ -55,11 +55,16 @@ def stage(previous: Path, destination: Path) -> dict:
     transport_path = app/"data/processed/team_style_transport.json"
     transport_path.parent.mkdir(parents=True, exist_ok=True)
     transport_path.write_text(json.dumps(transport, sort_keys=True)+"\n")
+    export_dir = app/"data/processed/team_style_exports"/RUNS[-1]
+    export_dir.mkdir(parents=True, exist_ok=True)
+    for path in sorted((app/"outputs/team_style"/RUNS[-1]).glob("*.csv")):
+        (export_dir/(path.name+".gz")).write_bytes(gzip.compress(path.read_bytes(), mtime=0))
     # Unanchored artifact rules also match Vercel's Git project-root context.
     root_rules = ROOT.parent/".vercelignore"
     (destination/".vercelignore").write_text(root_rules.read_text()+
         "\n**/outputs/team_style/20261018-leverkusen-style-v1/**\n"
-        "**/outputs/team_style/*/matches/**\n")
+        "**/outputs/team_style/*/matches/**\n"
+        "**/outputs/team_style/*/*.csv\n")
     (destination/".vercel").mkdir()
     shutil.copy2(previous/".vercel/project.json", destination/".vercel/project.json")
     files = {str(p.relative_to(app)): sha(p) for p in sorted(app.rglob("*")) if p.is_file()}

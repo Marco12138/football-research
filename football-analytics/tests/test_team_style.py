@@ -192,6 +192,26 @@ def test_tampered_publication_fails_closed(tmp_path: Path, monkeypatch, client: 
     assert client.get("/api/football/research/team-style").status_code == 409
 
 
+def test_compressed_cloud_exports_preserve_frozen_bytes(tmp_path: Path, monkeypatch) -> None:
+    """CSV transport compression must not alter downloads or bypass manifest hashes."""
+    data = b"case_id,value\r\nexample,1\r\n"
+    root = tmp_path/"run"; root.mkdir()
+    (root/"manifest.json").write_text(json.dumps({"status": "completed", "files": {
+        "episodes.csv": hashlib.sha256(data).hexdigest()}}))
+    exports = tmp_path/"data/processed/team_style_exports"/api.RUN
+    exports.mkdir(parents=True)
+    packed = exports/"episodes.csv.gz"; packed.write_bytes(gzip.compress(data, mtime=0))
+    app = FastAPI(); app.include_router(api.router)
+    app.state.settings = SimpleNamespace(project_root=tmp_path)
+    monkeypatch.setenv("FOOTBALL_TEAM_STYLE_DIR", str(root))
+    with TestClient(app) as client:
+        response = client.get("/api/football/research/team-style/files/episodes.csv")
+        assert response.status_code == 200 and response.content == data
+        assert 'filename="episodes.csv"' in response.headers["content-disposition"]
+        packed.write_bytes(gzip.compress(b"changed"))
+        assert client.get("/api/football/research/team-style/files/episodes.csv").status_code == 409
+
+
 def test_cloud_rebuild_checks_source_and_semantics_then_caches(tmp_path: Path, monkeypatch, published: dict) -> None:
     """An excluded cloud payload is restored only when both hash layers agree."""
     mid = published["matches"][0]["match_id"]
