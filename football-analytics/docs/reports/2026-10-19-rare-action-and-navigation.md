@@ -131,3 +131,7 @@ E相对G的等比赛配对Log loss差为0.076107，按整场重采样2,000次、
 下一步先人工复核射门/过人漏判及标签覆盖，确认是否应拆成独立任务；如改标签或阈值，另立协议并另找留出数据。继续完善历史专项页翻译，不以自动机器翻译改写原研究结论。
 
 English summary: the original rare-action recall is 17/654 (2.60%). Raw-record checks found no mechanical mismatch, but do not validate intent. Training-prior adjustment raises recall to 53.52% while precision drops to 11.78%. On ten locked Euro 2024 matches, geometry improves equal-match log loss from 1.0480 to 0.9719, yet rare-action recall is only 2/190 (1.05%). All failures remain published; defaults and personal records are unchanged.
+
+### 发布追加记录
+
+已同步GitHub main（功能提交`f87d807`）并将验收后的构建`dpl_D8oX5rJ2fjTN6MJRFVPybiyQSTVw`切换到正式域名。公网12例、中英文、桌面/手机无登录验证通过；原16例与3D小游戏在最终构建回归通过。隔离发布仓库466项测试通过，当前工作区519项通过；47份冻结产物哈希不变。详见[发布与隐私验收记录](../releases/2026-10-19-rare-action-public.md)。
