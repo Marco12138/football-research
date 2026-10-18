@@ -52,6 +52,14 @@ IMPECT全季标准化差（本队减其他队）：向前传球-4.06pp、平均�
 
 `python tests/verify_league_events_public.py <deployment> --cookie <local-cookie-jar>`核对306场/939,200事件、144队伍指标行；五个导出文件逐字节一致、两个旧summary逐字节一致、ETag返回304、三个非许可下载路径返回404。认证cookie仅供本地验收，不随代码或产物发布。
 
+### 正式发布复查（2026-10-18）
+
+实现提交`27c1188`已推送到`Marco12138/football-research`的`main`。正式域名`https://football-research-neon.vercel.app/research/team-style?lang=zh-CN#le-league`绑定生产构建`dpl_HiLDZZJ6fscyqcxQGstJk5UCZb3J`，状态READY；FastAPI函数55.28MB。公网重复执行上述API核对全部通过，桌面1440×1000与手机390×844的八项切换、18队表格、导出和旧反例回放全部通过，控制台错误0、写请求0。
+
+构建仍提示未获取部分旧Git子模块，但本次功能不依赖这些目录；没有删除或更改子模块。构建自动优化依赖后成功。仅查询本部署最近10分钟错误日志，返回“No logs found”，不将其表述为持续监控或全站无故障保证。原始IMPECT文件、认证状态、私人练习和评价记录均未进入发布白名单。
+
+另以`TEST_PUBLIC_READ_ONLY=1 node tests/decision_game_browser.cjs`回归正式域名的旧小游戏：桌面及手机各5回合、4次可评分选择、未来隔离、辅助观看、导出、重置与无WebGL回退通过；个人意见/练习载荷发送0，控制台错误0。测试练习仅存在隔离浏览器，并在流程末清除，未写正式评价库。
+
 ## 五、本次没有做什么
 
 - 未训练新的动作/线路预测器，没有把模型间一致当真实标签；桥接仍待匹配集和时点审计。
