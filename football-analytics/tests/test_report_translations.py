@@ -104,3 +104,10 @@ def test_historical_failure_and_pending_review_boundaries() -> None:
     assert "all are pending" in (PUBLISHED / "en/wide-pressure.md").read_text()
     assert "not a prediction upper bound" in (PUBLISHED / "en/target-diagnostics.md").read_text()
     assert "historical report: **passed**" in (PUBLISHED / "en/skillcorner-phase2.md").read_text()
+
+
+def test_vercel_report_inclusion_length() -> None:
+    """Keep the runtime publication pattern within Vercel's schema limit."""
+    pattern = json.loads((ROOT / "vercel.json").read_text())["functions"]["api/index.py"]["includeFiles"]
+    assert len(pattern) <= 256
+    assert "**/report.md" in pattern and "evaluation/{latest.*,*.md}" in pattern
