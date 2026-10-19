@@ -111,3 +111,22 @@ def test_vercel_report_inclusion_length() -> None:
     pattern = json.loads((ROOT / "vercel.json").read_text())["functions"]["api/index.py"]["includeFiles"]
     assert len(pattern) <= 256
     assert "**/report.md" in pattern and "evaluation/{latest.*,*.md}" in pattern
+
+
+def test_historical_report_only_publication_exception() -> None:
+    """The old run exposes one frozen report, not excluded tables or match files."""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    try:
+        from prepare_report_translation_release import historical_report_exception
+        expected = historical_report_exception("football-analytics/")
+        assert expected.splitlines() == [
+            "!/football-analytics/outputs/team_style/20261018-leverkusen-style-v1/",
+            "/football-analytics/outputs/team_style/20261018-leverkusen-style-v1/*",
+            "!/football-analytics/outputs/team_style/20261018-leverkusen-style-v1/report.md",
+        ]
+        rules = (ROOT / ".vercelignore").read_text().splitlines()
+        assert rules[-3:] == [line.lstrip("/").replace("!/", "!")
+                              for line in historical_report_exception().splitlines()]
+    finally:
+        sys.path.pop(0)

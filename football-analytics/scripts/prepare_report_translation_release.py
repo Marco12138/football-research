@@ -11,7 +11,7 @@ from prepare_research_i18n_release import sha
 
 ROOT = Path(__file__).resolve().parents[1]
 CHANGES = (
-    "backend/app/api/report_translations.py", "backend/app/main.py", "vercel.json",
+    "backend/app/api/report_translations.py", "backend/app/main.py", "vercel.json", ".vercelignore",
     "frontend/templates/base.html", "frontend/templates/strong_null_research.html",
     "frontend/static/js/report-downloads.js", "frontend/static/css/report-downloads.css",
     "frontend/static/i18n/research.json", "frontend/static/research-reports/manifest.json",
@@ -51,7 +51,9 @@ def stage(previous: Path, destination: Path) -> dict:
         if name.startswith(("analytics/", "outputs/", "data/")):
             raise ValueError("Frozen research cannot be overwritten")
         copy(ROOT / name, name)
-    shutil.copy2(previous / ".vercelignore", destination / ".vercelignore")
+    root_ignore = (previous / ".vercelignore").read_text()
+    root_ignore += "\n" + historical_report_exception("football-analytics/")
+    (destination / ".vercelignore").write_text(root_ignore)
     (destination / ".vercel").mkdir()
     shutil.copy2(previous / ".vercel/project.json", destination / ".vercel/project.json")
     files = {str(p.relative_to(app)): sha(p) for p in sorted(app.rglob("*")) if p.is_file()}
@@ -63,6 +65,12 @@ def stage(previous: Path, destination: Path) -> dict:
                "translated_reports": len(translations["reports"]), "personal_records": "excluded", "new_data_batches": []}
     (destination / "release-manifest.json").write_text(json.dumps(receipt, indent=2) + "\n")
     return {k: v for k, v in receipt.items() if k not in {"files", "changed_whitelist"}}
+
+
+def historical_report_exception(prefix: str = "") -> str:
+    """Publish the historical report only, keeping its data directory excluded."""
+    directory = prefix + "outputs/team_style/20261018-leverkusen-style-v1"
+    return f"!/{directory}/\n/{directory}/*\n!/{directory}/report.md\n"
 
 
 if __name__ == "__main__":
