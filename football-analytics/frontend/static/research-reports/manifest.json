@@ -1,0 +1,223 @@
+{
+  "version": "20261019-report-translations-v1",
+  "reports": [
+    {
+      "id": "target-feasibility",
+      "title_en": "Strong-baseline closeout and target-point feasibility",
+      "title_zh": "强基线收尾与目标点可行性",
+      "source": "outputs/target_dynamics/20260915-target-feasibility-v1/report.md",
+      "aliases": [
+        "/api/football/evaluation/target-dynamics/20260915-target-feasibility-v1/files/report.md"
+      ],
+      "source_sha256": "1b0e66a84fff69c65c49968085e2bc330a29c70d12505476d9dde50569cd9824",
+      "english_sha256": "d6b10664e1d2226c6a387eea0ad344de3302638f41c50ff3ad6c7fda6ea806c0",
+      "english": "en/target-feasibility.md"
+    },
+    {
+      "id": "target-diagnostics",
+      "title_en": "Target-dynamics diagnostics",
+      "title_zh": "目标动力学诊断",
+      "source": "outputs/target_diagnostics/20260916-target-diagnostics-v1b/report.md",
+      "aliases": [
+        "/api/football/evaluation/target-diagnostics/20260916-target-diagnostics-v1b/files/report.md"
+      ],
+      "source_sha256": "25cc34d9b44e3e22ed90e44c182acd2ed7a95a4a4070fdd89bccfd1bc53e0168",
+      "english_sha256": "50cf47ccd27f37510a59329766ed66c6fc356e7d0949793920a7351b3fcf77cf",
+      "english": "en/target-diagnostics.md"
+    },
+    {
+      "id": "temporal-response",
+      "title_en": "Temporal response and off-ball eligibility",
+      "title_zh": "时间响应与无球资格诊断",
+      "source": "outputs/temporal_diagnostics/20260919-temporal-response-v1/report.md",
+      "aliases": [
+        "/api/football/evaluation/temporal-response/20260919-temporal-response-v1/files/report.md"
+      ],
+      "source_sha256": "d52f3321d8fef20157b1137741f61258a5f027aba5d7866e695bc6dfde1d5584",
+      "english_sha256": "267e958a825a11911fc71f4547ce2e87c83f6afc06b57548a0b366cf3591af97",
+      "english": "en/temporal-response.md"
+    },
+    {
+      "id": "residual-crossfit",
+      "title_en": "Residual cross-fitting and off-ball review",
+      "title_zh": "残差交叉拟合与无球复核",
+      "source": "outputs/residual_diagnostics/20260919-residual-crossfit-v1/report.md",
+      "aliases": [
+        "/api/football/evaluation/residual-diagnostics/20260919-residual-crossfit-v1/files/report.md"
+      ],
+      "source_sha256": "601dbf7a09f9791d47549f9023cc494f9dd5a793517d2b8bc4375064e62a8b89",
+      "english_sha256": "2cd44db9cb8251be4e198081e66f941173ccb683c6a3d3c6069ed5453350ca4e",
+      "english": "en/residual-crossfit.md"
+    },
+    {
+      "id": "cover-ratio",
+      "title_en": "S1 review design and S2 cover-point ratio",
+      "title_zh": "S1复核设计与S2保护点比例",
+      "source": "outputs/residual_diagnostics/20260921-cover-ratio-v1/report.md",
+      "aliases": [
+        "/api/football/evaluation/residual-diagnostics/20260921-cover-ratio-v1/files/report.md"
+      ],
+      "source_sha256": "33f8c9703211b62438f6935e9f35b724f3c09e4ac7ebdc94779eb8fdb28757a5",
+      "english_sha256": "4e8c31c14d02bdcc5bc82704c7bc6fefc5ea9b2b8eeb6b3006f3fc0f38f09adf",
+      "english": "en/cover-ratio.md"
+    },
+    {
+      "id": "clock-audit",
+      "title_en": "SkillCorner clock semantics and denominator audit",
+      "title_zh": "SkillCorner时间语义与分母审计",
+      "source": "outputs/skillcorner_clock_audit/20260922-clock-semantics-v1/report.md",
+      "aliases": [
+        "/api/football/evaluation/clock-audit/20260922-clock-semantics-v1/exports/report.md"
+      ],
+      "source_sha256": "69e01ae687d0f1b4cc974a21e166af9cec2bd1da455af8c19ec21d235645ce19",
+      "english_sha256": "b120ae6537b49f2e41c019f7966575166aa829698f6eef74640406bc6d15e865",
+      "english": "en/clock-audit.md"
+    },
+    {
+      "id": "research-diagnostics",
+      "title_en": "Directional errors, reconstruction, and player cases",
+      "title_zh": "方向误差、重建与单球员案例",
+      "source": "outputs/research_diagnostics/20260914-diagnostics-v1a/report.md",
+      "aliases": [
+        "/api/football/research-diagnostics/20260914-diagnostics-v1a/files/report.md"
+      ],
+      "source_sha256": "83300f3e2c21989e5cc08673dee28b2876aea5b75b368eb417b18c5d170959a2",
+      "english_sha256": "a813576f7286379365ed6b9729e83e93f4d1159c805a20a759c0c27b57f22a55",
+      "english": "en/research-diagnostics.md"
+    },
+    {
+      "id": "marking-network",
+      "title_en": "Marking networks and threshold sensitivity",
+      "title_zh": "盯防网络与阈值敏感性",
+      "source": "outputs/marking_network/report.md",
+      "aliases": [],
+      "source_sha256": "2e25fc16b0ba454d3669f35b728df08365b5cbecbc7b4f9242d49c9ba8c19c8f",
+      "english_sha256": "786691d16adf1192b9a5de70f71ba778a2e92068b25d8bac501307130c2c92d9",
+      "english": "en/marking-network.md"
+    },
+    {
+      "id": "wide-pressure",
+      "title_en": "Wide-area possession under pressure: Stage 1",
+      "title_zh": "边路受压持球决策：第一阶段",
+      "source": "outputs/wide_pressure/20260928-wide-pressure-v1a/report.md",
+      "aliases": [
+        "/api/football/research/wide-pressure/20260928-wide-pressure-v1a/files/report.md"
+      ],
+      "source_sha256": "20f33ada9d485b4069c9fcd90a060882e131c22cbf6ec4e0a883068ac5168e9f",
+      "english_sha256": "b8e6b0d80dd3f320bb176c35a0296cda7b65d9364027768e062269d5a787904a",
+      "english": "en/wide-pressure.md"
+    },
+    {
+      "id": "pressing-method",
+      "title_en": "Dynamic pressing lanes: assumptions and formulas",
+      "title_zh": "动态逼抢线路：计算假设与公式",
+      "source": "outputs/pressing_lab/public-20261012-dynamic-v1/method.md",
+      "aliases": [
+        "/api/football/research/pressing-lab/method"
+      ],
+      "source_sha256": "76f85c0a526d4116ca2442d492db9d89ba28e4091371d88f99f8d48c4d423060",
+      "english_sha256": "9943eb9aeeaead59871875b0a65791abe0e1e3d2cdc289a401c4d886104446e2",
+      "english": "en/pressing-method.md"
+    },
+    {
+      "id": "leverkusen-style-v1",
+      "title_en": "Leverkusen style and efficiency: original v1",
+      "title_zh": "勒沃库森风格与效率：原始v1",
+      "source": "outputs/team_style/20261018-leverkusen-style-v1/report.md",
+      "aliases": [],
+      "source_sha256": "452c138d048a62c9d38f7d902013f5de05924621180d4d1a600f134e4e171067",
+      "english_sha256": "a6f79c9c17027c3f7596efe77615736b5a764e1523d1e82ae0588871c5726f17",
+      "english": "en/leverkusen-style-v1.md"
+    },
+    {
+      "id": "leverkusen-style-v1a",
+      "title_en": "Leverkusen style and efficiency: v1a",
+      "title_zh": "勒沃库森风格与效率：v1a",
+      "source": "outputs/team_style/20261018-leverkusen-style-v1a/report.md",
+      "aliases": [
+        "/api/football/research/team-style/files/report.md"
+      ],
+      "source_sha256": "f0d2c2441b726b0cfa9319a088e1ae898898c119a9bdc1fc7b2dd03b5ea2c1a3",
+      "english_sha256": "0567a894c812a9b8b9c73b358b00488e8c14601f58cf2570254e336193c2d268",
+      "english": "en/leverkusen-style-v1a.md"
+    },
+    {
+      "id": "leverkusen-context",
+      "title_en": "Schedule context and feature-level evidence",
+      "title_zh": "赛程情境与逐特征证据",
+      "source": "outputs/team_style/20261018-leverkusen-context-v2/report.md",
+      "aliases": [
+        "/api/football/research/team-style/context/files/report.md"
+      ],
+      "source_sha256": "c3b095aa4cd7b6ff6f47c8a253d5bcbc2556eba917878e0081e998d53d75558b",
+      "english_sha256": "90ab9d57da287c63ff6655f53ec233c992449c1c6bc6e751ed02589a1862017a",
+      "english": "en/leverkusen-context.md"
+    },
+    {
+      "id": "impect-league",
+      "title_en": "Same-season, full-league event comparison",
+      "title_zh": "同赛季全联赛事件比较",
+      "source": "outputs/team_style/20261018-impect-league-v1/report.md",
+      "aliases": [
+        "/api/football/research/team-style/league-events/files/report.md"
+      ],
+      "source_sha256": "67cc81001f49bcc4f236b7b491d182c314f77e5fc3b7a0632a87a08f19f5903b",
+      "english_sha256": "a2e162f1e2b6c81c42cfb3c7d7e4a1fcc8074ab631928f02a1917a1ce18ea8f2",
+      "english": "en/impect-league.md"
+    },
+    {
+      "id": "event-geometry",
+      "title_en": "Event information and local geometry",
+      "title_zh": "事件信息与局部几何",
+      "source": "outputs/event_geometry/20261018-event-geometry-v1a/report.md",
+      "aliases": [
+        "/api/football/research/team-style/bridge/files/report.md"
+      ],
+      "source_sha256": "ba113423edfff52c7c97b085f587c108a7f6ad20d59324abce0d6cecb1606615",
+      "english_sha256": "de245f7764fe3215b942199c3b25033b0c7a7cc2a6dfeb71f2539ee94c2a43f1",
+      "english": "en/event-geometry.md"
+    },
+    {
+      "id": "pitch-control-evaluation",
+      "title_en": "Historical Pitch Control v1/v2 evaluation",
+      "title_zh": "历史Pitch Control v1/v2评测",
+      "source": "outputs/evaluation/latest.md",
+      "aliases": [],
+      "source_sha256": "17504d9dd2ac8450e16882ee27b9c23d6a08813f885a009a0423de6e78a57110",
+      "english_sha256": "4a26e541340876c1590e74d009679779a6f7ec40e102e1778393e7e393ef9d54",
+      "english": "en/pitch-control-evaluation.md"
+    },
+    {
+      "id": "pitch-control-tuning",
+      "title_en": "Historical Pitch Control parameter sensitivity",
+      "title_zh": "历史Pitch Control参数敏感性",
+      "source": "outputs/evaluation/tuning-latest.md",
+      "aliases": [],
+      "source_sha256": "7b53ba34ec4d02b0f89e4964763c47e5b5d56e18a28a53395faf5b35ff3029c0",
+      "english_sha256": "de704be29797950a9f0f292b009911971e16333bd5a83fc4e6c0932ccc8f5b77",
+      "english": "en/pitch-control-tuning.md"
+    },
+    {
+      "id": "skillcorner-phase2",
+      "title_en": "Historical SkillCorner Phase 2 replication",
+      "title_zh": "历史SkillCorner Phase 2复现",
+      "source": "outputs/defensive_forces_skillcorner/phase2_skillcorner.md",
+      "aliases": [],
+      "source_sha256": "323701ae121dbeae5b0ce7a2f621785451ebffbc96de971112fe80c239af7b9a",
+      "english_sha256": "b7d0ccbdf47142fbb055823b13bf40019132df26fd8a4a89b349952b3551f1a8",
+      "english": "en/skillcorner-phase2.md"
+    },
+    {
+      "id": "skillcorner-phase2-causal",
+      "title_en": "Historical SkillCorner causal Phase 2 replication",
+      "title_zh": "历史SkillCorner因果Phase 2复现",
+      "source": "outputs/defensive_forces_skillcorner_causal/phase2_skillcorner_causal.md",
+      "aliases": [],
+      "source_sha256": "dec5f6ef5df77f4015af87796892f512de18ff314ddb75c1133fb1d4b901576f",
+      "english_sha256": "f372ba2d2b93345ef51685d73566c2b99f0979e4b935554cfc43d7d4d2c7597e",
+      "english": "en/skillcorner-phase2-causal.md"
+    }
+  ],
+  "originals_unchanged": true,
+  "translation_only": true
+}

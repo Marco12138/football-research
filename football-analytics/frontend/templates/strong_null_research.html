@@ -19,6 +19,7 @@
   <a href="#residual-diagnostics-workspace">残差与无球复核</a>
   <a href="#clock-audit-workspace">时间与分母审计</a>
   <a href="#diagnostics-workspace">方向与轨迹诊断</a>
+  <a href="#historical-report-downloads">历史研究报告下载</a>
   <a href="/research/wide-pressure?lang=zh-CN">边路持球决策</a>
 </nav>
 
@@ -119,5 +120,10 @@
   <ul id="strong-limitations" class="limitation-list"></ul>
 </details>
 {% include "research_diagnostics.html" %}
+<details class="content-section secondary-panel" id="historical-report-downloads">
+  <summary id="report-library-title">{% if lang == 'en' %}Historical research reports · downloads{% else %}历史研究报告 · 下载{% endif %}</summary>
+  <p id="report-library-note">{% if lang == 'en' %}English editions preserve historical results. Original Chinese reports and frozen protocols remain unchanged.{% else %}英文版保留历史结果；原始中文报告与冻结协议保持不变。{% endif %}</p>
+  <div id="report-library" aria-live="polite"></div>
+</details>
 {% endblock %}
 {% block scripts %}<script src="/static/js/strong_null_research.js?v=20260912-p1"></script><script src="/static/js/research-diagnostics.js?v=20260914"></script><script src="/static/js/target-dynamics.js?v=20260915"></script><script src="/static/js/target-diagnostics.js?v=20260916"></script><script src="/static/js/temporal-response.js?v=20260919"></script><script src="/static/js/observed-replay.js?v=20260928"></script><script src="/static/js/residual-diagnostics.js?v=20260928"></script><script src="/static/js/clock-audit.js?v=20260922"></script>{% endblock %}

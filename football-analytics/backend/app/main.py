@@ -25,6 +25,7 @@ from .api.player_view import router as player_view_router
 from .api.decision_game import router as decision_game_router
 from .api.team_style import router as team_style_router
 from .api.rare_action import router as rare_action_router
+from .api.report_translations import router as report_translations_router
 from .build_info import APP_VERSION, collect_build_info
 from .database import create_database
 from .cloud_seed import SEED_ANALYSES, bootstrap_cloud_seed
@@ -85,6 +86,7 @@ app.include_router(player_view_router)
 app.include_router(decision_game_router)
 app.include_router(team_style_router)
 app.include_router(rare_action_router)
+app.include_router(report_translations_router)
 
 frontend_root = settings.project_root / "frontend"
 templates = Jinja2Templates(directory=str(frontend_root / "templates"))

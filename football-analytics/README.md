@@ -1,5 +1,13 @@
 # Football Interaction Analytics Platform
 
+## 2026-10-19：历史报告英文下载
+
+19份历史报告与方法说明新增独立英文 Markdown 副本，保留中文原件、全部数字表格、失败结果与当时的研究边界。网页下载链接随当前语言切换，动态选择的实验批次也保持一致。
+
+[历史报告下载目录](https://football-research-neon.vercel.app/research/strong-kinematic-null?lang=zh-CN#historical-report-downloads) / [English report downloads](https://football-research-neon.vercel.app/research/strong-kinematic-null?lang=en#historical-report-downloads)。每份副本绑定原文 SHA-256；中文原报告、冻结协议、数据与图表均未改写。旧报告里的“通过/待复核”仅代表原运行，不是新的验证结论。个人练习和评价不公开。
+
+[实现与边界](docs/reports/2026-10-19-report-translations.md)。复建：`python scripts/build_report_translations.py`；专用测试：`python -m pytest tests/test_report_translations.py`。
+
 ## 2026-10-19：历史专项研究页面双语补全
 
 历史研究入口新增完整英文正文：强运动学与专项诊断、盯防网络、边路对位、逼抢线路、球员视角和决策小游戏。涵盖图表说明、数据源/时距/状态切换后的动态读数、失败与缺失状态、研究边界和评价表单。切换语言保留当前案例、回放帧和个人填写内容；小游戏内嵌视角同步切换。

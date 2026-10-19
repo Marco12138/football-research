@@ -1,0 +1,8 @@
+.report-download-list { padding-left: 1.25rem; max-width: 72rem; }
+.report-download-list li { padding: .45rem 0; overflow-wrap: anywhere; }
+.report-download-list a { display: inline-block; min-height: 24px; line-height: 1.5; }
+#historical-report-downloads { scroll-margin-top: 6rem; }
+@media (max-width: 600px) {
+  .report-download-list li { padding: .5rem 0; }
+  .report-download-list a { min-height: 36px; }
+}
