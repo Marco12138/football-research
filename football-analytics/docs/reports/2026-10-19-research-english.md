@@ -57,6 +57,12 @@ python scripts/prepare_research_i18n_release.py <previous-approved-release> <new
 
 Local QA runs on an isolated port and runtime directory; it does not restart 8012 or 8021. Detailed final counts, deployment identity and public checks are recorded in the accompanying publication receipt after release verification.
 
+Local full suite: 526 passed. Isolated approved release branch: 473 passed. These are overlapping suites, not 999 independent tests. Seven new Python tests cover the catalogs, placeholders, evidence wording, runtime templates and embedded-language behavior; the Node runtime checks 12 numerical/compound templates and Chinese round trips.
+
+The six-page desktop/mobile matrix passed locally at 1440×1000 and 390×844. Cloud QA additionally found a production-only review-storage warning; its English translation was added without enabling review writes, then the affected page and selectors were rechecked on both sizes. The preceding complete staged matrix had no browser errors, horizontal overflow or private-opinion requests.
+
+Code pointers for the presentation changes: `backend/app/i18n.py:29`, `frontend/static/js/content-i18n.js:4`, `frontend/static/js/strong_null_research.js:68`, `frontend/static/js/marking_research.js:137`, `frontend/static/js/wide-pressure-replay.js:103`, `frontend/static/js/pressing-dynamics.js:12`, `frontend/static/js/pressing-lab.js:160`, `frontend/static/js/wide-pressure.js:189`, `frontend/static/js/observed-replay.js:45`, `frontend/static/js/player-view.js:201`, and `frontend/static/js/decision-game.js:60`. New catalogs, tests and the release builder are described above; no analysis-layer file was edited.
+
 ## 5. Not Done
 
 - No re-estimation of results or upgrade of the default model.
