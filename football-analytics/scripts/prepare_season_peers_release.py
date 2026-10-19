@@ -69,6 +69,10 @@ def stage(previous: Path, destination: Path) -> dict:
         {"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]})
     config_path.write_text(json.dumps(config, indent=2)+"\n")
     shutil.copy2(previous/".vercelignore", destination/".vercelignore")
+    # The website consumes public_summary.json, not offline coefficient rows.
+    # Preserve this frozen CSV in Git and the release tree; omit it only from upload.
+    ignore_path = destination/".vercelignore"
+    ignore_path.write_text(ignore_path.read_text()+"\n/football-analytics/outputs/strong_kinematic_null/fold_parameters.csv\n")
     (destination/".vercel").mkdir();shutil.copy2(previous/".vercel/project.json", destination/".vercel/project.json")
     files = {str(p.relative_to(app)):sha(p) for p in sorted(app.rglob("*")) if p.is_file()}
     frozen = {n:h for n,h in old["files"].items() if n.startswith(("outputs/", "data/", "public/report-pdfs/"))}
@@ -76,7 +80,9 @@ def stage(previous: Path, destination: Path) -> dict:
     receipt = {"release_id": RUN, "base_release": old["release_id"], "base_manifest_sha256": sha(previous/"release-manifest.json"),
         "files": files, "changed_whitelist": list(CHANGES), "new_data_batches": [RUN],
         "unchanged_old_artifacts": len(frozen), "personal_records": "excluded", "raw_downloads": "excluded",
-        "deployment_overrides": ["vercel.json", *static_vendor], "vendor_bytes_unchanged": True}
+        "deployment_overrides": ["vercel.json", *static_vendor], "vendor_bytes_unchanged": True,
+        "deployment_root_overrides": [".vercelignore"],
+        "offline_only_upload_exclusions": ["outputs/strong_kinematic_null/fold_parameters.csv"]}
     (destination/"release-manifest.json").write_text(json.dumps(receipt, indent=2)+"\n")
     return {k:v for k,v in receipt.items() if k not in {"files", "changed_whitelist"}}
 
