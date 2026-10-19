@@ -17,6 +17,7 @@
   function line(ctx,a,b,color,width=2,dashed=false){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dashed?[5,4]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);}
   function marker(ctx,p,color,size,square=false){ctx.fillStyle=color;ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();square?ctx.rect(p.x-size,p.y-size,size*2,size*2):ctx.arc(p.x,p.y,size,0,Math.PI*2);ctx.fill();ctx.stroke();}
   function text(ctx,label,x,y,w,h,color='#234637'){
+    label=window.uiText(label);
     const width=ctx.measureText(label).width+10,left=Math.max(3,Math.min(w-width-3,x)),top=Math.max(18,Math.min(h-5,y));
     ctx.fillStyle='rgba(255,255,255,.96)';ctx.fillRect(left,top-14,width,19);ctx.fillStyle=color;ctx.fillText(label,left+5,top);
   }
@@ -156,6 +157,7 @@
   el('dynamic-chart').addEventListener('click',event=>{if(!outcome)return;const rect=event.currentTarget.getBoundingClientRect(),g=R.chartGeometry(rect.width,rect.height,0,1);jump(R.nearestFrame(outcome.replay,(event.clientX-rect.left-g.left)/(g.right-g.left)));});
   el('review').addEventListener('submit',saveReview);el('reviewer').addEventListener('change',reviewStatus);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});new ResizeObserver(()=>{drawOrigin();drawReplay();}).observe(el('pitch'));
+  window.addEventListener('i18n:changed',()=>{drawOrigin();drawReplay();});
   (async()=>{try{catalog=await json(api);el('case').replaceChildren(...catalog.cases.map((c,i)=>new Option(`${i+1}. ${c.match_id.replace('sample-game-','比赛 ')} · ${c.player_id} · ${c.timestamp.toFixed(2)}秒`,c.case_id)));
     const requested=new URLSearchParams(location.search).get('case_id');if(catalog.cases.some(c=>c.case_id===requested))el('case').value=requested;await loadCase();
   }catch(e){el('status').textContent=e.message;}})();

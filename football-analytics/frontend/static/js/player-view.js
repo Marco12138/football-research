@@ -52,7 +52,7 @@ function drawMap(frame,canvas,full=false){
   c.strokeRect(pad,pad,w-pad*2,h-pad*2);c.beginPath();c.moveTo(px(L/2),pad);c.lineTo(px(L/2),h-pad);c.stroke();
   c.beginPath();c.ellipse(px(L/2),py(W/2),9.15/L*(w-2*pad),9.15/W*(h-2*pad),0,0,Math.PI*2);c.stroke();
   const obs=frame.players.find(p=>p.id===state.observer);if(!obs)return;
-  c.fillStyle='#36513f';c.font='10px sans-serif';c.textAlign='left';c.fillText(attackSign()>0?'本方':'对方',pad+2,h/2-6);c.textAlign='right';c.fillText(attackSign()>0?'对方':'本方',w-pad-2,h/2-6);c.textAlign='left';
+  c.fillStyle='#36513f';c.font='10px sans-serif';c.textAlign='left';c.fillText(window.uiText(attackSign()>0?'本方':'对方'),pad+2,h/2-6);c.textAlign='right';c.fillText(window.uiText(attackSign()>0?'对方':'本方'),w-pad-2,h/2-6);c.textAlign='left';
   c.fillStyle='#efc65a45';c.beginPath();c.moveTo(px(obs.x),py(obs.y));for(let a=state.yaw-Math.PI/4;a<=state.yaw+Math.PI/4+.01;a+=.08)c.lineTo(px(obs.x+24*Math.cos(a)),py(obs.y+24*Math.sin(a)));c.closePath();c.fill();
   const people=full?frame.players:frame.players.filter(p=>p.id===state.observer);
   for(const p of people){c.fillStyle=p.id===state.observer?'#e7a912':`#${(COLORS[teamIndex(p.team)]||0x777777).toString(16)}`;c.beginPath();c.arc(px(p.x),py(p.y),p.id===state.observer?4:3,0,Math.PI*2);c.fill();if(full&&canvas===$('fallback')){c.font='12px sans-serif';c.fillText(`${number(p.id)} ${name(p.id)}`,px(p.x)+5,py(p.y)-5);}}
@@ -173,6 +173,7 @@ $('scene').addEventListener('pointerup',()=>pointer=null);$('scene').addEventLis
 window.addEventListener('message',event=>{
   if(!game.enabled||event.origin!==location.origin||event.source!==parent||!state.case)return;
   const message=event.data;if(!message||message.case_id!==state.case.case_id)return;
+  if(message.type==='decision-game:language'&&['en','zh-CN'].includes(message.lang)){window.setLang(message.lang);return;}
   if(message.type==='decision-game:configure'){game.options=message.options||[];render();}
   if(message.type==='decision-game:focus'){
     if(['hold','uncertain'].includes(message.player_id)){game.selected=null;render();return;}
@@ -196,7 +197,10 @@ $('form').onsubmit=async e=>{e.preventDefault();try{
   const value=await request(`/${state.case.case_id}/lock`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input_sha256:state.inputHash,observer_id:state.observer,assisted:state.assisted,...(state.catalog.read_only?{}:{...observation,viewing_conditions:viewing})})});
   if(generation!==state.generation)return;
   if(state.catalog.read_only)localStorage.setItem(`fia-player-view:${state.case.run_id}:${state.case.case_id}:${Date.now()}`,JSON.stringify({...value,...observation,viewing_conditions:viewing,stage:'pre_reveal'}));
-  state.lock=value;$('form').hidden=true;$('saved').hidden=false;text('saved',`${name(state.observer)} · ${observation.choice}。${observation.reason}（${state.assisted?'辅助复核':'有限视角'}；${state.catalog.read_only?'本浏览器保存':'本地已保存'}）`);$('unlock').disabled=false;$('assist').disabled=true;
+  state.lock=value;$('form').hidden=true;$('saved').hidden=false;
+  const opinion=document.createElement('span');opinion.dataset.userContent='true';opinion.textContent=`${name(state.observer)} · ${observation.choice}。${observation.reason}`;
+  const status=document.createElement('span');status.textContent=` · ${state.assisted?'辅助复核':'有限视角'} · ${state.catalog.read_only?'本浏览器保存':'本地已保存'}`;
+  $('saved').replaceChildren(opinion,status);$('unlock').disabled=false;$('assist').disabled=true;
   }catch(e){$('lock').disabled=false;fail(e);}};
 $('unlock').onclick=async()=>{try{const generation=state.generation,value=await request(`/${state.case.case_id}/rules?${binding()}`);if(generation!==state.generation)return;state.rules=value;state.phase='rules';showRules(state.rules.geometry);$('reveal').disabled=false;$('unlock').disabled=true;$('stage-rules').classList.add('active');}catch(e){fail(e);}};
 $('reveal').onclick=async()=>{try{
@@ -216,3 +220,4 @@ function tick(now){const dt=Math.min(.25,(now-state.lastTick)/1000||0);state.las
 }
 async function init(){initializeRenderer();state.catalog=await request('');const initial=new URLSearchParams(location.search).get('case_id'),item=state.catalog.cases.find(c=>c.case_id===initial);if(item)$('source').value=item.source;await populateCases(initial);requestAnimationFrame(tick);}
 init().catch(fail);
+window.addEventListener('i18n:changed',()=>render());

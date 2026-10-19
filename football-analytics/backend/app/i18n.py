@@ -26,10 +26,11 @@ def load_messages() -> dict[str, dict[str, str]]:
     """Load the full bilingual dictionary keyed by message id."""
     with _MESSAGES_PATH.open(encoding="utf-8") as handle:
         messages = json.load(handle)
-    content = _MESSAGES_PATH.with_name("content.json")
-    if content.exists():
-        for source, target in json.loads(content.read_text(encoding="utf-8")).items():
-            messages["literal."+source] = {"zh-CN": source, "en": target}
+    for filename in ("content.json", "research.json", "research-replay.json", "research-dynamic.json"):
+        content = _MESSAGES_PATH.with_name(filename)
+        if content.exists():
+            for source, target in json.loads(content.read_text(encoding="utf-8")).items():
+                messages["literal." + source] = {"zh-CN": source, "en": target}
     return messages
 
 

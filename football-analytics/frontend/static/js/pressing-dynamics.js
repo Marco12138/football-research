@@ -9,7 +9,7 @@
     if(!points.length)return{x:0,y:0,w:105,h:68};const xs=points.map(p=>p.x),ys=points.map(p=>p.y),left=Math.max(0,Math.min(...xs)-8),top=Math.max(0,Math.min(...ys)-8);
     return{x:left,y:top,w:Math.max(30,Math.min(105,Math.max(...xs)+8)-left),h:Math.max(26,Math.min(68,Math.max(...ys)+8)-top)};}
   function line(ctx,a,b,color,width,dashed=false){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dashed?[5,4]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);}
-  function label(ctx,value,q,w,h,color){const tw=ctx.measureText(value).width+8,x=Math.max(3,Math.min(w-tw-3,q.x)),y=Math.max(18,Math.min(h-6,q.y));ctx.fillStyle='rgba(255,255,255,.95)';ctx.fillRect(x,y-14,tw,19);ctx.fillStyle=color;ctx.fillText(value,x+4,y);}
+  function label(ctx,value,q,w,h,color){value=globalThis.uiText?.(value)??value;const tw=ctx.measureText(value).width+8,x=Math.max(3,Math.min(w-tw-3,q.x)),y=Math.max(18,Math.min(h-6,q.y));ctx.fillStyle='rgba(255,255,255,.95)';ctx.fillRect(x,y-14,tw,19);ctx.fillStyle=color;ctx.fillText(value,x+4,y);}
   function overlay(canvas,projection,c,index,reading,scenario,receiver){
     const ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,f=c.frames[index],p=projection.point;
     canvas.dataset.geometryState=reading?.status||'loading';canvas.dataset.geometryTime=f.timestamp;canvas.dataset.scenario=scenario;
@@ -36,7 +36,7 @@
     ctx.font='11px system-ui';ctx.fillStyle='#66786e';
     for(const value of [0,1.5,max]){line(ctx,{x:g.left,y:y(value)},{x:g.right,y:y(value)},value===1.5?'#ab7c80':'#dbe3de',1,value===1.5);ctx.fillText(value.toFixed(1),3,y(value)+4);}
     for(const s of series){let previous=null;for(const v of s.values){if(v&&previous&&v.t-previous.t<=.08000001&&v.t>previous.t)line(ctx,{x:g.x(previous.t),y:y(previous.y)},{x:g.x(v.t),y:y(v.y)},COLORS[s.key],2);previous=v;}}
-    for(const dt of [-1,0,1,2,3,4]){const t=c.timestamp+dt;if(t>=first-1e-6&&t<=last+1e-6)ctx.fillText(dt===0?'起点':`${dt>0?'+':''}${dt}s`,g.x(t)-10,h-6);}
+    for(const dt of [-1,0,1,2,3,4]){const t=c.timestamp+dt;if(t>=first-1e-6&&t<=last+1e-6)ctx.fillText(dt===0?(globalThis.uiText?.('起点')??'起点'):`${dt>0?'+':''}${dt}s`,g.x(t)-10,h-6);}
     line(ctx,{x:g.x(c.frames[index].timestamp),y:g.top},{x:g.x(c.frames[index].timestamp),y:g.bottom},'#263e32',1.5);
     canvas.dataset.receiver=receiver;canvas.dataset.frameIndex=index;
   }

@@ -186,5 +186,6 @@
   el('speed').addEventListener('change',()=>{if(playing){clearTimeout(timer);advance();}});
   el('reveal').addEventListener('click',()=>loadCase(true));el('form').addEventListener('submit',save);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});new ResizeObserver(draw).observe(el('canvas'));
+  window.addEventListener('i18n:changed',draw);
   load();
 })();

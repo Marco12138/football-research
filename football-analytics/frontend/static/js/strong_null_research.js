@@ -65,7 +65,7 @@ function drawBars(canvas, rows, labelKey, valueKey, {baseline = null, percent = 
     context.fillRect(Math.min(zero, end), y, Math.max(2, Math.abs(end - zero)), rowHeight * 0.48);
     context.fillStyle = "#17232d";
     context.textAlign = "right";
-    context.fillText(String(row[labelKey]), left - 10, y + rowHeight * 0.38);
+    context.fillText(window.uiText(String(row[labelKey])), left - 10, y + rowHeight * 0.38, left - 18);
     context.textAlign = value >= 0 ? "left" : "right";
     const formatted = percent ? strongPercent(value) : value.toFixed(3);
     context.fillText(formatted, end + (value >= 0 ? 7 : -7), y + rowHeight * 0.38);
@@ -191,4 +191,5 @@ async function loadStrongNull() {
 
 ["strong-source", "strong-horizon", "strong-factor", "strong-position"].forEach((id) => document.getElementById(id)?.addEventListener("change", renderStrongNull));
 window.addEventListener("resize", () => strongNullState.payload && renderStrongNull());
+window.addEventListener("i18n:changed", () => strongNullState.payload && renderStrongNull());
 loadStrongNull();

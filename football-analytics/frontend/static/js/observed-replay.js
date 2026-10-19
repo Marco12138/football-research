@@ -42,7 +42,7 @@
       }
     }
     if (f.ball) { ctx.fillStyle = '#161b18'; ctx.beginPath(); ctx.arc(sx(f.ball[0]),sy(f.ball[1]),5,0,Math.PI*2); ctx.fill(); }
-    if (options.attackDirection) { ctx.fillStyle = '#30473c'; ctx.font = `${font}px sans-serif`; ctx.fillText('进攻 →',sx(45),sy(66)); }
+    if (options.attackDirection) { ctx.fillStyle = '#30473c'; ctx.font = `${font}px sans-serif`; ctx.fillText(window.uiText('进攻 →'),sx(45),sy(66)); }
   }
   function delay(frames, current, next, speed = 1) {
     return next ? Math.max(1,(frames[next].timestamp-frames[current].timestamp)*1000/speed) : 250;

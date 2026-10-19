@@ -1,10 +1,16 @@
 # Football Interaction Analytics Platform
 
+## 2026-10-19：历史专项研究页面双语补全
+
+历史研究入口新增完整英文正文：强运动学与专项诊断、盯防网络、边路对位、逼抢线路、球员视角和决策小游戏。涵盖图表说明、数据源/时距/状态切换后的动态读数、失败与缺失状态、研究边界和评价表单。切换语言保留当前案例、回放帧和个人填写内容；小游戏内嵌视角同步切换。
+
+这是展示层补全，不修改模型、冻结数据或研究结论，也不翻译/发布私人意见。旧的下载版研究文件保持原始语言和哈希。[English research](https://football-research-neon.vercel.app/research/strong-kinematic-null?lang=en) / [实施与验证说明](docs/reports/2026-10-19-research-english.md)。
+
 ## 2026-10-19：少数动作诊断与直接导航
 
 [中文诊断页](https://football-research-neon.vercel.app/research/rare-actions?lang=zh-CN) / [English diagnostics](https://football-research-neon.vercel.app/research/rare-actions?lang=en)。原31场射门/过人召回仍为17/654；新锁定10场欧洲杯的整体Log loss改善，但少数类仅2/190，不能称为可靠动作识别。
 
-导航现按“数据 / 研究报告 / 模型与验证 / 互动复盘”直接展开，支持悬停、键盘和手机点击。本轮补全球队画像及新诊断的动态英文正文；历史专项长报告的全量翻译仍未完成。12个诊断片段保留失败、反例及独立揭晓，不公开私人意见。
+导航现按“数据 / 研究报告 / 模型与验证 / 互动复盘”直接展开，支持悬停、键盘和手机点击。该轮补全球队画像及新诊断的动态英文正文；后续历史页面补全见上节，冻结的下载报告仍保留原始语言。12个诊断片段保留失败、反例及独立揭晓，不公开私人意见。
 
 [协议](docs/preregistration/2026-10-19-rare-action-audit.md) / [完整结果、公式与边界](docs/reports/2026-10-19-rare-action-and-navigation.md)。默认模型与旧产物不变。
 

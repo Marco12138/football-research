@@ -100,6 +100,7 @@
     ctx.fillStyle=hollow?'#ffffff':color;ctx.fill();ctx.strokeStyle=hollow?color:'#ffffff';ctx.lineWidth=hollow?2:2.5;ctx.stroke();
   }
   function textBox(ctx,text,x,y,w,h,color='#182920') {
+    text=globalThis.uiText?.(text)??text;
     const tw=ctx.measureText(text).width+12,px=Math.max(4,Math.min(w-tw-4,x)),py=Math.max(20,Math.min(h-10,y));
     ctx.fillStyle='rgba(255,255,255,.94)';ctx.fillRect(px,py-15,tw,21);ctx.fillStyle=color;ctx.fillText(text,px+6,py);
   }
@@ -160,7 +161,7 @@
     ctx.fillStyle='#f0f4ef';ctx.fillRect(g.x(0),g.top,g.x(CONFIG.actionWindowSeconds)-g.x(0),g.bottom-g.top);
     ctx.fillStyle='#617167';ctx.font='11px system-ui';
     for(const v of [0,max/2,max]){line(ctx,{x:g.left,y:y(v)},{x:g.right,y:y(v)},'#dfe5df');ctx.fillText(`${v.toFixed(1)}`,4,y(v)+4);}
-    for(const t of [-1,0,1,2,3,4]){if(t<first-.001||t>last+.001)continue;ctx.fillText(t===0?'起点':`${t>0?'+':''}${t}s`,g.x(t)-10,h-8);}
+    for(const t of [-1,0,1,2,3,4]){if(t<first-.001||t>last+.001)continue;ctx.fillText(t===0?(globalThis.uiText?.('起点')??'起点'):`${t>0?'+':''}${t}s`,g.x(t)-10,h-8);}
     for(const part of segments(rows)){ctx.beginPath();ctx.strokeStyle=STYLE.defender;ctx.lineWidth=2;
       part.forEach((v,i)=>i?ctx.lineTo(g.x(v.t),y(v.y)):ctx.moveTo(g.x(v.t),y(v.y)));ctx.stroke();}
     const t=c.frames[index].timestamp-c.timestamp;line(ctx,{x:g.x(t),y:g.top},{x:g.x(t),y:g.bottom},'#243e2c',1.5);

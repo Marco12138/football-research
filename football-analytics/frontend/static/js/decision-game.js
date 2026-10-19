@@ -20,9 +20,9 @@ async function loadRound(){
  text('carrier',`${q.carrier_name} · 传球者视角`);text('context',`${q.source} · ${q.match_id} · ${Math.floor(q.t0/60)}:${(q.t0%60).toFixed(1).padStart(4,'0')}${historyRecords().some(r=>r.case_id===q.case_id)?' · 已看过':''}`);
  $('options').innerHTML=q.options.map(o=>`<button class="dg-option" data-choice="${safe(o.id)}" title="选择并看向${safe(o.name)}"><strong>${o.letter}</strong><span>${safe(o.name)}<small>#${o.number??'—'}${o.position_source==='provider_reconstructed'?' · 重建位置':''}</small></span></button>`).join('');
  document.querySelectorAll('[data-choice]').forEach(b=>{b.disabled=false;b.onclick=()=>choose(b.dataset.choice);});
- $('scene').src=`/research/player-view?lang=zh-CN&game=1&case_id=${encodeURIComponent(q.case_id)}`;
+ $('scene').src=`/research/player-view?lang=${window.currentLang()}&game=1&case_id=${encodeURIComponent(q.case_id)}`;
 }
-async function start(){if(state.busy)return;if(state.records.length&&state.records.length<state.order.length&&!confirm('开始新一局？已完成的选择仍保存在本机。'))return;state.seed=crypto.getRandomValues(new Uint32Array(1))[0];state.session=crypto.randomUUID();state.order=roundOrder(state.catalog.cases.map(c=>c.case_id),state.seed);state.index=0;state.records=[];updateBoard();await loadRound();}
+async function start(){if(state.busy)return;if(state.records.length&&state.records.length<state.order.length&&!confirm(window.uiText('开始新一局？已完成的选择仍保存在本机。')))return;state.seed=crypto.getRandomValues(new Uint32Array(1))[0];state.session=crypto.randomUUID();state.order=roundOrder(state.catalog.cases.map(c=>c.case_id),state.seed);state.index=0;state.records=[];updateBoard();await loadRound();}
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||e.source!==$('scene').contentWindow||!state.question||e.data?.case_id!==state.question.case_id)return;
  if(e.data.type==='decision-game:status'){
@@ -54,6 +54,7 @@ $('submit').onclick=async()=>{
 $('next').onclick=()=>{if(state.index+1<state.order.length){state.index++;loadRound().catch(error);$('playground').scrollIntoView({behavior:'smooth',block:'start'});}else{send('pause');$('playground').hidden=true;$('finish').hidden=false;const b=scoreboard(state.records);text('finish-summary',`完成 ${b.completed} 回合；${b.n} 次传球选择中 ${state.records.filter(r=>r.result.agreement===true).length} 次与比赛一致。${b.repeated} 题此前看过，${b.assisted} 题使用全局辅助。`);$('history').innerHTML=state.records.map((r,i)=>`<div class="dg-history-row"><span>${i+1}. ${safe(r.result.options.find(o=>o.id===r.selected_id)?.name||({hold:'暂不传球',uncertain:'无法判断'})[r.selected_id])}</span><span>${r.result.agreement===true?'与实际一致':r.result.agreement===false?'与实际不同':'未计分'}</span></div>`).join('');$('finish').scrollIntoView({behavior:'smooth'});}};
 $('new').onclick=()=>start().catch(error);$('again').onclick=()=>start().catch(error);
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify({version:VERSION,session_id:state.session,seed:state.seed,case_order:state.order,records:state.records,scoreboard:scoreboard(state.records),research_evidence:false},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`decision-practice-${state.session}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-$('clear-history').onclick=()=>{if(confirm('清除这个浏览器里的过往练习记录？已下载的文件和本地服务记录不受影响。')){localStorage.removeItem(VERSION);text('privacy','这个浏览器的过往记录已清除；当前局仍可导出。');}};
+$('clear-history').onclick=()=>{if(confirm(window.uiText('清除这个浏览器里的过往练习记录？已下载的文件和本地服务记录不受影响。'))){localStorage.removeItem(VERSION);text('privacy','这个浏览器的过往记录已清除；当前局仍可导出。');}};
 async function init(){state.catalog=await request('');text('privacy',state.catalog.storage==='browser_only'?'个人选择、理由与成绩仅保存在此浏览器，不上传服务器。共用设备可清除历史。':'个人练习保存在本机与此浏览器，不进入科研评价。');$('new').disabled=false;await start();}
 init().catch(error);
+window.addEventListener('i18n:changed',()=>send('language',{lang:window.currentLang()}));

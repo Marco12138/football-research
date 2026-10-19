@@ -121,10 +121,12 @@ function renderResearch(payload) {
     .map((item) => `<li>${escapeHtml(limitationLabel(item))}</li>`).join("");
 }
 
+let researchPayload;
 async function loadResearch() {
   researchMessage.textContent = t("research.loading");
   try {
     const payload = await apiFetch("/api/football/evaluation/marking-network-validity");
+    researchPayload = payload;
     renderResearch(payload);
     researchMessage.textContent = "";
   } catch (error) {
@@ -132,4 +134,5 @@ async function loadResearch() {
   }
 }
 
+window.addEventListener("i18n:changed", () => researchPayload && renderResearch(researchPayload));
 loadResearch();
