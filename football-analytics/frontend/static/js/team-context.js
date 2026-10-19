@@ -23,6 +23,7 @@
  let data;
  function league(){
   const metric=$('tc-league-metric').value,body=$('tc-league-body');body.replaceChildren();
+  window.TeamFormula?.mount($('tc-league-formula'),'football_data',metric);
   for(const r of data.league.filter(r=>r.metric===metric)){
    const tr=el('tr');if(r.team===data.team)tr.className='tc-team';
    [r.team,f(r.raw_a),f(r.standardized_a),f(r.standardized_b),pct(r.reference_coverage)].forEach(v=>tr.append(el('td',v)));body.append(tr);
@@ -54,7 +55,7 @@
   $('tc-conclusion').textContent=`${crossing}/12项变化区间包含零：目前无法区分真实前后变化与比赛波动，也不能据此证明打法相同。两个来源射门数仅${cov.same_shot_count}/34场一致，联赛参照与事件分析分开计算。`;
   for(const r of data.league.filter(r=>r.team===data.team)){
    $('tc-league-metric').append(new Option(r.label,r.metric));
-   const v=el('div',null,'tc-stat');v.append(el('span',r.label),el('strong',f(r.standardized_a)),el('small',`其余17队 ${f(r.standardized_b)} ${r.unit}`),el('small',`差值 ${f(r.difference)}；95%区间 ${r.interval?.map(x=>f(x)).join(' 至 ')||'不可估计'}`),el('small',`参考覆盖${pct(r.reference_coverage)} · 有效抽样${r.valid_bootstrap}/1000`));$('tc-highlights').append(v);
+   const v=el('div',null,'tc-stat');v.append(el('span',r.label),el('strong',f(r.standardized_a)),el('small',`其余17队 ${f(r.standardized_b)} ${r.unit}`),el('small',`差值 ${f(r.difference)}；95%区间 ${r.interval?.map(x=>f(x)).join(' 至 ')||'不可估计'}`),el('small',`参考覆盖${pct(r.reference_coverage)} · 有效抽样${r.valid_bootstrap}/1000`));window.TeamFormula?.mount(v,'football_data',r.metric);$('tc-highlights').append(v);
   }
   for(const r of data.context){
    const tr=el('tr'),td=el('td'),unit=r.unit==='%'?'百分点':r.unit,a=el('a',`${r.label} · ${unit} ↗`);a.href='#tc-features';a.onclick=e=>{e.preventDefault();selectFeature(r.metric);};td.append(a);tr.append(td);

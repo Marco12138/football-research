@@ -12,7 +12,9 @@
   for(const [label,a,b,d,c] of [['全季原始',r.raw_a,r.raw_b,r.raw_a-r.raw_b,null],['全季情境校正',r.standardized_a,r.standardized_b,r.difference,r.reference_coverage],...Object.entries(r.periods).map(([k,v])=>[k==='early'?'前22轮日期段':'后12轮日期段',v.standardized_a,v.standardized_b,v.difference,v.reference_coverage])]){
    const tr=document.createElement('tr');[label,f(a)+r.unit,f(b)+r.unit,f(d)+unit,c==null?'全部':pct(c)].forEach(x=>tr.append(el('td',x)));$('le-comparison').append(tr);
   }
-  $('le-uncertainty').textContent=`全季差值95%区间 ${r.interval?.map(f).join(' 至 ')||'不可估计'} ${unit}；整场成对抽样${r.valid_bootstrap}/1000次可计算。控制事件前比分、主客场与赛前对手积分率；区间只基于共同支持，不是多重比较确认或因果结论。`;
+  const en=window.currentLang?.()==='en';
+  $('le-uncertainty').textContent=en?`Legacy run: conditional resampling range ${r.interval?.map(f).join(' to ')||'unavailable'} ${r.unit==='%'?'pp':'m'}; ${r.valid_bootstrap}/1000 draws retained. Missing-cell draws were excluded: this is not an established unconditional 95% confidence interval. Early/late support differs (${pct(r.periods.early.reference_coverage)} / ${pct(r.periods.late.reference_coverage)}). Observed differences remain descriptive, not independent team style.`:`历史批次：条件重采样范围 ${r.interval?.map(f).join(' 至 ')||'不可估计'} ${unit}，${r.valid_bootstrap}/1000次保留。缺格抽样被排除，不能当作已验证的无条件95%置信区间。前后期支持不同（${pct(r.periods.early.reference_coverage)} / ${pct(r.periods.late.reference_coverage)}）。观察差异仍保留，不代表独立于实力的球队风格。`;
+  window.TeamFormula?.mount($('le-formula'),'impect',r.metric);
   $('le-teams').replaceChildren();
   for(const t of data.teams.filter(t=>t.metric===r.metric)){
    const tr=document.createElement('tr');if(t.team===data.team)tr.className='tc-team';[t.team,f(t.value)+t.unit,f(t.denominator),t.matches].forEach(x=>tr.append(el('td',x)));$('le-teams').append(tr);
@@ -24,4 +26,5 @@
   for(const s of d.available_sources){const tr=document.createElement('tr');[s.source,s.season,s.matches==null?'本轮未下载':`${s.matches}场 / ${s.complete_teams}队完整`,s.status].forEach(x=>tr.append(el('td',x)));$('le-sources').append(tr);}
   render();$('le-metric').onchange=render;
  }).catch(e=>{$('le-status').textContent=e.message;$('le-status').setAttribute('role','alert');});
+ addEventListener('i18n:changed',()=>{if(data)render();});
 })();

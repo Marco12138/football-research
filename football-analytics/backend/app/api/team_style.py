@@ -17,6 +17,7 @@ from fastapi.responses import FileResponse, Response
 from football_analytics import team_style as ts
 from football_analytics import team_context as tc
 from football_analytics import league_events as le
+from football_analytics import season_peers as sp
 from .target_dynamics import cached_json
 from .event_geometry import router as event_geometry_router
 
@@ -28,6 +29,42 @@ EXPORTS = {"report.md", "protocol.md", "manifest.json", "sources.json", "executi
 CONTEXT_EXPORTS = {"report.md", "protocol.md", "manifest.json", "execution_freeze.json",
     "league_comparison.csv", "prematch_strength.csv", "cross_source_audit.csv", "context_standardization.csv",
     "context_cells.csv", "feature_cases.csv", "selection_audit.csv"}
+
+
+def peer_artifact(request: Request, filename: str) -> bytes:
+    """Verify additive derived peer results; never expose raw input or reviews."""
+    base = request.app.state.settings.project_root
+    directory = base/"outputs/team_style"/sp.RUN
+    try:
+        manifest = json.loads((directory/"manifest.json").read_text())
+        if manifest["run_id"] != sp.RUN or manifest["status"] != "completed":
+            raise HTTPException(503, "Peer comparison is not complete")
+        if filename == "manifest.json":
+            return (directory/filename).read_bytes()
+        path = directory/filename
+        raw = path.read_bytes() if path.exists() else gzip.decompress(
+            (base/"data/processed/team_style_exports"/sp.RUN/(filename+".gz")).read_bytes())
+        if hashlib.sha256(raw).hexdigest() != manifest["files"].get(filename):
+            raise HTTPException(409, "Peer artifact hash mismatch")
+        return raw
+    except (OSError, ValueError, KeyError, EOFError) as exc:
+        raise HTTPException(404, "Peer artifact unavailable") from exc
+
+
+@router.get("/season-peers")
+def season_peers(request: Request):
+    """Return point differences, support and uncertainty as separate evidence."""
+    return cached_json(request, json.loads(peer_artifact(request, "summary.json")))
+
+
+@router.get("/season-peers/files/{filename}")
+def season_peer_export(request: Request, filename: str):
+    """Allowlist only aggregate audits and the bilingual additive report."""
+    if filename not in {"report.md", "report.en.md", "protocol.md", "manifest.json", "execution_freeze.json",
+                        "comparisons.csv", "support.csv", "eligibility.csv", "balance.csv", "synthetic_interval_audit.csv"}:
+        raise HTTPException(404, "Unsupported derived export")
+    return Response(peer_artifact(request, filename), media_type="text/csv" if filename.endswith(".csv") else "text/plain",
+                    headers={"Cache-Control": "no-cache", "Content-Disposition": f'attachment; filename="{filename}"'})
 
 
 def league_artifact(request: Request, filename: str) -> bytes:

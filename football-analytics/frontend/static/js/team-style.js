@@ -13,7 +13,7 @@
  function metricView(){const context=$('ts-context').value;for(const kind of ['style','efficiency']){
   const box=$('ts-'+kind);box.replaceChildren();for(const m of summary.metrics.filter(m=>m.kind===kind)){
    const r=summary.strata.find(r=>r.context===context&&r.metric===m.metric),item=el('div',null,'ts-metric'),title=el('span',m.label),value=el('strong',fmt(r?.value));
-   const link=el('button',m.label+' ↗','ts-feature-link');link.onclick=()=>dispatchEvent(new CustomEvent('teamstyle:select-feature',{detail:{metric:m.metric}}));title.replaceChildren(link);title.append(el('small',r?`分母 ${fmt(r.denominator,0)} · ${r.matches} 场有该情境`:'当前数据无此情境'));value.append(el('small',m.unit));item.append(title,value);box.append(item);
+   const link=el('button',m.label+' ↗','ts-feature-link');link.onclick=()=>dispatchEvent(new CustomEvent('teamstyle:select-feature',{detail:{metric:m.metric}}));title.replaceChildren(link);title.append(el('small',r?`分母 ${fmt(r.denominator,0)} · ${r.matches} 场有该情境`:'当前数据无此情境'));value.append(el('small',m.unit));item.append(title,value);window.TeamFormula?.mount(title,'statsbomb',m.metric);box.append(item);
   }
  }}
  function setupCanvas(id){const c=$(id),r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);const x=c.getContext('2d');x.scale(d,d);return [x,r.width,r.height];}
