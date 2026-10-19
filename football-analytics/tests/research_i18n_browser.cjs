@@ -67,7 +67,8 @@ async function options(page,id,key){const values=await page.locator(id+' option'
   await page.evaluate(()=>{__chartLabels=[];dispatchEvent(new Event('resize'));dispatchEvent(new CustomEvent('i18n:changed',{detail:{lang:'en'}}));});await page.waitForTimeout(200);
   const finalLabels=await page.evaluate(()=>__chartLabels.filter(s=>/[\u4e00-\u9fff]/.test(s)));missing[route+'-canvas']=[...new Set([...(missing[route+'-canvas']||[]),...finalLabels])];
   for(const img of await page.locator('main img[src]:not([src=""])').all()){await img.evaluate(e=>e.loading='eager');}
-  await page.waitForTimeout(300);assert.deepEqual(await page.locator('main img[src]:not([src=""])').evaluateAll(a=>a.filter(e=>!e.complete||!e.naturalWidth).map(e=>e.src)),[]);
+  await page.waitForFunction(()=>[...document.querySelectorAll('main img[src]:not([src=""])')].every(e=>e.complete));
+  assert.deepEqual(await page.locator('main img[src]:not([src=""])').evaluateAll(a=>a.filter(e=>!e.naturalWidth).map(e=>e.src)),[]);
   await page.screenshot({path:`${out}/${route}-${width}.png`,fullPage:route!=='strong-kinematic-null'});
   if(route==='strong-kinematic-null')await page.locator('#strong-baseline-chart').screenshot({path:`${out}/baseline-chart-${width}.png`});
   assert.deepEqual(errors,[],route+' browser errors');assert.ok(writes.every(r=>
