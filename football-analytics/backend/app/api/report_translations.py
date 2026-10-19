@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import Response
+from fastapi.responses import RedirectResponse, Response
 
 router = APIRouter(prefix="/api/football/research/reports", tags=["research report translations"])
 
@@ -81,8 +82,15 @@ def download_report(request: Request, report_id: str, lang: Literal["zh-CN", "en
             raise HTTPException(409, "PDF source changed; rebuild and check layout.")
         for figure in pdf["figures"]:
             verified_bytes(root / figure["source"], figure["sha256"], root / "outputs")
-        content = verified_bytes(root / "frontend/static/research-reports" / pdf["pdf"],
-                                 pdf["pdf_sha256"], root / "frontend/static/research-reports/pdf")
+        expected_path = f"public/report-pdfs/{pdf['pdf_sha256']}/{report_id}.{lang}.pdf"
+        if pdf["pdf"] != expected_path:
+            raise HTTPException(409, "Invalid PDF publication path.")
+        if os.getenv("VERCEL") == "1":
+            # The release audit verifies these immutable CDN bytes before promotion.
+            return RedirectResponse("/" + expected_path.removeprefix("public/"), status_code=307,
+                                    headers={"Cache-Control": "no-store", "Content-Language": lang,
+                                             "X-Report-PDF-SHA256": pdf["pdf_sha256"]})
+        content = verified_bytes(root / pdf["pdf"], pdf["pdf_sha256"], root / "public/report-pdfs")
     tag = '"' + hashlib.sha256(content).hexdigest() + '"'
     extension = "pdf" if format == "pdf" else "md"
     headers = {"Content-Language": lang, "Content-Disposition": f'attachment; filename="{report_id}.{lang}.{extension}"',

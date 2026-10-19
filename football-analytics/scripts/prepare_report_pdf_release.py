@@ -11,6 +11,7 @@ from prepare_research_i18n_release import sha
 
 ROOT = Path(__file__).resolve().parents[1]
 CHANGES = (
+    "vercel.json",
     "backend/app/api/report_translations.py",
     "frontend/static/js/report-downloads.js", "frontend/static/css/report-downloads.css",
     "frontend/static/research-reports/pdf-manifest.json",
@@ -34,7 +35,9 @@ def stage(previous: Path, destination: Path) -> dict:
         for figure in entry["figures"]:
             if old["files"].get(figure["source"]) != figure["sha256"]:
                 raise ValueError("Changed figure")
-        name = "frontend/static/research-reports/" + entry["pdf"]
+        name = entry["pdf"]
+        if name != f"public/report-pdfs/{entry['pdf_sha256']}/{entry['filename']}.pdf":
+            raise ValueError("Invalid static PDF path")
         if sha(ROOT / name) != entry["pdf_sha256"]:
             raise ValueError("Changed PDF")
         changes.append(name)
@@ -64,7 +67,7 @@ def stage(previous: Path, destination: Path) -> dict:
     frozen = {n: h for n, h in old["files"].items()
               if n.startswith(("analytics/", "outputs/", "data/", "frontend/static/research-reports/"))}
     assert all(files.get(n) == h for n, h in frozen.items())
-    receipt = {"release_id": "20261019-report-pdfs-v1", "base_release": old["release_id"],
+    receipt = {"release_id": "20261019-report-pdfs-v2", "base_release": old["release_id"],
                "base_manifest_sha256": sha(previous / "release-manifest.json"), "files": files,
                "changed_whitelist": changes, "unchanged_research_files": len(frozen),
                "pdf_editions": len(pdfs["editions"]), "personal_records": "excluded", "new_data_batches": []}

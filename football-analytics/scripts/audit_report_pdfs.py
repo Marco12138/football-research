@@ -32,7 +32,7 @@ def audit() -> dict:
     renders = WORK / "pages"
     renders.mkdir(exist_ok=True)
     for entry in build["editions"]:
-        path = PUBLISHED / entry["pdf"]
+        path = ROOT / entry["pdf"]
         reader = PdfReader(path)
         text = "\n".join(page.extract_text() for page in reader.pages)
         compact = normalized(text)
