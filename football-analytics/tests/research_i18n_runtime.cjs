@@ -12,6 +12,7 @@ const samples=[
  ['向前9.32米；远离中路2.70米','Forward 9.32 m; Away from centre 2.70 m'],
  ['Home-10（不同人，轨迹身份保持不变）','Home-10 (different player; tracked identity unchanged)'],
  ['供应商持球标签与当前近球几何不一致','Provider possession label conflicts with current near-ball geometry'],
+ [' · 有限视角 · 本浏览器保存',' · Limited view · Saved in this browser'],
  ['已保存 0/120 条独立初评 · 90例 · 待复核，尚无主支持率结论','0/120 independent initial reviews saved · 90 cases · Pending review; no primary support-rate conclusion'],
  ['观测间隔 5.10 秒，中间运动未知。','Observation gap 5.10 s; intermediate motion unknown.'],
  ['保护比例的逐场留出结果','Per-match held-out protection-ratio results'],
