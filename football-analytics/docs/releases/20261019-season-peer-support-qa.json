@@ -1,0 +1,250 @@
+{
+  "run_id": "20261019-season-peer-support-v1",
+  "deployment_id": "dpl_AWDqBprp16UaPQ1n1ayd5rmJawZM",
+  "runtime_commit": "d1a6abdf6671735474890640cc60a71177155200",
+  "workspace_tests_passed": 571,
+  "isolated_clone_tests_passed": 518,
+  "test_counts_overlap": true,
+  "checks": {
+    "local": {
+      "browser": {
+        "base": "http://127.0.0.1:8041",
+        "results": [
+          {
+            "width": 1440,
+            "lang": "zh-CN",
+            "metrics": 8,
+            "profileFormulas": 12,
+            "errors": [],
+            "writes": [],
+            "overflow": false
+          },
+          {
+            "width": 1440,
+            "lang": "en",
+            "metrics": 8,
+            "profileFormulas": 12,
+            "errors": [],
+            "writes": [],
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "lang": "zh-CN",
+            "metrics": 8,
+            "profileFormulas": 12,
+            "errors": [],
+            "writes": [],
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "lang": "en",
+            "metrics": 8,
+            "profileFormulas": 12,
+            "errors": [],
+            "writes": [],
+            "overflow": false
+          }
+        ]
+      },
+      "legacy": {
+        "base": "http://127.0.0.1:8041",
+        "results": [
+          {
+            "viewport": {
+              "width": 1440,
+              "height": 1000
+            },
+            "features": 8,
+            "teams": 18,
+            "rows": 4,
+            "pixels": 333,
+            "errors": [],
+            "writes": []
+          },
+          {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "features": 8,
+            "teams": 18,
+            "rows": 4,
+            "pixels": 270,
+            "errors": [],
+            "writes": []
+          }
+        ]
+      },
+      "assets": {
+        "base": "http://127.0.0.1:8041",
+        "vendorHashes": true,
+        "canvasPixels": 244,
+        "pdfLanguages": 2,
+        "errors": [],
+        "writes": []
+      }
+    },
+    "stage": {
+      "browser": {
+        "base": "https://football-research-87kfmdpjt-marco12138s-projects.vercel.app",
+        "results": [
+          {
+            "width": 1440,
+            "lang": "zh-CN",
+            "metrics": 8,
+            "profileFormulas": 12,
+            "errors": [],
+            "writes": [],
+            "overflow": false
+          },
+          {
+            "width": 1440,
+            "lang": "en",
+            "metrics": 8,
+            "profileFormulas": 12,
+            "errors": [],
+            "writes": [],
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "lang": "zh-CN",
+            "metrics": 8,
+            "profileFormulas": 12,
+            "errors": [],
+            "writes": [],
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "lang": "en",
+            "metrics": 8,
+            "profileFormulas": 12,
+            "errors": [],
+            "writes": [],
+            "overflow": false
+          }
+        ]
+      },
+      "legacy": {
+        "base": "https://football-research-87kfmdpjt-marco12138s-projects.vercel.app",
+        "results": [
+          {
+            "viewport": {
+              "width": 1440,
+              "height": 1000
+            },
+            "features": 8,
+            "teams": 18,
+            "rows": 4,
+            "pixels": 333,
+            "errors": [],
+            "writes": []
+          },
+          {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "features": 8,
+            "teams": 18,
+            "rows": 4,
+            "pixels": 270,
+            "errors": [],
+            "writes": []
+          }
+        ]
+      },
+      "assets": {
+        "base": "https://football-research-87kfmdpjt-marco12138s-projects.vercel.app",
+        "vendorHashes": true,
+        "canvasPixels": 244,
+        "pdfLanguages": 2,
+        "errors": [],
+        "writes": []
+      }
+    },
+    "production": {
+      "browser": {
+        "base": "https://football-research-neon.vercel.app",
+        "results": [
+          {
+            "width": 1440,
+            "lang": "zh-CN",
+            "metrics": 8,
+            "profileFormulas": 12,
+            "errors": [],
+            "writes": [],
+            "overflow": false
+          },
+          {
+            "width": 1440,
+            "lang": "en",
+            "metrics": 8,
+            "profileFormulas": 12,
+            "errors": [],
+            "writes": [],
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "lang": "zh-CN",
+            "metrics": 8,
+            "profileFormulas": 12,
+            "errors": [],
+            "writes": [],
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "lang": "en",
+            "metrics": 8,
+            "profileFormulas": 12,
+            "errors": [],
+            "writes": [],
+            "overflow": false
+          }
+        ]
+      },
+      "legacy": {
+        "base": "https://football-research-neon.vercel.app",
+        "results": [
+          {
+            "viewport": {
+              "width": 1440,
+              "height": 1000
+            },
+            "features": 8,
+            "teams": 18,
+            "rows": 4,
+            "pixels": 333,
+            "errors": [],
+            "writes": []
+          },
+          {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "features": 8,
+            "teams": 18,
+            "rows": 4,
+            "pixels": 270,
+            "errors": [],
+            "writes": []
+          }
+        ]
+      },
+      "assets": {
+        "base": "https://football-research-neon.vercel.app",
+        "vendorHashes": true,
+        "canvasPixels": 244,
+        "pdfLanguages": 2,
+        "errors": [],
+        "writes": []
+      }
+    }
+  }
+}
