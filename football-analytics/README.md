@@ -1,5 +1,11 @@
 # Football Interaction Analytics Platform
 
+## 2026-10-19：中英文研究报告 PDF
+
+历史报告目录增加中文和英文 PDF，与 Markdown 下载并列并随页面语言切换。共19份报告、38个打印版本，保留完整公式、表格数值、原图、失败结果与研究边界。宽表采用横向页面，PDF绑定原文及图表哈希；中文和英文 Markdown、冻结结果均不改写。
+
+[中文下载目录](https://football-research-neon.vercel.app/research/strong-kinematic-null?lang=zh-CN#historical-report-downloads) / [English PDF and Markdown downloads](https://football-research-neon.vercel.app/research/strong-kinematic-null?lang=en#historical-report-downloads)。下载接口在既有地址追加`&format=pdf`；默认仍返回原Markdown。[构建、排版核验与边界](docs/reports/2026-10-19-report-pdfs.md)。个人练习和评价不公开。
+
 ## 2026-10-19：历史报告英文下载
 
 19份历史报告与方法说明新增独立英文 Markdown 副本，保留中文原件、全部数字表格、失败结果与当时的研究边界。网页下载链接随当前语言切换，动态选择的实验批次也保持一致。

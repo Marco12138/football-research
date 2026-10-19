@@ -1,0 +1,1542 @@
+{
+  "version": "20261019-report-pdf-v1",
+  "reports_version": "20261019-report-translations-v1",
+  "renderer": "Pandoc MathML + Chromium print",
+  "editions": [
+    {
+      "id": "target-feasibility",
+      "lang": "zh-CN",
+      "filename": "target-feasibility.zh-CN",
+      "markdown_sha256": "1b0e66a84fff69c65c49968085e2bc330a29c70d12505476d9dde50569cd9824",
+      "source_sha256": "1b0e66a84fff69c65c49968085e2bc330a29c70d12505476d9dde50569cd9824",
+      "source": "outputs/target_dynamics/20260915-target-feasibility-v1/report.md",
+      "title": "强基线收尾与目标点可行性",
+      "counts": {
+        "tables": 2,
+        "table_rows": 33,
+        "images": 2,
+        "math": 0,
+        "headings": 8
+      },
+      "figures": [
+        {
+          "source": "outputs/target_dynamics/20260915-target-feasibility-v1/figures/target_rmse.png",
+          "sha256": "2065bc8c9ccfa7df987563079517804209568491819dac70a47708458a4eb8b0"
+        },
+        {
+          "source": "outputs/target_dynamics/20260915-target-feasibility-v1/figures/closeout_gain.png",
+          "sha256": "6db043176b60ae78f152824d0da5ce69663ccdd287797025364526c0f9b79556"
+        }
+      ],
+      "pdf": "pdf/target-feasibility.zh-CN.pdf",
+      "pdf_sha256": "1eb17d475cba0fb88fee944b6530366aa0964545ecb90f5644cb9d3418a27f8a",
+      "bytes": 711051,
+      "layout": {
+        "headings": 8,
+        "math": 0,
+        "images": 2,
+        "tables": 2,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 4,
+      "quality": {
+        "pages": 4,
+        "images": 2,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "target-feasibility",
+      "lang": "en",
+      "filename": "target-feasibility.en",
+      "markdown_sha256": "d6b10664e1d2226c6a387eea0ad344de3302638f41c50ff3ad6c7fda6ea806c0",
+      "source_sha256": "1b0e66a84fff69c65c49968085e2bc330a29c70d12505476d9dde50569cd9824",
+      "source": "frontend/static/research-reports/en/target-feasibility.md",
+      "title": "Strong-baseline closeout and target-point feasibility",
+      "counts": {
+        "tables": 2,
+        "table_rows": 33,
+        "images": 2,
+        "math": 0,
+        "headings": 8
+      },
+      "figures": [
+        {
+          "source": "outputs/target_dynamics/20260915-target-feasibility-v1/figures/target_rmse.png",
+          "sha256": "2065bc8c9ccfa7df987563079517804209568491819dac70a47708458a4eb8b0"
+        },
+        {
+          "source": "outputs/target_dynamics/20260915-target-feasibility-v1/figures/closeout_gain.png",
+          "sha256": "6db043176b60ae78f152824d0da5ce69663ccdd287797025364526c0f9b79556"
+        }
+      ],
+      "pdf": "pdf/target-feasibility.en.pdf",
+      "pdf_sha256": "ea198b3875c84a71f33804266ccdf2a32308bc7a1fdd64f994a01ae0e500d8d9",
+      "bytes": 474738,
+      "layout": {
+        "headings": 8,
+        "math": 0,
+        "images": 2,
+        "tables": 2,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 5,
+      "quality": {
+        "pages": 5,
+        "images": 2,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "target-diagnostics",
+      "lang": "zh-CN",
+      "filename": "target-diagnostics.zh-CN",
+      "markdown_sha256": "25cc34d9b44e3e22ed90e44c182acd2ed7a95a4a4070fdd89bccfd1bc53e0168",
+      "source_sha256": "25cc34d9b44e3e22ed90e44c182acd2ed7a95a4a4070fdd89bccfd1bc53e0168",
+      "source": "outputs/target_diagnostics/20260916-target-diagnostics-v1b/report.md",
+      "title": "目标动力学诊断",
+      "counts": {
+        "tables": 2,
+        "table_rows": 26,
+        "images": 3,
+        "math": 0,
+        "headings": 10
+      },
+      "figures": [
+        {
+          "source": "outputs/target_diagnostics/20260916-target-diagnostics-v1b/figures/training_comparison.png",
+          "sha256": "cc58e6f9c60215c1fc0e16c8a4f70a6dd30daf5bb6c705b237d7f938ffed11c1"
+        },
+        {
+          "source": "outputs/target_diagnostics/20260916-target-diagnostics-v1b/figures/environment_comparison.png",
+          "sha256": "1bd7526332f02fdd1b4bb94f0dfb839471db237f99b529d995e532a5c44ba2c3"
+        },
+        {
+          "source": "outputs/target_diagnostics/20260916-target-diagnostics-v1b/figures/profile_ranges.png",
+          "sha256": "9a29bfb4abe1d0c0e7d43c26408081bf6bac0153c1f1a54557941dde7de112bb"
+        }
+      ],
+      "pdf": "pdf/target-diagnostics.zh-CN.pdf",
+      "pdf_sha256": "e536d8627846dd63a78e34267cf068183071d5ae0ef499a52bd33c3fe54d7bc8",
+      "bytes": 779380,
+      "layout": {
+        "headings": 10,
+        "math": 0,
+        "images": 3,
+        "tables": 2,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 5,
+      "quality": {
+        "pages": 5,
+        "images": 3,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "target-diagnostics",
+      "lang": "en",
+      "filename": "target-diagnostics.en",
+      "markdown_sha256": "50cf47ccd27f37510a59329766ed66c6fc356e7d0949793920a7351b3fcf77cf",
+      "source_sha256": "25cc34d9b44e3e22ed90e44c182acd2ed7a95a4a4070fdd89bccfd1bc53e0168",
+      "source": "frontend/static/research-reports/en/target-diagnostics.md",
+      "title": "Target-dynamics diagnostics",
+      "counts": {
+        "tables": 2,
+        "table_rows": 26,
+        "images": 3,
+        "math": 0,
+        "headings": 10
+      },
+      "figures": [
+        {
+          "source": "outputs/target_diagnostics/20260916-target-diagnostics-v1b/figures/training_comparison.png",
+          "sha256": "cc58e6f9c60215c1fc0e16c8a4f70a6dd30daf5bb6c705b237d7f938ffed11c1"
+        },
+        {
+          "source": "outputs/target_diagnostics/20260916-target-diagnostics-v1b/figures/environment_comparison.png",
+          "sha256": "1bd7526332f02fdd1b4bb94f0dfb839471db237f99b529d995e532a5c44ba2c3"
+        },
+        {
+          "source": "outputs/target_diagnostics/20260916-target-diagnostics-v1b/figures/profile_ranges.png",
+          "sha256": "9a29bfb4abe1d0c0e7d43c26408081bf6bac0153c1f1a54557941dde7de112bb"
+        }
+      ],
+      "pdf": "pdf/target-diagnostics.en.pdf",
+      "pdf_sha256": "f5375152ea09510401e8b84754d895c4cc5b4dbac66b11a0e644e22b3e050f4b",
+      "bytes": 506658,
+      "layout": {
+        "headings": 10,
+        "math": 0,
+        "images": 3,
+        "tables": 2,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 6,
+      "quality": {
+        "pages": 6,
+        "images": 3,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "temporal-response",
+      "lang": "zh-CN",
+      "filename": "temporal-response.zh-CN",
+      "markdown_sha256": "d52f3321d8fef20157b1137741f61258a5f027aba5d7866e695bc6dfde1d5584",
+      "source_sha256": "d52f3321d8fef20157b1137741f61258a5f027aba5d7866e695bc6dfde1d5584",
+      "source": "outputs/temporal_diagnostics/20260919-temporal-response-v1/report.md",
+      "title": "时间响应与无球资格诊断",
+      "counts": {
+        "tables": 3,
+        "table_rows": 18,
+        "images": 0,
+        "math": 1,
+        "headings": 10
+      },
+      "figures": [],
+      "pdf": "pdf/temporal-response.zh-CN.pdf",
+      "pdf_sha256": "53ef65006daaf3bc37c1e2263f0ecd6617969841253805763fbeeb315cd45d00",
+      "bytes": 563447,
+      "layout": {
+        "headings": 10,
+        "math": 1,
+        "images": 0,
+        "tables": 3,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 3,
+      "quality": {
+        "pages": 3,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "temporal-response",
+      "lang": "en",
+      "filename": "temporal-response.en",
+      "markdown_sha256": "267e958a825a11911fc71f4547ce2e87c83f6afc06b57548a0b366cf3591af97",
+      "source_sha256": "d52f3321d8fef20157b1137741f61258a5f027aba5d7866e695bc6dfde1d5584",
+      "source": "frontend/static/research-reports/en/temporal-response.md",
+      "title": "Temporal response and off-ball eligibility",
+      "counts": {
+        "tables": 3,
+        "table_rows": 18,
+        "images": 0,
+        "math": 1,
+        "headings": 10
+      },
+      "figures": [],
+      "pdf": "pdf/temporal-response.en.pdf",
+      "pdf_sha256": "4d94bd0038339a1abf761ad82888e2531083ed0559b66c2d55a8c492c3681f96",
+      "bytes": 306153,
+      "layout": {
+        "headings": 10,
+        "math": 1,
+        "images": 0,
+        "tables": 3,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 3,
+      "quality": {
+        "pages": 3,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "residual-crossfit",
+      "lang": "zh-CN",
+      "filename": "residual-crossfit.zh-CN",
+      "markdown_sha256": "601dbf7a09f9791d47549f9023cc494f9dd5a793517d2b8bc4375064e62a8b89",
+      "source_sha256": "601dbf7a09f9791d47549f9023cc494f9dd5a793517d2b8bc4375064e62a8b89",
+      "source": "outputs/residual_diagnostics/20260919-residual-crossfit-v1/report.md",
+      "title": "残差交叉拟合与无球复核",
+      "counts": {
+        "tables": 3,
+        "table_rows": 36,
+        "images": 2,
+        "math": 4,
+        "headings": 11
+      },
+      "figures": [
+        {
+          "source": "outputs/residual_diagnostics/20260919-residual-crossfit-v1/figures/residual_comparison.png",
+          "sha256": "e870b08217bbd03c32cf5cfcde5b239733e6b2c88ffe67501dd68192306c897b"
+        },
+        {
+          "source": "outputs/residual_diagnostics/20260919-residual-crossfit-v1/figures/correction_alignment.png",
+          "sha256": "5664eb7012f16b819a1da50f13cf2a23e92e0a3dfd6c6a913746af19fbf71e5f"
+        }
+      ],
+      "pdf": "pdf/residual-crossfit.zh-CN.pdf",
+      "pdf_sha256": "c87f6a4c78b9feb46dd2c51061be94a6894996244bf854905089bb7f0c392625",
+      "bytes": 873186,
+      "layout": {
+        "headings": 11,
+        "math": 4,
+        "images": 2,
+        "tables": 3,
+        "wide_tables": 1,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 7,
+      "quality": {
+        "pages": 7,
+        "images": 2,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "residual-crossfit",
+      "lang": "en",
+      "filename": "residual-crossfit.en",
+      "markdown_sha256": "2cd44db9cb8251be4e198081e66f941173ccb683c6a3d3c6069ed5453350ca4e",
+      "source_sha256": "601dbf7a09f9791d47549f9023cc494f9dd5a793517d2b8bc4375064e62a8b89",
+      "source": "frontend/static/research-reports/en/residual-crossfit.md",
+      "title": "Residual cross-fitting and off-ball review",
+      "counts": {
+        "tables": 3,
+        "table_rows": 36,
+        "images": 2,
+        "math": 4,
+        "headings": 11
+      },
+      "figures": [
+        {
+          "source": "outputs/residual_diagnostics/20260919-residual-crossfit-v1/figures/residual_comparison.png",
+          "sha256": "e870b08217bbd03c32cf5cfcde5b239733e6b2c88ffe67501dd68192306c897b"
+        },
+        {
+          "source": "outputs/residual_diagnostics/20260919-residual-crossfit-v1/figures/correction_alignment.png",
+          "sha256": "5664eb7012f16b819a1da50f13cf2a23e92e0a3dfd6c6a913746af19fbf71e5f"
+        }
+      ],
+      "pdf": "pdf/residual-crossfit.en.pdf",
+      "pdf_sha256": "696f4e15007803fab4e3d8fe2c3892df3ace9e5d4b3796d1b7ea3f5e33902b00",
+      "bytes": 554919,
+      "layout": {
+        "headings": 11,
+        "math": 4,
+        "images": 2,
+        "tables": 3,
+        "wide_tables": 1,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 8,
+      "quality": {
+        "pages": 8,
+        "images": 2,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "cover-ratio",
+      "lang": "zh-CN",
+      "filename": "cover-ratio.zh-CN",
+      "markdown_sha256": "33f8c9703211b62438f6935e9f35b724f3c09e4ac7ebdc94779eb8fdb28757a5",
+      "source_sha256": "33f8c9703211b62438f6935e9f35b724f3c09e4ac7ebdc94779eb8fdb28757a5",
+      "source": "outputs/residual_diagnostics/20260921-cover-ratio-v1/report.md",
+      "title": "S1复核设计与S2保护点比例",
+      "counts": {
+        "tables": 1,
+        "table_rows": 10,
+        "images": 1,
+        "math": 2,
+        "headings": 10
+      },
+      "figures": [
+        {
+          "source": "outputs/residual_diagnostics/20260921-cover-ratio-v1/figures/cover_ratio.png",
+          "sha256": "e0cdb6f078d9801af94a50f96e9392d33047450234673937730c10ca73d75b37"
+        }
+      ],
+      "pdf": "pdf/cover-ratio.zh-CN.pdf",
+      "pdf_sha256": "75d05a6722fef05cc17f94efc277ed54cb31e2523275d37ea5f719e98bdb600d",
+      "bytes": 663535,
+      "layout": {
+        "headings": 10,
+        "math": 2,
+        "images": 1,
+        "tables": 1,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 3,
+      "quality": {
+        "pages": 3,
+        "images": 1,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "cover-ratio",
+      "lang": "en",
+      "filename": "cover-ratio.en",
+      "markdown_sha256": "4e8c31c14d02bdcc5bc82704c7bc6fefc5ea9b2b8eeb6b3006f3fc0f38f09adf",
+      "source_sha256": "33f8c9703211b62438f6935e9f35b724f3c09e4ac7ebdc94779eb8fdb28757a5",
+      "source": "frontend/static/research-reports/en/cover-ratio.md",
+      "title": "S1 review design and S2 cover-point ratio",
+      "counts": {
+        "tables": 1,
+        "table_rows": 10,
+        "images": 1,
+        "math": 2,
+        "headings": 10
+      },
+      "figures": [
+        {
+          "source": "outputs/residual_diagnostics/20260921-cover-ratio-v1/figures/cover_ratio.png",
+          "sha256": "e0cdb6f078d9801af94a50f96e9392d33047450234673937730c10ca73d75b37"
+        }
+      ],
+      "pdf": "pdf/cover-ratio.en.pdf",
+      "pdf_sha256": "641e65fe4c7901951f0a70a6e97f49ddfea8b90af71e30e869a921e36b02d2ac",
+      "bytes": 392040,
+      "layout": {
+        "headings": 10,
+        "math": 2,
+        "images": 1,
+        "tables": 1,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 4,
+      "quality": {
+        "pages": 4,
+        "images": 1,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "clock-audit",
+      "lang": "zh-CN",
+      "filename": "clock-audit.zh-CN",
+      "markdown_sha256": "69e01ae687d0f1b4cc974a21e166af9cec2bd1da455af8c19ec21d235645ce19",
+      "source_sha256": "69e01ae687d0f1b4cc974a21e166af9cec2bd1da455af8c19ec21d235645ce19",
+      "source": "outputs/skillcorner_clock_audit/20260922-clock-semantics-v1/report.md",
+      "title": "SkillCorner时间语义与分母审计",
+      "counts": {
+        "tables": 2,
+        "table_rows": 15,
+        "images": 2,
+        "math": 2,
+        "headings": 11
+      },
+      "figures": [
+        {
+          "source": "outputs/skillcorner_clock_audit/20260922-clock-semantics-v1/figures/event_clock_semantics.png",
+          "sha256": "24b0c9413d9fe955b30218c3bed799b498f1712e9841c56e4aa650897d48335f"
+        },
+        {
+          "source": "outputs/skillcorner_clock_audit/20260922-clock-semantics-v1/figures/offball_denominators.png",
+          "sha256": "9cbe4526eb6a0c802795f56758d7257da2770235ce051a7c9b973ce3d2ae543b"
+        }
+      ],
+      "pdf": "pdf/clock-audit.zh-CN.pdf",
+      "pdf_sha256": "38fca5974f0c4c4057b03d9c3cd21bb151e4e00c83b53cb98318af9f7468eebe",
+      "bytes": 785240,
+      "layout": {
+        "headings": 11,
+        "math": 2,
+        "images": 2,
+        "tables": 2,
+        "wide_tables": 2,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 6,
+      "quality": {
+        "pages": 6,
+        "images": 2,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "clock-audit",
+      "lang": "en",
+      "filename": "clock-audit.en",
+      "markdown_sha256": "b120ae6537b49f2e41c019f7966575166aa829698f6eef74640406bc6d15e865",
+      "source_sha256": "69e01ae687d0f1b4cc974a21e166af9cec2bd1da455af8c19ec21d235645ce19",
+      "source": "frontend/static/research-reports/en/clock-audit.md",
+      "title": "SkillCorner clock semantics and denominator audit",
+      "counts": {
+        "tables": 2,
+        "table_rows": 15,
+        "images": 2,
+        "math": 2,
+        "headings": 11
+      },
+      "figures": [
+        {
+          "source": "outputs/skillcorner_clock_audit/20260922-clock-semantics-v1/figures/event_clock_semantics.png",
+          "sha256": "24b0c9413d9fe955b30218c3bed799b498f1712e9841c56e4aa650897d48335f"
+        },
+        {
+          "source": "outputs/skillcorner_clock_audit/20260922-clock-semantics-v1/figures/offball_denominators.png",
+          "sha256": "9cbe4526eb6a0c802795f56758d7257da2770235ce051a7c9b973ce3d2ae543b"
+        }
+      ],
+      "pdf": "pdf/clock-audit.en.pdf",
+      "pdf_sha256": "52f232e463feda6e2726dc93c8306dc4f5391920705bf5623e9adf150420f49f",
+      "bytes": 475622,
+      "layout": {
+        "headings": 11,
+        "math": 2,
+        "images": 2,
+        "tables": 2,
+        "wide_tables": 2,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 7,
+      "quality": {
+        "pages": 7,
+        "images": 2,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "research-diagnostics",
+      "lang": "zh-CN",
+      "filename": "research-diagnostics.zh-CN",
+      "markdown_sha256": "83300f3e2c21989e5cc08673dee28b2876aea5b75b368eb417b18c5d170959a2",
+      "source_sha256": "83300f3e2c21989e5cc08673dee28b2876aea5b75b368eb417b18c5d170959a2",
+      "source": "outputs/research_diagnostics/20260914-diagnostics-v1a/report.md",
+      "title": "方向误差、重建与单球员案例",
+      "counts": {
+        "tables": 4,
+        "table_rows": 73,
+        "images": 0,
+        "math": 4,
+        "headings": 13
+      },
+      "figures": [],
+      "pdf": "pdf/research-diagnostics.zh-CN.pdf",
+      "pdf_sha256": "02504449594d46377e6a539cafc82d61851a764d367ad04e0f3fdaa595a211fd",
+      "bytes": 1002126,
+      "layout": {
+        "headings": 13,
+        "math": 4,
+        "images": 0,
+        "tables": 4,
+        "wide_tables": 4,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 9,
+      "quality": {
+        "pages": 9,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "research-diagnostics",
+      "lang": "en",
+      "filename": "research-diagnostics.en",
+      "markdown_sha256": "a813576f7286379365ed6b9729e83e93f4d1159c805a20a759c0c27b57f22a55",
+      "source_sha256": "83300f3e2c21989e5cc08673dee28b2876aea5b75b368eb417b18c5d170959a2",
+      "source": "frontend/static/research-reports/en/research-diagnostics.md",
+      "title": "Directional errors, reconstruction, and player cases",
+      "counts": {
+        "tables": 4,
+        "table_rows": 73,
+        "images": 0,
+        "math": 4,
+        "headings": 13
+      },
+      "figures": [],
+      "pdf": "pdf/research-diagnostics.en.pdf",
+      "pdf_sha256": "c995ac4789829d8a8cffaf2c322a570dd81b5aace9fe185089b1dbe72721e177",
+      "bytes": 576297,
+      "layout": {
+        "headings": 13,
+        "math": 4,
+        "images": 0,
+        "tables": 4,
+        "wide_tables": 4,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 10,
+      "quality": {
+        "pages": 10,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "marking-network",
+      "lang": "zh-CN",
+      "filename": "marking-network.zh-CN",
+      "markdown_sha256": "2e25fc16b0ba454d3669f35b728df08365b5cbecbc7b4f9242d49c9ba8c19c8f",
+      "source_sha256": "2e25fc16b0ba454d3669f35b728df08365b5cbecbc7b4f9242d49c9ba8c19c8f",
+      "source": "outputs/marking_network/report.md",
+      "title": "盯防网络与阈值敏感性",
+      "counts": {
+        "tables": 0,
+        "table_rows": 0,
+        "images": 0,
+        "math": 0,
+        "headings": 9
+      },
+      "figures": [],
+      "pdf": "pdf/marking-network.zh-CN.pdf",
+      "pdf_sha256": "5f5d0f97e64db0fb3aab2faa97dc75790f2d1318927085058b9071d16f168707",
+      "bytes": 566328,
+      "layout": {
+        "headings": 9,
+        "math": 0,
+        "images": 0,
+        "tables": 0,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 2,
+      "quality": {
+        "pages": 2,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "marking-network",
+      "lang": "en",
+      "filename": "marking-network.en",
+      "markdown_sha256": "786691d16adf1192b9a5de70f71ba778a2e92068b25d8bac501307130c2c92d9",
+      "source_sha256": "2e25fc16b0ba454d3669f35b728df08365b5cbecbc7b4f9242d49c9ba8c19c8f",
+      "source": "frontend/static/research-reports/en/marking-network.md",
+      "title": "Marking networks and threshold sensitivity",
+      "counts": {
+        "tables": 0,
+        "table_rows": 0,
+        "images": 0,
+        "math": 0,
+        "headings": 9
+      },
+      "figures": [],
+      "pdf": "pdf/marking-network.en.pdf",
+      "pdf_sha256": "dcaec7738fe2426d8366a714a6bbd0eadc9f70d49322241811dcc4b6e34a00bc",
+      "bytes": 227817,
+      "layout": {
+        "headings": 9,
+        "math": 0,
+        "images": 0,
+        "tables": 0,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 3,
+      "quality": {
+        "pages": 3,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "wide-pressure",
+      "lang": "zh-CN",
+      "filename": "wide-pressure.zh-CN",
+      "markdown_sha256": "20f33ada9d485b4069c9fcd90a060882e131c22cbf6ec4e0a883068ac5168e9f",
+      "source_sha256": "20f33ada9d485b4069c9fcd90a060882e131c22cbf6ec4e0a883068ac5168e9f",
+      "source": "outputs/wide_pressure/20260928-wide-pressure-v1a/report.md",
+      "title": "边路受压持球决策：第一阶段",
+      "counts": {
+        "tables": 1,
+        "table_rows": 4,
+        "images": 0,
+        "math": 0,
+        "headings": 7
+      },
+      "figures": [],
+      "pdf": "pdf/wide-pressure.zh-CN.pdf",
+      "pdf_sha256": "0d37ee87015d1423f0ab392b98578659767d1ad4e840634d248ed762ec2c8158",
+      "bytes": 481055,
+      "layout": {
+        "headings": 7,
+        "math": 0,
+        "images": 0,
+        "tables": 1,
+        "wide_tables": 1,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 3,
+      "quality": {
+        "pages": 3,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "wide-pressure",
+      "lang": "en",
+      "filename": "wide-pressure.en",
+      "markdown_sha256": "b8e6b0d80dd3f320bb176c35a0296cda7b65d9364027768e062269d5a787904a",
+      "source_sha256": "20f33ada9d485b4069c9fcd90a060882e131c22cbf6ec4e0a883068ac5168e9f",
+      "source": "frontend/static/research-reports/en/wide-pressure.md",
+      "title": "Wide-area possession under pressure: Stage 1",
+      "counts": {
+        "tables": 1,
+        "table_rows": 4,
+        "images": 0,
+        "math": 0,
+        "headings": 7
+      },
+      "figures": [],
+      "pdf": "pdf/wide-pressure.en.pdf",
+      "pdf_sha256": "d6ff70a4e404e626e6cf505da1f1acf5c440e4a191876cb4ec5e5180e3514a43",
+      "bytes": 225175,
+      "layout": {
+        "headings": 7,
+        "math": 0,
+        "images": 0,
+        "tables": 1,
+        "wide_tables": 1,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 3,
+      "quality": {
+        "pages": 3,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "pressing-method",
+      "lang": "zh-CN",
+      "filename": "pressing-method.zh-CN",
+      "markdown_sha256": "76f85c0a526d4116ca2442d492db9d89ba28e4091371d88f99f8d48c4d423060",
+      "source_sha256": "76f85c0a526d4116ca2442d492db9d89ba28e4091371d88f99f8d48c4d423060",
+      "source": "outputs/pressing_lab/public-20261012-dynamic-v1/method.md",
+      "title": "动态逼抢线路：计算假设与公式",
+      "counts": {
+        "tables": 0,
+        "table_rows": 0,
+        "images": 0,
+        "math": 9,
+        "headings": 8
+      },
+      "figures": [],
+      "pdf": "pdf/pressing-method.zh-CN.pdf",
+      "pdf_sha256": "d56df3b667e168b47f5050dbbe58d7f94ed3100c4e11ee73d99e7e658f3528b6",
+      "bytes": 635775,
+      "layout": {
+        "headings": 8,
+        "math": 9,
+        "images": 0,
+        "tables": 0,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 3,
+      "quality": {
+        "pages": 3,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "pressing-method",
+      "lang": "en",
+      "filename": "pressing-method.en",
+      "markdown_sha256": "9943eb9aeeaead59871875b0a65791abe0e1e3d2cdc289a401c4d886104446e2",
+      "source_sha256": "76f85c0a526d4116ca2442d492db9d89ba28e4091371d88f99f8d48c4d423060",
+      "source": "frontend/static/research-reports/en/pressing-method.md",
+      "title": "Dynamic pressing lanes: assumptions and formulas",
+      "counts": {
+        "tables": 0,
+        "table_rows": 0,
+        "images": 0,
+        "math": 9,
+        "headings": 8
+      },
+      "figures": [],
+      "pdf": "pdf/pressing-method.en.pdf",
+      "pdf_sha256": "93a6cea598e578dafa53f2c26092daffae11239e72994409896957b5e9ced3df",
+      "bytes": 344305,
+      "layout": {
+        "headings": 8,
+        "math": 9,
+        "images": 0,
+        "tables": 0,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 4,
+      "quality": {
+        "pages": 4,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "leverkusen-style-v1",
+      "lang": "zh-CN",
+      "filename": "leverkusen-style-v1.zh-CN",
+      "markdown_sha256": "452c138d048a62c9d38f7d902013f5de05924621180d4d1a600f134e4e171067",
+      "source_sha256": "452c138d048a62c9d38f7d902013f5de05924621180d4d1a600f134e4e171067",
+      "source": "outputs/team_style/20261018-leverkusen-style-v1/report.md",
+      "title": "勒沃库森风格与效率：原始v1",
+      "counts": {
+        "tables": 1,
+        "table_rows": 11,
+        "images": 0,
+        "math": 0,
+        "headings": 2
+      },
+      "figures": [],
+      "pdf": "pdf/leverkusen-style-v1.zh-CN.pdf",
+      "pdf_sha256": "e7c80d38f6a2e614938f0a934700b5b1ee438acc5060b7546096e0c9c27a6af4",
+      "bytes": 401850,
+      "layout": {
+        "headings": 2,
+        "math": 0,
+        "images": 0,
+        "tables": 1,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 2,
+      "quality": {
+        "pages": 2,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "leverkusen-style-v1",
+      "lang": "en",
+      "filename": "leverkusen-style-v1.en",
+      "markdown_sha256": "a6f79c9c17027c3f7596efe77615736b5a764e1523d1e82ae0588871c5726f17",
+      "source_sha256": "452c138d048a62c9d38f7d902013f5de05924621180d4d1a600f134e4e171067",
+      "source": "frontend/static/research-reports/en/leverkusen-style-v1.md",
+      "title": "Leverkusen style and efficiency: original v1",
+      "counts": {
+        "tables": 1,
+        "table_rows": 11,
+        "images": 0,
+        "math": 0,
+        "headings": 2
+      },
+      "figures": [],
+      "pdf": "pdf/leverkusen-style-v1.en.pdf",
+      "pdf_sha256": "5d185c2d60a8b80c0340100b205d791f82475782ac737eacf3c0ffe28704583f",
+      "bytes": 219647,
+      "layout": {
+        "headings": 2,
+        "math": 0,
+        "images": 0,
+        "tables": 1,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 2,
+      "quality": {
+        "pages": 2,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "leverkusen-style-v1a",
+      "lang": "zh-CN",
+      "filename": "leverkusen-style-v1a.zh-CN",
+      "markdown_sha256": "f0d2c2441b726b0cfa9319a088e1ae898898c119a9bdc1fc7b2dd03b5ea2c1a3",
+      "source_sha256": "f0d2c2441b726b0cfa9319a088e1ae898898c119a9bdc1fc7b2dd03b5ea2c1a3",
+      "source": "outputs/team_style/20261018-leverkusen-style-v1a/report.md",
+      "title": "勒沃库森风格与效率：v1a",
+      "counts": {
+        "tables": 1,
+        "table_rows": 13,
+        "images": 0,
+        "math": 0,
+        "headings": 2
+      },
+      "figures": [],
+      "pdf": "pdf/leverkusen-style-v1a.zh-CN.pdf",
+      "pdf_sha256": "ca42037984af4a1531f3d988fbdf0f95e129c754faf97ca4b72877ec1a4d521d",
+      "bytes": 407399,
+      "layout": {
+        "headings": 2,
+        "math": 0,
+        "images": 0,
+        "tables": 1,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 2,
+      "quality": {
+        "pages": 2,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "leverkusen-style-v1a",
+      "lang": "en",
+      "filename": "leverkusen-style-v1a.en",
+      "markdown_sha256": "0567a894c812a9b8b9c73b358b00488e8c14601f58cf2570254e336193c2d268",
+      "source_sha256": "f0d2c2441b726b0cfa9319a088e1ae898898c119a9bdc1fc7b2dd03b5ea2c1a3",
+      "source": "frontend/static/research-reports/en/leverkusen-style-v1a.md",
+      "title": "Leverkusen style and efficiency: v1a",
+      "counts": {
+        "tables": 1,
+        "table_rows": 13,
+        "images": 0,
+        "math": 0,
+        "headings": 2
+      },
+      "figures": [],
+      "pdf": "pdf/leverkusen-style-v1a.en.pdf",
+      "pdf_sha256": "dce126b4af1ab91a123273c24828524172334485d2cca5e24679f86398368bb9",
+      "bytes": 223871,
+      "layout": {
+        "headings": 2,
+        "math": 0,
+        "images": 0,
+        "tables": 1,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 2,
+      "quality": {
+        "pages": 2,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "leverkusen-context",
+      "lang": "zh-CN",
+      "filename": "leverkusen-context.zh-CN",
+      "markdown_sha256": "c3b095aa4cd7b6ff6f47c8a253d5bcbc2556eba917878e0081e998d53d75558b",
+      "source_sha256": "c3b095aa4cd7b6ff6f47c8a253d5bcbc2556eba917878e0081e998d53d75558b",
+      "source": "outputs/team_style/20261018-leverkusen-context-v2/report.md",
+      "title": "赛程情境与逐特征证据",
+      "counts": {
+        "tables": 2,
+        "table_rows": 18,
+        "images": 0,
+        "math": 0,
+        "headings": 5
+      },
+      "figures": [],
+      "pdf": "pdf/leverkusen-context.zh-CN.pdf",
+      "pdf_sha256": "f6aa10067470e5712998f67695b1f81f2fe870d04bc14a26980b63cc3c0ed403",
+      "bytes": 505165,
+      "layout": {
+        "headings": 5,
+        "math": 0,
+        "images": 0,
+        "tables": 2,
+        "wide_tables": 2,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 3,
+      "quality": {
+        "pages": 3,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "leverkusen-context",
+      "lang": "en",
+      "filename": "leverkusen-context.en",
+      "markdown_sha256": "90ab9d57da287c63ff6655f53ec233c992449c1c6bc6e751ed02589a1862017a",
+      "source_sha256": "c3b095aa4cd7b6ff6f47c8a253d5bcbc2556eba917878e0081e998d53d75558b",
+      "source": "frontend/static/research-reports/en/leverkusen-context.md",
+      "title": "Schedule context and feature-level evidence",
+      "counts": {
+        "tables": 2,
+        "table_rows": 18,
+        "images": 0,
+        "math": 0,
+        "headings": 5
+      },
+      "figures": [],
+      "pdf": "pdf/leverkusen-context.en.pdf",
+      "pdf_sha256": "38f5ed93488df4cd30959c02ab336f78de40bb412331b2b9898d1b17e4bbcb10",
+      "bytes": 259033,
+      "layout": {
+        "headings": 5,
+        "math": 0,
+        "images": 0,
+        "tables": 2,
+        "wide_tables": 2,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 4,
+      "quality": {
+        "pages": 4,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "impect-league",
+      "lang": "zh-CN",
+      "filename": "impect-league.zh-CN",
+      "markdown_sha256": "67cc81001f49bcc4f236b7b491d182c314f77e5fc3b7a0632a87a08f19f5903b",
+      "source_sha256": "67cc81001f49bcc4f236b7b491d182c314f77e5fc3b7a0632a87a08f19f5903b",
+      "source": "outputs/team_style/20261018-impect-league-v1/report.md",
+      "title": "同赛季全联赛事件比较",
+      "counts": {
+        "tables": 1,
+        "table_rows": 9,
+        "images": 0,
+        "math": 0,
+        "headings": 3
+      },
+      "figures": [],
+      "pdf": "pdf/impect-league.zh-CN.pdf",
+      "pdf_sha256": "d22c33c01df92d5d4ec88131cbccce75cf7f375a4e79b85b10d2f116984ac13c",
+      "bytes": 436946,
+      "layout": {
+        "headings": 3,
+        "math": 0,
+        "images": 0,
+        "tables": 1,
+        "wide_tables": 1,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 2,
+      "quality": {
+        "pages": 2,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "impect-league",
+      "lang": "en",
+      "filename": "impect-league.en",
+      "markdown_sha256": "a2e162f1e2b6c81c42cfb3c7d7e4a1fcc8074ab631928f02a1917a1ce18ea8f2",
+      "source_sha256": "67cc81001f49bcc4f236b7b491d182c314f77e5fc3b7a0632a87a08f19f5903b",
+      "source": "frontend/static/research-reports/en/impect-league.md",
+      "title": "Same-season, full-league event comparison",
+      "counts": {
+        "tables": 1,
+        "table_rows": 9,
+        "images": 0,
+        "math": 0,
+        "headings": 3
+      },
+      "figures": [],
+      "pdf": "pdf/impect-league.en.pdf",
+      "pdf_sha256": "6352419e1fc6f6c244b0583df99ffdd7ee09d22a8e5ac1e59557f7f90827da10",
+      "bytes": 241933,
+      "layout": {
+        "headings": 3,
+        "math": 0,
+        "images": 0,
+        "tables": 1,
+        "wide_tables": 1,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 3,
+      "quality": {
+        "pages": 3,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "event-geometry",
+      "lang": "zh-CN",
+      "filename": "event-geometry.zh-CN",
+      "markdown_sha256": "ba113423edfff52c7c97b085f587c108a7f6ad20d59324abce0d6cecb1606615",
+      "source_sha256": "ba113423edfff52c7c97b085f587c108a7f6ad20d59324abce0d6cecb1606615",
+      "source": "outputs/event_geometry/20261018-event-geometry-v1a/report.md",
+      "title": "事件信息与局部几何",
+      "counts": {
+        "tables": 1,
+        "table_rows": 9,
+        "images": 0,
+        "math": 0,
+        "headings": 2
+      },
+      "figures": [],
+      "pdf": "pdf/event-geometry.zh-CN.pdf",
+      "pdf_sha256": "ba4e9be7437a6a1c3888ec03b0844b517f3f4eb659633304107b171f67921f84",
+      "bytes": 362380,
+      "layout": {
+        "headings": 2,
+        "math": 0,
+        "images": 0,
+        "tables": 1,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 2,
+      "quality": {
+        "pages": 2,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "event-geometry",
+      "lang": "en",
+      "filename": "event-geometry.en",
+      "markdown_sha256": "de245f7764fe3215b942199c3b25033b0c7a7cc2a6dfeb71f2539ee94c2a43f1",
+      "source_sha256": "ba113423edfff52c7c97b085f587c108a7f6ad20d59324abce0d6cecb1606615",
+      "source": "frontend/static/research-reports/en/event-geometry.md",
+      "title": "Event information and local geometry",
+      "counts": {
+        "tables": 1,
+        "table_rows": 9,
+        "images": 0,
+        "math": 0,
+        "headings": 2
+      },
+      "figures": [],
+      "pdf": "pdf/event-geometry.en.pdf",
+      "pdf_sha256": "51f6b703d5ddaebb1b1a15755589d6250e4b05ac350a3a3aa0f4bb03bcd425fc",
+      "bytes": 212778,
+      "layout": {
+        "headings": 2,
+        "math": 0,
+        "images": 0,
+        "tables": 1,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 2,
+      "quality": {
+        "pages": 2,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "pitch-control-evaluation",
+      "lang": "zh-CN",
+      "filename": "pitch-control-evaluation.zh-CN",
+      "markdown_sha256": "17504d9dd2ac8450e16882ee27b9c23d6a08813f885a009a0423de6e78a57110",
+      "source_sha256": "17504d9dd2ac8450e16882ee27b9c23d6a08813f885a009a0423de6e78a57110",
+      "source": "outputs/evaluation/latest.md",
+      "title": "历史Pitch Control v1/v2评测",
+      "counts": {
+        "tables": 4,
+        "table_rows": 38,
+        "images": 0,
+        "math": 0,
+        "headings": 6
+      },
+      "figures": [],
+      "pdf": "pdf/pitch-control-evaluation.zh-CN.pdf",
+      "pdf_sha256": "0d23ebc4418c413bbc23d4cdc4540148f183aa18452fb52615e92e1844735ae9",
+      "bytes": 512238,
+      "layout": {
+        "headings": 6,
+        "math": 0,
+        "images": 0,
+        "tables": 4,
+        "wide_tables": 2,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 4,
+      "quality": {
+        "pages": 4,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "pitch-control-evaluation",
+      "lang": "en",
+      "filename": "pitch-control-evaluation.en",
+      "markdown_sha256": "4a26e541340876c1590e74d009679779a6f7ec40e102e1778393e7e393ef9d54",
+      "source_sha256": "17504d9dd2ac8450e16882ee27b9c23d6a08813f885a009a0423de6e78a57110",
+      "source": "frontend/static/research-reports/en/pitch-control-evaluation.md",
+      "title": "Historical Pitch Control v1/v2 evaluation",
+      "counts": {
+        "tables": 4,
+        "table_rows": 38,
+        "images": 0,
+        "math": 0,
+        "headings": 6
+      },
+      "figures": [],
+      "pdf": "pdf/pitch-control-evaluation.en.pdf",
+      "pdf_sha256": "11897ca5268be6052ffbd43cc1203bfa7f08dddc102b51aea49d8ec408ae9c94",
+      "bytes": 337442,
+      "layout": {
+        "headings": 6,
+        "math": 0,
+        "images": 0,
+        "tables": 4,
+        "wide_tables": 2,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 6,
+      "quality": {
+        "pages": 6,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "pitch-control-tuning",
+      "lang": "zh-CN",
+      "filename": "pitch-control-tuning.zh-CN",
+      "markdown_sha256": "7b53ba34ec4d02b0f89e4964763c47e5b5d56e18a28a53395faf5b35ff3029c0",
+      "source_sha256": "7b53ba34ec4d02b0f89e4964763c47e5b5d56e18a28a53395faf5b35ff3029c0",
+      "source": "outputs/evaluation/tuning-latest.md",
+      "title": "历史Pitch Control参数敏感性",
+      "counts": {
+        "tables": 1,
+        "table_rows": 10,
+        "images": 0,
+        "math": 0,
+        "headings": 4
+      },
+      "figures": [],
+      "pdf": "pdf/pitch-control-tuning.zh-CN.pdf",
+      "pdf_sha256": "f287269163a893d41d84fc29547a873f0af39ef7222c6e8785daaa2e61a563b2",
+      "bytes": 346903,
+      "layout": {
+        "headings": 4,
+        "math": 0,
+        "images": 0,
+        "tables": 1,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 2,
+      "quality": {
+        "pages": 2,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "pitch-control-tuning",
+      "lang": "en",
+      "filename": "pitch-control-tuning.en",
+      "markdown_sha256": "de704be29797950a9f0f292b009911971e16333bd5a83fc4e6c0932ccc8f5b77",
+      "source_sha256": "7b53ba34ec4d02b0f89e4964763c47e5b5d56e18a28a53395faf5b35ff3029c0",
+      "source": "frontend/static/research-reports/en/pitch-control-tuning.md",
+      "title": "Historical Pitch Control parameter sensitivity",
+      "counts": {
+        "tables": 1,
+        "table_rows": 10,
+        "images": 0,
+        "math": 0,
+        "headings": 4
+      },
+      "figures": [],
+      "pdf": "pdf/pitch-control-tuning.en.pdf",
+      "pdf_sha256": "ec22aa34898d8f8cb8be8d8bf507d09fd065117dc452e3884ebc8ed0b4f1b5e2",
+      "bytes": 235928,
+      "layout": {
+        "headings": 4,
+        "math": 0,
+        "images": 0,
+        "tables": 1,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 2,
+      "quality": {
+        "pages": 2,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "skillcorner-phase2",
+      "lang": "zh-CN",
+      "filename": "skillcorner-phase2.zh-CN",
+      "markdown_sha256": "323701ae121dbeae5b0ce7a2f621785451ebffbc96de971112fe80c239af7b9a",
+      "source_sha256": "323701ae121dbeae5b0ce7a2f621785451ebffbc96de971112fe80c239af7b9a",
+      "source": "outputs/defensive_forces_skillcorner/phase2_skillcorner.md",
+      "title": "历史SkillCorner Phase 2复现",
+      "counts": {
+        "tables": 0,
+        "table_rows": 0,
+        "images": 0,
+        "math": 0,
+        "headings": 5
+      },
+      "figures": [],
+      "pdf": "pdf/skillcorner-phase2.zh-CN.pdf",
+      "pdf_sha256": "2232aba5f647100b4ad0424987823bfbd3dfef318248b1e3a3607f9f7618cc88",
+      "bytes": 318210,
+      "layout": {
+        "headings": 5,
+        "math": 0,
+        "images": 0,
+        "tables": 0,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 2,
+      "quality": {
+        "pages": 2,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "skillcorner-phase2",
+      "lang": "en",
+      "filename": "skillcorner-phase2.en",
+      "markdown_sha256": "b7d0ccbdf47142fbb055823b13bf40019132df26fd8a4a89b349952b3551f1a8",
+      "source_sha256": "323701ae121dbeae5b0ce7a2f621785451ebffbc96de971112fe80c239af7b9a",
+      "source": "frontend/static/research-reports/en/skillcorner-phase2.md",
+      "title": "Historical SkillCorner Phase 2 replication",
+      "counts": {
+        "tables": 0,
+        "table_rows": 0,
+        "images": 0,
+        "math": 0,
+        "headings": 5
+      },
+      "figures": [],
+      "pdf": "pdf/skillcorner-phase2.en.pdf",
+      "pdf_sha256": "2a3b289fadd3534e51329da93450b18ef1f407ac3497ec0b3aeaf2efb8b1d658",
+      "bytes": 188766,
+      "layout": {
+        "headings": 5,
+        "math": 0,
+        "images": 0,
+        "tables": 0,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 2,
+      "quality": {
+        "pages": 2,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "skillcorner-phase2-causal",
+      "lang": "zh-CN",
+      "filename": "skillcorner-phase2-causal.zh-CN",
+      "markdown_sha256": "dec5f6ef5df77f4015af87796892f512de18ff314ddb75c1133fb1d4b901576f",
+      "source_sha256": "dec5f6ef5df77f4015af87796892f512de18ff314ddb75c1133fb1d4b901576f",
+      "source": "outputs/defensive_forces_skillcorner_causal/phase2_skillcorner_causal.md",
+      "title": "历史SkillCorner因果Phase 2复现",
+      "counts": {
+        "tables": 0,
+        "table_rows": 0,
+        "images": 0,
+        "math": 0,
+        "headings": 5
+      },
+      "figures": [],
+      "pdf": "pdf/skillcorner-phase2-causal.zh-CN.pdf",
+      "pdf_sha256": "771c06f0c31029ee588062ce30a58865b0967974d2edbd92abbc2b6b484d8d0b",
+      "bytes": 318770,
+      "layout": {
+        "headings": 5,
+        "math": 0,
+        "images": 0,
+        "tables": 0,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 2,
+      "quality": {
+        "pages": 2,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    },
+    {
+      "id": "skillcorner-phase2-causal",
+      "lang": "en",
+      "filename": "skillcorner-phase2-causal.en",
+      "markdown_sha256": "f372ba2d2b93345ef51685d73566c2b99f0979e4b935554cfc43d7d4d2c7597e",
+      "source_sha256": "dec5f6ef5df77f4015af87796892f512de18ff314ddb75c1133fb1d4b901576f",
+      "source": "frontend/static/research-reports/en/skillcorner-phase2-causal.md",
+      "title": "Historical SkillCorner causal Phase 2 replication",
+      "counts": {
+        "tables": 0,
+        "table_rows": 0,
+        "images": 0,
+        "math": 0,
+        "headings": 5
+      },
+      "figures": [],
+      "pdf": "pdf/skillcorner-phase2-causal.en.pdf",
+      "pdf_sha256": "60c9011a44ca605f1e7f1a5fef3df9260b0a951c94f4ea07f507913f903a602a",
+      "bytes": 189680,
+      "layout": {
+        "headings": 5,
+        "math": 0,
+        "images": 0,
+        "tables": 0,
+        "wide_tables": 0,
+        "scaled_equations": [],
+        "math_errors": 0
+      },
+      "pages": 2,
+      "quality": {
+        "pages": 2,
+        "images": 0,
+        "missing_text": [],
+        "missing_numbers": {},
+        "blank_pages": [],
+        "out_of_page_text": []
+      }
+    }
+  ],
+  "failures": []
+}

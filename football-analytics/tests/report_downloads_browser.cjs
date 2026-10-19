@@ -20,7 +20,7 @@ fs.mkdirSync(out,{recursive:true});const results=[];
    for(const route of routes){
     await page.goto(base+'/research/'+route+'?lang=en',{waitUntil:'networkidle'});await page.waitForFunction(()=>document.documentElement.dataset.reportDownloads==='ready');
     if(route==='strong-kinematic-null'){
-     await page.locator('#historical-report-downloads summary').click();assert.equal(await page.locator('#report-library a').count(),19);
+     await page.locator('#historical-report-downloads summary').click();assert.equal(await page.locator('#report-library a[data-report-format="markdown"]').count(),19);
      const first=page.locator('#report-library a').first();const pending=page.waitForEvent('download');await first.click();const download=await pending;
      assert.equal(download.suggestedFilename(),'target-feasibility.en.md');await download.saveAs(`${out}/target-feasibility-${width}.en.md`);
      assert.equal(sha(fs.readFileSync(`${out}/target-feasibility-${width}.en.md`)),catalog.reports[0].english_sha256);

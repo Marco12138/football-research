@@ -10,10 +10,23 @@
       let url;try{url=new URL(a.href,location.origin);}catch{continue;}
       if(url.origin!==location.origin)continue;
       const item=identify(url.pathname);if(!item)continue;
-      const lang=english()?'en':'zh-CN', href=`${base}/${item.id}?lang=${lang}`;
+      const lang=english()?'en':'zh-CN', pdf=a.dataset.reportFormat==='pdf'||url.searchParams.get('format')==='pdf';
+      const href=`${base}/${item.id}?lang=${lang}${pdf?'&format=pdf':''}`;
       if(a.getAttribute('href')!==href)a.setAttribute('href',href);
       a.hreflang=lang;a.dataset.reportId=item.id;
-      a.title=english()?`${item.title_en} · English Markdown`:`${item.title_zh} · 中文原件`;
+      a.dataset.reportFormat=pdf?'pdf':'markdown';
+      a.title=(english()?item.title_en:item.title_zh)+' · '+(pdf?'PDF':'Markdown');
+      if(!pdf&&item.pdf_downloads?.[lang]){
+        let download=a.nextElementSibling;
+        if(!download?.classList.contains('report-pdf-download')){
+          download=document.createElement('a');download.className='report-pdf-download';a.after(download);
+        }
+        download.dataset.reportFormat='pdf';download.dataset.reportId=item.id;download.hreflang=lang;
+        if(download.getAttribute('href')!==item.pdf_downloads[lang])download.setAttribute('href',item.pdf_downloads[lang]);
+        if(download.textContent!=='PDF')download.textContent='PDF';
+        download.title=english()?`Download PDF: ${item.title_en}`:`下载PDF：${item.title_zh}`;
+        download.setAttribute('aria-label',download.title);
+      }
     }
   }
   function library(){
