@@ -50,6 +50,24 @@ def stage(previous: Path, destination: Path) -> dict:
     packed = app/"data/processed/team_style_exports"/RUN;packed.mkdir(parents=True)
     for path in (app/prefix).glob("*.csv"):
         (packed/(path.name+".gz")).write_bytes(gzip.compress(path.read_bytes(), mtime=0))
+    # These immutable browser modules never need Python execution or API routing.
+    static_vendor = []
+    for path in (app/"frontend/static/vendor").rglob("*"):
+        if path.is_file():
+            name = "public/static/vendor/"+str(path.relative_to(app/"frontend/static/vendor"))
+            copy(path, name, sha(path));static_vendor.append(name)
+    config_path = app/"vercel.json"
+    config = json.loads(config_path.read_text())
+    exclusions = config["functions"]["api/index.py"]["excludeFiles"]
+    exclusions = exclusions.replace("public/**,docs/**,tests/**,scripts/**,var/**",
+                                    "public/**,var/**,frontend/static/vendor/**")
+    if len(exclusions) > 256:
+        raise ValueError("Vercel exclusion limit")
+    config["functions"]["api/index.py"]["excludeFiles"] = exclusions
+    config["rewrites"] = [{"source": "/((?!report-pdfs/|static/vendor/).*)", "destination": "/api/index.py"}]
+    config["headers"].append({"source": "/static/vendor/(.*)", "headers": [
+        {"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]})
+    config_path.write_text(json.dumps(config, indent=2)+"\n")
     shutil.copy2(previous/".vercelignore", destination/".vercelignore")
     (destination/".vercel").mkdir();shutil.copy2(previous/".vercel/project.json", destination/".vercel/project.json")
     files = {str(p.relative_to(app)):sha(p) for p in sorted(app.rglob("*")) if p.is_file()}
@@ -57,7 +75,8 @@ def stage(previous: Path, destination: Path) -> dict:
     assert all(files[n] == h for n,h in frozen.items())
     receipt = {"release_id": RUN, "base_release": old["release_id"], "base_manifest_sha256": sha(previous/"release-manifest.json"),
         "files": files, "changed_whitelist": list(CHANGES), "new_data_batches": [RUN],
-        "unchanged_old_artifacts": len(frozen), "personal_records": "excluded", "raw_downloads": "excluded"}
+        "unchanged_old_artifacts": len(frozen), "personal_records": "excluded", "raw_downloads": "excluded",
+        "deployment_overrides": ["vercel.json", *static_vendor], "vendor_bytes_unchanged": True}
     (destination/"release-manifest.json").write_text(json.dumps(receipt, indent=2)+"\n")
     return {k:v for k,v in receipt.items() if k not in {"files", "changed_whitelist"}}
 

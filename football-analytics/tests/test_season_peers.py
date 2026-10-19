@@ -139,3 +139,16 @@ def test_hash_mismatch_rejected_before_cached_response(tmp_path: Path) -> None:
     (directory/"summary.json").write_text('{}')
     app = FastAPI();app.state.settings = SimpleNamespace(project_root=tmp_path);app.include_router(api.router)
     assert TestClient(app).get(api.router.prefix+"/season-peers").status_code == 409
+
+
+def test_static_vendor_copies_are_identical_when_staged() -> None:
+    """Moving browser modules out of Python must preserve their exact bytes."""
+    public = ROOT/"public/static/vendor"
+    if public.exists():
+        for path in public.rglob("*"):
+            if path.is_file():
+                assert path.read_bytes() == (ROOT/"frontend/static/vendor"/path.relative_to(public)).read_bytes()
+        config = json.loads((ROOT/"vercel.json").read_text())
+        assert "frontend/static/vendor/**" in config["functions"]["api/index.py"]["excludeFiles"]
+        assert "static/vendor/" in config["rewrites"][0]["source"]
+        assert len(config["functions"]["api/index.py"]["excludeFiles"]) <= 256
