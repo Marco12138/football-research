@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}勒沃库森 · 2023/24赛季画像{% endblock %}
-{% block head %}<link rel="stylesheet" href="/static/css/team-style.css"><link rel="stylesheet" href="/static/css/event-geometry.css">{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/team-style.css"><link rel="stylesheet" href="/static/css/event-geometry.css"><link rel="stylesheet" href="/static/css/source-readiness.css">{% endblock %}
 {% block content %}
 <section class="workspace-header compact ts-header">
   <div><p class="eyebrow">BUNDESLIGA · 2023/24 · EVENT DATA</p><h1>勒沃库森 · 2023/24赛季画像</h1><p id="ts-meta" class="muted">正在读取固定版本赛季数据…</p></div>
@@ -8,7 +8,8 @@
 </section>
 <nav class="research-tabs" aria-label="赛季画像"><a href="#ts-profile">打法与效率</a><a href="#sp-peers">赛前同档对照</a><a href="#le-league">全联赛事件对照</a><a href="#tc-league">比赛统计参照</a><a href="#tc-context">赛程与比分</a><a href="#tc-features">逐特征切片</a><a href="#le-bridge">跨尺度验证</a><a href="#ts-method">数据质量</a></nav>
 <p id="ts-error" role="alert" hidden></p>
-<p><a id="cs-nav" href="#cs-season">历史赛季复核</a></p>
+<p><a id="sr-nav" href="#sr-sources">近四季数据准入</a> · <a id="cs-nav" href="#cs-season">历史赛季复核</a></p>
+<section class="content-section" id="sr-sources"><div id="sr-content" role="status" aria-live="polite"></div></section>
 <p id="ts-loading" role="status" hidden>正在核对与加载事件证据，首次打开一场比赛可能需要数秒…</p>
 <section class="content-section" id="ts-profile">
   <div class="section-heading"><h2>本赛季的两张画像</h2><label>比赛情境 <select id="ts-context"><option value="all">全部情境</option><option value="score:drawing">平局时</option><option value="score:leading">领先时</option><option value="score:trailing">落后时</option><option value="venue:home">主场</option><option value="venue:away">客场</option><option value="phase:open_play">运动战来源</option><option value="phase:restart_origin">重启来源</option><option value="numbers:equal">人数相等</option><option value="numbers:advantage">人数占优</option><option value="numbers:disadvantage">人数处劣势</option></select></label></div>
@@ -124,4 +125,4 @@
 <section class="content-section" id="ts-validation"><h2>前22场画像与后12场实际表现</h2><p class="muted">历史数据探索性时间留出，不是预测准确率。区间按整场重采样，保留全部12项指标。</p><div class="table-wrap"><table><thead><tr><th>指标</th><th>前22场</th><th>后12场</th><th>变化</th><th>差值95%区间</th></tr></thead><tbody id="ts-validation-body"></tbody></table></div></section>
 <section class="content-section" id="ts-method"><h2>定义与数据质量</h2><p id="ts-quality"></p><ul id="ts-limitations"></ul><div class="entry-actions"><a href="/api/football/research/team-style/files/protocol.md">原探索协议</a><a href="/api/football/research/team-style/files/match_metrics.csv">原逐场 CSV</a><a href="/api/football/research/team-style/files/stability.csv">原时间留出 CSV</a><a href="/api/football/research/team-style/files/manifest.json">原版本与哈希</a><a href="/api/football/research/team-style/files/episodes.csv">全部片段 CSV</a><a href="/api/football/research/team-style/context/files/protocol.md">情境追加协议</a><a href="/api/football/research/team-style/context/files/league_comparison.csv">联赛参照 CSV</a><a href="/api/football/research/team-style/context/files/context_standardization.csv">比分强度标准化 CSV</a><a href="/api/football/research/team-style/context/files/feature_cases.csv">逐特征案例 CSV</a><a href="/api/football/research/team-style/context/files/manifest.json">追加版本与哈希</a></div><p>Data: <a href="https://github.com/statsbomb/open-data" target="_blank" rel="noopener">StatsBomb Open Data</a> / <a href="https://football-data.co.uk/germanym.php" target="_blank" rel="noopener">Football-Data.co.uk</a> · 不使用个人练习记录或人工意见。</p></section>
 {% endblock %}
-{% block scripts %}<script src="/static/js/team-formulas.js"></script><script src="/static/js/team-style.js"></script><script src="/static/js/team-context.js"></script><script src="/static/js/league-events.js"></script><script src="/static/js/season-peers.js"></script><script src="/static/js/cross-season.js"></script><script src="/static/js/event-geometry.js"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/team-formulas.js"></script><script src="/static/js/team-style.js"></script><script src="/static/js/team-context.js"></script><script src="/static/js/league-events.js"></script><script src="/static/js/season-peers.js"></script><script src="/static/js/cross-season.js"></script><script src="/static/js/source-readiness.js"></script><script src="/static/js/event-geometry.js"></script>{% endblock %}

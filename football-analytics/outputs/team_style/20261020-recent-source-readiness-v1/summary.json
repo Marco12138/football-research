@@ -1,0 +1,337 @@
+{
+  "checked_at": "2026-10-20T21:49:45.932753+00:00",
+  "commits": {
+    "impect": "d412b35943340d50867a48deddf64fb7b65c6191",
+    "impect_sdk": "d08d455428ed6e059742d326879eb40d75ab483e",
+    "openfootball": "e6744429ee395bc86f247348c6184bb08d4eb361",
+    "spi": "4c1ff5e3aef1816ae04af63218015066e186c147",
+    "statsbomb": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb"
+  },
+  "existing_full_event_seasons": 1,
+  "external_ratings_admitted": 0,
+  "new_event_seasons_admitted": 0,
+  "new_style_results": false,
+  "result_calendars": [
+    {
+      "complete_schedule": true,
+      "kind": "results_not_events",
+      "matches": 306,
+      "matches_per_team": [
+        34
+      ],
+      "scored": 306,
+      "season": "2022/23",
+      "teams": 18,
+      "unverified_score_format": 0
+    },
+    {
+      "complete_schedule": true,
+      "kind": "results_not_events",
+      "matches": 306,
+      "matches_per_team": [
+        34
+      ],
+      "scored": 306,
+      "season": "2023/24",
+      "teams": 18,
+      "unverified_score_format": 0
+    },
+    {
+      "complete_schedule": true,
+      "kind": "results_not_events",
+      "matches": 306,
+      "matches_per_team": [
+        34
+      ],
+      "scored": 306,
+      "season": "2024/25",
+      "teams": 18,
+      "unverified_score_format": 0
+    },
+    {
+      "complete_schedule": true,
+      "kind": "results_not_events",
+      "matches": 306,
+      "matches_per_team": [
+        34
+      ],
+      "scored": 294,
+      "season": "2025/26",
+      "teams": 18,
+      "unverified_score_format": 12
+    }
+  ],
+  "run_id": "20261020-recent-source-readiness-v1",
+  "scope": [
+    "2022/23",
+    "2023/24",
+    "2024/25",
+    "2025/26"
+  ],
+  "scope_limit": "official sources inspected, not an exhaustive proof of worldwide nonavailability",
+  "sources": [
+    {
+      "admission": {
+        "admitted": false,
+        "missing_or_failed": [
+          "existing_baseline_not_second_season"
+        ]
+      },
+      "coverage": {
+        "en": "306 games, 18 teams, 34 each; the public catalog contains only this baseline season.",
+        "zh": "306场、18队各34场；公开目录仅此一季。是已有基准，不是第二季。"
+      },
+      "coverage_verified": true,
+      "definitions_matched": true,
+      "event_files_verified": true,
+      "id": "impect_open",
+      "kind": "events",
+      "name": "IMPECT Open Data",
+      "reuse_verified": true,
+      "rights": {
+        "en": "Restricted research terms; attribution required, no raw redistribution or commercial use.",
+        "zh": "研究用途许可附限制；须署名，不可转发原始数据或商用。"
+      },
+      "season": "2023/24",
+      "time": {
+        "en": "Catalog version V3; retrospective calculation dates do not establish prematch rating availability.",
+        "zh": "当前目录V3；元数据含事后重算日期，不能拿来证明赛前评级可得。"
+      },
+      "time_verified": true,
+      "url": "https://github.com/ImpectAPI/open-data"
+    },
+    {
+      "admission": {
+        "admitted": false,
+        "missing_or_failed": [
+          "coverage_verified",
+          "reuse_verified",
+          "time_verified",
+          "definitions_matched",
+          "event_files_verified"
+        ]
+      },
+      "coverage": {
+        "en": "Official SDK example lists Bundesliga 2022/23 iteration 518; no entitled catalog or 306 event files obtained. Full 2024/25 and 2025/26 coverage remains unverified.",
+        "zh": "官方SDK示例列出德甲2022/23 iteration 518；未取得授权目录或306个事件文件。2024/25、2025/26完整覆盖待供应商确认。"
+      },
+      "id": "impect_customer",
+      "kind": "events",
+      "name": "IMPECT Customer API",
+      "rights": {
+        "en": "Customer data entitlement required; the MIT SDK license does not license match data. No restricted API was called.",
+        "zh": "需客户数据授权；SDK的MIT许可不是比赛数据许可，未调用受限API。"
+      },
+      "season": "2022/23",
+      "time": {
+        "en": "Current SDK supports V5, not V3. Require matched-version exports and a definition audit for both seasons.",
+        "zh": "当前SDK支持V5，不支持V3。须同版两季导出与字段迁移审计，不能直接拼接。"
+      },
+      "url": "https://github.com/ImpectAPI/impectPy"
+    },
+    {
+      "admission": {
+        "admitted": false,
+        "missing_or_failed": [
+          "existing_baseline_not_second_season",
+          "coverage_verified",
+          "reuse_verified",
+          "time_verified",
+          "definitions_matched",
+          "event_files_verified"
+        ]
+      },
+      "coverage": {
+        "en": "Bundesliga catalog still has 2015/16 and 2023/24 only. Of the recent seasons, 34 Leverkusen games in 2023/24, not a 306-game league.",
+        "zh": "德甲目录仍仅2015/16与2023/24；近四季仅2023/24，34场全是勒沃库森，不是306场全联赛。"
+      },
+      "id": "statsbomb",
+      "kind": "events",
+      "name": "StatsBomb Open Data",
+      "rights": {
+        "en": "Official terms and attribution apply. Historical inputs stay local and old derived results remain unchanged.",
+        "zh": "官方使用条款与署名要求；历史下载保持本地，旧衍生成果保留。"
+      },
+      "season": "2023/24",
+      "time": {
+        "en": "A shared JSON schema does not prove identical collection definitions, Pressure/Carry annotation or xG versions.",
+        "zh": "同一JSON格式不保证采集定义、Pressure/Carry标注或xG版本跨季相同。"
+      },
+      "url": "https://github.com/statsbomb/open-data"
+    },
+    {
+      "admission": {
+        "admitted": false,
+        "missing_or_failed": [
+          "coverage_verified",
+          "time_verified",
+          "definitions_matched",
+          "event_files_verified"
+        ]
+      },
+      "coverage": {
+        "en": "Authorized open set: 2 Bundesliga and 5 second-division games. No multi-gigabyte tracking download; not a complete season.",
+        "zh": "获授权开放集仅2场德甲＋5场德乙；不下载约2.6GB位置文件，不当作完整赛季。"
+      },
+      "id": "dfl",
+      "kind": "events",
+      "name": "DFL / Sportec IDSSE",
+      "reuse_verified": true,
+      "rights": {
+        "en": "Figshare data: CC BY 4.0; the paper confirms DFL authorization.",
+        "zh": "Figshare数据许可CC BY 4.0，论文明确DFL授权。"
+      },
+      "season": "2022/23",
+      "time": {
+        "en": "A different provider and definition system, useful for independent methods work but not filling IMPECT season gaps.",
+        "zh": "另一个供应商与采集定义，可用于独立方法验证，不能补齐IMPECT赛季。"
+      },
+      "url": "https://doi.org/10.6084/m9.figshare.28196177"
+    },
+    {
+      "admission": {
+        "admitted": false,
+        "missing_or_failed": [
+          "coverage_verified",
+          "time_verified",
+          "historical_feed_verified",
+          "covers_baseline_and_candidate"
+        ]
+      },
+      "coverage": {
+        "en": "Official update cutoff: 2023-06-13, before the 2023/24 baseline. The CSV URL returned HTTP 200 news HTML, not data.",
+        "zh": "官方停止更新日期为2023-06-13，无法覆盖2023/24基准季；CSV地址本次200跳转到新闻HTML，并非数据。"
+      },
+      "id": "spi",
+      "kind": "rating",
+      "name": "FiveThirtyEight SPI",
+      "reuse_verified": true,
+      "rights": {
+        "en": "Repository data default: CC BY 4.0. Licensing does not establish current file availability.",
+        "zh": "仓库默认数据CC BY 4.0；许可存在不代表数据当前可下载。"
+      },
+      "season": "through 2023-06-13",
+      "time": {
+        "en": "Documentation defines spi1/spi2 as prematch ratings, but the historical file and two-season coverage are unverified.",
+        "zh": "文档明确spi1/spi2为赛前值；字段语义可确认，但当前历史文件与两季覆盖未核验。"
+      },
+      "url": "https://github.com/fivethirtyeight/data/tree/master/soccer-spi"
+    },
+    {
+      "admission": {
+        "admitted": false,
+        "missing_or_failed": [
+          "coverage_verified",
+          "reuse_verified",
+          "time_verified",
+          "historical_feed_verified",
+          "covers_baseline_and_candidate"
+        ]
+      },
+      "coverage": {
+        "en": "Historical HTTPS probe timed out, HTTP returned 502, and /API redirected home. These path failures do not prove data absence.",
+        "zh": "历史日期接口HTTPS连接超时、HTTP返回502；/API跳到主页。仅说明本次路径未验证，不证明数据不存在。"
+      },
+      "id": "clubelo",
+      "kind": "rating",
+      "name": "ClubElo",
+      "rights": {
+        "en": "Bulk research and public-derivative rights unverified; no third-party repacks or access-control bypass.",
+        "zh": "未核实适用于批量研究与公网衍生展示的许可；不使用第三方搬运或绕过访问控制。"
+      },
+      "season": "unverified",
+      "time": {
+        "en": "Historical publication timing, same-day result updates, timezone and revision policy remain unknown.",
+        "zh": "历史分数的发布时间、当日赛果更新顺序、时区及回修机制仍未知。"
+      },
+      "url": "https://clubelo.com/"
+    },
+    {
+      "admission": {
+        "admitted": false,
+        "missing_or_failed": [
+          "coverage_verified",
+          "reuse_verified",
+          "time_verified",
+          "historical_feed_verified",
+          "covers_baseline_and_candidate"
+        ]
+      },
+      "coverage": {
+        "en": "The SDK lists squad ratings, coefficients and match predictions; no historical output obtained.",
+        "zh": "官方SDK列有squad ratings / coefficients / match predictions，但未取得历史输出。"
+      },
+      "id": "impect_rating",
+      "kind": "rating",
+      "name": "IMPECT Squad Ratings",
+      "rights": {
+        "en": "Customer data and public-derivative permissions must be established separately.",
+        "zh": "与商业事件相同，须单独确认数据与衍生展示授权。"
+      },
+      "season": "unverified",
+      "time": {
+        "en": "Season ratings are not automatically historical prematch ratings; require as-of/version evidence. Event-derived ratings are not exogenous ability.",
+        "zh": "赛季评级不自动等于历史赛前评级；需as-of接口和版本证据。同源事件生成的评级亦非外生实力。"
+      },
+      "url": "https://github.com/ImpectAPI/impectPy"
+    },
+    {
+      "admission": {
+        "admitted": false,
+        "missing_or_failed": [
+          "not_events_or_external_rating",
+          "coverage_verified",
+          "reuse_verified",
+          "time_verified"
+        ]
+      },
+      "coverage": {
+        "en": "Scores, shot totals and odds are not league event streams or ground-truth team ability.",
+        "zh": "比分、射门汇总和赔率不是逐事件赛季，也不是直接的球队实力真值。"
+      },
+      "id": "football_data",
+      "kind": "market_proxy",
+      "name": "football-data.co.uk",
+      "rights": {
+        "en": "Current terms restrict automated/product use; this run read terms only and acquired no new odds.",
+        "zh": "当前条款限制自动化/产品用途；本轮仅核查条款，未新增获取赔率。"
+      },
+      "season": "recent seasons",
+      "time": {
+        "en": "Opening and closing odds have different semantics; licensed use would still require timestamp verification.",
+        "zh": "开盘与收盘赔率语义不同；若获许可仍须核查采集时间，不能混用赛后信息。"
+      },
+      "url": "https://www.football-data.co.uk/data"
+    },
+    {
+      "admission": {
+        "admitted": false,
+        "missing_or_failed": [
+          "not_events_or_external_rating",
+          "coverage_verified",
+          "time_verified"
+        ]
+      },
+      "coverage": {
+        "en": "Four seasons each have 306 fixtures, 18 teams with 34 games. The first three have complete ft fields; 2025/26 has 294 explicit ft records and 12 unverified shorthand scores. Not events or external ratings.",
+        "zh": "四季各306场、18队各34场。前三季比分字段完整；2025/26仅294场有明确ft字段，另12场简写格式待核实。不替代事件或独立评级。"
+      },
+      "id": "openfootball",
+      "kind": "results",
+      "name": "OpenFootball",
+      "reuse_verified": true,
+      "rights": {
+        "en": "CC0, verified LICENSE.md at the pinned commit.",
+        "zh": "CC0，已核查固定提交的LICENSE.md。"
+      },
+      "season": "2022/23–2025/26",
+      "time": {
+        "en": "Earlier-date results could support a separately registered causal proxy; none was built here and it would not be exogenous strength.",
+        "zh": "可用严格较早日期比分另建因果代理，但需另行登记；本轮未新建评级，不称外生实力。"
+      },
+      "url": "https://github.com/openfootball/football.json"
+    }
+  ],
+  "status": "audit_completed_validation_blocked",
+  "validation_protocol_status": "draft_blocked"
+}

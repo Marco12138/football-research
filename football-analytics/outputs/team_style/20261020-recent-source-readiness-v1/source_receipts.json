@@ -1,0 +1,342 @@
+{
+  "access_method": "unauthenticated official public endpoints; no access bypass",
+  "checked_at": "2026-10-20T21:49:45.932753+00:00",
+  "commits": {
+    "impect": "d412b35943340d50867a48deddf64fb7b65c6191",
+    "impect_sdk": "d08d455428ed6e059742d326879eb40d75ab483e",
+    "openfootball": "e6744429ee395bc86f247348c6184bb08d4eb361",
+    "spi": "4c1ff5e3aef1816ae04af63218015066e186c147",
+    "statsbomb": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb"
+  },
+  "receipts": {
+    "clubelo/api.html": {
+      "bytes": 756397,
+      "checked_at": "2026-10-20T21:49:37.171876+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://clubelo.com/",
+      "http_status": 200,
+      "sha256": "cbca5081c0629d71dab3df1d33a0c63ce24bec22e18b652597795c8f615c0a8a",
+      "status": "fetched",
+      "url": "https://clubelo.com/API"
+    },
+    "clubelo/date_http.csv": {
+      "bytes": 0,
+      "checked_at": "2026-10-20T21:49:45.448704+00:00",
+      "content_type": "",
+      "error": "HTTPError",
+      "final_url": "http://api.clubelo.com/2024-08-22",
+      "http_status": 502,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "failed",
+      "url": "http://api.clubelo.com/2024-08-22"
+    },
+    "clubelo/date_https.csv": {
+      "checked_at": "2026-10-20T21:49:37.432876+00:00",
+      "error": "ConnectTimeout",
+      "status": "failed",
+      "url": "https://api.clubelo.com/2024-08-22"
+    },
+    "dfl/figshare.json": {
+      "bytes": 11171,
+      "checked_at": "2026-10-20T21:49:35.723677+00:00",
+      "content_type": "application/json",
+      "final_url": "https://api.figshare.com/v2/articles/28196177",
+      "http_status": 200,
+      "sha256": "ab353b23908ddad7cdfb3385a2eed050c69a5f7161d61799d8c67feeb43059f8",
+      "status": "fetched",
+      "url": "https://api.figshare.com/v2/articles/28196177"
+    },
+    "dfl/paper.html": {
+      "bytes": 385594,
+      "checked_at": "2026-10-20T21:49:35.898245+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.nature.com/articles/s41597-025-04505-y",
+      "http_status": 200,
+      "sha256": "145b7c50d7016fbbbe6f36590b610b9dce4ada7db7cd9c743c9f3616f37dde97",
+      "status": "fetched",
+      "url": "https://www.nature.com/articles/s41597-025-04505-y"
+    },
+    "football_data/terms.html": {
+      "bytes": 47333,
+      "checked_at": "2026-10-20T21:49:45.661301+00:00",
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://football-data.co.uk/data",
+      "http_status": 200,
+      "sha256": "8c0b0a69e99eff7e9ce6b2e58f7eb401df33af5418950bde114f2d3e55378677",
+      "status": "fetched",
+      "url": "https://www.football-data.co.uk/data"
+    },
+    "impect/Documentation.pdf": {
+      "bytes": 1221034,
+      "checked_at": "2026-10-20T21:49:31.062804+00:00",
+      "content_type": "application/octet-stream",
+      "final_url": "https://raw.githubusercontent.com/ImpectAPI/open-data/d412b35943340d50867a48deddf64fb7b65c6191/Documentation.pdf",
+      "http_status": 200,
+      "sha256": "07e1baa214a1dc2b9cab7430e73edc459bc5f5d60157a0dec6b51c83427b32e3",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/ImpectAPI/open-data/d412b35943340d50867a48deddf64fb7b65c6191/Documentation.pdf"
+    },
+    "impect/LICENSE.pdf": {
+      "bytes": 137704,
+      "checked_at": "2026-10-20T21:49:30.824645+00:00",
+      "content_type": "application/octet-stream",
+      "final_url": "https://raw.githubusercontent.com/ImpectAPI/open-data/d412b35943340d50867a48deddf64fb7b65c6191/LICENSE.pdf",
+      "http_status": 200,
+      "sha256": "1707e9d4248bdde70f6111952c486ad26c5f24f9d538675947c2b1d2dd180922",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/ImpectAPI/open-data/d412b35943340d50867a48deddf64fb7b65c6191/LICENSE.pdf"
+    },
+    "impect/README.md": {
+      "bytes": 5623,
+      "checked_at": "2026-10-20T21:49:30.645283+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/ImpectAPI/open-data/d412b35943340d50867a48deddf64fb7b65c6191/README.md",
+      "http_status": 200,
+      "sha256": "895991f997f7b6f78f75cb139f9f17b125913c0b66cf18eda90f0314ec956b3b",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/ImpectAPI/open-data/d412b35943340d50867a48deddf64fb7b65c6191/README.md"
+    },
+    "impect/data/iterations.json": {
+      "bytes": 582,
+      "checked_at": "2026-10-20T21:49:30.401763+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/ImpectAPI/open-data/d412b35943340d50867a48deddf64fb7b65c6191/data/iterations.json",
+      "http_status": 200,
+      "sha256": "31b86d303cd75fa5fb5cba8721666facaedbcee55dd662d19a49a67a75cbcfba",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/ImpectAPI/open-data/d412b35943340d50867a48deddf64fb7b65c6191/data/iterations.json"
+    },
+    "impect/data/matches/743.json": {
+      "bytes": 14,
+      "checked_at": "2026-10-20T21:49:34.732760+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "error": "HTTPError",
+      "final_url": "https://raw.githubusercontent.com/ImpectAPI/open-data/d412b35943340d50867a48deddf64fb7b65c6191/data/matches/743.json",
+      "http_status": 404,
+      "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+      "status": "failed",
+      "url": "https://raw.githubusercontent.com/ImpectAPI/open-data/d412b35943340d50867a48deddf64fb7b65c6191/data/matches/743.json"
+    },
+    "impect/data/matches/matches_743.json": {
+      "bytes": 183839,
+      "checked_at": "2026-10-20T21:50:41.162654+00:00",
+      "final_url": "https://raw.githubusercontent.com/ImpectAPI/open-data/d412b35943340d50867a48deddf64fb7b65c6191/data/matches/matches_743.json",
+      "http_status": 200,
+      "sha256": "462610810f42845afa15ee866d30d0fd19f96db1f330a83742dabd8b0693c291",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/ImpectAPI/open-data/d412b35943340d50867a48deddf64fb7b65c6191/data/matches/matches_743.json"
+    },
+    "impect_head.json": {
+      "bytes": 8718,
+      "checked_at": "2026-10-20T21:49:30.098791+00:00",
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/ImpectAPI/open-data/commits/HEAD",
+      "http_status": 200,
+      "sha256": "8364232d5338b0cfb190e96ff350c400b18bf9eccc270165ca7b15f5ab194cf5",
+      "status": "fetched",
+      "url": "https://api.github.com/repos/ImpectAPI/open-data/commits/HEAD"
+    },
+    "impect_sdk/LICENSE.md": {
+      "bytes": 1075,
+      "checked_at": "2026-10-20T21:49:32.001041+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/ImpectAPI/impectPy/d08d455428ed6e059742d326879eb40d75ab483e/LICENSE.md",
+      "http_status": 200,
+      "sha256": "2bc4001da589e801f900bb12d128db1aff744b5eef0ae7ffb096ef46cfabc389",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/ImpectAPI/impectPy/d08d455428ed6e059742d326879eb40d75ab483e/LICENSE.md"
+    },
+    "impect_sdk/README.md": {
+      "bytes": 18514,
+      "checked_at": "2026-10-20T21:49:31.794611+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/ImpectAPI/impectPy/d08d455428ed6e059742d326879eb40d75ab483e/README.md",
+      "http_status": 200,
+      "sha256": "2d4ab30a18fd66bfebfa3e846c9811e784e63b745113298460c2ae20cd448459",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/ImpectAPI/impectPy/d08d455428ed6e059742d326879eb40d75ab483e/README.md"
+    },
+    "impect_sdk_head.json": {
+      "bytes": 35471,
+      "checked_at": "2026-10-20T21:49:31.455304+00:00",
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/ImpectAPI/impectPy/commits/HEAD",
+      "http_status": 200,
+      "sha256": "c399c58022964fc8a3d9f2cf2e8f54c98f0005a27edba570c903e39735a8718d",
+      "status": "fetched",
+      "url": "https://api.github.com/repos/ImpectAPI/impectPy/commits/HEAD"
+    },
+    "openfootball/2022-23.json": {
+      "bytes": 93189,
+      "checked_at": "2026-10-20T21:49:34.924266+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/de.1.json",
+      "http_status": 200,
+      "sha256": "b0c052dc75836dfc6b0d3781d35b828851db7377c9f6ccb39643dbbe1964f3bd",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/de.1.json"
+    },
+    "openfootball/2023-24.json": {
+      "bytes": 93743,
+      "checked_at": "2026-10-20T21:49:35.115648+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/de.1.json",
+      "http_status": 200,
+      "sha256": "d104edde48a5e254545eac3d3ed379a09801e1ebcef5c6480e28bc36fcfa202d",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/de.1.json"
+    },
+    "openfootball/2024-25.json": {
+      "bytes": 88232,
+      "checked_at": "2026-10-20T21:49:35.297374+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/de.1.json",
+      "http_status": 200,
+      "sha256": "f473d6595e6c29ebedc08b09177aed6a6b2ff0fa8378b82f51dea469139f44c3",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/de.1.json"
+    },
+    "openfootball/2025-26.json": {
+      "bytes": 88247,
+      "checked_at": "2026-10-20T21:49:35.534460+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/de.1.json",
+      "http_status": 200,
+      "sha256": "17d0999db6281e6365823acdbce41a4f01dd469eac63e1f897e4e47c02906672",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/de.1.json"
+    },
+    "openfootball/LICENSE.md": {
+      "bytes": 6555,
+      "checked_at": "2026-10-20T21:49:34.185303+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/LICENSE.md",
+      "http_status": 200,
+      "sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/LICENSE.md"
+    },
+    "openfootball_head.json": {
+      "bytes": 33763,
+      "checked_at": "2026-10-20T21:49:33.959955+00:00",
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/openfootball/football.json/commits/HEAD",
+      "http_status": 200,
+      "sha256": "c8861f5f6b6774259cf7d655674dd3e747e6505f19742f194dfc65419992f9e5",
+      "status": "fetched",
+      "url": "https://api.github.com/repos/openfootball/football.json/commits/HEAD"
+    },
+    "spi/LICENSE": {
+      "bytes": 18650,
+      "checked_at": "2026-10-20T21:49:33.600729+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/fivethirtyeight/data/4c1ff5e3aef1816ae04af63218015066e186c147/LICENSE",
+      "http_status": 200,
+      "sha256": "7e7170e3cebf88a9f60c7b8421418323c09304da1af4d5e90f4da1dc1c8a2661",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/fivethirtyeight/data/4c1ff5e3aef1816ae04af63218015066e186c147/LICENSE"
+    },
+    "spi/README.md": {
+      "bytes": 761,
+      "checked_at": "2026-10-20T21:49:33.408295+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/fivethirtyeight/data/4c1ff5e3aef1816ae04af63218015066e186c147/README.md",
+      "http_status": 200,
+      "sha256": "df6cc1332e12ee4bb5c38d1a9247dd7250ef6b937ecd31069d6532ec45bc9d60",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/fivethirtyeight/data/4c1ff5e3aef1816ae04af63218015066e186c147/README.md"
+    },
+    "spi/matches.csv": {
+      "bytes": 326589,
+      "checked_at": "2026-10-20T21:49:36.693074+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://abcnews.com/politics",
+      "http_status": 200,
+      "sha256": "9e167713ebbc0a71abf5418f647b3175766d45435ca3f968944f6d31df81a9c8",
+      "status": "fetched",
+      "url": "https://projects.fivethirtyeight.com/soccer-api/club/spi_matches.csv"
+    },
+    "spi/soccer-spi/README.md": {
+      "bytes": 3250,
+      "checked_at": "2026-10-20T21:49:33.789802+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/fivethirtyeight/data/4c1ff5e3aef1816ae04af63218015066e186c147/soccer-spi/README.md",
+      "http_status": 200,
+      "sha256": "b80fb4f63b2bb9cde1dc095c771451a450a6cbe10adc5726899ae20047da1c23",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/fivethirtyeight/data/4c1ff5e3aef1816ae04af63218015066e186c147/soccer-spi/README.md"
+    },
+    "spi_head.json": {
+      "bytes": 70394,
+      "checked_at": "2026-10-20T21:49:33.154414+00:00",
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/fivethirtyeight/data/commits/HEAD",
+      "http_status": 200,
+      "sha256": "ac36a849c99cfa57e59ad59531802f1863a71b8fc667208564f88a9ba48ae9bb",
+      "status": "fetched",
+      "url": "https://api.github.com/repos/fivethirtyeight/data/commits/HEAD"
+    },
+    "statsbomb/LICENSE.pdf": {
+      "bytes": 165130,
+      "checked_at": "2026-10-20T21:49:32.965485+00:00",
+      "content_type": "application/octet-stream",
+      "final_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/LICENSE.pdf",
+      "http_status": 200,
+      "sha256": "a5462e69aeb71a39268b760b110c5c2190a2e0cee3015ba976f66bd71f6c2bb4",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/LICENSE.pdf"
+    },
+    "statsbomb/README.md": {
+      "bytes": 1753,
+      "checked_at": "2026-10-20T21:49:32.778343+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/README.md",
+      "http_status": 200,
+      "sha256": "98a757466c4d931dba4b6c4290c55c2fe74e4550d7455bbe05fd884dc831aff3",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/README.md"
+    },
+    "statsbomb/data/competitions.json": {
+      "bytes": 34887,
+      "checked_at": "2026-10-20T21:49:32.605957+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/competitions.json",
+      "http_status": 200,
+      "sha256": "e6cd42f5d8956d6aa30fb917ce8d4c3b3df1879a93f02f8feba820930a6971fa",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/competitions.json"
+    },
+    "statsbomb/matches/27.json": {
+      "bytes": 61666,
+      "checked_at": "2026-10-20T21:49:34.533503+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/matches/9/27.json",
+      "http_status": 200,
+      "sha256": "1fd6519dc64f268e40395a2e65c82f1feb9974c2705253a2af2c37aa34a5655d",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/matches/9/27.json"
+    },
+    "statsbomb/matches/281.json": {
+      "bytes": 63079,
+      "checked_at": "2026-10-20T21:49:34.368368+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/matches/9/281.json",
+      "http_status": 200,
+      "sha256": "13dff90f126d9f73da410ae3292b2773744657d3ba968a2b7a9c02135033581c",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/matches/9/281.json"
+    },
+    "statsbomb_head.json": {
+      "bytes": 6784,
+      "checked_at": "2026-10-20T21:49:32.205644+00:00",
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repositories/136174015/commits/HEAD",
+      "http_status": 200,
+      "sha256": "baaa5c056e3beb331e29c6eae1b4238a33e81ce525ab4c44681d6849f441b41a",
+      "status": "fetched",
+      "url": "https://api.github.com/repos/statsbomb/open-data/commits/HEAD"
+    }
+  },
+  "run_id": "20261020-recent-source-readiness-v1",
+  "style_outcomes_computed": false
+}
