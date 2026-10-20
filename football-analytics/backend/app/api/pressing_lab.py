@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.exc import IntegrityError
 
 from football_analytics import pressing_lanes, pressing_dynamics
+from football_analytics import passing_structure
 from .wide_pressure import case_data, read, resolve
 from .target_dynamics import cached_json
 
@@ -205,6 +206,55 @@ def dynamics(request: Request, run_id: str, case_id: str, judgment_id: str,
                  "dynamic_code": hashlib.sha256(Path(pressing_dynamics.__file__).read_bytes()).hexdigest(),
                  "version": pressing_dynamics.CONFIG.version})
     return cached_json(request, chunk | {"judgment_id": judgment_id, "data_revision": revision})
+
+
+@router.get("/{run_id}/cases/{case_id}/structure-origin")
+def structure_origin(request: Request, run_id: str, case_id: str) -> Response:
+    """Expose only origin structure without a full-window curve or outcome fields."""
+    _, case, _ = packet(request, run_id, case_id)
+    indices = [i for i, f in enumerate(case["frames"]) if f["timestamp"] <= case["timestamp"]]
+    if not indices:
+        raise HTTPException(422, "No origin observations")
+    row = passing_structure.diagnostic_frame(case, indices[-1])
+    return cached_json(request, {"case_id": case_id, "run_id": run_id, "frame": row,
+        "code_sha256": hashlib.sha256(Path(passing_structure.__file__).read_bytes()).hexdigest()})
+
+
+@router.get("/{run_id}/cases/{case_id}/structure")
+def structure(request: Request, run_id: str, case_id: str, judgment_id: str,
+              start: int = Query(0, ge=0), limit: int = Query(25, ge=1, le=25)) -> Response:
+    """Reuse lock/reveal binding for current-frame graphs; no graph model changes old judgments."""
+    record, case = locked_record(request, run_id, case_id, judgment_id)
+    if not request.app.state.settings.serverless and not (record_root(request)/f"{judgment_id}.revealed.json").exists():
+        raise HTTPException(409, "Reveal observations before loading full structure")
+    try:
+        chunk = passing_structure.structure_chunk(case, start, limit)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    revision = passing_structure.digest({"source": record["source_sha256"],
+        "code": hashlib.sha256(Path(passing_structure.__file__).read_bytes()).hexdigest()})
+    return cached_json(request, chunk | {"case_id": case_id, "data_revision": revision})
+
+
+@router.get("/structure-audit/{filename}")
+def structure_audit(request: Request, filename: str) -> Response:
+    """Serve only explicit aggregate diagnostic artifacts, never private reviews or raw tracking."""
+    allowed = {"summary.json", "manifest.json", "legacy_audit.json", "case_manifest.csv",
+               "frame_metrics.csv", "case_summary.csv", "protocol.md", "report.md", "report.en.md"}
+    if filename not in allowed:
+        raise HTTPException(404, "Unknown structure export")
+    folder = request.app.state.settings.project_root/"outputs/structure_diagnostics/20261021-passing-structure-v1"
+    try:
+        manifest = read(folder/"manifest.json")
+        path = folder/filename
+        if manifest["status"] != "completed" or (filename != "manifest.json" and
+                hashlib.sha256(path.read_bytes()).hexdigest() != manifest["files"][filename]):
+            raise HTTPException(409, "Structure artifact integrity mismatch")
+        if filename.endswith(".json"):
+            return cached_json(request, read(path))
+        return FileResponse(path, filename=filename, headers={"Cache-Control": "no-cache"})
+    except (OSError, KeyError, ValueError) as exc:
+        raise HTTPException(404, "Structure audit not published") from exc
 
 
 @router.get("/method")

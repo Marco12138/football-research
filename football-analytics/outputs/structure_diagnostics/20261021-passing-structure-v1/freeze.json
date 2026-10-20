@@ -1,0 +1,247 @@
+{
+  "run_id": "20261021-passing-structure-v1",
+  "source_run": "20260928-wide-pressure-v1a",
+  "source": "Metrica",
+  "selection": "all_existing_24_cases",
+  "analysis_type": "exploratory_descriptive_no_accuracy",
+  "seed": null,
+  "sampling": "none",
+  "parameters": {
+    "version": "passing-structure-v1",
+    "length_m": 105.0,
+    "width_m": 68.0,
+    "display_radius_m": 20.0,
+    "lane_near_m": 1.5,
+    "receiver_near_m": 2.0,
+    "history_seconds": 1.0,
+    "maximum_gap_seconds": 0.08000001,
+    "chunk_size": 25
+  },
+  "code_and_protocol": {
+    "docs/preregistration/2026-10-21-passing-structure-v1.md": "91dcf3433225d899143253a1d4ac503ca072c5d3d85ea6ca70bde863e59ce699",
+    "analytics/football_analytics/passing_structure.py": "9712519c900476abcbaa5d59264838c948d0592d3d156e10f2893a94af7bde74",
+    "scripts/build_passing_structure.py": "774f97997b150f4d122696050c5c9bdf77e91269b76096827261f4e3150be705",
+    "analytics/football_analytics/pressing_dynamics.py": "2f8e1e8be79406c856b5bad73ae44860acfe17a569660219663477a60b05c69b",
+    "analytics/football_analytics/pressing_lanes.py": "360ef7e12e7363aca047e48be13d2f0560464831798d9321dbe32364d0de0eac"
+  },
+  "cases": [
+    {
+      "case_id": "8138f198c4284b296d80",
+      "match_id": "sample-game-1",
+      "period": 1,
+      "timestamp": 546.12,
+      "player_id": "Home-1",
+      "team": "Home",
+      "source_sha256": "09b9490303b9b35ab0854e2549d6ac0dad92c7ba811cd893e937ee267407cb91"
+    },
+    {
+      "case_id": "33d90f90c760aa3b7ea8",
+      "match_id": "sample-game-1",
+      "period": 1,
+      "timestamp": 1726.36,
+      "player_id": "Home-7",
+      "team": "Home",
+      "source_sha256": "b4f315699fd157025abe845bf4fb3bf98abc6171ee81d9db3efc73c46e7b33d6"
+    },
+    {
+      "case_id": "5829151443f57eb45e86",
+      "match_id": "sample-game-1",
+      "period": 1,
+      "timestamp": 1736.04,
+      "player_id": "Away-22",
+      "team": "Away",
+      "source_sha256": "ef74fb2c2157840969acac3c1434bebb49548397c3cf1174d3cb8b42305ffb51"
+    },
+    {
+      "case_id": "4afd83168e18ff46d7c7",
+      "match_id": "sample-game-1",
+      "period": 1,
+      "timestamp": 1887.12,
+      "player_id": "Home-10",
+      "team": "Home",
+      "source_sha256": "c5d84e8bf635b64bc5ef88b19468d506f071d02484fb1b4726dc6e5a3a4cfdb9"
+    },
+    {
+      "case_id": "ffe091bcd56b299af68e",
+      "match_id": "sample-game-1",
+      "period": 1,
+      "timestamp": 1896.4,
+      "player_id": "Away-18",
+      "team": "Away",
+      "source_sha256": "d48cfd00ed0bf489ccd7515f73479e1e203a994b2216d8f9e47f064f8c2288dc"
+    },
+    {
+      "case_id": "cb08b5b8cc1b1be7b5f6",
+      "match_id": "sample-game-1",
+      "period": 2,
+      "timestamp": 3791.68,
+      "player_id": "Away-21",
+      "team": "Away",
+      "source_sha256": "566e1f2bd583ce591ee3d520b5f65c71a5e7d52ed6b88af125dd555fb8e8d0fd"
+    },
+    {
+      "case_id": "4740086d89b21507183d",
+      "match_id": "sample-game-1",
+      "period": 2,
+      "timestamp": 4677.52,
+      "player_id": "Home-8",
+      "team": "Home",
+      "source_sha256": "2af739e51eb60dc74c623d2279bc99c6cbb9678bfc8cb10bfd32b7b31f03024b"
+    },
+    {
+      "case_id": "cecc6fa52f43f46b97f7",
+      "match_id": "sample-game-1",
+      "period": 2,
+      "timestamp": 5028.24,
+      "player_id": "Away-21",
+      "team": "Away",
+      "source_sha256": "b8948fe92c0a83f03d6e3f33927a6539c3f26bff07fc5b3fed4dcb9c2ce5be8f"
+    },
+    {
+      "case_id": "81f26dd0c73b35ecfbf8",
+      "match_id": "sample-game-2",
+      "period": 1,
+      "timestamp": 570.12,
+      "player_id": "Home-6",
+      "team": "Home",
+      "source_sha256": "6a20c5d13c3a6a84c3430dd60e3b03b92926190b2392944e68b826ac9ca7067d"
+    },
+    {
+      "case_id": "bfa5b3a3011d532e4575",
+      "match_id": "sample-game-2",
+      "period": 1,
+      "timestamp": 1013.16,
+      "player_id": "Home-4",
+      "team": "Home",
+      "source_sha256": "e372673ecb94772a37c43ed8244da37bac7a11f5b0d48d5ac52ed4a7e2b4460a"
+    },
+    {
+      "case_id": "ebce4a44ee8712aba2d7",
+      "match_id": "sample-game-2",
+      "period": 2,
+      "timestamp": 3310.64,
+      "player_id": "Home-8",
+      "team": "Home",
+      "source_sha256": "f893bbddd7d37d9f75a3206ddd7ebb75ab9bdaf5a95b5a8b3d6b4d52a58ce48b"
+    },
+    {
+      "case_id": "1b40e8895a7d08f3e750",
+      "match_id": "sample-game-2",
+      "period": 2,
+      "timestamp": 3841.4,
+      "player_id": "Home-7",
+      "team": "Home",
+      "source_sha256": "b357e3192adf721f5151f55e8ded779976838f2bc0de7852eca3505b18e0ad72"
+    },
+    {
+      "case_id": "627fd35f40b5e57c1f0d",
+      "match_id": "sample-game-2",
+      "period": 2,
+      "timestamp": 4184.16,
+      "player_id": "Home-2",
+      "team": "Home",
+      "source_sha256": "c4b3fe2c717924f35c463896c4d9fcf0343bafb079312bd0ea7aaa1c9f5a9b3b"
+    },
+    {
+      "case_id": "e76dd8e0354500118a37",
+      "match_id": "sample-game-2",
+      "period": 2,
+      "timestamp": 5169.64,
+      "player_id": "Home-1",
+      "team": "Home",
+      "source_sha256": "44f22ef315dd7c43bc6b83113f78947c1dfe25d5837a797815ae9fc557d628ba"
+    },
+    {
+      "case_id": "5f4b107b0c19b407aa3c",
+      "match_id": "sample-game-2",
+      "period": 2,
+      "timestamp": 5337.08,
+      "player_id": "Home-7",
+      "team": "Home",
+      "source_sha256": "7fb22d71c14910fa848aa29aa3671c49122fc3b849005b0cb443f0d931d3e717"
+    },
+    {
+      "case_id": "dcf11b7d766b4cad80b6",
+      "match_id": "sample-game-2",
+      "period": 2,
+      "timestamp": 5387.16,
+      "player_id": "Away-15",
+      "team": "Away",
+      "source_sha256": "4f462981575eadd69f3518f4ef5ed2da1b5eec39985ddc6f87c4241c5aa0833f"
+    },
+    {
+      "case_id": "c361bbbb06db3cd0fdda",
+      "match_id": "sample-game-3",
+      "period": 1,
+      "timestamp": 405.52,
+      "player_id": "Away-Player26",
+      "team": "Away",
+      "source_sha256": "9698cd3ecf4bb398e5b15247ffe0a772f612ab1ee889b52b9b0bc2375c672978"
+    },
+    {
+      "case_id": "5ad41431ee0760790fb6",
+      "match_id": "sample-game-3",
+      "period": 1,
+      "timestamp": 850.68,
+      "player_id": "Away-Player19",
+      "team": "Away",
+      "source_sha256": "8f7988e614367b1ed864873a3c321ab828a95407fbd3d63c14b0feb1db1c7887"
+    },
+    {
+      "case_id": "fc542bf7e999699102c7",
+      "match_id": "sample-game-3",
+      "period": 1,
+      "timestamp": 1428.48,
+      "player_id": "Home-Player3",
+      "team": "Home",
+      "source_sha256": "d5939f1759acca6763ede5360c14526de4c476065756f4508a111a9d5f7b8bb4"
+    },
+    {
+      "case_id": "af29cb748fdf0e7888ac",
+      "match_id": "sample-game-3",
+      "period": 1,
+      "timestamp": 1949.4,
+      "player_id": "Away-Player20",
+      "team": "Away",
+      "source_sha256": "637ee65ff1b7e65293d8a845ca422345baae0e492ebe4679a7cc436e34631e9d"
+    },
+    {
+      "case_id": "a07a79f045f46a34e52c",
+      "match_id": "sample-game-3",
+      "period": 2,
+      "timestamp": 4179.08,
+      "player_id": "Home-Player5",
+      "team": "Home",
+      "source_sha256": "4f71bdd9cecd555e9d1f942ff2e5de3e170ef8f2a3547ec57346c473f4a422f7"
+    },
+    {
+      "case_id": "dcb0ea4630ec76ed567c",
+      "match_id": "sample-game-3",
+      "period": 2,
+      "timestamp": 4736.72,
+      "player_id": "Home-Player3",
+      "team": "Home",
+      "source_sha256": "7b33323d3f2a39724fdddc1975f52857160fe478ed981b2974ac1bf94a2dbc9b"
+    },
+    {
+      "case_id": "bb87229d5b5b317a2fd3",
+      "match_id": "sample-game-3",
+      "period": 2,
+      "timestamp": 4788.76,
+      "player_id": "Home-Player14",
+      "team": "Home",
+      "source_sha256": "83e0c67002f10e717de0f16258058d43c6e51532d268eff4235675d0145675e7"
+    },
+    {
+      "case_id": "9c53b184e4cc1a8463ab",
+      "match_id": "sample-game-3",
+      "period": 2,
+      "timestamp": 5435.68,
+      "player_id": "Away-Player30",
+      "team": "Away",
+      "source_sha256": "2cf9b275dee625e7b697808bf68da685763e72f5cc3fe6d318d77a6b50e1fb67"
+    }
+  ],
+  "prior_100_case_experiment": "unverified_missing_script_manifest_and_rows",
+  "frozen_at": "2026-10-20T23:44:59.620161+00:00"
+}

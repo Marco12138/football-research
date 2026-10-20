@@ -1,0 +1,227 @@
+{
+  "run_id": "20261021-passing-structure-v1",
+  "source_run": "20260928-wide-pressure-v1a",
+  "source": "Metrica",
+  "status": "completed",
+  "case_count": 24,
+  "match_count": 3,
+  "frame_count": 3024,
+  "legacy_audit_status": "unverified",
+  "model_training": false,
+  "accuracy_claim": null,
+  "local_status_counts": {
+    "carrier_separated": 1599,
+    "ok": 663,
+    "ball_jump": 9,
+    "missing_ball": 175,
+    "incomplete_positions": 481,
+    "ambiguous_control": 94,
+    "geometry_unavailable": 3
+  },
+  "total_lane_frame_readings": 6630,
+  "long_lane_frame_readings": 4248,
+  "continuous_vs_legacy_differences": 1493,
+  "complete_team_frames": 2651,
+  "cases": [
+    {
+      "case_id": "8138f198c4284b296d80",
+      "match_id": "sample-game-1",
+      "native_frames": 126,
+      "median_radius_m": 29.244230628881027,
+      "local_ok_frames": 38,
+      "local_unavailable_frames": 88
+    },
+    {
+      "case_id": "33d90f90c760aa3b7ea8",
+      "match_id": "sample-game-1",
+      "native_frames": 126,
+      "median_radius_m": 32.06221403160747,
+      "local_ok_frames": 0,
+      "local_unavailable_frames": 126
+    },
+    {
+      "case_id": "5829151443f57eb45e86",
+      "match_id": "sample-game-1",
+      "native_frames": 126,
+      "median_radius_m": 19.779172402102034,
+      "local_ok_frames": 0,
+      "local_unavailable_frames": 126
+    },
+    {
+      "case_id": "4afd83168e18ff46d7c7",
+      "match_id": "sample-game-1",
+      "native_frames": 126,
+      "median_radius_m": 28.90016020771527,
+      "local_ok_frames": 0,
+      "local_unavailable_frames": 126
+    },
+    {
+      "case_id": "ffe091bcd56b299af68e",
+      "match_id": "sample-game-1",
+      "native_frames": 126,
+      "median_radius_m": 34.50704964747027,
+      "local_ok_frames": 54,
+      "local_unavailable_frames": 72
+    },
+    {
+      "case_id": "cb08b5b8cc1b1be7b5f6",
+      "match_id": "sample-game-1",
+      "native_frames": 126,
+      "median_radius_m": 34.02062805925235,
+      "local_ok_frames": 49,
+      "local_unavailable_frames": 77
+    },
+    {
+      "case_id": "4740086d89b21507183d",
+      "match_id": "sample-game-1",
+      "native_frames": 126,
+      "median_radius_m": 24.53289745795366,
+      "local_ok_frames": 21,
+      "local_unavailable_frames": 105
+    },
+    {
+      "case_id": "cecc6fa52f43f46b97f7",
+      "match_id": "sample-game-1",
+      "native_frames": 126,
+      "median_radius_m": 22.806202685175364,
+      "local_ok_frames": 47,
+      "local_unavailable_frames": 79
+    },
+    {
+      "case_id": "81f26dd0c73b35ecfbf8",
+      "match_id": "sample-game-2",
+      "native_frames": 126,
+      "median_radius_m": 19.33588272483961,
+      "local_ok_frames": 38,
+      "local_unavailable_frames": 88
+    },
+    {
+      "case_id": "bfa5b3a3011d532e4575",
+      "match_id": "sample-game-2",
+      "native_frames": 126,
+      "median_radius_m": 20.24266496645237,
+      "local_ok_frames": 51,
+      "local_unavailable_frames": 75
+    },
+    {
+      "case_id": "ebce4a44ee8712aba2d7",
+      "match_id": "sample-game-2",
+      "native_frames": 126,
+      "median_radius_m": 28.801412965616088,
+      "local_ok_frames": 28,
+      "local_unavailable_frames": 98
+    },
+    {
+      "case_id": "1b40e8895a7d08f3e750",
+      "match_id": "sample-game-2",
+      "native_frames": 126,
+      "median_radius_m": 25.868566325523997,
+      "local_ok_frames": 22,
+      "local_unavailable_frames": 104
+    },
+    {
+      "case_id": "627fd35f40b5e57c1f0d",
+      "match_id": "sample-game-2",
+      "native_frames": 126,
+      "median_radius_m": 26.795282099583886,
+      "local_ok_frames": 30,
+      "local_unavailable_frames": 96
+    },
+    {
+      "case_id": "e76dd8e0354500118a37",
+      "match_id": "sample-game-2",
+      "native_frames": 126,
+      "median_radius_m": 28.563068860752963,
+      "local_ok_frames": 58,
+      "local_unavailable_frames": 68
+    },
+    {
+      "case_id": "5f4b107b0c19b407aa3c",
+      "match_id": "sample-game-2",
+      "native_frames": 126,
+      "median_radius_m": 28.627789737446406,
+      "local_ok_frames": 23,
+      "local_unavailable_frames": 103
+    },
+    {
+      "case_id": "dcf11b7d766b4cad80b6",
+      "match_id": "sample-game-2",
+      "native_frames": 126,
+      "median_radius_m": 34.887533813221836,
+      "local_ok_frames": 28,
+      "local_unavailable_frames": 98
+    },
+    {
+      "case_id": "c361bbbb06db3cd0fdda",
+      "match_id": "sample-game-3",
+      "native_frames": 126,
+      "median_radius_m": 21.52754576247196,
+      "local_ok_frames": 24,
+      "local_unavailable_frames": 102
+    },
+    {
+      "case_id": "5ad41431ee0760790fb6",
+      "match_id": "sample-game-3",
+      "native_frames": 126,
+      "median_radius_m": 19.81681936237006,
+      "local_ok_frames": 24,
+      "local_unavailable_frames": 102
+    },
+    {
+      "case_id": "fc542bf7e999699102c7",
+      "match_id": "sample-game-3",
+      "native_frames": 126,
+      "median_radius_m": 24.987228587506152,
+      "local_ok_frames": 47,
+      "local_unavailable_frames": 79
+    },
+    {
+      "case_id": "af29cb748fdf0e7888ac",
+      "match_id": "sample-game-3",
+      "native_frames": 126,
+      "median_radius_m": 22.461758323158897,
+      "local_ok_frames": 15,
+      "local_unavailable_frames": 111
+    },
+    {
+      "case_id": "a07a79f045f46a34e52c",
+      "match_id": "sample-game-3",
+      "native_frames": 126,
+      "median_radius_m": 24.672879881515406,
+      "local_ok_frames": 0,
+      "local_unavailable_frames": 126
+    },
+    {
+      "case_id": "dcb0ea4630ec76ed567c",
+      "match_id": "sample-game-3",
+      "native_frames": 126,
+      "median_radius_m": 27.390011952555213,
+      "local_ok_frames": 29,
+      "local_unavailable_frames": 97
+    },
+    {
+      "case_id": "bb87229d5b5b317a2fd3",
+      "match_id": "sample-game-3",
+      "native_frames": 126,
+      "median_radius_m": 17.826811134334463,
+      "local_ok_frames": 15,
+      "local_unavailable_frames": 111
+    },
+    {
+      "case_id": "9c53b184e4cc1a8463ab",
+      "match_id": "sample-game-3",
+      "native_frames": 126,
+      "median_radius_m": 44.33533881526331,
+      "local_ok_frames": 22,
+      "local_unavailable_frames": 104
+    }
+  ],
+  "limitations": [
+    "Previously viewed Metrica cases, not representative of a season",
+    "Native frames are not independent matches",
+    "Keepers included; per-player roles unavailable",
+    "Missing nodes change the estimand",
+    "Geometric proximity is not interception or pass probability",
+    "Provider smoothing and detection flags unknown; no synchronized video"
+  ]
+}
