@@ -31,24 +31,28 @@
  function step(i){frame=Math.max(0,Math.min(current.events.length-1,i));$('ts-frame').value=frame;draw();}
  function play(){if(!current)return;if(timer){pause();return;}if(frame>=current.events.length-1)step(0);$('ts-play').textContent='Ⅱ';const tick=()=>{if(frame>=current.events.length-1){pause();return;}const a=current.events[frame],b=current.events[frame+1],gap=(b.seconds??0)-(a.seconds??0);timer=setTimeout(()=>{step(frame+1);tick();},Math.max(250,gap*1000)/Number($('ts-speed').value));};tick();}
  async function openCase(id,feature=false){
-  pause();const ticket=++caseRequest,data=await get((feature?'/context/cases/':'/cases/')+encodeURIComponent(id));if(ticket!==caseRequest)return;
+  pause();const ticket=++caseRequest,data=await get((feature==='cross'?'/cross-season/cases/':feature?'/context/cases/':'/cases/')+encodeURIComponent(id));if(ticket!==caseRequest)return;
   current=data;frame=0;$('ts-replay').hidden=false;$('ts-case-title').textContent=matchup(data.match);
-  $('ts-case-sub').textContent=`${time(data.case)} · ${data.case.role_label||labels[data.case.result]||'片段'} · ${labels[data.match.split]} · ${id}`;
+  $('ts-case-sub').textContent=`${time(data.case)} · ${data.case.role_label||labels[data.case.result]||'片段'} · ${labels[data.match.split]||data.match.split} · ${id}`;
   $('tc-case-reading').hidden=!data.case.metric;$('tc-case-reading').textContent=data.case.measurement||'';
   $('ts-event-source').href=`https://github.com/statsbomb/open-data/blob/${data.source_commit}/data/events/${data.match.match_id}.json`;
   $('ts-frame').max=Math.max(0,data.events.length-1);$('ts-frame').value=0;
-  $('ts-chain').replaceChildren(...data.events.map((e,i)=>{const li=el('li'),focus=data.case.focus_ids?.includes(e.event_id),b=el('button',`${focus?'● ':''}${time(e)} ${types[e.type]||e.type} · ${e.player||e.team}${e.recipient?' → '+e.recipient:''}${e.outcome?' · '+e.outcome:''}`);b.dataset.focus=String(!!focus);b.onclick=()=>{pause();step(i);};li.append(b);return li;}));
+  renderChain();
   document.querySelectorAll('[data-case-id]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.caseId===id)));
-  history.replaceState(null,'',`?lang=zh-CN&${feature?'feature_case':'case_id'}=${encodeURIComponent(id)}`);
+  const params=new URLSearchParams(location.search);for(const key of ['feature_case','case_id','cross_case'])params.delete(key);params.set(feature==='cross'?'cross_case':feature?'feature_case':'case_id',id);history.replaceState(null,'','?'+params);
   draw();$('ts-replay').scrollIntoView({block:'start',behavior:'smooth'});
  }
- function draw(){if(!current)return;const [c,w,h]=setupCanvas('ts-pitch'),pad=18,s=Math.min((w-2*pad)/120,(h-2*pad)/80),ox=(w-120*s)/2,oy=(h-80*s)/2,p=(x,y)=>[ox+x*s,oy+y*s];c.fillStyle='#edf4ed';c.fillRect(0,0,w,h);
+ function renderChain(){
+  if(!current)return;const en=window.currentLang?.()==='en';
+  $('ts-chain').replaceChildren(...current.events.map((e,i)=>{const li=el('li'),focus=current.case.focus_ids?.includes(e.event_id),b=el('button',`${focus?'● ':''}${time(e)} ${en?e.type:types[e.type]||e.type} · ${e.player||e.team}${e.recipient?' → '+e.recipient:''}${e.outcome?' · '+e.outcome:''}`);b.dataset.focus=String(!!focus);b.onclick=()=>{pause();step(i);};li.append(b);return li;}));
+ }
+ function draw(){if(!current)return;const en=window.currentLang?.()==='en';const [c,w,h]=setupCanvas('ts-pitch'),pad=18,s=Math.min((w-2*pad)/120,(h-2*pad)/80),ox=(w-120*s)/2,oy=(h-80*s)/2,p=(x,y)=>[ox+x*s,oy+y*s];c.fillStyle='#edf4ed';c.fillRect(0,0,w,h);
   const metric=current.case.metric;
   if(metric==='wide_entry_pct'){c.fillStyle='#dce9bd';for(const y of [0,160/3])c.fillRect(...p(80,y),40*s,80/3*s);}
   if(['high_pressure_pct','defensive_height'].includes(metric)){c.fillStyle='#f3e1df';c.fillRect(...p(80,0),40*s,80*s);}
   c.strokeStyle='#92aa97';c.lineWidth=1;const rect=(x,y,ww,hh)=>c.strokeRect(ox+x*s,oy+y*s,ww*s,hh*s);rect(0,0,120,80);rect(0,18,18,44);rect(102,18,18,44);rect(0,30,6,20);rect(114,30,6,20);c.beginPath();c.moveTo(...p(60,0));c.lineTo(...p(60,80));c.stroke();c.beginPath();c.arc(...p(60,40),9.15*s,0,Math.PI*2);c.stroke();
   c.setLineDash([4,4]);c.beginPath();c.moveTo(...p(80,0));c.lineTo(...p(80,80));c.stroke();c.setLineDash([]);
-  c.fillStyle='#586c5d';c.font='11px sans-serif';c.fillText('勒沃库森 →',ox+6,oy+12);c.fillText('Data: StatsBomb Open Data',ox+4,oy+80*s-5);
+  c.fillStyle='#586c5d';c.font='11px sans-serif';c.fillText(en?'Leverkusen →':'勒沃库森 →',ox+6,oy+12);c.fillText('Data: StatsBomb Open Data',ox+4,oy+80*s-5);
   function action(e,active){
    if(!e.start)return;const transform=q=>e.team===summary.team?q:[120-q[0],80-q[1]],start=p(...transform(e.start)),color=e.team===summary.team?'#b64049':'#23799b',focus=current.case.focus_ids?.includes(e.event_id);
    c.save();c.globalAlpha=active?1:.23;c.fillStyle=color;c.strokeStyle=color;c.lineWidth=focus?3.5:2;
@@ -61,8 +65,17 @@
   if(metric)for(const e of current.events.slice(0,frame))action(e,false);
   const e=current.events[frame];action(e,true);
   // Each action is drawn independently; no player identities or motion are inferred between events.
-  const gap=frame&&e.seconds!=null&&current.events[frame-1].seconds!=null?e.seconds-current.events[frame-1].seconds:null;$('ts-frame-label').textContent=`${frame+1} / ${current.events.length}`;$('ts-now').textContent=`${time(e)} · ${types[e.type]||e.type} · ${e.player||e.team}${e.xg!=null?' · xG '+fmt(e.xg,3):''} · 事件前比分 ${e.score_before.join('–')}${gap!=null?' · 事件间隔 '+fmt(gap,3)+'秒':''}${!e.start?' · 无有效起点坐标':''}`;[...$('ts-chain').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-current',String(i===frame)));
+  const gap=frame&&e.seconds!=null&&current.events[frame-1].seconds!=null?e.seconds-current.events[frame-1].seconds:null;$('ts-frame-label').textContent=`${frame+1} / ${current.events.length}`;$('ts-now').textContent=`${time(e)} · ${en?e.type:types[e.type]||e.type} · ${e.player||e.team}${e.xg!=null?' · xG '+fmt(e.xg,3):''} · ${en?'Pre-event score':'事件前比分'} ${e.score_before.join('–')}${gap!=null?' · '+(en?'Event gap ':'事件间隔 ')+fmt(gap,3)+(en?' s':'秒'):''}${!e.start?' · '+(en?'No valid start location':'无有效起点坐标'):''}`;[...$('ts-chain').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-current',String(i===frame)));
  }
  async function init(){summary=await get('');$('ts-meta').textContent=`34场 · ${summary.totals.events.toLocaleString()} 条事件 · ${summary.totals.possessions.toLocaleString()} 个本队回合 · 版本 ${summary.source_commit.slice(0,12)}`;for(const m of summary.metrics){$('ts-metric').append(new Option(m.label,m.metric));const tr=el('tr');[m.label,fmt(m.development),fmt(m.temporal_holdout),fmt(m.change),m.change_interval?.map(v=>fmt(v)).join(' 至 ')||'不可用'].forEach(v=>tr.append(el('td',v)));$('ts-validation-body').append(tr);}for(const m of summary.matches)$('ts-match').append(new Option(`${m.date} ${m.home} ${m.score.join(':')} ${m.away}`,m.match_id));$('ts-quality').textContent=`34场比分逐事件复算与比赛元数据一致：${summary.matches.filter(m=>m.quality.score_matches_metadata).length}/34。缺少射门xG：${summary.matches.reduce((n,m)=>n+m.quality.missing_shot_xg,0)}。后12场开始于 ${summary.matches[22].date}。`;$('ts-limitations').replaceChildren(...summary.limitations.map(t=>el('li',t)));metricView();trend();examples();await index();const id=new URLSearchParams(location.search).get('case_id');const fid=new URLSearchParams(location.search).get('feature_case');if(fid)await openCase(fid,true);else if(id)await openCase(id);}
  $('ts-context').onchange=metricView;$('ts-metric').onchange=trend;$('ts-theme').onchange=examples;for(const id of ['ts-match','ts-outcome'])$(id).onchange=()=>{offset=0;index().catch(fail);};$('ts-page-prev').onclick=()=>{offset=Math.max(0,offset-18);index().catch(fail);};$('ts-page-next').onclick=()=>{offset+=18;index().catch(fail);};$('ts-prev').onclick=()=>{pause();step(frame-1);};$('ts-next').onclick=()=>{pause();step(frame+1);};$('ts-play').onclick=play;$('ts-frame').oninput=()=>{pause();step(Number($('ts-frame').value));};addEventListener('resize',()=>{trend();draw();});addEventListener('teamstyle:feature',e=>openCase(e.detail.caseId,true).catch(fail));$('ts-speed').onchange=()=>{if(timer){pause();play();}};init().catch(fail);
+ addEventListener('teamstyle:cross-case',e=>openCase(e.detail.caseId,'cross').catch(fail));
+ async function restoreCrossCase(){
+  const id=new URLSearchParams(location.search).get('cross_case');if(!id)return;
+  for(let attempt=0;!summary&&attempt<100;attempt++)await new Promise(resolve=>setTimeout(resolve,100));
+  if(!summary)throw Error('Season replay initialization unavailable');
+  await openCase(id,'cross');
+ }
+ restoreCrossCase().catch(fail);
+ addEventListener('i18n:changed',()=>{renderChain();draw();});
 })();

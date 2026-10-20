@@ -1,0 +1,48 @@
+/* Historical, same-provider seasons. No club-specific stability classification. */
+(()=>{'use strict';
+ const root=document.getElementById('cs-content'),api='/api/football/research/team-style/cross-season';
+ const names={forward_pass_pct:'Forward-pass share',passes_per_possession:'Passes per possession',wide_entry_pct:'Wide share of final-third entries',high_pressure_pct:'High-pressure share',defensive_height:'Mean defensive-action location',pressures_per_100_opp_passes:'Pressures per 100 opponent passes',shots_per_100_possessions:'Shots per 100 possessions',xg_per_100_possessions:'Known xG per 100 possessions',xg_per_shot:'Mean xG of shots with xG',completed_pass_pct:'Pass completion',shots_conceded_per_100_opp_possessions:'Shots conceded per 100 opponent possessions',xg_conceded_per_100_opp_possessions:'xG conceded per 100 opponent possessions'};
+ const el=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;return n;};
+ const f=x=>x==null?'—':Number(x).toFixed(2),pct=x=>f(x*100)+'%';
+ let data,key='forward_pass_pct';
+ function render(){
+  if(!data)return;const en=window.currentLang?.()==='en',t=(a,b)=>en?b:a,r=data.comparisons.find(x=>x.metric===key);
+  const unit=r.unit==='%'?t('百分点','pp'):r.unit==='坐标单位'?t('供应商坐标单位','provider coordinate units'):r.unit==='次'?t('次','count'):r.unit==='次/回合'?t('次/回合','passes/possession'):r.unit==='xG/射门'?'xG/shot':r.unit;
+  root.replaceChildren();root.removeAttribute('role');
+  document.getElementById('cs-nav').textContent=t('历史赛季与数据准入','Historical seasons & source admission');
+  document.getElementById('cs-permission-note').textContent=t('来源许可复核：football-data 当前页面对自动化与产品使用有限制。本轮未新增使用该来源；旧冻结结果保留，后续使用须先确认授权。新批次的赛前积分代理改由 OpenFootball CC0 比分计算。','Source-permission review: the current football-data page restricts automated and product use. No new use in this run; frozen legacy results remain, and future use needs authorization. New-run prematch points proxies use OpenFootball CC0 results.');
+  root.append(el('h2',t('历史赛季复核 · 2015/16 与 2023/24','Historical season check · 2015/16 and 2023/24')),
+   el('p',t('StatsBomb 同供应商、同一字段处理的两个完整单队赛季，各34场。相隔8年、不同教练：不是连续赛季验证，也不是阿隆索打法的复现。','Two complete StatsBomb team-seasons, 34 games each, using the same field processing. Eight years apart, with different managers: neither consecutive-season validation nor replication of Alonso’s style.')),
+   el('p',t(`已核验 ${data.totals.reduce((n,x)=>n+x.matches,0)} 场、${data.totals.reduce((n,x)=>n+x.events,0).toLocaleString()} 条事件，比分逐场对应。IMPECT仍只有一个完整全联赛事件赛季，因此“球队独有且跨季稳定”仍未识别。`,`Verified ${data.totals.reduce((n,x)=>n+x.matches,0)} games and ${data.totals.reduce((n,x)=>n+x.events,0).toLocaleString()} events, with fixture/score reconciliation. IMPECT still has one complete league event season; stable club-specific traits remain unidentified.`)));
+  const label=el('label',t('历史对照指标 ','Historical comparison metric ')),select=el('select');select.id='cs-metric';select.setAttribute('aria-label',t('历史对照指标','Historical comparison metric'));
+  data.comparisons.forEach(v=>select.append(new Option(en?names[v.metric]:v.label,v.metric)));select.value=key;select.onchange=()=>{key=select.value;render();};label.append(select);root.append(label);
+  const formula=el('div');root.append(formula);window.TeamFormula.mount(formula,'statsbomb',key);
+  function table(headers,rows){const wrap=el('div');wrap.className='table-wrap';const tab=el('table'),head=el('thead'),tr=el('tr'),body=el('tbody');headers.forEach(x=>tr.append(el('th',x)));head.append(tr);rows.forEach(row=>{const tr=el('tr');row.forEach(x=>tr.append(el('td',x)));body.append(tr);});tab.append(head,body);wrap.append(tab);return wrap;}
+  root.append(table([t('口径','Estimand'),'2015/16','2023/24',t('后季减前季','Later minus earlier')],[
+   [t('全季原始','Raw full season'),f(r.raw[0]),f(r.raw[1]),f(r.raw_difference)+' '+unit],
+   [t('共同情境描述','Common-context description'),f(r.adjusted?.[0]),f(r.adjusted?.[1]),f(r.difference)+' '+unit],
+   [t('分母覆盖','Denominator coverage'),pct(r.coverage[0]),pct(r.coverage[1]),`${r.support.filter(c=>c.included).length}/24`]
+  ]));
+  const status=el('p',t(r.status==='insufficient'?'共同支持不足，无法估计。':'共同支持受限：不外推到两季全部比赛。差异包含教练、年代、阵容和剩余实力差异，不能归因于俱乐部固定风格。',r.status==='insufficient'?'Insufficient common support; no estimate.':'Restricted common support: do not extrapolate to both full seasons. Coach, era, lineup and residual ability remain entangled; this is not a fixed club-style effect.'));status.id='cs-status';status.className='sp-status';root.append(status);
+  for(const [q,title]of [[r.weighted_range,t('条件95%整场重加权范围','Conditional 95% match-reweighting range')],[r.ordinary_range,t('普通整场重抽样范围','Ordinary match-bootstrap range')]])root.append(el('p',`${title}: ${q?.range?.map(f).join(' / ')||t('不可计算','unavailable')} ${unit}; ${t('有效','valid')} ${q?.valid||0}/${q?.draws||0}; ${t('失败','failed')} ${q?.failed||0}.`));
+  root.append(el('p',t('范围条件于已保留情境和固定权重，不是经校准的95%置信区间。不含零不等于独特，含零不等于稳定；12项同时保留，未作确认性发现。','Ranges condition on retained contexts and fixed weights; they are not calibrated 95% confidence intervals. Excluding zero does not establish uniqueness; including zero does not establish stability. All 12 metrics remain exploratory.')));
+  const q=r.weighted_range?.range,o=r.ordinary_range?.range;
+  if(q&&o&&((q[0]<=0&&q[1]>=0)!==(o[0]<=0&&o[1]>=0)))root.append(el('p',t('区间方法敏感：两种范围对是否包含零不一致，不能选择有利的结果。','Interval-method sensitivity: the two ranges disagree on inclusion of zero; do not choose the favourable result.')));
+  root.append(el('p',t('同一数据格式不等于同一采集强度；Pressure与Carry的历史标注可比性仍未验证。','The same data schema does not establish equal capture intensity; historical Pressure and Carry annotation comparability remains unverified.')));
+  if(r.xg_model_version==='unknown')root.append(el('p',t('xG仅描述：历史xG模型版本及训练资料未核实，不能把跨季xG差解释为同一标尺上的效率变化。','xG is descriptive only: historical model versions and training data are unverified. Cross-season xG differences cannot establish efficiency changes on an identical calibrated scale.')));
+  const support=el('details');support.append(el('summary',t('展开共同支持与赛前代理公式','Common support & prematch proxy formulas')),
+   el('p','s(d) = [P(<d) + 6] / [N(<d) + 4]; Mₐ = Σc∈C w꜀ · scale · Σm nₐmc / Σm dₐmc; Δ = M₂₀₂₃ − M₂₀₁₅.'),
+   el('p',t('P为同赛季严格早于比赛日期的积分，N为场次；同日比分不进入。至少5场后分为<1.1、1.1–<1.8、≥1.8档，否则未知。这是回顾性比分构建的赛前可得代理，不是外生实力或已归档的实时评分。','P and N use same-season points and games strictly before the match date; same-day scores are excluded. With ≥5 prior games, tiers are <1.1, 1.1–<1.8 and ≥1.8; otherwise unknown. This is a prematch-available proxy reconstructed from retrospective scores, not exogenous strength or an archived real-time rating.')),
+   el('p',t('情境=主客场×事件前比分×赛前对手档位。每季每格至少3场正分母比赛；权重固定为2023/24保留格分母占比，不读指标分子选格。','Context = venue × pre-event score × prematch opponent tier. Each season needs ≥3 positive-denominator games per cell. Weights are fixed to 2023/24 retained-cell exposure; metric outcomes do not select support.')),
+   table([t('情境','Context'),'2015/16','2023/24',t('保留','Retained')],r.support.map(c=>[c.cell,c.old_matches,c.new_matches,c.included?t('是','Yes'):t('否','No')])));root.append(support);
+  root.append(el('h3',t('具体片段与相反表现','Clips and contrasting examples')),el('p',t('每季、每指标、每种固定表现选时间最早的一例，共48例。仅解释指标，不代表赛季分布；同一片段可解释多个指标。播放的是离散事件坐标，不是球员连续轨迹。','For each season, metric and fixed feature role, the first chronological example is retained: 48 cases. They explain metrics, not season prevalence; a clip can illustrate several metrics. Playback uses discrete event coordinates, not continuous player trajectories.')));
+  const cases=el('div');cases.className='ts-columns';
+  data.cases.filter(c=>c.metric===key).forEach(c=>{const b=el('button');b.className='ts-case';b.dataset.crossCase=c.case_id;b.append(el('strong',`${c.season} · ${t('表现','Role')} ${c.role.toUpperCase()} · ${c.minute}:${String(c.second).padStart(2,'0')}`),el('small',`${c.match.home} vs ${c.match.away} · ${c.player||'Unknown'}`));b.onclick=()=>dispatchEvent(new CustomEvent('teamstyle:cross-case',{detail:{caseId:c.case_id}}));cases.append(b);});root.append(cases);
+  const inventory=el('details');inventory.append(el('summary',t('数据源清点与未通过项','Source inventory & unadmitted candidates')),
+   el('p',t('StatsBomb目录清点先于事件读取；下面的目录快照保持原样，事件验证结果以上方68场核验与质量表为准。OpenFootball 2024/25有306场比分，但不是第二个事件赛季。ClubElo本次接口超时，仅表示未准入，不表示数据不存在。','The catalog audit preceded event loading and remains unchanged. The 68-game check and quality table record completed event validation. OpenFootball has 306 results for 2024/25, not a second event season. This ClubElo API probe timed out: not admitted, not proof of absence.')));
+  data.inventory.forEach(x=>{const p=el('p'),a=el('a',`${x.source} ${x.season||''}`);a.href=x.source_url;a.target='_blank';a.rel='noopener';p.append(a,document.createTextNode(' · '+x.status));inventory.append(p);});root.append(inventory);
+  const links=el('div');links.className='entry-actions';for(const [file,title]of [[en?'report.en.md':'report.md',t('历史复核报告','Historical report')],['comparisons.csv',t('12项完整结果','All 12 results')],['support.csv',t('支持与排除格','Support & exclusions')],['prematch_strength.csv',t('赛前代理审计','Prematch proxy audit')],['quality.csv',t('事件质量','Event quality')],['case_selection.csv',t('48例抽样','48-case selection')],['protocol.md',t('冻结协议','Frozen protocol')]]){const a=el('a',title);a.href=api+'/files/'+file;links.append(a);}root.append(links,el('p',data.run_id+' · StatsBomb Open Data · OpenFootball CC0'));
+ }
+ fetch(api).then(async r=>{if(!r.ok)throw Error('Historical season data unavailable: '+r.status);return r.json();}).then(d=>{data=d;render();}).catch(e=>root.textContent=e.message);
+ addEventListener('i18n:changed',render);
+})();

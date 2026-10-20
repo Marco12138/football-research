@@ -18,6 +18,7 @@ from football_analytics import team_style as ts
 from football_analytics import team_context as tc
 from football_analytics import league_events as le
 from football_analytics import season_peers as sp
+from football_analytics import cross_season as cs
 from .target_dynamics import cached_json
 from .event_geometry import router as event_geometry_router
 
@@ -29,6 +30,51 @@ EXPORTS = {"report.md", "protocol.md", "manifest.json", "sources.json", "executi
 CONTEXT_EXPORTS = {"report.md", "protocol.md", "manifest.json", "execution_freeze.json",
     "league_comparison.csv", "prematch_strength.csv", "cross_source_audit.csv", "context_standardization.csv",
     "context_cells.csv", "feature_cases.csv", "selection_audit.csv"}
+
+
+def cross_artifact(request: Request, filename: str) -> bytes:
+    """Verify the fixed new batch without falling back to older or raw data."""
+    directory = request.app.state.settings.project_root/"outputs/team_style"/cs.RUN
+    try:
+        manifest = json.loads((directory/"manifest.json").read_text())
+        if manifest["run_id"] != cs.RUN or manifest["status"] != "completed":
+            raise HTTPException(503, "Historical comparison has not completed")
+        if filename == "manifest.json":
+            return (directory/filename).read_bytes()
+        path = directory/filename
+        raw = path.read_bytes() if path.exists() else gzip.decompress(
+            (request.app.state.settings.project_root/"data/processed/team_style_exports"/cs.RUN/(filename+".gz")).read_bytes())
+        if hashlib.sha256(raw).hexdigest() != manifest["files"].get(filename):
+            raise HTTPException(409, "Historical artifact hash mismatch")
+        return raw
+    except (OSError, ValueError, KeyError, EOFError) as exc:
+        raise HTTPException(404, "Historical artifact unavailable") from exc
+
+
+@router.get("/cross-season")
+def cross_season_summary(request: Request):
+    """Distinguish completed team-only comparison from blocked distinctiveness."""
+    return cached_json(request, json.loads(cross_artifact(request, "summary.json")))
+
+
+@router.get("/cross-season/cases/{case_id}")
+def cross_season_case(request: Request, case_id: str):
+    """Return one predefined native-event example, never an inferred trajectory."""
+    cases = json.loads(cross_artifact(request, "cases.json"))
+    if case_id not in cases:
+        raise HTTPException(404, "Unknown historical case")
+    return cached_json(request, cases[case_id])
+
+
+@router.get("/cross-season/files/{filename}")
+def cross_season_export(request: Request, filename: str):
+    """Export derived audits only; exclude raw inputs and private reviews."""
+    if filename not in {"report.md", "report.en.md", "protocol.md", "manifest.json", "execution_freeze.json",
+                        "comparisons.csv", "support.csv", "prematch_strength.csv", "quality.csv",
+                        "case_selection.csv", "match_reconciliation.csv", "source_inventory.json", "failures.csv"}:
+        raise HTTPException(404, "Unsupported historical export")
+    return Response(cross_artifact(request, filename), media_type="text/csv" if filename.endswith(".csv") else "text/plain",
+                    headers={"Cache-Control": "no-cache", "Content-Disposition": f'attachment; filename="{filename}"'})
 
 
 def peer_artifact(request: Request, filename: str) -> bytes:
