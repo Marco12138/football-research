@@ -20,8 +20,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   const downloads=page.locator('#cs-content .entry-actions a');assert.equal(await downloads.count(),7);
   for(const link of await downloads.all()){const response=await page.request.get(base+await link.getAttribute('href'));assert.equal(response.status(),200);assert.ok((await response.body()).length>100);}
   for(const index of [0,3]){
-   await page.locator('#cs-content [data-cross-case]').nth(index).click();await page.waitForFunction(()=>!document.querySelector('#ts-replay').hidden&&document.querySelector('#ts-chain button'));
-   await page.waitForTimeout(300);await page.locator('#ts-next').click();
+   const target=page.locator('#cs-content [data-cross-case]').nth(index),caseId=await target.getAttribute('data-cross-case');
+   await target.click();await page.waitForFunction(id=>!document.querySelector('#ts-replay').hidden&&document.querySelector('#ts-chain button')&&document.querySelector('#ts-case-sub').textContent.includes(id),caseId,{timeout:90000});
+   await page.locator('#ts-next').click();
    assert.match(await page.locator('#ts-case-sub').innerText(),index===0?/2015\/16/:/2023\/24/);
    if(lang==='en'){assert.equal(await page.locator('#ts-chain').evaluate(n=>/[\u3400-\u9fff]/.test(n.innerText)),false);assert.equal(await page.locator('#ts-now').evaluate(n=>/[\u3400-\u9fff]/.test(n.innerText)),false);}
    const canvas=await page.locator('#ts-pitch').evaluate(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let changes=0;for(let i=0;i<d.length;i+=4)if(d[i]!==d[0]||d[i+1]!==d[1])changes++;return changes;});assert.ok(canvas>1000);
