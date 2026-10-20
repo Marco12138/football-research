@@ -20,6 +20,7 @@ from football_analytics import league_events as le
 from football_analytics import season_peers as sp
 from football_analytics import cross_season as cs
 from football_analytics import source_readiness as sr
+from football_analytics import season_continuity as sc
 from .target_dynamics import cached_json
 from .event_geometry import router as event_geometry_router
 
@@ -31,6 +32,41 @@ EXPORTS = {"report.md", "protocol.md", "manifest.json", "sources.json", "executi
 CONTEXT_EXPORTS = {"report.md", "protocol.md", "manifest.json", "execution_freeze.json",
     "league_comparison.csv", "prematch_strength.csv", "cross_source_audit.csv", "context_standardization.csv",
     "context_cells.csv", "feature_cases.csv", "selection_audit.csv"}
+
+
+def continuity_artifact(request: Request, filename: str) -> bytes:
+    """Read immutable result records with a hash-checked compressed fallback."""
+    root = request.app.state.settings.project_root
+    directory = root/"outputs/team_style"/sc.RUN
+    try:
+        manifest = json.loads((directory/"manifest.json").read_text())
+        if manifest["run_id"] != sc.RUN or manifest["status"] != "completed":
+            raise HTTPException(503, "Season continuity is incomplete")
+        path = directory/filename
+        raw = path.read_bytes() if path.exists() else gzip.decompress(
+            (root/"data/processed/team_style_exports"/sc.RUN/(filename+".gz")).read_bytes())
+        if filename != "manifest.json" and hashlib.sha256(raw).hexdigest() != manifest["files"].get(filename):
+            raise HTTPException(409, "Season continuity hash mismatch")
+        return raw
+    except (OSError, ValueError, KeyError, EOFError) as exc:
+        raise HTTPException(404, "Season continuity unavailable") from exc
+
+
+@router.get("/continuity")
+def season_continuity(request: Request):
+    """Expose three result seasons without implying event or tracking coverage."""
+    return cached_json(request, json.loads(continuity_artifact(request, "summary.json")))
+
+
+@router.get("/continuity/files/{filename}")
+def season_continuity_export(request: Request, filename: str):
+    """Export only derived result tables, permission receipts and bilingual reports."""
+    if filename not in {"report.md", "report.en.md", "protocol.md", "manifest.json", "config.json",
+                        "execution_freeze.json", "sources.json", "match_records.csv", "league_matches.csv",
+                        "league_summary.csv", "field_coverage.csv", "legacy_links.csv", "failures.csv"}:
+        raise HTTPException(404, "Unsupported continuity export")
+    return Response(continuity_artifact(request, filename), media_type="text/csv" if filename.endswith(".csv") else "text/plain",
+                    headers={"Cache-Control": "no-cache", "Content-Disposition": f'attachment; filename="{filename}"'})
 
 
 def readiness_artifact(request: Request, filename: str) -> bytes:

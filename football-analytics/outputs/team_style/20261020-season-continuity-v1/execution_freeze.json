@@ -1,0 +1,43 @@
+{
+  "analysis_nature": "exploratory_descriptive_known_catalog",
+  "code": {
+    "analytics/football_analytics/season_continuity.py": "5efad48644d9802364930e67eef4bd1a380159cdf8e32ec637672256ad77573c",
+    "scripts/build_season_continuity.py": "7edc8f8d4e1e903b7765d5657a88f72b5e7d145e2e027a51d88c1c81c65e0eac"
+  },
+  "config_sha256": "7e316ddfa44d19c4ee4b6960ca60e68dccbb9c0d797efaa8145f690059f1089a",
+  "inputs": {
+    "openfootball/2023-24.json": {
+      "bytes": 93743,
+      "checked_at": "2026-10-20T21:49:35.115648+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/de.1.json",
+      "http_status": 200,
+      "sha256": "d104edde48a5e254545eac3d3ed379a09801e1ebcef5c6480e28bc36fcfa202d",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/de.1.json"
+    },
+    "openfootball/2024-25.json": {
+      "bytes": 88232,
+      "checked_at": "2026-10-20T21:49:35.297374+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/de.1.json",
+      "http_status": 200,
+      "sha256": "f473d6595e6c29ebedc08b09177aed6a6b2ff0fa8378b82f51dea469139f44c3",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/de.1.json"
+    },
+    "openfootball/2025-26.json": {
+      "bytes": 88247,
+      "checked_at": "2026-10-20T21:49:35.534460+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/de.1.json",
+      "http_status": 200,
+      "sha256": "17d0999db6281e6365823acdbce41a4f01dd469eac63e1f897e4e47c02906672",
+      "status": "fetched",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2025-26/de.1.json"
+    }
+  },
+  "protocol_sha256": "039b0c66764051716f621a70bd1df7ea792f898633630d5858a30bdb21162a83",
+  "recorded_at": "2026-10-20T22:37:44.464951+00:00",
+  "scope": "no new model, no style validation, no retrospective preregistration"
+}
