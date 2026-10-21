@@ -1,0 +1,15 @@
+<section id="le-panel" class="le-panel" hidden data-user-content>
+  <div class="pl-heading"><h2>{{ '线路邻近与实际传球对照' if lang == 'zh-CN' else 'Lane proximity and recorded passes' }}</h2><a href="/research/passing-network?lang={{ lang }}">{{ '研究方向与概念推导' if lang == 'zh-CN' else 'Research direction and derivations' }}</a></div>
+  <p class="le-note">{{ '这是揭晓后的描述性对应，不是新的预测。起点与传球前使用各自当时的接应位置；未来接球者只用于匹配。邻近不等于封死，传出不证明成功。' if lang == 'zh-CN' else 'This is a retrospective comparison, not a new prediction. Each reading uses the receiver position at its own timestamp; future receiver identity is matched only after reveal. Proximity is not blockage, and a recorded pass does not prove success.' }}</p>
+  <label>{{ '事件记录' if lang == 'zh-CN' else 'Event record' }}<select id="le-event"></select></label>
+  <p id="le-context" class="le-context"></p><p id="le-status" role="status"></p>
+  <div id="le-readings" class="le-grid"></div><div id="le-jumps" class="le-jumps"></div>
+  <p id="le-origin-note" class="le-note"></p>
+  <p id="le-public" hidden>{{ '公网只读，个人意见仅本地保存。可下载空白复核表，所有记录初始为pending。' if lang == 'zh-CN' else 'Public read-only; personal opinions are saved locally only. Download a blank review template; all reviews initially remain pending.' }} <a href="/api/football/research/passing-network/artifacts/review_template.csv">CSV</a></p>
+  <form id="le-review" hidden><h3>{{ '逐事件人工复核' if lang == 'zh-CN' else 'Event-level human review' }}</h3>
+    <div class="le-grid"><label>{{ '复核者编号' if lang == 'zh-CN' else 'Reviewer ID' }}<input id="le-reviewer" pattern="[A-Za-z0-9_-]{1,40}" maxlength="40" required></label><label>{{ '证据时间（秒）' if lang == 'zh-CN' else 'Evidence time (s)' }}<input id="le-time" type="number" step="0.001" required></label></div>
+    <div class="le-grid">{% for id,zh,en in [('alignment','坐标与事件能否对齐？','Can coordinates and event be aligned?'),('useful','邻近读数是否帮助理解片段？','Does proximity help interpret the clip?'),('counter','是否为“邻近仍传出”的反例？','Is this a proximity-plus-pass counterexample?')] %}<label>{{ zh if lang == 'zh-CN' else en }}<select id="le-{{ id }}" required><option value="">{{ '待复核' if lang == 'zh-CN' else 'Pending' }}</option><option value="yes">{{ '是' if lang == 'zh-CN' else 'Yes' }}</option><option value="no">{{ '否' if lang == 'zh-CN' else 'No' }}</option><option value="uncertain">{{ '无法判断' if lang == 'zh-CN' else 'Uncertain' }}</option></select></label>{% endfor %}</div>
+    <label>{{ '依据（不是自动确认的原因）' if lang == 'zh-CN' else 'Evidence (not an automatically confirmed cause)' }}<textarea id="le-notes" rows="2" minlength="3" maxlength="2000" required></textarea></label>
+    <button id="le-save" type="submit">{{ '保存本地意见' if lang == 'zh-CN' else 'Save private local review' }}</button><p id="le-review-status" role="status">{{ '待人工复核' if lang == 'zh-CN' else 'Awaiting human review' }}</p>
+  </form>
+</section>

@@ -1,0 +1,12 @@
+.mg-page{max-width:1180px;margin:0 auto;padding:24px 16px 48px;color:#21312d;letter-spacing:0}
+.mg-heading{padding-bottom:20px;border-bottom:1px solid #cdd8d3}.mg-heading h1{font-size:28px;margin:6px 0 12px}.mg-heading p{max-width:850px;line-height:1.7}
+.mg-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;padding-top:24px}.mg-index{align-self:start;display:grid;gap:2px}
+.mg-page nav{order:0;width:auto;white-space:normal;overflow:visible;padding-top:0}
+.mg-index a{display:block;padding:12px 10px;border-left:3px solid transparent;color:#40554e;font-size:14px;line-height:1.55;text-decoration:none;overflow-wrap:anywhere}
+.mg-index a:hover{background:#eef4f1}.mg-index a[aria-current]{border-color:#14735c;background:#e6f1eb;color:#13523f;font-weight:700}
+.mg-body{min-width:0}.mg-body section{padding:0 0 24px;margin-bottom:24px;border-bottom:1px solid #d5ded9}.mg-body h2{font-size:22px;line-height:1.5;margin:0 0 12px}.mg-body h3{font-size:17px;margin:0 0 12px}.mg-body p,.mg-body li{font-size:16px;line-height:1.85;overflow-wrap:anywhere}
+.mg-formula{font-family:Georgia,'Times New Roman',serif;padding:14px 0;color:#173e36;font-size:18px!important;border-left:3px solid #ba8d16;padding-left:14px;white-space:pre-wrap}
+.mg-body summary{font-size:17px;font-weight:700;cursor:pointer;padding:4px 0 12px}.mg-body ol{padding-left:24px;margin:10px 0}.mg-body li{padding:0 0 12px 6px}
+.mg-boundary{background:#f2f5f4;padding:12px 16px;border-left:3px solid #7b8c85}.mg-body a{color:#126750;text-underline-offset:4px}.mg-source{font-size:12px!important;color:#63736c}.mg-source code{white-space:normal;overflow-wrap:anywhere}
+.mg-pdf{margin-left:16px}.mg-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.mg-next a{font-size:14px;line-height:1.65}.mg-next span{display:block;font-size:12px;color:#68786f;margin-bottom:4px}
+@media(max-width:760px){.mg-page{padding:18px 12px 32px}.mg-heading h1{font-size:25px}.mg-layout{grid-template-columns:minmax(0,1fr);gap:24px}.mg-index{grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid #d5ded9;padding-bottom:16px}.mg-index a{font-size:12px;padding:10px 7px}.mg-body h2{font-size:20px}.mg-body p,.mg-body li{font-size:15px}.mg-formula{font-size:16px!important}.mg-next{gap:14px}}

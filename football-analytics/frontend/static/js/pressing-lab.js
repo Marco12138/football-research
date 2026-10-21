@@ -71,6 +71,7 @@
     drawOrigin();
   }
   async function loadCase(){
+    window.LaneEvidence?.reset();
     const current=++ticket;stop();packet=null;receipt=null;outcome=null;scenario='actual';dynamic=[];dynamicReady=false;dynamicScenario='actual';dynamicReceiver=null;replayView='lanes';el('workspace').hidden=true;el('after').hidden=true;
     structureRows=[];structureReady=false;structureMode='off';ps('mode').value='off';ps('reading').hidden=true;ps('series').hidden=true;ps('loading').textContent='';ps('radius-control').hidden=true;G.localize();
     el('dynamic-scenario').value='actual';el('dynamic-scenario').disabled=false;el('view').value='lanes';el('play').disabled=true;el('keyframes').replaceChildren();
@@ -148,6 +149,12 @@
       el('dynamic-receiver').replaceChildren(...ids.map(id=>new Option(id,id)));el('dynamic-receiver').value=dynamicReceiver;
       el('keyframes').replaceChildren(...result.keyframes.map(k=>{const b=document.createElement('button');b.type='button';b.dataset.frame=k.frame_index;b.textContent=`${k.labels.join(' / ')} · ${R.signed(k.timestamp-c.timestamp)}s`;b.addEventListener('click',()=>jump(k.frame_index));return b;}));
       el('review').hidden=catalog.publication.read_only;el('public-note').hidden=!catalog.publication.read_only;
+      window.LaneEvidence?.load({run:catalog.run_id,caseId:c.case_id,receipt:receipt.judgment_id,frames:c.frames,jump:(time,id)=>{
+        if(id&&ids.includes(id)){dynamicReceiver=id;el('dynamic-receiver').value=id;}
+        structureMode='local';ps('mode').value='local';replayView='lanes';el('view').value='lanes';
+        const index=c.frames.reduce((best,f,i)=>Math.abs(f.timestamp-time)<Math.abs(c.frames[best].timestamp-time)?i:best,0);
+        jump(index);el('replay').scrollIntoView({behavior:'smooth',block:'center'});
+      }});
       el('status').textContent='后续已揭示 · 起点判断保持原样 · 未训练或重算参数';drawReplay();el('after').scrollIntoView({behavior:'smooth',block:'start'});
       loadStructure(current);
       let start=0;while(start!==null){const chunk=await json(`${base()}/dynamics?judgment_id=${receipt.judgment_id}&start=${start}&limit=${result.dynamic_chunk_size}`);if(current!==ticket)return;

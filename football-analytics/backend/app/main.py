@@ -21,6 +21,7 @@ from .api.residual_diagnostics import router as residual_diagnostics_router
 from .api.clock_audit import router as clock_audit_router
 from .api.wide_pressure import router as wide_pressure_router
 from .api.pressing_lab import router as pressing_lab_router
+from .api.lane_evidence import router as lane_evidence_router
 from .api.player_view import router as player_view_router
 from .api.decision_game import router as decision_game_router
 from .api.team_style import router as team_style_router
@@ -82,6 +83,7 @@ app.include_router(residual_diagnostics_router)
 app.include_router(clock_audit_router)
 app.include_router(wide_pressure_router)
 app.include_router(pressing_lab_router)
+app.include_router(lane_evidence_router)
 app.include_router(player_view_router)
 app.include_router(decision_game_router)
 app.include_router(team_style_router)
@@ -276,6 +278,23 @@ def rare_action_page(request: Request):
 def pressing_lab_page(request: Request):
     """Render published machine judgments or local reviews with distinct storage states."""
     return render_page(request, "pressing_lab.html")
+
+
+@app.get("/research/passing-network", response_class=HTMLResponse)
+def passing_network_page(request: Request):
+    """Start the independent structural research direction with concepts, then evidence."""
+    return render_page(request, "passing_network.html")
+
+
+@app.get("/research/models", response_class=HTMLResponse)
+def model_guide_page(request: Request, chapter: str = "strong-baseline"):
+    """Read definitions and derivations before opening the corresponding historical result."""
+    from .model_guide import get_model_guide
+    try:
+        guide = get_model_guide(request_lang(request), chapter)
+    except KeyError as exc:
+        raise HTTPException(404, "Unknown model chapter") from exc
+    return render_page(request, "model_guide.html", guide=guide)
 
 
 @app.get("/analyses/{analysis_id}", response_class=HTMLResponse)

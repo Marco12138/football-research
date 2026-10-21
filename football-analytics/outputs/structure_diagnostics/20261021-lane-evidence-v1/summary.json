@@ -1,0 +1,2030 @@
+{
+  "case_count": 24,
+  "cases": [
+    {
+      "carrier_id": "Home-7",
+      "case_id": "1b40e8895a7d08f3e750",
+      "comparison_sha256": "8e18159f4b8e388dc40297c7344ed47a0cd4cd1f45badeeac231ec4762ddcf73",
+      "comparisons": [
+        {
+          "clock_delta_seconds": 0.0,
+          "comparison_id": "96267b92c5bcc2b31f2d11d6",
+          "counterexample_candidate": true,
+          "endpoint_interpretation": "provider_record_not_intended_target",
+          "event_alignment": "ok",
+          "event_end": [
+            68.25,
+            1.36
+          ],
+          "event_id": "sample-game-2:1438",
+          "event_start": [
+            60.9,
+            2.04
+          ],
+          "event_subtype": "",
+          "event_time": 3841.68,
+          "event_type": "PASS",
+          "label_source": "frozen_provider_event_evidence",
+          "origin": {
+            "frame_index": 25,
+            "input_sha256": "64fde315aaa0221f929e9ccbd16fb9225fc3cf8fe9d1ca79205ed1f47d7a5e2c",
+            "lane": {
+              "clearance_change_m": null,
+              "clearance_m": 1.6808125059500205,
+              "delta_center_m": 0.3114399999999975,
+              "delta_x_m": 12.099149999999987,
+              "end": [
+                73.36874999999999,
+                1.8149199999999999
+              ],
+              "legacy_interior_clearance_m": 1.6808125059500205,
+              "length_m": 12.10315767046351,
+              "near_lane": false,
+              "near_receiver": false,
+              "nearest_defender_id": "Away-26",
+              "presser_change_m": null,
+              "presser_clearance_m": 1.6808125059500205,
+              "receiver_clearance_m": 4.36824121330313,
+              "receiver_id": "Home-8",
+              "start": [
+                61.269600000000004,
+                1.5034800000000001
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 3841.4
+          },
+          "outcome": "unknown",
+          "outcome_source": "unknown",
+          "possible_failed_pass": false,
+          "pre_action": {
+            "frame_index": 31,
+            "input_sha256": "5c011a0509a0e0387c1ff94f540110ed6068b446e01e1ba91adba29a4baf3bc6",
+            "lane": {
+              "clearance_change_m": null,
+              "clearance_m": 1.1516176887399097,
+              "delta_center_m": -0.20264000000000237,
+              "delta_x_m": 11.093250000000005,
+              "end": [
+                72.43845,
+                1.58304
+              ],
+              "legacy_interior_clearance_m": 1.1516176887399097,
+              "length_m": 11.09510065443753,
+              "near_lane": true,
+              "near_receiver": false,
+              "nearest_defender_id": "Away-26",
+              "presser_change_m": null,
+              "presser_clearance_m": 1.1516176887399097,
+              "receiver_clearance_m": 3.9160008753957167,
+              "receiver_id": "Home-8",
+              "start": [
+                61.3452,
+                1.78568
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 3841.64
+          },
+          "pre_action_lag_seconds": 0.03999999999996362,
+          "receiver_id": "Home-8",
+          "review_status": "pending",
+          "status": "comparable"
+        }
+      ],
+      "label_status": "ambiguous",
+      "match_id": "sample-game-2",
+      "original_action": "unknown",
+      "timestamp": 3841.4
+    },
+    {
+      "carrier_id": "Home-7",
+      "case_id": "33d90f90c760aa3b7ea8",
+      "comparison_sha256": "708df76e2b0d632473b97ecfbce0f506381e1474b7d886052f4859e32bb4481b",
+      "comparisons": [
+        {
+          "clock_delta_seconds": 0.0,
+          "comparison_id": "ce85e9568e083217dc61ead7",
+          "counterexample_candidate": false,
+          "endpoint_interpretation": "provider_record_not_intended_target",
+          "event_alignment": "ok",
+          "event_end": [
+            47.25,
+            64.6
+          ],
+          "event_id": "sample-game-1:532",
+          "event_start": [
+            58.800000000000004,
+            61.88
+          ],
+          "event_subtype": "",
+          "event_time": 1728.56,
+          "event_type": "PASS",
+          "label_source": "frozen_provider_event_evidence",
+          "origin": {
+            "frame_index": 25,
+            "input_sha256": "7053610463a5cf1bd2de294797c7ce64f7f72ef0d7bbc46f39b8dde2c09b0425",
+            "lane": null,
+            "quality": {
+              "complete_team": false,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 1,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": true,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 10,
+              "units": "metres"
+            },
+            "status": "incomplete_positions",
+            "timestamp": 1726.36
+          },
+          "outcome": "unknown",
+          "outcome_source": "unknown",
+          "possible_failed_pass": false,
+          "pre_action": {
+            "frame_index": 79,
+            "input_sha256": "b9ff3867248976ccfcb495020d95ce859c2c3601c6ca85e2e3111513bbe3ba50",
+            "lane": null,
+            "quality": {
+              "complete_team": false,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 1,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": true,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 10,
+              "units": "metres"
+            },
+            "status": "incomplete_positions",
+            "timestamp": 1728.52
+          },
+          "pre_action_lag_seconds": 0.03999999999996362,
+          "receiver_id": "Home-2",
+          "review_status": "pending",
+          "status": "incomplete_positions"
+        }
+      ],
+      "label_status": "provisional",
+      "match_id": "sample-game-1",
+      "original_action": "other",
+      "timestamp": 1726.36
+    },
+    {
+      "carrier_id": "Home-8",
+      "case_id": "4740086d89b21507183d",
+      "comparison_sha256": "f60e8f101d944436af3ebf9893c7112f746393150b0d5c75d2c294fb4f42134e",
+      "comparisons": [
+        {
+          "clock_delta_seconds": 0.0,
+          "comparison_id": "c50b10d7e72573784f81b82c",
+          "counterexample_candidate": false,
+          "endpoint_interpretation": "provider_record_not_intended_target",
+          "event_alignment": "ok",
+          "event_end": [
+            47.24999999999999,
+            7.479999999999997
+          ],
+          "event_id": "sample-game-1:1423",
+          "event_start": [
+            54.6,
+            2.719999999999999
+          ],
+          "event_subtype": "",
+          "event_time": 4677.8,
+          "event_type": "PASS",
+          "label_source": "frozen_provider_event_evidence",
+          "origin": {
+            "frame_index": 25,
+            "input_sha256": "25e681f53365b924345f03a895a58c85f48db0ea4440f33985fafbc2caeadaf2",
+            "lane": {
+              "clearance_change_m": null,
+              "clearance_m": 3.590202870091648,
+              "delta_center_m": 6.891120000000008,
+              "delta_x_m": -7.852950000000007,
+              "end": [
+                46.80689999999999,
+                9.599560000000004
+              ],
+              "legacy_interior_clearance_m": 3.590202870091648,
+              "length_m": 10.447792042192466,
+              "near_lane": false,
+              "near_receiver": false,
+              "nearest_defender_id": "Away-21",
+              "presser_change_m": null,
+              "presser_clearance_m": 3.590202870091648,
+              "receiver_clearance_m": 5.205427688711082,
+              "receiver_id": "Home-12",
+              "start": [
+                54.65985,
+                2.708439999999996
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 4677.52
+          },
+          "outcome": "same_team_transfer",
+          "outcome_source": "original_event_definition",
+          "possible_failed_pass": false,
+          "pre_action": {
+            "frame_index": 31,
+            "input_sha256": "a8a7a07e894bb704f221ae6205dbb67a5f2620af0f3101138cc98cc27a0974f5",
+            "lane": {
+              "clearance_change_m": null,
+              "clearance_m": 3.0867767167157742,
+              "delta_center_m": 6.268919999999994,
+              "delta_x_m": -7.935900000000004,
+              "end": [
+                46.94865,
+                8.901200000000003
+              ],
+              "legacy_interior_clearance_m": 3.0867767167157742,
+              "length_m": 10.113252037618759,
+              "near_lane": false,
+              "near_receiver": false,
+              "nearest_defender_id": "Away-21",
+              "presser_change_m": null,
+              "presser_clearance_m": 3.0867767167157742,
+              "receiver_clearance_m": 4.998172887806101,
+              "receiver_id": "Home-12",
+              "start": [
+                54.884550000000004,
+                2.6322800000000086
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 4677.76
+          },
+          "pre_action_lag_seconds": 0.03999999999996362,
+          "receiver_id": "Home-12",
+          "review_status": "pending",
+          "status": "comparable"
+        }
+      ],
+      "label_status": "provisional",
+      "match_id": "sample-game-1",
+      "original_action": "pass",
+      "timestamp": 4677.52
+    },
+    {
+      "carrier_id": "Home-10",
+      "case_id": "4afd83168e18ff46d7c7",
+      "comparison_sha256": "6e8b19070fd429922a7f8a7f39d7d81b6897390840236d62b5c57937a24fb4b9",
+      "comparisons": [
+        {
+          "comparison_id": "cb9f160af46894d31e0d3f7c",
+          "counterexample_candidate": false,
+          "event_id": null,
+          "event_time": null,
+          "origin": null,
+          "pre_action": null,
+          "receiver_id": null,
+          "review_status": "pending",
+          "status": "no_pass_in_frozen_evidence"
+        }
+      ],
+      "label_status": "ambiguous",
+      "match_id": "sample-game-1",
+      "original_action": "unknown",
+      "timestamp": 1887.12
+    },
+    {
+      "carrier_id": "Away-22",
+      "case_id": "5829151443f57eb45e86",
+      "comparison_sha256": "238aaf34fe8f8c9dcd1d2a83f3088d45d1e782fa2082cc78f16fe48a12a21f25",
+      "comparisons": [
+        {
+          "clock_delta_seconds": 0.0,
+          "comparison_id": "c009aedf691fbd063f2e41b8",
+          "counterexample_candidate": false,
+          "endpoint_interpretation": "provider_record_not_intended_target",
+          "event_alignment": "ok",
+          "event_end": [
+            56.699999999999996,
+            6.119999999999997
+          ],
+          "event_id": "sample-game-1:540",
+          "event_start": [
+            47.24999999999999,
+            2.719999999999999
+          ],
+          "event_subtype": "",
+          "event_time": 1738.76,
+          "event_type": "PASS",
+          "label_source": "frozen_provider_event_evidence",
+          "origin": {
+            "frame_index": 25,
+            "input_sha256": "8c96dee5dcac0e12fb126c869ad1f5c014346ca33cd97ef4dd6340fd132eab93",
+            "lane": null,
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 1,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 10,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "incomplete_positions",
+            "timestamp": 1736.04
+          },
+          "outcome": "unknown",
+          "outcome_source": "unknown",
+          "possible_failed_pass": false,
+          "pre_action": {
+            "frame_index": 92,
+            "input_sha256": "bc993ae74ffae7346c6fc48823a2265c21ac9dc280cc65a4c17e705fff622650",
+            "lane": null,
+            "quality": {
+              "complete_team": false,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 2,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": true,
+              "opponent_count": 10,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 10,
+              "units": "metres"
+            },
+            "status": "incomplete_positions",
+            "timestamp": 1738.72
+          },
+          "pre_action_lag_seconds": 0.03999999999996362,
+          "receiver_id": "Away-21",
+          "review_status": "pending",
+          "status": "incomplete_positions"
+        }
+      ],
+      "label_status": "provisional",
+      "match_id": "sample-game-1",
+      "original_action": "carry",
+      "timestamp": 1736.04
+    },
+    {
+      "carrier_id": "Away-Player19",
+      "case_id": "5ad41431ee0760790fb6",
+      "comparison_sha256": "ac728ab52ec89601dfdc733fb363d45adb51b30a7b8732a1b328c5dc97350e0b",
+      "comparisons": [
+        {
+          "clock_delta_seconds": 0.0,
+          "comparison_id": "0cdbd259160f04104e31d84a",
+          "counterexample_candidate": true,
+          "endpoint_interpretation": "provider_record_not_intended_target",
+          "event_alignment": "ok",
+          "event_end": [
+            4.5906,
+            49.9562
+          ],
+          "event_id": "sample-game-3:570",
+          "event_start": [
+            0.9901499999999999,
+            58.1978
+          ],
+          "event_subtype": "",
+          "event_time": 851.0,
+          "event_type": "PASS",
+          "label_source": "frozen_provider_event_evidence",
+          "origin": {
+            "frame_index": 25,
+            "input_sha256": "541ee45050f5c52e51fa5242bb4c1e470805b0782528ccce1fbe6521bc79b835",
+            "lane": {
+              "clearance_change_m": null,
+              "clearance_m": 0.7239495399542692,
+              "delta_center_m": 10.387000000000008,
+              "delta_x_m": 2.604,
+              "end": [
+                3.91545,
+                48.605039999999995
+              ],
+              "legacy_interior_clearance_m": 16.043085625149757,
+              "length_m": 10.708435226493185,
+              "near_lane": true,
+              "near_receiver": false,
+              "nearest_defender_id": "Home-Player9",
+              "presser_change_m": null,
+              "presser_clearance_m": 0.7239495399542692,
+              "receiver_clearance_m": 6.520352311102521,
+              "receiver_id": "Away-Player18",
+              "start": [
+                1.31145,
+                58.99204
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 850.68
+          },
+          "outcome": "same_team_transfer",
+          "outcome_source": "original_event_definition",
+          "possible_failed_pass": false,
+          "pre_action": {
+            "frame_index": 32,
+            "input_sha256": "095a6ef2b72e5bf73a1c2196d3e0821f25b14aae55a2f329a50e9f16300b99c9",
+            "lane": {
+              "clearance_change_m": null,
+              "clearance_m": 1.1091718873105259,
+              "delta_center_m": 9.469000000000008,
+              "delta_x_m": 2.86335,
+              "end": [
+                3.93855,
+                48.913759999999996
+              ],
+              "legacy_interior_clearance_m": 15.664317744624084,
+              "length_m": 9.892458451896584,
+              "near_lane": true,
+              "near_receiver": false,
+              "nearest_defender_id": "Home-Player9",
+              "presser_change_m": null,
+              "presser_clearance_m": 1.1091718873105259,
+              "receiver_clearance_m": 6.6569052950751795,
+              "receiver_id": "Away-Player18",
+              "start": [
+                1.0752000000000002,
+                58.382760000000005
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 850.96
+          },
+          "pre_action_lag_seconds": 0.03999999999996362,
+          "receiver_id": "Away-Player18",
+          "review_status": "pending",
+          "status": "comparable"
+        }
+      ],
+      "label_status": "provisional",
+      "match_id": "sample-game-3",
+      "original_action": "pass",
+      "timestamp": 850.68
+    },
+    {
+      "carrier_id": "Home-7",
+      "case_id": "5f4b107b0c19b407aa3c",
+      "comparison_sha256": "35cf60ece63c3cd0993d29d369044534308f22e87519b4ca8bdd55848851dca3",
+      "comparisons": [
+        {
+          "clock_delta_seconds": 0.0,
+          "comparison_id": "5f2a75b5055a5df17e0901da",
+          "counterexample_candidate": false,
+          "endpoint_interpretation": "provider_record_not_intended_target",
+          "event_alignment": "ok",
+          "event_end": [
+            51.449999999999996,
+            63.919999999999995
+          ],
+          "event_id": "sample-game-2:1846",
+          "event_start": [
+            56.7,
+            61.2
+          ],
+          "event_subtype": "",
+          "event_time": 5337.36,
+          "event_type": "PASS",
+          "label_source": "frozen_provider_event_evidence",
+          "origin": {
+            "frame_index": 25,
+            "input_sha256": "15b7512336904080573a1c415d8d1c3ba9a2b42cecd5219eb3a5364b6e3b3a62",
+            "lane": {
+              "clearance_change_m": null,
+              "clearance_m": 1.868395983671581,
+              "delta_center_m": -2.620039999999996,
+              "delta_x_m": -4.892999999999994,
+              "end": [
+                52.338300000000004,
+                63.79692
+              ],
+              "legacy_interior_clearance_m": 1.868395983671581,
+              "length_m": 5.550320585479717,
+              "near_lane": false,
+              "near_receiver": false,
+              "nearest_defender_id": "Away-19",
+              "presser_change_m": null,
+              "presser_clearance_m": 1.868395983671581,
+              "receiver_clearance_m": 4.28215439750834,
+              "receiver_id": "Home-14",
+              "start": [
+                57.2313,
+                61.176880000000004
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 5337.08
+          },
+          "outcome": "same_team_transfer",
+          "outcome_source": "original_event_definition",
+          "possible_failed_pass": false,
+          "pre_action": {
+            "frame_index": 31,
+            "input_sha256": "8cfa7f7e19374d58bf094bcf24341cb1ee6fab818e5849a7231b53d6f3691138",
+            "lane": {
+              "clearance_change_m": null,
+              "clearance_m": 1.668446588006251,
+              "delta_center_m": -2.6581199999999967,
+              "delta_x_m": -4.990650000000002,
+              "end": [
+                52.070550000000004,
+                63.891439999999996
+              ],
+              "legacy_interior_clearance_m": 1.668446588006251,
+              "length_m": 5.654395578388551,
+              "near_lane": false,
+              "near_receiver": false,
+              "nearest_defender_id": "Away-19",
+              "presser_change_m": null,
+              "presser_clearance_m": 1.668446588006251,
+              "receiver_clearance_m": 4.374284452387602,
+              "receiver_id": "Home-14",
+              "start": [
+                57.06120000000001,
+                61.23332
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 5337.32
+          },
+          "pre_action_lag_seconds": 0.03999999999996362,
+          "receiver_id": "Home-14",
+          "review_status": "pending",
+          "status": "comparable"
+        }
+      ],
+      "label_status": "provisional",
+      "match_id": "sample-game-2",
+      "original_action": "pass",
+      "timestamp": 5337.08
+    },
+    {
+      "carrier_id": "Home-2",
+      "case_id": "627fd35f40b5e57c1f0d",
+      "comparison_sha256": "96ac0ea325f6c02707d8e515a9d0a636cf2e76dc6bae786be7d922b72293fb98",
+      "comparisons": [
+        {
+          "comparison_id": "b8d05512fe40bb66f5efe721",
+          "counterexample_candidate": false,
+          "event_id": null,
+          "event_time": null,
+          "origin": null,
+          "pre_action": null,
+          "receiver_id": null,
+          "review_status": "pending",
+          "status": "no_pass_in_frozen_evidence"
+        }
+      ],
+      "label_status": "provisional",
+      "match_id": "sample-game-2",
+      "original_action": "other",
+      "timestamp": 4184.16
+    },
+    {
+      "carrier_id": "Home-1",
+      "case_id": "8138f198c4284b296d80",
+      "comparison_sha256": "cf0d3458a797926049ecf0f74ca3f3db93c636e9d34b6d6f568186f91bd71bbb",
+      "comparisons": [
+        {
+          "clock_delta_seconds": 0.0,
+          "comparison_id": "dbcf34d9f1d467df3a2d1a79",
+          "counterexample_candidate": false,
+          "endpoint_interpretation": "provider_record_not_intended_target",
+          "event_alignment": "ok",
+          "event_end": [
+            66.15,
+            58.48
+          ],
+          "event_id": "sample-game-1:170",
+          "event_start": [
+            43.05,
+            57.8
+          ],
+          "event_subtype": "INTERCEPTION",
+          "event_time": 546.88,
+          "event_type": "BALL LOST",
+          "label_source": "frozen_provider_event_evidence",
+          "origin": {
+            "frame_index": 25,
+            "input_sha256": "9c95e24a24d5c28f323749ceab501d62a47b1b1d658feb7fd9031f86f40862c0",
+            "lane": null,
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "unknown_receiver",
+            "timestamp": 546.12
+          },
+          "outcome": "failure",
+          "outcome_source": "original_event",
+          "possible_failed_pass": true,
+          "pre_action": {
+            "frame_index": 43,
+            "input_sha256": "6f6d52c511e48d3f4701ecd3b39eec90939cc511169a8c6cea646ea17a3a864e",
+            "lane": null,
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "unknown_receiver",
+            "timestamp": 546.84
+          },
+          "pre_action_lag_seconds": 0.03999999999996362,
+          "receiver_id": null,
+          "review_status": "pending",
+          "status": "unknown_receiver"
+        }
+      ],
+      "label_status": "ambiguous",
+      "match_id": "sample-game-1",
+      "original_action": "unknown",
+      "timestamp": 546.12
+    },
+    {
+      "carrier_id": "Home-6",
+      "case_id": "81f26dd0c73b35ecfbf8",
+      "comparison_sha256": "8f526195782d82bb952e887dc8b5d9cadfffe98003d6caea552a5a0b5df4ea3a",
+      "comparisons": [
+        {
+          "clock_delta_seconds": 0.0,
+          "comparison_id": "a002d80f6f1a8ad670c788f9",
+          "counterexample_candidate": true,
+          "endpoint_interpretation": "provider_record_not_intended_target",
+          "event_alignment": "ok",
+          "event_end": [
+            15.75,
+            6.799999999999997
+          ],
+          "event_id": "sample-game-2:207",
+          "event_start": [
+            21.0,
+            4.080000000000005
+          ],
+          "event_subtype": "",
+          "event_time": 571.12,
+          "event_type": "PASS",
+          "label_source": "frozen_provider_event_evidence",
+          "origin": {
+            "frame_index": 25,
+            "input_sha256": "90e1ce245bccf5958cc6255f270d3de8f5c80c164acb3ac911830405f3fb6fca",
+            "lane": {
+              "clearance_change_m": null,
+              "clearance_m": 0.6653335776886763,
+              "delta_center_m": -0.0061199999999956844,
+              "delta_x_m": -5.0137499999999875,
+              "end": [
+                18.470550000000003,
+                8.484360000000002
+              ],
+              "legacy_interior_clearance_m": 6.495527902292536,
+              "length_m": 5.013753735166883,
+              "near_lane": true,
+              "near_receiver": false,
+              "nearest_defender_id": "Away-19",
+              "presser_change_m": null,
+              "presser_clearance_m": 0.6653335776886763,
+              "receiver_clearance_m": 5.666566780061801,
+              "receiver_id": "Home-4",
+              "start": [
+                23.48429999999999,
+                8.490479999999998
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 570.12
+          },
+          "outcome": "unknown",
+          "outcome_source": "unknown",
+          "possible_failed_pass": false,
+          "pre_action": {
+            "frame_index": 49,
+            "input_sha256": "56d15f51fe55a72b8e56033add1ab2750031eede341c040f1dd620b6e96038b9",
+            "lane": {
+              "clearance_change_m": 0.8024959158238841,
+              "clearance_m": 1.433645728784321,
+              "delta_center_m": 3.119160000000001,
+              "delta_x_m": -4.161149999999992,
+              "end": [
+                16.9974,
+                7.482039999999998
+              ],
+              "legacy_interior_clearance_m": 1.433645728784321,
+              "length_m": 5.200416178355338,
+              "near_lane": true,
+              "near_receiver": false,
+              "nearest_defender_id": "Away-19",
+              "presser_change_m": 0.8024959158238841,
+              "presser_clearance_m": 1.433645728784321,
+              "receiver_clearance_m": 5.065125920655875,
+              "receiver_id": "Home-4",
+              "start": [
+                21.15854999999999,
+                4.362879999999997
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 571.08
+          },
+          "pre_action_lag_seconds": 0.03999999999996362,
+          "receiver_id": "Home-4",
+          "review_status": "pending",
+          "status": "comparable"
+        }
+      ],
+      "label_status": "provisional",
+      "match_id": "sample-game-2",
+      "original_action": "carry",
+      "timestamp": 570.12
+    },
+    {
+      "carrier_id": "Away-Player30",
+      "case_id": "9c53b184e4cc1a8463ab",
+      "comparison_sha256": "e06403f4167606cf5241a63e3269da5ac1aebd8616df4645f0ed7f2f39defb83",
+      "comparisons": [
+        {
+          "comparison_id": "8317c1295a5b22c2d61e0f18",
+          "counterexample_candidate": false,
+          "event_id": null,
+          "event_time": null,
+          "origin": null,
+          "pre_action": null,
+          "receiver_id": null,
+          "review_status": "pending",
+          "status": "no_pass_in_frozen_evidence"
+        }
+      ],
+      "label_status": "provisional",
+      "match_id": "sample-game-3",
+      "original_action": "other",
+      "timestamp": 5435.68
+    },
+    {
+      "carrier_id": "Home-Player5",
+      "case_id": "a07a79f045f46a34e52c",
+      "comparison_sha256": "742446214fc6ae9ae8414647a353cc992c775854a2c07e8eeac822eb4df63c94",
+      "comparisons": [
+        {
+          "clock_delta_seconds": 0.0,
+          "comparison_id": "3dcfacd19796b7e1518e20d3",
+          "counterexample_candidate": false,
+          "endpoint_interpretation": "provider_record_not_intended_target",
+          "event_alignment": "ok",
+          "event_end": [
+            50.416799999999995,
+            21.776320000000002
+          ],
+          "event_id": "sample-game-3:2644",
+          "event_start": [
+            54.608399999999996,
+            8.24772
+          ],
+          "event_subtype": "",
+          "event_time": 4179.96,
+          "event_type": "PASS",
+          "label_source": "frozen_provider_event_evidence",
+          "origin": {
+            "frame_index": 25,
+            "input_sha256": "4ba79f6476cbf74fb795d0f13a1567f28cc22746bddd45de9d00ec0695464ac2",
+            "lane": null,
+            "quality": {
+              "complete_team": false,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 1,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": true,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 10,
+              "units": "metres"
+            },
+            "status": "incomplete_positions",
+            "timestamp": 4179.08
+          },
+          "outcome": "unknown",
+          "outcome_source": "unknown",
+          "possible_failed_pass": false,
+          "pre_action": {
+            "frame_index": 46,
+            "input_sha256": "306b3829297cd312e9cf2a1b44eb6a4888cf32ce6f07289fd7a5088185262b94",
+            "lane": null,
+            "quality": {
+              "complete_team": false,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 1,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": true,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 10,
+              "units": "metres"
+            },
+            "status": "incomplete_positions",
+            "timestamp": 4179.92
+          },
+          "pre_action_lag_seconds": 0.03999999999996362,
+          "receiver_id": "Home-Player13",
+          "review_status": "pending",
+          "status": "incomplete_positions"
+        }
+      ],
+      "label_status": "ambiguous",
+      "match_id": "sample-game-3",
+      "original_action": "unknown",
+      "timestamp": 4179.08
+    },
+    {
+      "carrier_id": "Away-Player20",
+      "case_id": "af29cb748fdf0e7888ac",
+      "comparison_sha256": "40175484e8b5d40d9137aeae24a60c4b19b6f78ea57db65e141c2f09d6deaa17",
+      "comparisons": [
+        {
+          "clock_delta_seconds": 0.0,
+          "comparison_id": "a3473ba062a74175f17a334f",
+          "counterexample_candidate": false,
+          "endpoint_interpretation": "provider_record_not_intended_target",
+          "event_alignment": "ok",
+          "event_end": [
+            84.0,
+            25.16
+          ],
+          "event_id": "sample-game-3:1238",
+          "event_start": [
+            46.0299,
+            3.29732
+          ],
+          "event_subtype": "DEEP BALL",
+          "event_time": 1949.52,
+          "event_type": "BALL LOST",
+          "label_source": "frozen_provider_event_evidence",
+          "origin": {
+            "frame_index": 25,
+            "input_sha256": "fc4b782c58659fb0e756acbf4f9ea8d2bdf5a6faecd20a92a417822bb24c44e8",
+            "lane": null,
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "unknown_receiver",
+            "timestamp": 1949.4
+          },
+          "outcome": "unknown",
+          "outcome_source": "unknown",
+          "possible_failed_pass": true,
+          "pre_action": {
+            "frame_index": 27,
+            "input_sha256": "cd24c8dd4d1fe7c479f892f44e6dab0a59eba9921951466874e99b7d665e6619",
+            "lane": null,
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "unknown_receiver",
+            "timestamp": 1949.48
+          },
+          "pre_action_lag_seconds": 0.03999999999996362,
+          "receiver_id": null,
+          "review_status": "pending",
+          "status": "unknown_receiver"
+        }
+      ],
+      "label_status": "provisional",
+      "match_id": "sample-game-3",
+      "original_action": "pass",
+      "timestamp": 1949.4
+    },
+    {
+      "carrier_id": "Home-Player14",
+      "case_id": "bb87229d5b5b317a2fd3",
+      "comparison_sha256": "7c995c96de6cfde8a39c9902c3bfa152be648fb42c0204dee5f07460378c614b",
+      "comparisons": [
+        {
+          "comparison_id": "83dcac60288c97c2187199c2",
+          "counterexample_candidate": false,
+          "event_id": null,
+          "event_time": null,
+          "origin": null,
+          "pre_action": null,
+          "receiver_id": null,
+          "review_status": "pending",
+          "status": "no_pass_in_frozen_evidence"
+        }
+      ],
+      "label_status": "ambiguous",
+      "match_id": "sample-game-3",
+      "original_action": "unknown",
+      "timestamp": 4788.76
+    },
+    {
+      "carrier_id": "Home-4",
+      "case_id": "bfa5b3a3011d532e4575",
+      "comparison_sha256": "0d6be66f83672990592f13b532901cf1f58f6135bb3f72bd6e3fab962282ac8a",
+      "comparisons": [
+        {
+          "clock_delta_seconds": 0.0,
+          "comparison_id": "4e71f2cea0925b1d89e4f456",
+          "counterexample_candidate": false,
+          "endpoint_interpretation": "provider_record_not_intended_target",
+          "event_alignment": "ok",
+          "event_end": [
+            37.8,
+            23.799999999999997
+          ],
+          "event_id": "sample-game-2:399",
+          "event_start": [
+            35.7,
+            10.200000000000003
+          ],
+          "event_subtype": "",
+          "event_time": 1014.32,
+          "event_type": "PASS",
+          "label_source": "frozen_provider_event_evidence",
+          "origin": {
+            "frame_index": 25,
+            "input_sha256": "3cce22e6149d22e43b211c0bb1b55ef08699f15737e810fe78c4afecb11e9eca",
+            "lane": {
+              "clearance_change_m": null,
+              "clearance_m": 0.201373199552875,
+              "delta_center_m": 18.606840000000005,
+              "delta_x_m": 3.8808000000000007,
+              "end": [
+                41.406749999999995,
+                27.611400000000003
+              ],
+              "legacy_interior_clearance_m": 0.201373199552875,
+              "length_m": 19.007238185112538,
+              "near_lane": true,
+              "near_receiver": false,
+              "nearest_defender_id": "Away-24",
+              "presser_change_m": null,
+              "presser_clearance_m": 0.201373199552875,
+              "receiver_clearance_m": 10.11037243945048,
+              "receiver_id": "Home-6",
+              "start": [
+                37.525949999999995,
+                9.004559999999998
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 1013.16
+          },
+          "outcome": "same_team_transfer",
+          "outcome_source": "original_event_definition",
+          "possible_failed_pass": false,
+          "pre_action": {
+            "frame_index": 53,
+            "input_sha256": "c9becd780447b26cd621c4c225da9b92f19ad29c2965ae1025faad0aec7469d6",
+            "lane": {
+              "clearance_change_m": 2.7574294902365875,
+              "clearance_m": 2.7873920694386216,
+              "delta_center_m": 16.41928,
+              "delta_x_m": 3.2045999999999992,
+              "end": [
+                39.406499999999994,
+                26.33368
+              ],
+              "legacy_interior_clearance_m": 2.7873920694386216,
+              "length_m": 16.72908296585321,
+              "near_lane": false,
+              "near_receiver": false,
+              "nearest_defender_id": "Away-24",
+              "presser_change_m": 2.7574294902365875,
+              "presser_clearance_m": 2.7873920694386216,
+              "receiver_clearance_m": 9.460434727347364,
+              "receiver_id": "Home-6",
+              "start": [
+                36.201899999999995,
+                9.9144
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 1014.28
+          },
+          "pre_action_lag_seconds": 0.04000000000007731,
+          "receiver_id": "Home-6",
+          "review_status": "pending",
+          "status": "comparable"
+        }
+      ],
+      "label_status": "provisional",
+      "match_id": "sample-game-2",
+      "original_action": "pass",
+      "timestamp": 1013.16
+    },
+    {
+      "carrier_id": "Away-Player26",
+      "case_id": "c361bbbb06db3cd0fdda",
+      "comparison_sha256": "d953fbeaea1d1b1f3e0d1251ddbe91069680a2743bbcfbc0caebdb4a7a5a3e91",
+      "comparisons": [
+        {
+          "comparison_id": "d0c82c2bcd4263019016c06a",
+          "counterexample_candidate": false,
+          "event_id": null,
+          "event_time": null,
+          "origin": null,
+          "pre_action": null,
+          "receiver_id": null,
+          "review_status": "pending",
+          "status": "no_pass_in_frozen_evidence"
+        }
+      ],
+      "label_status": "ambiguous",
+      "match_id": "sample-game-3",
+      "original_action": "unknown",
+      "timestamp": 405.52
+    },
+    {
+      "carrier_id": "Away-21",
+      "case_id": "cb08b5b8cc1b1be7b5f6",
+      "comparison_sha256": "6390bf2a7e77f1b492a1620be18bdea3361f1261f6eb51661d5593074816d1a4",
+      "comparisons": [
+        {
+          "clock_delta_seconds": 0.0,
+          "comparison_id": "ec370e5055f4cab235afe8fd",
+          "counterexample_candidate": false,
+          "endpoint_interpretation": "provider_record_not_intended_target",
+          "event_alignment": "ok",
+          "event_end": [
+            85.05000000000001,
+            2.72
+          ],
+          "event_id": "sample-game-1:1161",
+          "event_start": [
+            73.5,
+            10.88
+          ],
+          "event_subtype": "",
+          "event_time": 3792.44,
+          "event_type": "PASS",
+          "label_source": "frozen_provider_event_evidence",
+          "origin": {
+            "frame_index": 25,
+            "input_sha256": "9a812ff4eb9717a2ccb9b909bcf9e433560d04d959bf688a9fb160545dbda4e3",
+            "lane": {
+              "clearance_change_m": 0.2047684870322315,
+              "clearance_m": 3.3339172898666165,
+              "delta_center_m": -8.127360000000003,
+              "delta_x_m": 11.574150000000003,
+              "end": [
+                85.52355,
+                2.62072
+              ],
+              "legacy_interior_clearance_m": 3.3339172898666165,
+              "length_m": 14.142663426388259,
+              "near_lane": false,
+              "near_receiver": false,
+              "nearest_defender_id": "Home-5",
+              "presser_change_m": 0.2047684870322315,
+              "presser_clearance_m": 3.3339172898666165,
+              "receiver_clearance_m": 6.014588073176751,
+              "receiver_id": "Away-18",
+              "start": [
+                73.9494,
+                10.74808
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 3791.68
+          },
+          "outcome": "same_team_transfer",
+          "outcome_source": "original_event_definition",
+          "possible_failed_pass": false,
+          "pre_action": {
+            "frame_index": 43,
+            "input_sha256": "9e64cf9a3daee5781bec0ba99f49feb62a30fb57a7c8d311848e6d5a7d0d915b",
+            "lane": {
+              "clearance_change_m": -0.463208512488694,
+              "clearance_m": 2.9208705051660573,
+              "delta_center_m": -8.15456,
+              "delta_x_m": 11.035500000000013,
+              "end": [
+                84.96600000000001,
+                2.57176
+              ],
+              "legacy_interior_clearance_m": 2.9208705051660573,
+              "length_m": 13.721483485527369,
+              "near_lane": false,
+              "near_receiver": false,
+              "nearest_defender_id": "Home-5",
+              "presser_change_m": -0.463208512488694,
+              "presser_clearance_m": 2.9208705051660573,
+              "receiver_clearance_m": 6.6482433404321135,
+              "receiver_id": "Away-18",
+              "start": [
+                73.9305,
+                10.72632
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 3792.4
+          },
+          "pre_action_lag_seconds": 0.03999999999996362,
+          "receiver_id": "Away-18",
+          "review_status": "pending",
+          "status": "comparable"
+        }
+      ],
+      "label_status": "provisional",
+      "match_id": "sample-game-1",
+      "original_action": "pass",
+      "timestamp": 3791.68
+    },
+    {
+      "carrier_id": "Away-21",
+      "case_id": "cecc6fa52f43f46b97f7",
+      "comparison_sha256": "727d9cab5806d462d4f54279d1e738167f8c8355bb8f29605a961ffcd0bb5a3b",
+      "comparisons": [
+        {
+          "comparison_id": "b4fd8221678c964bea77424e",
+          "counterexample_candidate": false,
+          "event_id": null,
+          "event_time": null,
+          "origin": null,
+          "pre_action": null,
+          "receiver_id": null,
+          "review_status": "pending",
+          "status": "no_pass_in_frozen_evidence"
+        }
+      ],
+      "label_status": "provisional",
+      "match_id": "sample-game-1",
+      "original_action": "carry",
+      "timestamp": 5028.24
+    },
+    {
+      "carrier_id": "Home-Player3",
+      "case_id": "dcb0ea4630ec76ed567c",
+      "comparison_sha256": "a4a35f0d87ff113fb9994fb20e0fb996919cf39d0e917fb2254f5d1d51dc69a3",
+      "comparisons": [
+        {
+          "clock_delta_seconds": 0.0,
+          "comparison_id": "162f892fa7343aa820f08d6d",
+          "counterexample_candidate": false,
+          "endpoint_interpretation": "provider_record_not_intended_target",
+          "event_alignment": "ok",
+          "event_end": [
+            63.042,
+            1.7190400000000001
+          ],
+          "event_id": "sample-game-3:2995",
+          "event_start": [
+            61.504799999999996,
+            11.620519999999999
+          ],
+          "event_subtype": "",
+          "event_time": 4736.8,
+          "event_type": "PASS",
+          "label_source": "frozen_provider_event_evidence",
+          "origin": {
+            "frame_index": 25,
+            "input_sha256": "0711ee2d6127179d88351eda87d61854a3efa71a72ee15dc4a436c218d856528",
+            "lane": {
+              "clearance_change_m": null,
+              "clearance_m": 2.860660945236259,
+              "delta_center_m": -8.289199999999997,
+              "delta_x_m": 2.5808999999999997,
+              "end": [
+                63.7875,
+                3.5598
+              ],
+              "legacy_interior_clearance_m": 4.804720952505329,
+              "length_m": 8.681698074109693,
+              "near_lane": false,
+              "near_receiver": false,
+              "nearest_defender_id": "Away-Player22",
+              "presser_change_m": null,
+              "presser_clearance_m": 2.860660945236259,
+              "receiver_clearance_m": 5.2995050787785845,
+              "receiver_id": "Home-Player15",
+              "start": [
+                61.2066,
+                11.848999999999998
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 4736.72
+          },
+          "outcome": "same_team_transfer",
+          "outcome_source": "original_event_definition",
+          "possible_failed_pass": false,
+          "pre_action": {
+            "frame_index": 26,
+            "input_sha256": "5824c29df0bdb3aaa874c964a837f88e29cf376abbaf136db23d9cab967acdbd",
+            "lane": {
+              "clearance_change_m": null,
+              "clearance_m": 2.7871612534799644,
+              "delta_center_m": -8.249759999999998,
+              "delta_x_m": 2.4590999999999994,
+              "end": [
+                63.7833,
+                3.5088
+              ],
+              "legacy_interior_clearance_m": 4.765911628894008,
+              "length_m": 8.608467509818457,
+              "near_lane": false,
+              "near_receiver": false,
+              "nearest_defender_id": "Away-Player22",
+              "presser_change_m": null,
+              "presser_clearance_m": 2.7871612534799644,
+              "receiver_clearance_m": 5.309725955725025,
+              "receiver_id": "Home-Player15",
+              "start": [
+                61.3242,
+                11.75856
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 4736.76
+          },
+          "pre_action_lag_seconds": 0.03999999999996362,
+          "receiver_id": "Home-Player15",
+          "review_status": "pending",
+          "status": "comparable"
+        }
+      ],
+      "label_status": "provisional",
+      "match_id": "sample-game-3",
+      "original_action": "pass",
+      "timestamp": 4736.72
+    },
+    {
+      "carrier_id": "Away-15",
+      "case_id": "dcf11b7d766b4cad80b6",
+      "comparison_sha256": "68e285bd6aafead41d787bce41b7533e379fff9b268c7a13168fa43c0629637b",
+      "comparisons": [
+        {
+          "comparison_id": "e77bb3d7653a7e974636b77f",
+          "counterexample_candidate": false,
+          "event_id": null,
+          "event_time": null,
+          "origin": null,
+          "pre_action": null,
+          "receiver_id": null,
+          "review_status": "pending",
+          "status": "no_pass_in_frozen_evidence"
+        }
+      ],
+      "label_status": "ambiguous",
+      "match_id": "sample-game-2",
+      "original_action": "unknown",
+      "timestamp": 5387.16
+    },
+    {
+      "carrier_id": "Home-1",
+      "case_id": "e76dd8e0354500118a37",
+      "comparison_sha256": "3063b540e49720d19a11545b7724b71300fe9e361cd1bf7813d1bef87260073a",
+      "comparisons": [
+        {
+          "clock_delta_seconds": 0.0,
+          "comparison_id": "70d51cb165bc1430c70feb25",
+          "counterexample_candidate": false,
+          "endpoint_interpretation": "provider_record_not_intended_target",
+          "event_alignment": "ok",
+          "event_end": [
+            53.550000000000004,
+            18.36
+          ],
+          "event_id": "sample-game-2:1812",
+          "event_start": [
+            54.6,
+            4.08
+          ],
+          "event_subtype": "",
+          "event_time": 5171.44,
+          "event_type": "PASS",
+          "label_source": "frozen_provider_event_evidence",
+          "origin": {
+            "frame_index": 25,
+            "input_sha256": "4d52c98e667ec7265c3d5326d830f9bd1b26eedfb0b11fab120907f8d09018b2",
+            "lane": {
+              "clearance_change_m": null,
+              "clearance_m": 2.0567967053044396,
+              "delta_center_m": 21.1038,
+              "delta_x_m": 3.284399999999998,
+              "end": [
+                57.5127,
+                24.64048
+              ],
+              "legacy_interior_clearance_m": 2.0567967053044396,
+              "length_m": 21.35784768650624,
+              "near_lane": false,
+              "near_receiver": false,
+              "nearest_defender_id": "Away-26",
+              "presser_change_m": null,
+              "presser_clearance_m": 2.0567967053044396,
+              "receiver_clearance_m": 6.596625012906218,
+              "receiver_id": "Home-13",
+              "start": [
+                54.228300000000004,
+                3.53668
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 5169.64
+          },
+          "outcome": "same_team_transfer",
+          "outcome_source": "original_event_definition",
+          "possible_failed_pass": false,
+          "pre_action": {
+            "frame_index": 69,
+            "input_sha256": "446ba1fe0ff23b632ab4c6e4abb825a0e373a283d5aca2afbd10a795d233e460",
+            "lane": {
+              "clearance_change_m": -0.16404238951776628,
+              "clearance_m": 1.533280328143326,
+              "delta_center_m": 14.80904,
+              "delta_x_m": -0.2929499999999976,
+              "end": [
+                54.829950000000004,
+                18.88224
+              ],
+              "legacy_interior_clearance_m": 1.533280328143326,
+              "length_m": 14.81193726101012,
+              "near_lane": false,
+              "near_receiver": false,
+              "nearest_defender_id": "Away-26",
+              "presser_change_m": -0.16404238951776628,
+              "presser_clearance_m": 1.533280328143326,
+              "receiver_clearance_m": 7.863710850762508,
+              "receiver_id": "Home-13",
+              "start": [
+                55.1229,
+                4.0732
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 5171.4
+          },
+          "pre_action_lag_seconds": 0.03999999999996362,
+          "receiver_id": "Home-13",
+          "review_status": "pending",
+          "status": "comparable"
+        }
+      ],
+      "label_status": "provisional",
+      "match_id": "sample-game-2",
+      "original_action": "pass",
+      "timestamp": 5169.64
+    },
+    {
+      "carrier_id": "Home-8",
+      "case_id": "ebce4a44ee8712aba2d7",
+      "comparison_sha256": "6947dd72c0370dc78c410fda36ef9e22db8f705bdb683c390dacc686de41e95f",
+      "comparisons": [
+        {
+          "clock_delta_seconds": 0.0,
+          "comparison_id": "c38f2638ab6cb60751af3af3",
+          "counterexample_candidate": false,
+          "endpoint_interpretation": "provider_record_not_intended_target",
+          "event_alignment": "ok",
+          "event_end": [
+            67.2,
+            49.64
+          ],
+          "event_id": "sample-game-2:1238",
+          "event_start": [
+            72.44999999999999,
+            57.8
+          ],
+          "event_subtype": "",
+          "event_time": 3311.2,
+          "event_type": "PASS",
+          "label_source": "frozen_provider_event_evidence",
+          "origin": {
+            "frame_index": 25,
+            "input_sha256": "b9fef822befd1cdda65f0f7901d8323f486d85dd07498f133aedf24760e63859",
+            "lane": {
+              "clearance_change_m": null,
+              "clearance_m": 2.8881880404522327,
+              "delta_center_m": 9.690679999999993,
+              "delta_x_m": -5.8894499999999965,
+              "end": [
+                67.22625,
+                49.68896
+              ],
+              "legacy_interior_clearance_m": 2.8881880404522327,
+              "length_m": 11.339969143031203,
+              "near_lane": false,
+              "near_receiver": false,
+              "nearest_defender_id": "Away-20",
+              "presser_change_m": null,
+              "presser_clearance_m": 3.631992049826104,
+              "receiver_clearance_m": 8.629915871716255,
+              "receiver_id": "Home-6",
+              "start": [
+                73.11569999999999,
+                59.379639999999995
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 3310.64
+          },
+          "outcome": "same_team_transfer",
+          "outcome_source": "original_event_definition",
+          "possible_failed_pass": false,
+          "pre_action": {
+            "frame_index": 38,
+            "input_sha256": "32b8c011349469d6d0a106a0b8ac17387f55dd9561a0458b17eed4fa18b2997b",
+            "lane": {
+              "clearance_change_m": null,
+              "clearance_m": 2.5024587314025535,
+              "delta_center_m": 8.073639999999997,
+              "delta_x_m": -5.192250000000001,
+              "end": [
+                67.04565000000001,
+                49.98544
+              ],
+              "legacy_interior_clearance_m": 2.5024587314025535,
+              "length_m": 9.59912094475843,
+              "near_lane": false,
+              "near_receiver": false,
+              "nearest_defender_id": "Away-20",
+              "presser_change_m": null,
+              "presser_clearance_m": 4.1052703912897135,
+              "receiver_clearance_m": 7.152532797715789,
+              "receiver_id": "Home-6",
+              "start": [
+                72.23790000000001,
+                58.059079999999994
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 3311.16
+          },
+          "pre_action_lag_seconds": 0.03999999999996362,
+          "receiver_id": "Home-6",
+          "review_status": "pending",
+          "status": "comparable"
+        }
+      ],
+      "label_status": "provisional",
+      "match_id": "sample-game-2",
+      "original_action": "pass",
+      "timestamp": 3310.64
+    },
+    {
+      "carrier_id": "Home-Player3",
+      "case_id": "fc542bf7e999699102c7",
+      "comparison_sha256": "d70d2fe32826be0b90383d2c5e86fbda882868955ba529a66bcb5f124231ca69",
+      "comparisons": [
+        {
+          "clock_delta_seconds": 0.0,
+          "comparison_id": "98771960b3cba037a6fa240c",
+          "counterexample_candidate": false,
+          "endpoint_interpretation": "provider_record_not_intended_target",
+          "event_alignment": "ok",
+          "event_end": [
+            29.890349999999998,
+            12.285559999999997
+          ],
+          "event_id": "sample-game-3:887",
+          "event_start": [
+            24.342150000000004,
+            2.4643200000000007
+          ],
+          "event_subtype": "",
+          "event_time": 1429.16,
+          "event_type": "PASS",
+          "label_source": "frozen_provider_event_evidence",
+          "origin": {
+            "frame_index": 25,
+            "input_sha256": "0565a3daf299cf70b92d1d38fb2d5e0f7ae45347aa978261b14e807623814b38",
+            "lane": {
+              "clearance_change_m": -0.011177732407744223,
+              "clearance_m": 4.270270733251977,
+              "delta_center_m": 15.297960000000003,
+              "delta_x_m": 5.969250000000002,
+              "end": [
+                30.95295,
+                16.788520000000005
+              ],
+              "legacy_interior_clearance_m": 4.270270733251977,
+              "length_m": 16.421313154681027,
+              "near_lane": false,
+              "near_receiver": false,
+              "nearest_defender_id": "Away-Player22",
+              "presser_change_m": -3.4201287387370147,
+              "presser_clearance_m": 4.270270733251977,
+              "receiver_clearance_m": 4.5898776267020445,
+              "receiver_id": "Home-Player8",
+              "start": [
+                24.9837,
+                1.490560000000002
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 1428.48
+          },
+          "outcome": "same_team_transfer",
+          "outcome_source": "original_event_definition",
+          "possible_failed_pass": false,
+          "pre_action": {
+            "frame_index": 41,
+            "input_sha256": "40785176bfd715cc6813fd15cef0d95d3183e1a31577e72bcc52419ff7c83c46",
+            "lane": {
+              "clearance_change_m": -1.2901957314441344,
+              "clearance_m": 3.2306077652918166,
+              "delta_center_m": 12.119640000000004,
+              "delta_x_m": 5.918850000000006,
+              "end": [
+                30.401700000000005,
+                14.47108
+              ],
+              "legacy_interior_clearance_m": 3.2306077652918166,
+              "length_m": 13.487715116063958,
+              "near_lane": false,
+              "near_receiver": false,
+              "nearest_defender_id": "Away-Player22",
+              "presser_change_m": -2.0857074277022587,
+              "presser_clearance_m": 3.2306077652918166,
+              "receiver_clearance_m": 5.338422276291002,
+              "receiver_id": "Home-Player8",
+              "start": [
+                24.48285,
+                2.3514399999999966
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 1429.12
+          },
+          "pre_action_lag_seconds": 0.040000000000190994,
+          "receiver_id": "Home-Player8",
+          "review_status": "pending",
+          "status": "comparable"
+        }
+      ],
+      "label_status": "provisional",
+      "match_id": "sample-game-3",
+      "original_action": "pass",
+      "timestamp": 1428.48
+    },
+    {
+      "carrier_id": "Away-18",
+      "case_id": "ffe091bcd56b299af68e",
+      "comparison_sha256": "edf5bb592d5863073abd58872aa7856189ed63648f38f3371186b068de6cb71d",
+      "comparisons": [
+        {
+          "clock_delta_seconds": 0.0,
+          "comparison_id": "d586ab94d8f8e84cef9b1d4c",
+          "counterexample_candidate": false,
+          "endpoint_interpretation": "provider_record_not_intended_target",
+          "event_alignment": "ok",
+          "event_end": [
+            64.05,
+            52.36
+          ],
+          "event_id": "sample-game-1:583",
+          "event_start": [
+            71.4,
+            63.24
+          ],
+          "event_subtype": "",
+          "event_time": 1897.36,
+          "event_type": "PASS",
+          "label_source": "frozen_provider_event_evidence",
+          "origin": {
+            "frame_index": 25,
+            "input_sha256": "fb8f0f5a42d3407abf7bc94dce050ec04f15b0f5b970385c348dc2f15f26366c",
+            "lane": {
+              "clearance_change_m": -1.2963175485115608,
+              "clearance_m": 4.630405378207341,
+              "delta_center_m": 14.284759999999999,
+              "delta_x_m": -10.545149999999992,
+              "end": [
+                58.17,
+                50.19012
+              ],
+              "legacy_interior_clearance_m": 4.630405378207341,
+              "length_m": 17.755409225926048,
+              "near_lane": false,
+              "near_receiver": false,
+              "nearest_defender_id": "Home-8",
+              "presser_change_m": -1.2963175485115608,
+              "presser_clearance_m": 4.630405378207341,
+              "receiver_clearance_m": 15.180460347973645,
+              "receiver_id": "Away-21",
+              "start": [
+                68.71515,
+                64.47488
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 1896.4
+          },
+          "outcome": "unknown",
+          "outcome_source": "unknown",
+          "possible_failed_pass": false,
+          "pre_action": {
+            "frame_index": 48,
+            "input_sha256": "e74ae532f39c673a9a587e3589d024e59c294b1b188947348c1ed7b772857cf4",
+            "lane": {
+              "clearance_change_m": -2.7519846500509906,
+              "clearance_m": 2.0376742183255474,
+              "delta_center_m": 11.68036,
+              "delta_x_m": -10.119900000000001,
+              "end": [
+                61.3494,
+                51.35156
+              ],
+              "legacy_interior_clearance_m": 2.0376742183255474,
+              "length_m": 15.454552265905345,
+              "near_lane": false,
+              "near_receiver": false,
+              "nearest_defender_id": "Home-8",
+              "presser_change_m": -2.7519846500509906,
+              "presser_clearance_m": 2.0376742183255474,
+              "receiver_clearance_m": 14.872433351166851,
+              "receiver_id": "Away-21",
+              "start": [
+                71.4693,
+                63.03192
+              ]
+            },
+            "quality": {
+              "complete_team": true,
+              "coordinate_source": "frozen_metrica_tracking_extract",
+              "expected_team_count": 11,
+              "invalid_position_count": 0,
+              "keeper_handling": "included_roles_unknown",
+              "observed_subgraph_only": false,
+              "opponent_count": 11,
+              "provider_detection_flags": "unavailable",
+              "provider_smoothing": "unknown",
+              "team_count": 11,
+              "units": "metres"
+            },
+            "status": "ok",
+            "timestamp": 1897.32
+          },
+          "pre_action_lag_seconds": 0.03999999999996362,
+          "receiver_id": "Away-21",
+          "review_status": "pending",
+          "status": "comparable"
+        }
+      ],
+      "label_status": "provisional",
+      "match_id": "sample-game-1",
+      "original_action": "carry",
+      "timestamp": 1896.4
+    }
+  ],
+  "counterexample_candidates": 3,
+  "human_reviews": "pending_not_collected",
+  "legacy_100_status": "unverified",
+  "match_count": 3,
+  "pass_evidence_count": 17,
+  "prediction_accuracy": null,
+  "row_count": 24,
+  "run_id": "20261021-lane-evidence-v1",
+  "scope": "existing_selected_clips_not_representative_match_sample",
+  "source_run": "20260928-wide-pressure-v1a",
+  "status": "completed",
+  "status_counts": {
+    "comparable": 12,
+    "incomplete_positions": 3,
+    "no_pass_in_frozen_evidence": 7,
+    "unknown_receiver": 2
+  }
+}

@@ -73,7 +73,8 @@ def test_menu_targets_and_catalog_placeholders():
     parser.feed((ROOT/"frontend/templates/base.html").read_text())
     routes = {getattr(r, "path", "") for r in app.routes} | {"/docs"}
     for link in parser.links:
-        assert link.split('#')[0] in routes
+        from urllib.parse import urlsplit
+        assert urlsplit(link).path in routes
     catalog = json.loads((ROOT/"frontend/static/i18n/content.json").read_text())
     import re
     for source, target in catalog.items():

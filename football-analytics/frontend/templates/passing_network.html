@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ '接应网络与逼抢结构' if lang == 'zh-CN' else 'Passing Networks and Pressing Structure' }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/lane-evidence.css?v=20261021">{% endblock %}
+{% block content %}
+<article class="pn-page" data-user-content>
+  <p class="eyebrow">{{ '模型与验证 / 独立研究方向' if lang == 'zh-CN' else 'Models & Validation / Research Direction' }}</p>
+  <h1>{{ '接应网络与逼抢结构' if lang == 'zh-CN' else 'Passing Networks and Pressing Structure' }}</h1>
+  <nav class="pn-reading"><a href="/research/models?chapter=passing-network&lang={{ lang }}">{{ '1 概念、公式与逐步证明' if lang == 'zh-CN' else '1 Concepts, formulas and derivations' }}</a><a href="#pn-evidence">{{ '2 观测对照与反例' if lang == 'zh-CN' else '2 Observations and counterexamples' }}</a><a href="#pn-next">{{ '3 人工复核与下一章' if lang == 'zh-CN' else '3 Human review and next chapter' }}</a></nav>
+  <section><h2>{{ '先明确我们测量什么' if lang == 'zh-CN' else 'What is being measured?' }}</h2>
+    <p>{{ '球员是节点，节点之间的欧氏距离是连接成本。连通半径描述观测队形需要多长的连接才能连成一体；线路邻近描述防守者离球与接应者之间的线段有多近。两者都不是传球成功概率。' if lang == 'zh-CN' else 'Players are nodes and Euclidean distances are connection costs. Connectivity radius describes the longest link needed to connect the observed team. Lane proximity measures how close defenders are to the ball-to-receiver segment. Neither is a pass-success probability.' }}</p>
+    <details><summary>{{ '连通半径：定义与证明' if lang == 'zh-CN' else 'Connectivity radius: definition and proof' }}</summary>
+      <p class="pn-formula">r* = min { r : G<sub>r</sub> connected } = max<sub>e ∈ T<sub>MST</sub></sub> ‖x<sub>i</sub> − x<sub>j</sub>‖ &nbsp; [m]</p>
+      <ol><li>{{ '假设同一时刻有至少两个有效同队节点，建立欧氏完全无向图。取任一最小生成树T，最长边长为L。' if lang == 'zh-CN' else 'Assume at least two valid teammates at one timestamp. Form the complete undirected Euclidean graph. Take any minimum spanning tree T; its longest edge has length L.' }}</li>
+      <li>{{ '半径L的图包含T，所以连通：r*≤L。' if lang == 'zh-CN' else 'The radius-L graph contains T and is connected: r*≤L.' }}</li>
+      <li>{{ '删除T的一条最长边得到两个分量。若存在半径r<L的连通图，则必有一条更短边跨过这两个分量；换入它会降低T总长度，与最小性矛盾。因此r*≥L。' if lang == 'zh-CN' else 'Delete a longest edge of T to obtain two components. A connected graph with radius r<L must contain a shorter crossing edge. Replacing the deleted edge lowers total tree length, contradicting minimality. Thus r*≥L.' }}</li></ol>
+      <p>{{ '这证明的是图的性质，不证明最长边是战术弱点。MST最长边也不是全局最小割；缺人时只能解释观测子图。' if lang == 'zh-CN' else 'This proves a graph property, not a tactical weakness. An MST longest edge is not a global minimum cut. Incomplete coverage yields only an observed subgraph.' }}</p></details>
+    <details><summary>{{ '线路距离：公式与推导' if lang == 'zh-CN' else 'Lane distance: formula and derivation' }}</summary>
+      <p class="pn-formula">q(u) = ‖d − b − u(r − b)‖²; &nbsp; u* = clip(((d − b) · (r − b)) / ‖r − b‖², 0, 1); &nbsp; c = √q(u*) [m]</p>
+      <p>{{ 'b为当前球，r为当前接应者，d为防守者。对q求导并令其为零，得到无约束投影系数；因q为凸二次函数，在线段约束0≤u≤1下把系数截断即可取得最小值。b=r时分母为零，本实现返回缺失，不补造读数。1.5米和2米只是探索性标记阈值，不是数学定理。' if lang == 'zh-CN' else 'b is the current ball, r the current receiver, d a defender. Setting the derivative of q to zero gives the unconstrained projection. Since q is convex quadratic, clipping to 0≤u≤1 minimizes distance on the segment. When b=r the implementation returns unavailable. The1.5m and2m proximity thresholds are exploratory conventions, not theorems.' }}</p></details>
+  </section>
+  <section id="pn-evidence"><h2>{{ '观测对照：起点 → 传球前 → 原事件' if lang == 'zh-CN' else 'Evidence: origin → pre-pass → provider event' }}</h2>
+    <p>{{ '全部保留既有24例，包括没有传球、标签冲突和读数失败。接球者身份仅在揭晓后用于匹配；不回填起点，不重新排名。红色邻近线也可能出现实际传球，这正是需要复核的反例。' if lang == 'zh-CN' else 'All24 existing clips remain, including no-pass cases, conflicting labels and unavailable readings. Receiver identity is matched only after reveal; origin inputs and rankings remain unchanged. A recorded pass can coexist with a red proximity mark: these are counterexamples for review.' }}</p>
+    <p id="pn-summary" role="status">{{ '正在读取冻结批次…' if lang == 'zh-CN' else 'Loading the frozen batch…' }}</p>
+    <label>{{ '查看范围' if lang == 'zh-CN' else 'View' }} <select id="pn-filter"><option value="all">{{ '全部案例' if lang == 'zh-CN' else 'All cases' }}</option><option value="counter">{{ '邻近仍传出：候选反例' if lang == 'zh-CN' else 'Proximity-plus-pass candidates' }}</option><option value="missing">{{ '无传球或读数不足' if lang == 'zh-CN' else 'No pass or insufficient readings' }}</option></select></label>
+    <div class="pn-table"><table><thead><tr><th>{{ '比赛 / 片段' if lang == 'zh-CN' else 'Match / clip' }}</th><th>{{ '传球证据' if lang == 'zh-CN' else 'Pass evidence' }}</th><th>{{ '严格前帧可比较' if lang == 'zh-CN' else 'Comparable pre-event' }}</th><th>{{ '候选反例' if lang == 'zh-CN' else 'Counterexample candidates' }}</th><th>{{ '进入对照' if lang == 'zh-CN' else 'Compare' }}</th></tr></thead><tbody id="pn-cases"></tbody></table></div>
+  </section>
+  <section id="pn-next"><h2>{{ '复核与阅读路径' if lang == 'zh-CN' else 'Review and reading path' }}</h2>
+    <p>{{ '进入片段，确认起点记录并揭晓后可查看对照表、跳到传球前帧。在本地填写坐标对齐、邻近解释与反例判断，个人意见不公开；公网可下载空白复核表。没有同步视频，意见只是待核实的解释。' if lang == 'zh-CN' else 'Open a clip, confirm the origin record and reveal observations to compare readings and jump to a pre-pass frame. Local reviews record alignment, interpretation and counterexamples. Private opinions are never published; a blank review template is available publicly. No synchronized video is available, so interpretations remain provisional.' }}</p>
+    <nav class="pn-reading"><a href="/api/football/research/passing-network/artifacts/{{ 'report.md' if lang == 'zh-CN' else 'report.en.md' }}">{{ '本轮研究说明' if lang == 'zh-CN' else 'Current research report' }}</a><a href="/api/football/research/passing-network/artifacts/comparison.csv">{{ '完整对照 CSV' if lang == 'zh-CN' else 'All comparisons CSV' }}</a><a href="/api/football/research/passing-network/artifacts/review_template.csv">{{ '空白复核表 CSV' if lang == 'zh-CN' else 'Blank review template CSV' }}</a><a href="/research/models?chapter=strong-baseline&lang={{ lang }}">{{ '下一章：为什么需要强基线' if lang == 'zh-CN' else 'Next: why a strong baseline matters' }}</a></nav>
+    <details><summary>{{ '旧100例核验：仍未核实' if lang == 'zh-CN' else 'Earlier100 cases: still unverified' }}</summary><p>{{ '本地源码、文件名与已获取Git历史没有找到对应脚本、案例清单及逐例结果。相关数字不作为研究结论；新24例不是复现，也不是独立确认。' if lang == 'zh-CN' else 'Accessible local source, filenames and fetched Git history did not yield the original script, case inventory or per-case results. Earlier figures are not research findings here. These24 clips are neither a replication nor independent confirmation.' }}</p><a href="/api/football/research/passing-network/artifacts/legacy_audit.json">Audit JSON</a></details>
+  </section>
+</article>
+{% endblock %}
+{% block scripts %}<script src="/static/js/lane-evidence.js?v=20261021"></script>{% endblock %}

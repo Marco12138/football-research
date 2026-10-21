@@ -23,7 +23,7 @@
       <div class="nav-group"><button type="button" aria-expanded="false" aria-controls="nav-research">研究报告 <span aria-hidden="true">⌄</span></button>
         <div class="nav-panel" id="nav-research" hidden><a href="/research/rare-actions">少数动作诊断与新比赛验证</a><a href="/research/team-style">球队打法与效率</a><a href="/research/team-style#le-league">同联赛球队对照</a><a href="/research/team-style#eg-experiment">事件信息与局部几何</a><a href="/research/marking-network">盯防网络与人工复核</a></div></div>
       <div class="nav-group"><button type="button" aria-expanded="false" aria-controls="nav-model">模型与验证 <span aria-hidden="true">⌄</span></button>
-        <div class="nav-panel" id="nav-model" hidden><a href="/research/strong-kinematic-null">强运动学基线</a><a href="/research/strong-kinematic-null#target-dynamics-workspace">目标动力学</a><a href="/research/strong-kinematic-null#target-diagnostics-workspace">参数与环境诊断</a><a href="/research/strong-kinematic-null#temporal-response-workspace">时间响应实验</a><a href="/research/strong-kinematic-null#residual-diagnostics-workspace">残差与交叉拟合</a><a href="/research/strong-kinematic-null#diagnostics-workspace">轨迹与方向误差</a><a href="/research/strong-kinematic-null#clock-audit-workspace">数据时钟审计</a></div></div>
+        <div class="nav-panel" id="nav-model" hidden data-user-content><a href="/research/models?lang={{ lang }}">{{ '概念、公式与阅读路线' if lang == 'zh-CN' else 'Concepts, formulas & reading path' }}</a><a href="/research/models?chapter=strong-baseline&lang={{ lang }}">{{ '强运动学基线' if lang == 'zh-CN' else 'Strong kinematic baseline' }}</a><a href="/research/models?chapter=target-dynamics&lang={{ lang }}">{{ '目标动力学' if lang == 'zh-CN' else 'Target dynamics' }}</a><a href="/research/models?chapter=parameter-diagnostics&lang={{ lang }}">{{ '参数与环境诊断' if lang == 'zh-CN' else 'Parameter & environment diagnostics' }}</a><a href="/research/models?chapter=temporal-response&lang={{ lang }}">{{ '时间响应实验' if lang == 'zh-CN' else 'Temporal response' }}</a><a href="/research/models?chapter=residual-crossfit&lang={{ lang }}">{{ '残差与交叉拟合' if lang == 'zh-CN' else 'Residuals & cross-fitting' }}</a><a href="/research/models?chapter=directional-errors&lang={{ lang }}">{{ '轨迹与方向误差' if lang == 'zh-CN' else 'Trajectory & directional errors' }}</a><a href="/research/models?chapter=clock-audit&lang={{ lang }}">{{ '数据时钟审计' if lang == 'zh-CN' else 'Data clock audit' }}</a><a href="/research/models?chapter=passing-network&lang={{ lang }}">{{ '接应网络与逼抢结构' if lang == 'zh-CN' else 'Passing networks & pressing structure' }}</a></div></div>
       <div class="nav-group"><button type="button" aria-expanded="false" aria-controls="nav-replay">互动复盘 <span aria-hidden="true">⌄</span></button>
         <div class="nav-panel" id="nav-replay" hidden><a href="/research/wide-pressure">边路受压与双人轨迹</a><a href="/research/pressing-lab">逼抢与出球选择</a><a href="/research/player-view">球员第一人称视角</a><a href="/research/decision-game">传球决策小游戏</a></div></div>
     </nav>
@@ -51,6 +51,7 @@
   <script src="/static/js/content-i18n.js"></script>
   <script src="/static/js/report-downloads.js"></script>
   <script src="/static/js/navigation.js"></script>
+  <script src="/static/js/model-navigation.js?v=20261021"></script>
   <script src="/static/js/api.js"></script>
   {% block scripts %}{% endblock %}
 </body>
