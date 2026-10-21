@@ -7,7 +7,7 @@
   let catalog,packet,packetHash,receipt,outcome,prepared,scenario='actual',receiver,frame=0,timer,playing=false,ticket=0,download;
   let dynamic=[],dynamicReady=false,dynamicScenario='actual',dynamicReceiver,replayView='lanes';
   const G=window.PassingStructure,N=window.ReceptionNetwork,ps=id=>document.getElementById('ps-'+id);
-  const P=window.PartitionNetwork;
+  const P=window.PartitionNetwork,Q=window.PassNetwork;
   let partitionRows=[],partitionTicket=0;
   if(P){
     const option=new Option('分区与线路敏感性','partition');option.dataset.psZh='分区与线路敏感性';option.dataset.psEn='Partition and lane sensitivity';ps('mode').append(option);
@@ -79,6 +79,7 @@
   }
   async function loadCase(){
     window.LaneEvidence?.reset();
+    Q?.reset();
     const current=++ticket;stop();packet=null;receipt=null;outcome=null;scenario='actual';dynamic=[];dynamicReady=false;dynamicScenario='actual';dynamicReceiver=null;replayView='lanes';el('workspace').hidden=true;el('after').hidden=true;
     structureRows=[];structureReady=false;structureMode='off';ps('mode').value='off';ps('reading').hidden=true;ps('series').hidden=true;ps('loading').textContent='';ps('radius-control').hidden=true;G.localize();
     receptionRows=[];receptionLoading=false;receptionReady=false;N.reset();
@@ -119,6 +120,7 @@
     for(const n of [document.querySelector('.pl-chart-title'),el('dynamic-chart'),el('dynamic-chart').nextElementSibling,el('dynamic-status'),el('dynamic-status').nextElementSibling])n.hidden=active;
     N.render(receptionRows[frame],reception,dynamicReceiver);
     P?.render(partitionRows[frame],partition);
+    Q?.render(frame,partition,P?.parameters(),P?.variant);
     const rendered=R.draw(el('replay'),c,frame,prepared,{view:replayView,fullTrail:false,box:partition?P.bounds(partitionRows[frame]):reception?N.bounds(receptionRows[frame]):replayView==='lanes'?D.bounds(c,dynamicReceiver):null}),o=outcome.outcome,reading=dynamic[frame];
     if(o.event_line&&c.frames[frame].timestamp>=o.label.action_time){const ctx=el('replay').getContext('2d'),p=rendered.projection.point,
       a=p({x:o.event_line.start[0],y:o.event_line.start[1]}),b=p({x:o.event_line.end[0],y:o.event_line.end[1]});line(ctx,a,b,'#96591e',2,true);}
@@ -126,6 +128,7 @@
     else if(reception)N.overlay(el('replay'),rendered.projection,receptionRows[frame]);
     else if(partition){
       P.overlay(el('replay'),rendered.projection,partitionRows[frame]);
+      Q?.overlay(el('replay'),rendered.projection,partitionRows[frame]);
       if(o.event_line&&c.frames[frame].timestamp>=o.label.action_time){const ctx=el('replay').getContext('2d'),p=rendered.projection.point,
         a=p({x:o.event_line.start[0],y:o.event_line.start[1]}),b=p({x:o.event_line.end[0],y:o.event_line.end[1]});line(ctx,a,b,'#96591e',3,true);}
     }
@@ -196,6 +199,7 @@
       el('dynamic-receiver').replaceChildren(...ids.map(id=>new Option(id,id)));el('dynamic-receiver').value=dynamicReceiver;
       el('keyframes').replaceChildren(...result.keyframes.map(k=>{const b=document.createElement('button');b.type='button';b.dataset.frame=k.frame_index;b.textContent=`${k.labels.join(' / ')} · ${R.signed(k.timestamp-c.timestamp)}s`;b.addEventListener('click',()=>jump(k.frame_index));return b;}));
       el('review').hidden=catalog.publication.read_only;el('public-note').hidden=!catalog.publication.read_only;
+      Q?.load({run:catalog.run_id,caseId:c.case_id,receipt:receipt.judgment_id,frames:c.frames,jump:(index,id)=>{if(id)P?.selectEdge(id);jump(index);el('replay').scrollIntoView({behavior:'smooth',block:'center'});}});
       window.LaneEvidence?.load({run:catalog.run_id,caseId:c.case_id,receipt:receipt.judgment_id,frames:c.frames,jump:(time,id)=>{
         if(id&&ids.includes(id)){dynamicReceiver=id;el('dynamic-receiver').value=id;}
         if(structureMode!=='reception'){structureMode='local';ps('mode').value='local';}replayView='lanes';el('view').value='lanes';
@@ -233,6 +237,7 @@
   el('view').addEventListener('change',()=>{replayView=el('view').value;drawReplay();});
   ps('mode').addEventListener('change',()=>{structureMode=ps('mode').value;if(structureMode!=='off'){replayView=structureMode==='local'?'lanes':'full';el('view').value=replayView;dynamicScenario='actual';el('dynamic-scenario').value='actual';}el('dynamic-scenario').disabled=structureMode!=='off';if(structureMode==='reception')loadReception(ticket);if(structureMode==='partition')loadPartition();drawReplay();});
   N.init(drawReplay);
+  Q?.init(drawReplay);
   P?.init(drawReplay,loadPartition);
   ps('radius').addEventListener('input',drawReplay);
   ps('chart').addEventListener('click',event=>{if(!outcome||!structureReady)return;const rect=event.currentTarget.getBoundingClientRect(),g=R.chartGeometry(rect.width,rect.height,0,1);jump(R.nearestFrame(outcome.replay,(event.clientX-rect.left-g.left)/(g.right-g.left)));});

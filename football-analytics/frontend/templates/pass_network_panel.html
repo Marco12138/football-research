@@ -1,0 +1,23 @@
+<link rel="stylesheet" href="/static/css/pass-network.css?v=20261021-v2">
+<section id="pc-panel" hidden data-user-content aria-label="Actual pass network comparison">
+  <div class="pc-heading"><h3 data-ps-zh="实际传球 · 连接结构对照" data-ps-en="Recorded pass · network comparison">实际传球 · 连接结构对照</h3><nav id="pc-cases" aria-label="Three retained counterexamples"></nav></div>
+  <p id="pc-status" role="status"></p>
+  <div class="pc-tools">
+    <label><span data-ps-zh="事件记录" data-ps-en="Recorded event">事件记录</span><select id="pc-event"></select></label>
+    <button id="pc-before" type="button" disabled data-ps-zh="定位出球前帧" data-ps-en="Go to pre-pass frame">定位出球前帧</button>
+    <button id="pc-action" type="button" disabled data-ps-zh="查看实际动作" data-ps-en="Go to recorded action">查看实际动作</button>
+    <label><span data-ps-zh="移除直连后的替代连接" data-ps-en="Alternative after removing direct edge">移除直连后的替代连接</span><select id="pc-path"></select></label>
+  </div>
+  <p id="pc-summary"></p><p id="pc-distance"></p><p id="pc-clock" class="pc-note"></p>
+  <p id="pc-route"></p><p id="pc-review" class="pc-note"></p>
+  <p class="pc-note" data-ps-zh="橙环：事件传球人 · 蓝环：事件接球人 · 紫色虚线：所选静态替代路径 · 红色垂线：最近防守者距离。" data-ps-en="Orange ring: recorded passer · Blue ring: recorded receiver · Purple dashes: selected static alternative · Red perpendicular: nearest defender distance.">橙环：事件传球人 · 蓝环：事件接球人 · 紫色虚线：所选静态替代路径 · 红色垂线：最近防守者距离。</p>
+  <details><summary data-ps-zh="15／20米 × 三档线路规则：固定前帧并排对照" data-ps-en="15/20 m × three lane rules: fixed pre-frame comparison">15／20米 × 三档线路规则：固定前帧并排对照</summary>
+    <div class="pc-table-wrap"><table><thead><tr><th data-ps-zh="连接长度" data-ps-en="Edge limit">连接长度</th><th data-ps-zh="规则" data-ps-en="Rule">规则</th><th data-ps-zh="实际连接" data-ps-en="Actual pair">实际连接</th><th data-ps-zh="桥" data-ps-en="Bridge">桥</th><th data-ps-zh="跨组／总数" data-ps-en="Crossing / total">跨组／总数</th><th data-ps-zh="s–t连接数" data-ps-en="s–t connectivity">s–t连接数</th><th data-ps-zh="替代路径≤3步" data-ps-en="Alternatives ≤3 hops">替代路径≤3步</th></tr></thead><tbody id="pc-table"></tbody></table></div>
+    <p data-ps-zh="此表沿用当前分组中心与分组半径R，仅并排改变连接长度L和邻近规则；R与L不是同一个参数。" data-ps-en="The table keeps the current grouping centre and radius R; only edge limit L and proximity rules vary. R and L are separate parameters.">此表沿用当前分组中心与分组半径R，仅并排改变连接长度L和邻近规则；R与L不是同一个参数。</p>
+  </details>
+  <details><summary data-ps-zh="可选路径：定义、证明与使用边界" data-ps-en="Alternative routes: definitions, proof and limits">可选路径：定义、证明与使用边界</summary>
+    <p>Bridge(e) ⇔ endpoints disconnected in G−e. κ(s,t) = min |δ(S)|, s∈S, t∉S.</p>
+    <p data-ps-zh="若去掉直连后还有路径，路径加上直连形成环，因此不是桥；反之，没有替代路径的现存边就是桥。s–t连接数使用单位容量精确求解，不等于固定分区跨组边总数。" data-ps-en="A route surviving removal of the direct edge forms a cycle with that edge, so it is not a bridge. Conversely, an existing edge with no alternative is a bridge. Unit-capacity s–t connectivity is solved exactly; it differs from the fixed-partition crossing count.">若去掉直连后还有路径，路径加上直连形成环，因此不是桥；反之，没有替代路径的现存边就是桥。s–t连接数使用单位容量精确求解，不等于固定分区跨组边总数。</p>
+    <p data-ps-zh="紫色虚线只画出球前同一时刻的静态替代路径，最多经两名队友；按步数、总长度、编号排序，不按质量排序。没有短路径不代表没有更长路径。橙色箭头对应已揭晓的传球人／接球人，不是球的飞行轨迹。邻近不等于封堵，图上可达不保证连续传递可行。" data-ps-en="Purple dashes show static alternatives at the same pre-pass instant, via at most two teammates. Ordering is hops, length and ID, never quality. No short route does not exclude longer routes. Orange arrows identify the revealed passer/receiver pair, not ball flight. Proximity is not a block; graph reachability does not guarantee feasible sequential passes.">紫色虚线只画出球前同一时刻的静态替代路径，最多经两名队友；按步数、总长度、编号排序，不按质量排序。没有短路径不代表没有更长路径。橙色箭头对应已揭晓的传球人／接球人，不是球的飞行轨迹。邻近不等于封堵，图上可达不保证连续传递可行。</p>
+  </details>
+</section>

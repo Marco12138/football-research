@@ -62,6 +62,14 @@ def get_comparison(request: Request, source_run: str, case_id: str, judgment_id:
     return cached_json(request, value | {"read_only": request.app.state.settings.serverless})
 
 
+@router.get("/{source_run}/cases/{case_id}/pass-network")
+def get_pass_network(request: Request, source_run: str, case_id: str, judgment_id: str) -> Response:
+    """Read-only actual-pair comparison shares the existing receipt and reveal boundary."""
+    from football_analytics import pass_network
+    _, case = comparison(request, source_run, case_id, judgment_id)
+    return cached_json(request, pass_network.compare_case(case))
+
+
 Answer = Literal["yes", "no", "uncertain"]
 
 

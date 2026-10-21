@@ -30,7 +30,7 @@
     $('warning').textContent=valid?tr('固定分区的连接计数，不是最小割。规则排除不代表实际封堵。','Fixed-partition counts, not a minimum cut. Rule exclusion is not an observed block.'):
       tr('本帧不可用：','Frame unavailable: ')+(row?.status||'loading');
     const edges=valid?[...g.edges].sort((a,b)=>Number(b.crosses_partition)-Number(a.crosses_partition)||a.id.localeCompare(b.id)):[];
-    if(!edges.some(e=>e.id===selected))selected=edges[0]?.id||null;
+    if(valid&&!edges.some(e=>e.id===selected))selected=edges[0]?.id||null;
     const signature=edges.map(e=>e.id+e.crosses_partition+v.excluded_ids.includes(e.id)).join(';')+document.documentElement.lang;
     if($('edge').dataset.signature!==signature){$('edge').replaceChildren(...edges.map(e=>new Option(`${short(e.source)} ↔ ${short(e.target)} · `+(e.crosses_partition?tr('跨组','cross-group'):tr('组内','within-group'))+(v.excluded_ids.includes(e.id)?tr(' · 排除',' · excluded'):''),e.id)));$('edge').dataset.signature=signature;}
     $('edge').value=selected||'';$('edge').disabled=!edges.length;
@@ -99,5 +99,5 @@
     });
   }
   function reset(){variant='original';selected=null;last=null;$('grouping').value='local';$('radius').replaceChildren(new Option('15 m','15'),new Option('20 m','20'));$('radius').value='15';$('length').value='20';$('view').value='focus';$('internal').checked=false;$('loading').textContent='';render(null,false);}
-  window.PartitionNetwork={init,reset,render,overlay,parameters,bounds,get variant(){return variant;},get selected(){return selected;}};
+  window.PartitionNetwork={init,reset,render,overlay,parameters,bounds,selectEdge(id){selected=id;},get variant(){return variant;},get selected(){return selected;}};
 })();

@@ -1,0 +1,24 @@
+{
+  "analysis": "exploratory_retrospective_no_training",
+  "case_order": [
+    "81f26dd0c73b35ecfbf8",
+    "5ad41431ee0760790fb6",
+    "1b40e8895a7d08f3e750"
+  ],
+  "code_protocol": {
+    "analytics/football_analytics/lane_evidence.py": "1c0be43fa99e8fe91805f05c4a17fd6f17e17fb44f56cea8fc667e18a400abab",
+    "analytics/football_analytics/partition_network.py": "23cf2d158ab15973d5c2c72b99f9feb16d4b494bd4867259f8934e0251bd064e",
+    "analytics/football_analytics/pass_network.py": "ab0f7098c768bc24eeed94b23e4abb72641e00881c5d8fb08c03b91eaf4e699c",
+    "analytics/football_analytics/passing_structure.py": "9712519c900476abcbaa5d59264838c948d0592d3d156e10f2893a94af7bde74",
+    "analytics/football_analytics/reception_network.py": "c28f38dbe469461e769cadc5148da7d4cf2d7578abe014e613f69560eb4364fe",
+    "docs/preregistration/2026-10-21-pass-network-comparison-v1.md": "43e3d058b2478a36a7609098c2d5226c6cd21659c3de625613102ea1d57e618f",
+    "scripts/build_pass_network.py": "73111450c76278ddf6bb02e4c50f524b5fc8be431190037915a0fc1be5088c38"
+  },
+  "inputs": {
+    "outputs/wide_pressure/20260928-wide-pressure-v1a/cases/1b40e8895a7d08f3e750.json": "b357e3192adf721f5151f55e8ded779976838f2bc0de7852eca3505b18e0ad72",
+    "outputs/wide_pressure/20260928-wide-pressure-v1a/cases/5ad41431ee0760790fb6.json": "8f7988e614367b1ed864873a3c321ab828a95407fbd3d63c14b0feb1db1c7887",
+    "outputs/wide_pressure/20260928-wide-pressure-v1a/cases/81f26dd0c73b35ecfbf8.json": "6a20c5d13c3a6a84c3430dd60e3b03b92926190b2392944e68b826ac9ca7067d"
+  },
+  "run_id": "20261021-pass-network-v1",
+  "seed": null
+}
