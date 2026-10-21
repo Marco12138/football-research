@@ -1,0 +1,38 @@
+{
+  "base": "https://football-research-neon.vercel.app",
+  "cases_verified": 3,
+  "rule_rows_verified": 90,
+  "all_rows_match_frozen_batch": true,
+  "etag_304": true,
+  "private_opinion_posts": 0,
+  "private_review_reads_denied": true,
+  "private_paths": {
+    "/var/reviews.sqlite3": 404,
+    "/.env": 404,
+    "/decision-practice-private.json": 404,
+    "/outputs/pressing_lab/reviews.json": 404
+  },
+  "cases": [
+    {
+      "case_id": "81f26dd0c73b35ecfbf8",
+      "rule_rows": 30,
+      "frames": 126,
+      "source_sha256": "d0bd9fb82fc6ea1ee209518dc27cca4e18b1840dd28e8e5c3741ffd5f32b9925",
+      "review_status": "pending_not_automatically_assessed"
+    },
+    {
+      "case_id": "5ad41431ee0760790fb6",
+      "rule_rows": 30,
+      "frames": 126,
+      "source_sha256": "13818e6ccbc935300328b753675bf18875768891b0c4d1270c0a4c1803f3bf85",
+      "review_status": "pending_not_automatically_assessed"
+    },
+    {
+      "case_id": "1b40e8895a7d08f3e750",
+      "rule_rows": 30,
+      "frames": 126,
+      "source_sha256": "f92d9d4ced7c2269bb832b00b2584ded25766e7c42dcfd214bf61498ef124787",
+      "review_status": "pending_not_automatically_assessed"
+    }
+  ]
+}

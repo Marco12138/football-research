@@ -1,0 +1,71 @@
+{
+  "tested_build": "https://football-research-9atub0vn1-marco12138s-projects.vercel.app",
+  "access": "loopback authenticated proxy, no private opinions submitted",
+  "case2_rules": [
+    {
+      "length": "15",
+      "rule": "原始连接",
+      "summary": "实际连接：保留；桥：是；跨组：否；当前分区共 3 条跨组边。",
+      "route": "移除直连：不可达；最短替代 — 步；≤3步共 0 条。",
+      "clock": "统计固定在 850.96 秒出球前帧；当前画面与统计同帧。"
+    },
+    {
+      "length": "15",
+      "rule": "0.5米内部邻近排除",
+      "summary": "实际连接：保留；桥：是；跨组：否；当前分区共 3 条跨组边。",
+      "route": "移除直连：不可达；最短替代 — 步；≤3步共 0 条。",
+      "clock": "统计固定在 850.96 秒出球前帧；当前画面与统计同帧。"
+    },
+    {
+      "length": "15",
+      "rule": "2米内部邻近排除",
+      "summary": "实际连接：保留；桥：是；跨组：否；当前分区共 3 条跨组边。",
+      "route": "移除直连：不可达；最短替代 — 步；≤3步共 0 条。",
+      "clock": "统计固定在 850.96 秒出球前帧；当前画面与统计同帧。"
+    },
+    {
+      "length": "20",
+      "rule": "原始连接",
+      "summary": "实际连接：保留；桥：否；跨组：否；当前分区共 7 条跨组边。",
+      "route": "移除直连：仍可达；最短替代 2 步；≤3步共 6 条，仅列前5条。",
+      "clock": "统计固定在 850.96 秒出球前帧；当前画面与统计同帧。"
+    },
+    {
+      "length": "20",
+      "rule": "0.5米内部邻近排除",
+      "summary": "实际连接：保留；桥：否；跨组：否；当前分区共 6 条跨组边。",
+      "route": "移除直连：仍可达；最短替代 2 步；≤3步共 2 条。",
+      "clock": "统计固定在 850.96 秒出球前帧；当前画面与统计同帧。"
+    },
+    {
+      "length": "20",
+      "rule": "2米内部邻近排除",
+      "summary": "实际连接：保留；桥：否；跨组：否；当前分区共 6 条跨组边。",
+      "route": "移除直连：仍可达；最短替代 2 步；≤3步共 2 条。",
+      "clock": "统计固定在 850.96 秒出球前帧；当前画面与统计同帧。"
+    }
+  ],
+  "other_cases": [
+    {
+      "case_id": "81f26dd0c73b35ecfbf8",
+      "summary": "Actual pair: retained; bridge: no; crossing: no; 2 total crossing edges.",
+      "distance": "Player-centre length 5.26 m; nearest A19 at 1.58 m (interior); nearest interior A19 at 1.58 m. Original ball→receiver clearance 1.43 m: different segments."
+    },
+    {
+      "case_id": "1b40e8895a7d08f3e750",
+      "summary": "Actual pair: retained; bridge: no; crossing: no; 8 total crossing edges.",
+      "distance": "Player-centre length 11.07 m; nearest A26 at 1.12 m (interior); nearest interior A26 at 1.12 m. Original ball→receiver clearance 1.15 m: different segments."
+    }
+  ],
+  "checks": [
+    "both grouping centres",
+    "15/20 metre grouping and edge lengths",
+    "three line rules",
+    "selected alternative drawn only on source snapshot",
+    "play/pause and frame step",
+    "original mode retained",
+    "Chinese and English readings",
+    "mobile 390x844:375 client/375 scroll width"
+  ],
+  "console": []
+}
