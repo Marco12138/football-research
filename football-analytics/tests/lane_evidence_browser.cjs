@@ -49,7 +49,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
       if(application.includes('#'))assert.ok((await appResponse.text()).includes(`id="${application.split('#')[1]}"`));
     }
     const other=lang==='en'?'zh-CN':'en';await p.locator(`[data-lang="${other}"]`).click();
-    await p.waitForFunction(l=>document.documentElement.lang===l&&document.querySelector('.mg-heading h1').textContent.includes(l==='en'?'From concepts':'从概念'),other);
+    await p.waitForFunction(l=>document.documentElement?.lang===l&&document.querySelector('.mg-heading h1')?.textContent.includes(l==='en'?'From concepts':'从概念'),other);
     assert.deepEqual(errors,[]);assert.ok(writes.every(u=>u.endsWith('/lock')));
     results.push({viewport,lang,case_count:24,counterexamples:3,pre_event_jump:true,canvas_nonblank:true,case_reset:true,concept_chapters:8,language_switch:true,no_overflow:true,private_writes:0,errors});await p.close();
   }
