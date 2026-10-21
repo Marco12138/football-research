@@ -254,6 +254,28 @@ def reception_network(request: Request, run_id: str, case_id: str, judgment_id: 
     return cached_json(request, chunk | {"case_id": case_id, "run_id": run_id, "data_revision": revision})
 
 
+@router.get("/{run_id}/cases/{case_id}/partition-network")
+def partition_network(request: Request, run_id: str, case_id: str, judgment_id: str,
+                      grouping: str = "local", group_radius_m: float = 15., edge_length_m: float = 20.,
+                      start: int = Query(0, ge=0), limit: int = Query(25, ge=1, le=25)) -> Response:
+    """Serve receipt-bound geometry; public access reads immutable machine records only."""
+    from football_analytics import partition_network as network
+    record, case = locked_record(request, run_id, case_id, judgment_id)
+    if not request.app.state.settings.serverless and not (record_root(request)/f"{judgment_id}.revealed.json").exists():
+        raise HTTPException(409, "Reveal observations before loading the partition network")
+    try:
+        config = network.PartitionConfig(grouping=grouping, group_radius_m=group_radius_m,
+                                         edge_length_m=edge_length_m)
+        chunk = network.partition_chunk(case, start, limit, config)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    from football_analytics import reception_network as reception
+    revision = passing_structure.digest({"source": record["source_sha256"], "judgment": judgment_id,
+        "code": {m.__name__: hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest()
+                 for m in (network, reception, passing_structure, pressing_dynamics)}})
+    return cached_json(request, chunk | {"case_id": case_id, "run_id": run_id, "data_revision": revision})
+
+
 @router.get("/structure-audit/{filename}")
 def structure_audit(request: Request, filename: str) -> Response:
     """Serve only explicit aggregate diagnostic artifacts, never private reviews or raw tracking."""

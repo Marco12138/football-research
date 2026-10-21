@@ -102,7 +102,8 @@ def test_receipt_gate_cache_and_local_review(pressing_client):
     assert client.get(base+"/reviews"+query+"&reviewer_id=not_submitted").status_code == 403
 
 
-def test_published_network_is_read_only(pressing_client, monkeypatch):
+@pytest.mark.parametrize("endpoint", ["reception-network", "partition-network"])
+def test_published_network_is_read_only(pressing_client, monkeypatch, endpoint):
     """Only hash-verified public cases unlock geometry, without creating any runtime record."""
     import hashlib
     from dataclasses import replace
@@ -134,15 +135,19 @@ def test_published_network_is_read_only(pressing_client, monkeypatch):
     lock = client.post(base+"/lock", json={"packet_sha256": digest}).json()
     assert lock["storage"] == "immutable_published_batch_not_visitor_submission"
     query = "?judgment_id="+digest
-    result = client.get(base+"/reception-network"+query)
+    result = client.get(base+"/"+endpoint+query)
     assert result.status_code == 200
-    assert result.json()["frames"] == json.loads(json.dumps(network.reception_chunk(case, 0)["frames"]))
-    assert client.get(base+"/reception-network"+query, headers={"If-None-Match": result.headers["etag"]}).status_code == 304
-    assert client.get(base+"/reception-network?judgment_id="+"f"*64).status_code == 409
+    from football_analytics import partition_network
+    calculate = network.reception_chunk if endpoint == "reception-network" else partition_network.partition_chunk
+    assert result.json()["frames"] == json.loads(json.dumps(calculate(case, 0)["frames"]))
+    assert client.get(base+"/"+endpoint+query, headers={"If-None-Match": result.headers["etag"]}).status_code == 304
+    assert client.get(base+"/"+endpoint+"?judgment_id="+"f"*64).status_code == 409
     assert client.get(base+"/reviews"+query+"&reviewer_id=not_submitted").status_code == 403
+    assert client.post(base+"/reviews", json={"judgment_id": digest, "reviewer_id": "synthetic_only",
+        "rating": "insufficient", "notes": "Synthetic test, never a public opinion", "evidence_time": case["timestamp"]}).status_code == 403
     assert sorted(str(p) for p in runtime.rglob("*")) == before
     (folder/"cases"/f"{case['case_id']}.json").write_text(json.dumps(case | {"team": "changed"}))
-    assert client.get(base+"/reception-network"+query).status_code == 409
+    assert client.get(base+"/"+endpoint+query).status_code == 409
 
 
 def test_real_second_case_origin():

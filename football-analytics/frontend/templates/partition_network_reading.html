@@ -1,0 +1,16 @@
+<section id="pn-reading" hidden data-user-content>
+  <h3 data-ps-zh="分区接应 · 同帧对照" data-ps-en="Partition reception · same-frame comparison">分区接应 · 同帧对照</h3>
+  <p id="pn-context"></p><p id="pn-groups"></p><strong id="pn-summary"></strong>
+  <p id="pn-reachable"></p><p id="pn-warning" class="pn-warning"></p>
+  <label><span data-ps-zh="检查连接" data-ps-en="Inspect edge">检查连接</span><select id="pn-edge"></select></label>
+  <p id="pn-edge-state"></p><dl><dt data-ps-zh="两端距离" data-ps-en="Edge length">两端距离</dt><dd id="pn-edge-length"></dd><dt data-ps-zh="最近对手（含端点）" data-ps-en="Nearest opponent, including endpoints">最近对手（含端点）</dt><dd id="pn-nearest"></dd><dt data-ps-zh="最近内部对手（规则依据）" data-ps-en="Nearest interior opponent (rule input)">最近内部对手（规则依据）</dt><dd id="pn-interior"></dd></dl>
+  <p id="pn-edge-note"></p><p id="pn-quality" class="pl-note"></p>
+  <details><summary data-ps-zh="概念、公式与边界" data-ps-en="Concepts, formulas and limits">概念、公式与边界</summary>
+    <p>A={i: ‖xᵢ−centre‖≤R}; B=V∖A</p><p>E={ij: ‖xᵢ−xⱼ‖≤L}; C(A)=|{ij∈E: i∈A, j∈B}|</p>
+    <p data-ps-zh="先固定两组，再数跨组连接。这是固定分区的割大小，不是算法寻找的最小割。分组半径R与连接长度L独立；不删圈外球员。" data-ps-en="Groups are fixed before crossing edges are counted. This is a fixed-partition cut size, not an optimized minimum cut. Group radius R and edge limit L are independent; outside players remain.">先固定两组，再数跨组连接。这是固定分区的割大小，不是算法寻找的最小割。分组半径R与连接长度L独立；不删圈外球员。</p>
+    <p>u=((d−a)·(b−a))/‖b−a‖²; c=‖d−a−clip(u,0,1)(b−a)‖</p>
+    <p>Eτ={ij∈E: no observed d satisfies 0&lt;u&lt;1 and c≤τ}</p>
+    <p data-ps-zh="仅线段内部邻近触发假设排除；两端贴身压力单独报告。保留边不保证可传，排除边不代表实际封堵。未考虑球速、反应、朝向、球高度和越位。" data-ps-en="Only interior proximity triggers hypothetical exclusion; endpoint pressure is separate. Retention does not guarantee a pass, and exclusion is not an observed block. Ball speed, reaction, orientation, height and offside are not modeled.">仅线段内部邻近触发假设排除；两端贴身压力单独报告。保留边不保证可传，排除边不代表实际封堵。未考虑球速、反应、朝向、球高度和越位。</p>
+    <p data-ps-zh="球门组使用已统一向右进攻的105×68米坐标。30／40／50米仅为显示假设。所有桥与可达性在完整观测队友图上计算；不预测最佳传球，不更改旧模型，不自动填写评价。" data-ps-en="Goal grouping uses the existing attack-right 105×68 m coordinates.30/40/50 m are display assumptions only. Bridges and reachability use all observed teammates. No optimal-pass prediction, old-model change or automatic review.">球门组使用已统一向右进攻的105×68米坐标。30／40／50米仅为显示假设。所有桥与可达性在完整观测队友图上计算；不预测最佳传球，不更改旧模型，不自动填写评价。</p>
+  </details>
+</section>

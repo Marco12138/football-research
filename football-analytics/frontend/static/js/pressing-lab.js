@@ -7,6 +7,12 @@
   let catalog,packet,packetHash,receipt,outcome,prepared,scenario='actual',receiver,frame=0,timer,playing=false,ticket=0,download;
   let dynamic=[],dynamicReady=false,dynamicScenario='actual',dynamicReceiver,replayView='lanes';
   const G=window.PassingStructure,N=window.ReceptionNetwork,ps=id=>document.getElementById('ps-'+id);
+  const P=window.PartitionNetwork;
+  let partitionRows=[],partitionTicket=0;
+  if(P){
+    const option=new Option('分区与线路敏感性','partition');option.dataset.psZh='分区与线路敏感性';option.dataset.psEn='Partition and lane sensitivity';ps('mode').append(option);
+    document.querySelector('.pl-outcome-grid .pl-reading').prepend(document.getElementById('pn-reading-template').content.cloneNode(true));
+  }
   let structureRows=[],structureMode='off',structureReady=false;
   let receptionRows=[],receptionLoading=false,receptionReady=false;
   const base=()=>`${api}/${encodeURIComponent(catalog.run_id)}/cases/${encodeURIComponent(el('case').value)}`;
@@ -76,6 +82,7 @@
     const current=++ticket;stop();packet=null;receipt=null;outcome=null;scenario='actual';dynamic=[];dynamicReady=false;dynamicScenario='actual';dynamicReceiver=null;replayView='lanes';el('workspace').hidden=true;el('after').hidden=true;
     structureRows=[];structureReady=false;structureMode='off';ps('mode').value='off';ps('reading').hidden=true;ps('series').hidden=true;ps('loading').textContent='';ps('radius-control').hidden=true;G.localize();
     receptionRows=[];receptionLoading=false;receptionReady=false;N.reset();
+    partitionRows=[];partitionTicket++;P?.reset();
     el('dynamic-scenario').value='actual';el('dynamic-scenario').disabled=false;el('view').value='lanes';el('play').disabled=true;el('keyframes').replaceChildren();
     el('reveal').disabled=true;el('lock').disabled=false;el('export').hidden=true;el('review').reset();el('save').disabled=false;
     el('lock-status').textContent=catalog?.publication.read_only?'已发布批次判断待确认 · 后续数据未加载':'尚未保存 · 后续数据未加载';el('review-status').textContent='待人工复核 · 不自动填写';
@@ -102,22 +109,29 @@
   }
   function drawReplay(){
     if(!outcome)return;const c=outcome.replay;
-    const active=structureMode!=='off',reception=structureMode==='reception';el('replay').dataset.structureActive=String(active);el('replay').dataset.receptionActive=String(reception);
+    const active=structureMode!=='off',reception=structureMode==='reception',partition=structureMode==='partition',networkView=reception||partition;
+    el('replay').dataset.structureActive=String(active);el('replay').dataset.receptionActive=String(reception);el('replay').dataset.partitionActive=String(partition);el('after').dataset.partitionActive=String(partition);
     el('dynamic-scenario').parentElement.hidden=active;
-    el('dynamic-receiver').parentElement.hidden=reception;
-    el('view').parentElement.hidden=reception;
-    el('dynamic-lanes').closest('dl').hidden=reception;
-    document.querySelector('.pl-outcome-grid .pl-reading > .pl-stage').hidden=reception;
+    el('dynamic-receiver').parentElement.hidden=networkView;
+    el('view').parentElement.hidden=networkView;
+    el('dynamic-lanes').closest('dl').hidden=networkView;
+    document.querySelector('.pl-outcome-grid .pl-reading > .pl-stage').hidden=networkView;
     for(const n of [document.querySelector('.pl-chart-title'),el('dynamic-chart'),el('dynamic-chart').nextElementSibling,el('dynamic-status'),el('dynamic-status').nextElementSibling])n.hidden=active;
     N.render(receptionRows[frame],reception,dynamicReceiver);
-    const rendered=R.draw(el('replay'),c,frame,prepared,{view:replayView,fullTrail:false,box:reception?N.bounds(receptionRows[frame]):replayView==='lanes'?D.bounds(c,dynamicReceiver):null}),o=outcome.outcome,reading=dynamic[frame];
+    P?.render(partitionRows[frame],partition);
+    const rendered=R.draw(el('replay'),c,frame,prepared,{view:replayView,fullTrail:false,box:partition?P.bounds(partitionRows[frame]):reception?N.bounds(receptionRows[frame]):replayView==='lanes'?D.bounds(c,dynamicReceiver):null}),o=outcome.outcome,reading=dynamic[frame];
     if(o.event_line&&c.frames[frame].timestamp>=o.label.action_time){const ctx=el('replay').getContext('2d'),p=rendered.projection.point,
       a=p({x:o.event_line.start[0],y:o.event_line.start[1]}),b=p({x:o.event_line.end[0],y:o.event_line.end[1]});line(ctx,a,b,'#96591e',2,true);}
     if(structureMode==='off')D.overlay(el('replay'),rendered.projection,c,frame,reading,dynamicScenario,dynamicReceiver);
     else if(reception)N.overlay(el('replay'),rendered.projection,receptionRows[frame]);
+    else if(partition){
+      P.overlay(el('replay'),rendered.projection,partitionRows[frame]);
+      if(o.event_line&&c.frames[frame].timestamp>=o.label.action_time){const ctx=el('replay').getContext('2d'),p=rendered.projection.point,
+        a=p({x:o.event_line.start[0],y:o.event_line.start[1]}),b=p({x:o.event_line.end[0],y:o.event_line.end[1]});line(ctx,a,b,'#96591e',3,true);}
+    }
     else G.overlay(el('replay'),rendered.projection,structureRows[frame],structureMode,Number(ps('radius').value),dynamicReceiver,c.frames[frame].ball);
-    G.render(structureRows[frame],reception?'off':structureMode,Number(ps('radius').value),dynamicReceiver,c.case_id);
-    if(structureMode!=='off'&&!reception)G.chart(ps('chart'),structureRows,frame,dynamicReceiver,R);
+    G.render(structureRows[frame],networkView?'off':structureMode,Number(ps('radius').value),dynamicReceiver,c.case_id);
+    if(structureMode!=='off'&&!networkView)G.chart(ps('chart'),structureRows,frame,dynamicReceiver,R);
     D.chart(el('dynamic-chart'),c,frame,dynamic,dynamicReceiver,R);
     const s=reading?.judgment?.scenarios.find(v=>v.id===dynamicScenario),l=D.lane(reading,dynamicScenario,dynamicReceiver);
     el('dynamic-status').textContent=reading?`${reading.timestamp.toFixed(2)}秒 · ${reading.status==='ok'&&s?.status==='ok'?(dynamicScenario==='actual'?'实际观测几何':'假设一步，其他位置冻结'):s?.reason||reading.reason}`:dynamicReady?'本帧无读数':'正在加载真实帧读数…';
@@ -154,6 +168,20 @@
     }catch(e){if(current===ticket)document.getElementById('rn-status').textContent=G.tr('网络加载失败：','Network loading failed: ')+e.message;}
     finally{if(current===ticket)receptionLoading=false;}
   }
+  async function loadPartition(){
+    if(!P||!outcome)return;
+    const current=ticket,request=++partitionTicket,c=outcome.replay,params=P.parameters();partitionRows=[];drawReplay();
+    const loading=document.getElementById('pn-loading');loading.textContent=G.tr('同帧三种规则加载中…','Loading three same-frame rules…');
+    const query=new URLSearchParams({...params,judgment_id:receipt.judgment_id});
+    try{let start=0;while(start!==null){
+      const chunk=await json(`${base()}/partition-network?${query}&start=${start}&limit=25`);
+      if(current!==ticket||request!==partitionTicket)return;
+      if(chunk.start!==start||chunk.total_frames!==c.frames.length||chunk.frames.length!==chunk.stop-chunk.start)throw Error('Partition chunk mismatch');
+      for(const row of chunk.frames){if(row.timestamp!==c.frames[row.frame_index].timestamp)throw Error('Partition clock mismatch');partitionRows[row.frame_index]=row;}
+      start=chunk.next_start;drawReplay();
+    }loading.textContent=G.tr(`${partitionRows.length}个原生帧 · 三种规则共用坐标 · 未改旧模型`,`${partitionRows.length} native frames · shared coordinates across rules · old model unchanged`);
+    }catch(e){if(current===ticket&&request===partitionTicket)loading.textContent=G.tr('分区加载失败：','Partition load failed: ')+e.message;}
+  }
   async function reveal(){
     if(!receipt)return;const current=ticket;el('reveal').disabled=true;
     try{const result=await json(`${base()}/outcome?judgment_id=${receipt.judgment_id}`);if(current!==ticket)return;outcome=result;
@@ -177,6 +205,7 @@
       el('status').textContent='后续已揭示 · 起点判断保持原样 · 未训练或重算参数';drawReplay();el('after').scrollIntoView({behavior:'smooth',block:'start'});
       loadStructure(current);
       if(new URLSearchParams(location.search).get('network')==='1'&&ps('mode').querySelector('option[value="reception"]')){ps('mode').value='reception';ps('mode').dispatchEvent(new Event('change'));}
+      if(P&&new URLSearchParams(location.search).get('partition')==='1'){ps('mode').value='partition';ps('mode').dispatchEvent(new Event('change'));}
       let start=0;while(start!==null){const chunk=await json(`${base()}/dynamics?judgment_id=${receipt.judgment_id}&start=${start}&limit=${result.dynamic_chunk_size}`);if(current!==ticket)return;
         if(chunk.start!==start||chunk.total_frames!==c.frames.length||chunk.frames.length!==chunk.stop-chunk.start)throw Error('动态分块不连续，已停止播放。');
         for(const row of chunk.frames){if(row.timestamp!==c.frames[row.frame_index].timestamp)throw Error('动态读数与原始时间不一致。');dynamic[row.frame_index]=row;}start=chunk.next_start;drawReplay();}
@@ -202,8 +231,9 @@
   el('dynamic-scenario').addEventListener('change',()=>{dynamicScenario=el('dynamic-scenario').value;drawReplay();});
   el('dynamic-receiver').addEventListener('change',()=>{dynamicReceiver=el('dynamic-receiver').value;drawReplay();});
   el('view').addEventListener('change',()=>{replayView=el('view').value;drawReplay();});
-  ps('mode').addEventListener('change',()=>{structureMode=ps('mode').value;if(structureMode!=='off'){replayView=structureMode==='local'?'lanes':'full';el('view').value=replayView;dynamicScenario='actual';el('dynamic-scenario').value='actual';}el('dynamic-scenario').disabled=structureMode!=='off';if(structureMode==='reception')loadReception(ticket);drawReplay();});
+  ps('mode').addEventListener('change',()=>{structureMode=ps('mode').value;if(structureMode!=='off'){replayView=structureMode==='local'?'lanes':'full';el('view').value=replayView;dynamicScenario='actual';el('dynamic-scenario').value='actual';}el('dynamic-scenario').disabled=structureMode!=='off';if(structureMode==='reception')loadReception(ticket);if(structureMode==='partition')loadPartition();drawReplay();});
   N.init(drawReplay);
+  P?.init(drawReplay,loadPartition);
   ps('radius').addEventListener('input',drawReplay);
   ps('chart').addEventListener('click',event=>{if(!outcome||!structureReady)return;const rect=event.currentTarget.getBoundingClientRect(),g=R.chartGeometry(rect.width,rect.height,0,1);jump(R.nearestFrame(outcome.replay,(event.clientX-rect.left-g.left)/(g.right-g.left)));});
   el('dynamic-chart').addEventListener('click',event=>{if(!outcome)return;const rect=event.currentTarget.getBoundingClientRect(),g=R.chartGeometry(rect.width,rect.height,0,1);jump(R.nearestFrame(outcome.replay,(event.clientX-rect.left-g.left)/(g.right-g.left)));});

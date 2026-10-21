@@ -1,0 +1,16 @@
+<section id="pn-controls" hidden data-user-content>
+  <div class="pn-controls-row">
+    <label><span data-ps-zh="分组中心" data-ps-en="Partition centre">分组中心</span><select id="pn-grouping"><option value="local" data-ps-zh="起点持球者当前位置" data-ps-en="Original carrier's current position">起点持球者当前位置</option><option value="goal" data-ps-zh="对方球门中心" data-ps-en="Opposing goal centre">对方球门中心</option></select></label>
+    <label><span data-ps-zh="分组半径" data-ps-en="Grouping radius">分组半径</span><select id="pn-radius"><option value="15">15 m</option><option value="20">20 m</option></select></label>
+    <label><span data-ps-zh="单条连接最长" data-ps-en="Maximum edge length">单条连接最长</span><select id="pn-length"><option value="15">15 m</option><option value="20" selected>20 m</option></select></label>
+    <label><span data-ps-zh="球场视野" data-ps-en="Pitch view">球场视野</span><select id="pn-view"><option value="focus" data-ps-zh="分区近景" data-ps-en="Partition close-up">分区近景</option><option value="full" data-ps-zh="完整球场" data-ps-en="Full pitch">完整球场</option></select></label>
+    <label class="pn-check"><input id="pn-internal" type="checkbox"><span data-ps-zh="显示组内连接" data-ps-en="Show within-group edges">显示组内连接</span></label>
+  </div>
+  <div id="pn-variants" role="group" aria-label="同帧规则对照">
+    <button type="button" data-pn-variant="original" aria-pressed="true"><span data-ps-zh="原始连接" data-ps-en="Original edges">原始连接</span><strong id="pn-count-original">—</strong></button>
+    <button type="button" data-pn-variant="0.5" aria-pressed="false"><span data-ps-zh="0.5米内部邻近排除" data-ps-en="0.5 m interior exclusion">0.5米内部邻近排除</span><strong id="pn-count-05">—</strong></button>
+    <button type="button" data-pn-variant="2" aria-pressed="false"><span data-ps-zh="2米内部邻近排除" data-ps-en="2 m interior exclusion">2米内部邻近排除</span><strong id="pn-count-2">—</strong></button>
+  </div>
+  <p id="pn-loading" role="status"></p>
+  <div class="pn-legend"><span data-ps-zh="● 青绿：圈内A组" data-ps-en="● Teal: inside group A">● 青绿：圈内A组</span><span data-ps-zh="● 蓝色：圈外B组" data-ps-en="● Blue: outside group B">● 蓝色：圈外B组</span><span data-ps-zh="橙环：原持球者 · 红方块：对手" data-ps-en="Orange ring: original carrier · Red square: opponent">橙环：原持球者 · 红方块：对手</span><span data-ps-zh="实线：跨组连接 · 淡红虚线：规则排除 · 菱形：桥" data-ps-en="Solid: cross-group · Faded red dash: rule-excluded · Diamond: bridge">实线：跨组连接 · 淡红虚线：规则排除 · 菱形：桥</span></div>
+</section>
