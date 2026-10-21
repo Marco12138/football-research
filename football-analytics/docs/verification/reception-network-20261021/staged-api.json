@@ -1,0 +1,767 @@
+{
+  "base": "https://football-research-g1chvzh3y-marco12138s-projects.vercel.app",
+  "cases_verified": 24,
+  "frames_verified": 3024,
+  "all_frames_match_source_calculation": true,
+  "private_opinion_requests": 0,
+  "public_review_reads_rejected": 24,
+  "private_paths": {
+    "/var/analysis.sqlite3": 404,
+    "/.env": 404,
+    "/outputs/pressing_lab/reviews.json": 404,
+    "/decision-practice-private.json": 404
+  },
+  "cases": [
+    {
+      "case_id": "cecc6fa52f43f46b97f7",
+      "frame_count": 126,
+      "data_revision": "b834278872674d7da06a989a34039dea953a4e1f5fb785e6106081225bc7e7c9",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Away-20",
+            "Away-27",
+            "Away-28"
+          ],
+          "second_ids": [
+            "Away-16"
+          ],
+          "bridge_count": 1
+        },
+        "20": {
+          "direct_ids": [
+            "Away-20",
+            "Away-27",
+            "Away-28"
+          ],
+          "second_ids": [
+            "Away-16",
+            "Away-23"
+          ],
+          "bridge_count": 0
+        }
+      }
+    },
+    {
+      "case_id": "cb08b5b8cc1b1be7b5f6",
+      "frame_count": 126,
+      "data_revision": "77e57ad61d97216fceec347c0a4051abbabb8814f18041061b0d77338094fdee",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Away-18",
+            "Away-20",
+            "Away-22"
+          ],
+          "second_ids": [
+            "Away-16",
+            "Away-23"
+          ],
+          "bridge_count": 0
+        },
+        "20": {
+          "direct_ids": [
+            "Away-18",
+            "Away-20",
+            "Away-22",
+            "Away-23"
+          ],
+          "second_ids": [
+            "Away-16",
+            "Away-19",
+            "Away-24"
+          ],
+          "bridge_count": 0
+        }
+      }
+    },
+    {
+      "case_id": "4740086d89b21507183d",
+      "frame_count": 126,
+      "data_revision": "acd5b64574caca88b2dfd9b6c1a65913cb51ec584def7d3b24d4e7e1f691ff0b",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Home-12",
+            "Home-9"
+          ],
+          "second_ids": [
+            "Home-10",
+            "Home-4"
+          ],
+          "bridge_count": 1
+        },
+        "20": {
+          "direct_ids": [
+            "Home-10",
+            "Home-12",
+            "Home-9"
+          ],
+          "second_ids": [
+            "Home-3",
+            "Home-4",
+            "Home-5"
+          ],
+          "bridge_count": 0
+        }
+      }
+    },
+    {
+      "case_id": "5829151443f57eb45e86",
+      "frame_count": 126,
+      "data_revision": "b9584759cb04fcf805c45d89d0dfc78976c910788d1c6640036da6c9aa676038",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Away-17",
+            "Away-20",
+            "Away-21"
+          ],
+          "second_ids": [
+            "Away-16",
+            "Away-23"
+          ],
+          "bridge_count": 1
+        },
+        "20": {
+          "direct_ids": [
+            "Away-16",
+            "Away-17",
+            "Away-20",
+            "Away-21",
+            "Away-23"
+          ],
+          "second_ids": [
+            "Away-15",
+            "Away-19",
+            "Away-24"
+          ],
+          "bridge_count": 0
+        }
+      }
+    },
+    {
+      "case_id": "8138f198c4284b296d80",
+      "frame_count": 126,
+      "data_revision": "b8c4b9fac3da1b405ad82c3585bc6dd8563e9e7d3d57034dbcd3176c57ac6e99",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Home-2",
+            "Home-5",
+            "Home-6"
+          ],
+          "second_ids": [
+            "Home-10",
+            "Home-7"
+          ],
+          "bridge_count": 2
+        },
+        "20": {
+          "direct_ids": [
+            "Home-10",
+            "Home-2",
+            "Home-5",
+            "Home-6",
+            "Home-7"
+          ],
+          "second_ids": [
+            "Home-3"
+          ],
+          "bridge_count": 0
+        }
+      }
+    },
+    {
+      "case_id": "ffe091bcd56b299af68e",
+      "frame_count": 126,
+      "data_revision": "054a1d994a2168eca4cc3d0b6e3363e2b1a853f54ba0eaea94a71f32518111bd",
+      "origin": {
+        "15": {
+          "direct_ids": [],
+          "second_ids": [],
+          "bridge_count": 0
+        },
+        "20": {
+          "direct_ids": [
+            "Away-15",
+            "Away-19",
+            "Away-21"
+          ],
+          "second_ids": [
+            "Away-16",
+            "Away-23"
+          ],
+          "bridge_count": 2
+        }
+      }
+    },
+    {
+      "case_id": "33d90f90c760aa3b7ea8",
+      "frame_count": 126,
+      "data_revision": "837e13b4248a3249da7689dfdcd74fb3fbaef4dd498f7c35751a44a5f72566fe",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Home-10",
+            "Home-6"
+          ],
+          "second_ids": [
+            "Home-5",
+            "Home-9"
+          ],
+          "bridge_count": 1
+        },
+        "20": {
+          "direct_ids": [
+            "Home-10",
+            "Home-2",
+            "Home-6",
+            "Home-9"
+          ],
+          "second_ids": [
+            "Home-3",
+            "Home-5"
+          ],
+          "bridge_count": 0
+        }
+      }
+    },
+    {
+      "case_id": "4afd83168e18ff46d7c7",
+      "frame_count": 126,
+      "data_revision": "bfc0b65c71aa8ff9d9394e7acaac0e10a57526e34383d2b18f7d3323d3ee78fd",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Home-5",
+            "Home-6",
+            "Home-9"
+          ],
+          "second_ids": [
+            "Home-12",
+            "Home-2",
+            "Home-3",
+            "Home-7"
+          ],
+          "bridge_count": 0
+        },
+        "20": {
+          "direct_ids": [
+            "Home-12",
+            "Home-5",
+            "Home-6",
+            "Home-8",
+            "Home-9"
+          ],
+          "second_ids": [
+            "Home-2",
+            "Home-3",
+            "Home-4",
+            "Home-7"
+          ],
+          "bridge_count": 0
+        }
+      }
+    },
+    {
+      "case_id": "bfa5b3a3011d532e4575",
+      "frame_count": 126,
+      "data_revision": "aaf6dc0d4464aa74a4456a112c0ce75aca6a845981ae85912b6ab49e671ba4b0",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Home-7",
+            "Home-8"
+          ],
+          "second_ids": [
+            "Home-6",
+            "Home-9"
+          ],
+          "bridge_count": 2
+        },
+        "20": {
+          "direct_ids": [
+            "Home-3",
+            "Home-6",
+            "Home-7",
+            "Home-8"
+          ],
+          "second_ids": [
+            "Home-11",
+            "Home-2",
+            "Home-5",
+            "Home-9"
+          ],
+          "bridge_count": 2
+        }
+      }
+    },
+    {
+      "case_id": "81f26dd0c73b35ecfbf8",
+      "frame_count": 126,
+      "data_revision": "05550cf38778b0645f119c7eeb8a288c9218d1f722dd2976314903ab4b8c7cd1",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Home-3",
+            "Home-4",
+            "Home-7",
+            "Home-8"
+          ],
+          "second_ids": [
+            "Home-2"
+          ],
+          "bridge_count": 1
+        },
+        "20": {
+          "direct_ids": [
+            "Home-3",
+            "Home-4",
+            "Home-7",
+            "Home-8"
+          ],
+          "second_ids": [
+            "Home-2"
+          ],
+          "bridge_count": 1
+        }
+      }
+    },
+    {
+      "case_id": "e76dd8e0354500118a37",
+      "frame_count": 126,
+      "data_revision": "9373fd2b5a643b6c6aa7968efd1c392318bedb372acd0d269b9a0c86678dbb4f",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Home-3"
+          ],
+          "second_ids": [
+            "Home-13"
+          ],
+          "bridge_count": 2
+        },
+        "20": {
+          "direct_ids": [
+            "Home-3"
+          ],
+          "second_ids": [
+            "Home-13",
+            "Home-5",
+            "Home-6"
+          ],
+          "bridge_count": 1
+        }
+      }
+    },
+    {
+      "case_id": "1b40e8895a7d08f3e750",
+      "frame_count": 126,
+      "data_revision": "bcb18631d79bd8bf5de8a7afd270953c9a4bbe6befca3ebce3386a1a2609df29",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Home-5",
+            "Home-8"
+          ],
+          "second_ids": [
+            "Home-10",
+            "Home-3"
+          ],
+          "bridge_count": 2
+        },
+        "20": {
+          "direct_ids": [
+            "Home-3",
+            "Home-5",
+            "Home-8"
+          ],
+          "second_ids": [
+            "Home-10",
+            "Home-2",
+            "Home-6",
+            "Home-9"
+          ],
+          "bridge_count": 0
+        }
+      }
+    },
+    {
+      "case_id": "ebce4a44ee8712aba2d7",
+      "frame_count": 126,
+      "data_revision": "648264f1ebffbf35a0f3967d3f4f448ae2ae1efcbef52bcce0cc2d6016d2c0c9",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Home-1",
+            "Home-5",
+            "Home-6",
+            "Home-9"
+          ],
+          "second_ids": [
+            "Home-2"
+          ],
+          "bridge_count": 1
+        },
+        "20": {
+          "direct_ids": [
+            "Home-1",
+            "Home-2",
+            "Home-5",
+            "Home-6",
+            "Home-9"
+          ],
+          "second_ids": [
+            "Home-4"
+          ],
+          "bridge_count": 1
+        }
+      }
+    },
+    {
+      "case_id": "5f4b107b0c19b407aa3c",
+      "frame_count": 126,
+      "data_revision": "7f70a41c07f4d240d6bba11a7a934a0f335d46c3384f896e863973dd69518ed7",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Home-13",
+            "Home-14",
+            "Home-9"
+          ],
+          "second_ids": [
+            "Home-12",
+            "Home-2",
+            "Home-5",
+            "Home-6"
+          ],
+          "bridge_count": 0
+        },
+        "20": {
+          "direct_ids": [
+            "Home-12",
+            "Home-13",
+            "Home-14",
+            "Home-2",
+            "Home-6",
+            "Home-9"
+          ],
+          "second_ids": [
+            "Home-1",
+            "Home-3",
+            "Home-5"
+          ],
+          "bridge_count": 0
+        }
+      }
+    },
+    {
+      "case_id": "dcf11b7d766b4cad80b6",
+      "frame_count": 126,
+      "data_revision": "7bb78abbdf5f603eb4b88e8aa385a05ebdb80442a684d4e28a5dfd6673631172",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Away-24"
+          ],
+          "second_ids": [],
+          "bridge_count": 1
+        },
+        "20": {
+          "direct_ids": [
+            "Away-24",
+            "Away-26"
+          ],
+          "second_ids": [
+            "Away-20",
+            "Away-23"
+          ],
+          "bridge_count": 0
+        }
+      }
+    },
+    {
+      "case_id": "627fd35f40b5e57c1f0d",
+      "frame_count": 126,
+      "data_revision": "e52fce8172b7bc2a8f23c5a93290eaaf998d40e539d1c8a3573ae20f65e6d415",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Home-1",
+            "Home-6"
+          ],
+          "second_ids": [
+            "Home-12",
+            "Home-5"
+          ],
+          "bridge_count": 0
+        },
+        "20": {
+          "direct_ids": [
+            "Home-1",
+            "Home-12",
+            "Home-5",
+            "Home-6"
+          ],
+          "second_ids": [
+            "Home-3",
+            "Home-7",
+            "Home-8"
+          ],
+          "bridge_count": 0
+        }
+      }
+    },
+    {
+      "case_id": "fc542bf7e999699102c7",
+      "frame_count": 126,
+      "data_revision": "2ef5c0b174457c4bd81be48dc87db9ae6582bbe02175910b774fe545b80200ba",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Home-Player4"
+          ],
+          "second_ids": [],
+          "bridge_count": 1
+        },
+        "20": {
+          "direct_ids": [
+            "Home-Player4",
+            "Home-Player8"
+          ],
+          "second_ids": [
+            "Home-Player6",
+            "Home-Player9"
+          ],
+          "bridge_count": 0
+        }
+      }
+    },
+    {
+      "case_id": "a07a79f045f46a34e52c",
+      "frame_count": 126,
+      "data_revision": "1fec699b4754d2cad1d9ae539e4f367b3bb62d5c284fa50be0a6d2ce077d8326",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Home-Player15",
+            "Home-Player6"
+          ],
+          "second_ids": [
+            "Home-Player16"
+          ],
+          "bridge_count": 3
+        },
+        "20": {
+          "direct_ids": [
+            "Home-Player15",
+            "Home-Player3",
+            "Home-Player6"
+          ],
+          "second_ids": [
+            "Home-Player12",
+            "Home-Player16"
+          ],
+          "bridge_count": 1
+        }
+      }
+    },
+    {
+      "case_id": "af29cb748fdf0e7888ac",
+      "frame_count": 126,
+      "data_revision": "048829ea5af4ff68f9dba7d4d2fc62c808c7620048935f1fc63186155339a74c",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Away-Player21",
+            "Away-Player23",
+            "Away-Player24",
+            "Away-Player25"
+          ],
+          "second_ids": [
+            "Away-Player26",
+            "Away-Player27"
+          ],
+          "bridge_count": 1
+        },
+        "20": {
+          "direct_ids": [
+            "Away-Player21",
+            "Away-Player23",
+            "Away-Player24",
+            "Away-Player25",
+            "Away-Player26",
+            "Away-Player27"
+          ],
+          "second_ids": [
+            "Away-Player19",
+            "Away-Player22"
+          ],
+          "bridge_count": 0
+        }
+      }
+    },
+    {
+      "case_id": "dcb0ea4630ec76ed567c",
+      "frame_count": 126,
+      "data_revision": "f1d226a519006df618862e4c932a570ce7b0cd454915a4e753c7c1dc60c235a1",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Home-Player13",
+            "Home-Player15",
+            "Home-Player16"
+          ],
+          "second_ids": [
+            "Home-Player10"
+          ],
+          "bridge_count": 1
+        },
+        "20": {
+          "direct_ids": [
+            "Home-Player10",
+            "Home-Player13",
+            "Home-Player15",
+            "Home-Player16"
+          ],
+          "second_ids": [
+            "Home-Player5"
+          ],
+          "bridge_count": 1
+        }
+      }
+    },
+    {
+      "case_id": "9c53b184e4cc1a8463ab",
+      "frame_count": 126,
+      "data_revision": "4881a3af71b74e7fb5a3ea0ad30545fdcfd19cc3c5ca77e25ceda78886544008",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Away-Player22",
+            "Away-Player32"
+          ],
+          "second_ids": [
+            "Away-Player29",
+            "Away-Player31"
+          ],
+          "bridge_count": 2
+        },
+        "20": {
+          "direct_ids": [
+            "Away-Player22",
+            "Away-Player29",
+            "Away-Player31",
+            "Away-Player32"
+          ],
+          "second_ids": [
+            "Away-Player24",
+            "Away-Player34"
+          ],
+          "bridge_count": 0
+        }
+      }
+    },
+    {
+      "case_id": "c361bbbb06db3cd0fdda",
+      "frame_count": 126,
+      "data_revision": "80a2cf3fc186cd69de39379ba450d525f4282d68d9da4bc0931a56258a9d4fc5",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Away-Player24",
+            "Away-Player27"
+          ],
+          "second_ids": [
+            "Away-Player18",
+            "Away-Player19",
+            "Away-Player20",
+            "Away-Player23"
+          ],
+          "bridge_count": 0
+        },
+        "20": {
+          "direct_ids": [
+            "Away-Player18",
+            "Away-Player22",
+            "Away-Player23",
+            "Away-Player24",
+            "Away-Player27"
+          ],
+          "second_ids": [
+            "Away-Player19",
+            "Away-Player20",
+            "Away-Player25"
+          ],
+          "bridge_count": 0
+        }
+      }
+    },
+    {
+      "case_id": "bb87229d5b5b317a2fd3",
+      "frame_count": 126,
+      "data_revision": "5f319c7e8117fecd0f2b5f53fe410d2b2974a30f419e693186f9ad98c1bcf1d3",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Home-Player1",
+            "Home-Player6"
+          ],
+          "second_ids": [
+            "Home-Player12",
+            "Home-Player16"
+          ],
+          "bridge_count": 0
+        },
+        "20": {
+          "direct_ids": [
+            "Home-Player1",
+            "Home-Player12",
+            "Home-Player5",
+            "Home-Player6"
+          ],
+          "second_ids": [
+            "Home-Player10",
+            "Home-Player16",
+            "Home-Player3"
+          ],
+          "bridge_count": 0
+        }
+      }
+    },
+    {
+      "case_id": "5ad41431ee0760790fb6",
+      "frame_count": 126,
+      "data_revision": "50dc2b0c8aaa7a38cc52fb30f27a8bf1ccf4c272dfda5167410b6037ad727169",
+      "origin": {
+        "15": {
+          "direct_ids": [
+            "Away-Player18"
+          ],
+          "second_ids": [
+            "Away-Player20",
+            "Away-Player23",
+            "Away-Player28"
+          ],
+          "bridge_count": 1
+        },
+        "20": {
+          "direct_ids": [
+            "Away-Player18",
+            "Away-Player20",
+            "Away-Player22"
+          ],
+          "second_ids": [
+            "Away-Player21",
+            "Away-Player23",
+            "Away-Player24",
+            "Away-Player25",
+            "Away-Player28"
+          ],
+          "bridge_count": 0
+        }
+      }
+    }
+  ]
+}
