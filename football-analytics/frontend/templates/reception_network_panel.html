@@ -1,0 +1,18 @@
+<section id="rn-panel" hidden data-user-content>
+  <h3 data-ps-zh="两层接应 · 当前观测" data-ps-en="Two-hop reception · current observation">两层接应 · 当前观测</h3>
+  <p id="rn-context"></p><strong id="rn-counts"></strong><p id="rn-members"></p>
+  <p id="rn-status" class="pl-note" role="status"></p>
+  <label><span data-ps-zh="检查连接" data-ps-en="Inspect connection">检查连接</span><select id="rn-edge" aria-label="检查连接"></select></label>
+  <dl><dt data-ps-zh="球员中心间距" data-ps-en="Player-centre distance">球员中心间距</dt><dd id="rn-length"></dd>
+    <dt id="rn-kind"></dt><dd id="rn-distance"></dd></dl><p id="rn-region"></p>
+  <h4 data-ps-zh="桥连接 · 结构瓶颈" data-ps-en="Bridges · structural bottlenecks">桥连接 · 结构瓶颈</h4>
+  <div id="rn-bridges"></div><p id="rn-cut"></p><p id="rn-quality" class="pl-note"></p>
+  <details><summary data-ps-zh="定义与公式" data-ps-en="Definitions and formulas">定义与公式</summary>
+    <p>eᵢⱼ ∈ Eᴿ ⇔ ‖xᵢ − xⱼ‖₂ ≤ R; R ∈ {15, 20} m</p>
+    <p data-ps-zh="直接接应为距中心1跳；第二层为最短距离2跳，可在中心半径外。显示两层节点之间的全部连接。15米不是90%传球覆盖的结论。" data-ps-en="Direct outlets are one hop from the centre; second-hop outlets are exactly two hops and may lie outside its radius. All edges between displayed nodes are shown.15m is not a90% pass-coverage claim.">直接接应为距中心1跳；第二层为最短距离2跳，可在中心半径外。显示两层节点之间的全部连接。15米不是90%传球覆盖的结论。</p>
+    <p>bridge(e) ⇔ components(G − e) &gt; components(G)</p>
+    <p data-ps-zh="桥在全体观测队友图上检验，不在裁剪后的两层图上检验。桥是移除后断开的结构连接，不是最佳传球，也不是防守成功。" data-ps-en="Bridges are tested on all observed teammates, not the cropped two-hop view. A bridge is a connection whose removal disconnects the graph, not an optimal pass or defensive success.">桥在全体观测队友图上检验，不在裁剪后的两层图上检验。桥是移除后断开的结构连接，不是最佳传球，也不是防守成功。</p>
+    <p>u₀ = ((d−a)·(b−a))/‖b−a‖²; u = clip(u₀,0,1); c = ‖d−a−u(b−a)‖ [m]</p>
+    <p data-ps-zh="线路距离包含端点。球到接应点的读数沿用既有近球资格；队友间连线仅是假设几何。对手邻近不删边；本轮不计算最小割传球或最佳传球。" data-ps-en="Segment distance includes endpoints. Ball-to-receiver readings retain the existing control gate; peer connections are hypothetical geometry only. Proximity never deletes edges. No minimum-cut or optimal-pass decision is made.">线路距离包含端点。球到接应点的读数沿用既有近球资格；队友间连线仅是假设几何。对手邻近不删边；本轮不计算最小割传球或最佳传球。</p>
+  </details>
+</section>
