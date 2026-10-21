@@ -1,0 +1,2584 @@
+{
+  "base": "http://127.0.0.1:8052",
+  "cases_verified": 24,
+  "frames_verified": 3024,
+  "configurations_verified": 240,
+  "all_frames_match_source_calculation": true,
+  "private_opinion_requests": 0,
+  "private_paths": {
+    "/var/analysis.sqlite3": 404,
+    "/.env": 404,
+    "/outputs/pressing_lab/reviews.json": 404,
+    "/decision-practice-private.json": 404
+  },
+  "cases": [
+    {
+      "case_id": "cecc6fa52f43f46b97f7",
+      "frames": 126,
+      "data_revision": "ab3416e5a7aff494b2be04ab7f4aaa1a5942647c05833d8695f92da4001aa196",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 4,
+            "0.5": 4,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 4,
+            "0.5": 4,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 4,
+            "0.5": 4,
+            "2": 2
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "cb08b5b8cc1b1be7b5f6",
+      "frames": 126,
+      "data_revision": "f01359f27cdcefa282aee66d4a59bb146a397c8c4bb9ae9642c3cd3386a4fcd7",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 6,
+            "0.5": 6,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 4,
+            "0.5": 4,
+            "2": 4
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": 8,
+            "0.5": 8,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": 5,
+            "0.5": 5,
+            "2": 4
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 0,
+            "0.5": 0,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 0,
+            "0.5": 0,
+            "2": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "4740086d89b21507183d",
+      "frames": 126,
+      "data_revision": "41ddaa2f2500358286f88bb70663b5bdcec2f416038ea88a7db6890606574999",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 3,
+            "0.5": 3,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 5,
+            "0.5": 5,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 3,
+            "0.5": 3,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 4,
+            "0.5": 4,
+            "2": 3
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "5829151443f57eb45e86",
+      "frames": 126,
+      "data_revision": "83b9ea604995af4878b0d3c0ed205934fec2838b756ddbee63116a38d07f3dfa",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 3,
+            "0.5": 3,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 8,
+            "0.5": 8,
+            "2": 6
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 5,
+            "0.5": 5,
+            "2": 5
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 0,
+            "0.5": 0,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 2
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "8138f198c4284b296d80",
+      "frames": 126,
+      "data_revision": "3148e9607be89a33be1547fb32a96a8b75ce1e97b733cf0ae7e73a410f0ef10d",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 9,
+            "0.5": 9,
+            "2": 6
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 3,
+            "0.5": 3,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 5,
+            "0.5": 5,
+            "2": 1
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ffe091bcd56b299af68e",
+      "frames": 126,
+      "data_revision": "bd0dcebccd3670df2930f41a4d70d4a8bc60d8fe02663f09c6a5f50cb11abc62",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 0,
+            "0.5": 0,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 3,
+            "0.5": 3,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 3,
+            "0.5": 3,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": 0,
+            "0.5": 0,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": 0,
+            "0.5": 0,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 4,
+            "0.5": 4,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 5,
+            "0.5": 5,
+            "2": 4
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "33d90f90c760aa3b7ea8",
+      "frames": 126,
+      "data_revision": "672a4d2a24b3db77f81c758d07ba891e062d3ac1059b97cfb2cac4883c332b01",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 3,
+            "0.5": 3,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 7,
+            "0.5": 7,
+            "2": 5
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 3,
+            "0.5": 3,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": 4,
+            "0.5": 4,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 4,
+            "0.5": 4,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 8,
+            "0.5": 8,
+            "2": 4
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "4afd83168e18ff46d7c7",
+      "frames": 126,
+      "data_revision": "45decd1cd2985a701af978788e37fc4107d4f5b0d2f0cfd6ad585c7f8e1e1b65",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 6,
+            "0.5": 5,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 11,
+            "0.5": 9,
+            "2": 7
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 6,
+            "0.5": 4,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 12,
+            "0.5": 10,
+            "2": 6
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 4,
+            "0.5": 3,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 9,
+            "0.5": 8,
+            "2": 5
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "bfa5b3a3011d532e4575",
+      "frames": 126,
+      "data_revision": "b5cb5b9ca159a57272c21155e306c297e8ddf2a91eab64c0af212a0b20323ec4",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 6,
+            "0.5": 5,
+            "2": 5
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 3,
+            "0.5": 3,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 7,
+            "0.5": 7,
+            "2": 7
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 0,
+            "0.5": 0,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "81f26dd0c73b35ecfbf8",
+      "frames": 126,
+      "data_revision": "3ea4ee8f2fc4e6c03115ee196166813861dca7bd59a23cfa86e0af618054f73b",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "e76dd8e0354500118a37",
+      "frames": 126,
+      "data_revision": "00be352d0043bf43b14224839a585187f538459da7a4d7cdc2b9a84b61c75280",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 3,
+            "0.5": 2,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 3,
+            "0.5": 2,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": 4,
+            "0.5": 4,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": 6,
+            "0.5": 5,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 3,
+            "0.5": 2,
+            "2": 1
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "1b40e8895a7d08f3e750",
+      "frames": 126,
+      "data_revision": "91f7058f8d2a0b340a0271e1802acd7ffaa3c7cf82f43e2e30c7ac72971babe3",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 7,
+            "0.5": 7,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 6,
+            "0.5": 6,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": 6,
+            "0.5": 6,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 3,
+            "0.5": 3,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 6,
+            "0.5": 6,
+            "2": 3
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ebce4a44ee8712aba2d7",
+      "frames": 126,
+      "data_revision": "5a1a0494e4b9584f707fb568b9cb0679957522d78290875b3404711b6b157b97",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 3,
+            "0.5": 3,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": 0,
+            "0.5": 0,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": 0,
+            "0.5": 0,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": 0,
+            "0.5": 0,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": 0,
+            "0.5": 0,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "5f4b107b0c19b407aa3c",
+      "frames": 126,
+      "data_revision": "7e988c7cdc27253a5bd45771342efcfd1e43c955e369b60257813007c112749c",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 6,
+            "0.5": 5,
+            "2": 5
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 13,
+            "0.5": 11,
+            "2": 9
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 7,
+            "0.5": 7,
+            "2": 7
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 8,
+            "0.5": 8,
+            "2": 8
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 7,
+            "0.5": 7,
+            "2": 4
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 11,
+            "0.5": 10,
+            "2": 6
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "dcf11b7d766b4cad80b6",
+      "frames": 126,
+      "data_revision": "125293d2a184119995f0bf99c3bedf0804567a11a5b32f5635d91442aec70844",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 0,
+            "0.5": 0,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 2,
+            "0.5": 1,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": 3,
+            "0.5": 3,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": 5,
+            "0.5": 3,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 2,
+            "0.5": 1,
+            "2": 1
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "627fd35f40b5e57c1f0d",
+      "frames": 126,
+      "data_revision": "b70ab6e3bd3d0627018633be2b2cea71acde6e8eb7e4d71795947b8bec18e067",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 3,
+            "0.5": 3,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 7,
+            "0.5": 7,
+            "2": 6
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 4,
+            "0.5": 3,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": 4,
+            "0.5": 4,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": 5,
+            "0.5": 5,
+            "2": 4
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": 5,
+            "0.5": 5,
+            "2": 5
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": 7,
+            "0.5": 7,
+            "2": 6
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 0,
+            "0.5": 0,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 0,
+            "0.5": 0,
+            "2": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "fc542bf7e999699102c7",
+      "frames": 126,
+      "data_revision": "1b71075ebbb4620c117467a6fedd9ed50fbcca52cc81a2283a81ef7dcacef053",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 0,
+            "0.5": 0,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 4,
+            "0.5": 4,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 3,
+            "0.5": 3,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "a07a79f045f46a34e52c",
+      "frames": 126,
+      "data_revision": "736982311d2a230a944b078075a041e37540ca466eabb517a8f2a572a6d257fe",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 4,
+            "0.5": 3,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": 0,
+            "0.5": 0,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": 3,
+            "0.5": 3,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 1
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "af29cb748fdf0e7888ac",
+      "frames": 126,
+      "data_revision": "cef1edb12e5589c3bab3fd8529307fcec41bb12f8fa7dadc6eb141b948e59b75",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 3,
+            "0.5": 2,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 9,
+            "0.5": 6,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 0,
+            "0.5": 0,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 2,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 5,
+            "0.5": 3,
+            "2": 2
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "dcb0ea4630ec76ed567c",
+      "frames": 126,
+      "data_revision": "c6956776827578eba4089f98bed92db39993b7f03879b5fafea49954defcab6b",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 3,
+            "0.5": 3,
+            "2": 0
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": 5,
+            "0.5": 5,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": 7,
+            "0.5": 7,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 5,
+            "0.5": 5,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 6,
+            "0.5": 6,
+            "2": 4
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "9c53b184e4cc1a8463ab",
+      "frames": 126,
+      "data_revision": "cd1e9d8b0bae07389674ac1b882b83d2070b83c0a2c07927b1c42415914806d4",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 7,
+            "0.5": 6,
+            "2": 4
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 4,
+            "0.5": 4,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": 6,
+            "0.5": 6,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": 6,
+            "0.5": 6,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 3,
+            "0.5": 2,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 4,
+            "0.5": 3,
+            "2": 1
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "c361bbbb06db3cd0fdda",
+      "frames": 126,
+      "data_revision": "395dbcbe2c1185322ada74eece7f847597e7eb47faf64d25d4c4edb50a0119d4",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 4,
+            "0.5": 4,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 10,
+            "0.5": 10,
+            "2": 8
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 6,
+            "0.5": 6,
+            "2": 4
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 8,
+            "0.5": 8,
+            "2": 6
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "bb87229d5b5b317a2fd3",
+      "frames": 126,
+      "data_revision": "5adc75c160f82d675da4d5796ffa0826d1f0758e26ee2e26a93fbf02b6a93291",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 9,
+            "0.5": 9,
+            "2": 6
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 4,
+            "0.5": 4,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 6,
+            "0.5": 6,
+            "2": 4
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": 1,
+            "0.5": 1,
+            "2": 1
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": 3,
+            "0.5": 3,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": 2,
+            "0.5": 2,
+            "2": 2
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": 8,
+            "0.5": 8,
+            "2": 5
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "5ad41431ee0760790fb6",
+      "frames": 126,
+      "data_revision": "a32d1a8a247743496254a211dc98e6d924c99b047eee4822f986d2f2b0a77259",
+      "configurations": [
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 15,
+          "cuts": {
+            "original": 3,
+            "0.5": 3,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 15,
+          "length_m": 20,
+          "cuts": {
+            "original": 7,
+            "0.5": 6,
+            "2": 5
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 15,
+          "cuts": {
+            "original": 5,
+            "0.5": 3,
+            "2": 3
+          }
+        },
+        {
+          "grouping": "local",
+          "radius_m": 20,
+          "length_m": 20,
+          "cuts": {
+            "original": 10,
+            "0.5": 6,
+            "2": 4
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 30,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 40,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 15,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        },
+        {
+          "grouping": "goal",
+          "radius_m": 50,
+          "length_m": 20,
+          "cuts": {
+            "original": null,
+            "0.5": null,
+            "2": null
+          }
+        }
+      ]
+    }
+  ]
+}
