@@ -24,7 +24,7 @@
         <p class="mg-boundary"><strong>{{ '证据边界：' if lang == 'zh-CN' else 'Evidence boundary: ' }}</strong>{{ guide.chapter.boundary }}</p>
       </section>
       <section id="evidence"><h3>{{ '继续阅读与实际观察' if lang == 'zh-CN' else 'Read the evidence, then inspect the application' }}</h3>
-        <ol class="mg-evidence"><li><a href="{{ guide.chapter.report_url }}">{{ '先读：对应研究报告（Markdown）' if lang == 'zh-CN' else 'First: the linked research report (Markdown)' }}</a>
+        <ol class="mg-evidence"><li><a href="{{ guide.chapter.report_url }}">{% if guide.chapter.id == 'coordinate-quality' %}{{ '先读：功能与方法说明（Markdown）' if lang == 'zh-CN' else 'First: functionality and methods (Markdown)' }}{% else %}{{ '先读：对应研究报告（Markdown）' if lang == 'zh-CN' else 'First: the linked research report (Markdown)' }}{% endif %}</a>
           {% if guide.chapter.report %}<a class="mg-pdf" href="/api/football/research/reports/{{ guide.chapter.report }}?lang={{ lang }}&format=pdf">PDF</a>{% endif %}</li>
           <li><a href="{{ guide.chapter.application_url }}">{{ '再看：结果、片段与诊断' if lang == 'zh-CN' else 'Then: results, clips and diagnostics' }}</a></li></ol>
         <p class="mg-source">{{ '对应实现' if lang == 'zh-CN' else 'Implementation reference' }} · <code>{{ guide.chapter.source }}</code></p>

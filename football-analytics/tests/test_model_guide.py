@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_guide_has_complete_ordered_bodies(language):
     guide = get_model_guide(language)
     ids = [item["id"] for item in guide["chapters"]]
-    assert len(ids) == len(set(ids)) == 8
+    assert len(ids) == len(set(ids)) == 9
     for i, identifier in enumerate(ids):
         current = get_model_guide(language, identifier)
         c = current["chapter"]
@@ -22,7 +22,7 @@ def test_guide_has_complete_ordered_bodies(language):
         assert len(c["derivation"]) >= 3
         assert (current["previous"]["id"] if current["previous"] else None) == (ids[i-1] if i else None)
         assert (current["next"]["id"] if current["next"] else None) == (ids[i+1] if i+1 < len(ids) else None)
-        assert c["report_url"].startswith("/api/football/research/")
+        assert c["report_url"].startswith(("/api/football/research/", "/static/docs/coordinate-quality."))
         assert (ROOT / c["source"].split(":")[0]).is_file()
         if language == "en":
             assert not any("\u4e00" <= char <= "\u9fff" for key in ("concept", "symbols", "boundary") for char in c[key])

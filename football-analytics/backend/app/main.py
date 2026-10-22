@@ -27,6 +27,7 @@ from .api.decision_game import router as decision_game_router
 from .api.team_style import router as team_style_router
 from .api.rare_action import router as rare_action_router
 from .api.report_translations import router as report_translations_router
+from .api.pff_local import router as pff_local_router, enabled as pff_local_enabled, require_local as require_pff_local
 from .build_info import APP_VERSION, collect_build_info
 from .database import create_database
 from .cloud_seed import SEED_ANALYSES, bootstrap_cloud_seed
@@ -89,6 +90,7 @@ app.include_router(decision_game_router)
 app.include_router(team_style_router)
 app.include_router(rare_action_router)
 app.include_router(report_translations_router)
+app.include_router(pff_local_router)
 
 frontend_root = settings.project_root / "frontend"
 templates = Jinja2Templates(directory=str(frontend_root / "templates"))
@@ -122,9 +124,21 @@ def render_page(request: Request, name: str, **context):
             },
             "build_info": build_info,
             "decision_game_available": True,
+            "pff_local_available": pff_local_enabled(request),
             **context,
         },
     )
+
+
+@app.get("/research/pff-local", response_class=HTMLResponse, include_in_schema=False)
+def pff_local_page(request: Request):
+    """Render the opt-in private excerpt workspace on loopback only."""
+    require_pff_local(request)
+    response = render_page(request, "pff_local.html")
+    response.headers["Cache-Control"] = "private, no-store"
+    response.headers["X-Robots-Tag"] = "noindex, nofollow"
+    response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
+    return response
 
 
 @app.get("/", response_class=HTMLResponse)
