@@ -3,8 +3,8 @@
 ## Scope and failure
 
 The Git-triggered build of `fa7d6e2` failed with `LAMBDA_SIZE_EXCEEDED`:
-412.79 MB before optimization and 245.05 MB afterwards, against the builder's
-225 MB allowance. Production remained on the verified `e6f8ec2` release.
+412.79 MiB before optimization and 245.05 MiB afterwards, against the builder's
+225 MiB allowance (its logs label MiB as MB). Production remained on the verified `e6f8ec2` release.
 This is a packaging failure, not evidence that a research model or test failed.
 
 No model calculation, existing API payload, replay frame, frozen research result or
@@ -34,7 +34,7 @@ this does not authorize publishing PFF observations.
 ## Size gates
 
 - Approved source budget: 210,000,000 bytes, including static assets.
-- Each built Python function: 220,000,000 uncompressed file bytes, including
+- Each built Python function: 232,783,872 bytes (222 MiB), including
   dependencies and runtime shims. ZIP size and build cache size are not substitutes.
 - Static assets: 30,000,000 bytes, separately hash-checked.
 
@@ -42,12 +42,22 @@ These are project safety budgets, not a universal claim about Vercel plan limits
 The actual platform build must also succeed. Do not remove a feature or frozen
 public result merely to pass a budget; investigate and document any required change.
 
+The initial 220,000,000-byte local budget incorrectly treated MiB as MB. Builder
+28.0.0 defines its allowance as `225 * 1024 * 1024` and deliberately fills unused
+space with dependency bytecode up to `220 * 1024 * 1024`. Thus lossless source
+compression makes room for more dependency bytecode rather than necessarily
+reducing final function bytes. The corrected 222 MiB project gate preserves
+3 MiB below the observed platform allowance and accommodates generated runtime
+metadata above its bytecode-fill target. Both source and actual function gates
+remain mandatory; no model files are removed to pass them.
+
 ## Deployment sequence
 
 Direct Git auto-deployment is disabled in versioned Vercel configuration. The
 `Public release checks` workflow is supplied under `.github/workflows/`.
-The user explicitly authorized GitHub's workflow permission on 2026-10-24;
-installation still requires completing GitHub's official device authorization.
+The user explicitly authorized GitHub's workflow permission on 2026-10-24 and
+completed GitHub's official device authorization. The check is installed on the
+repair branch; its actual run result must be recorded before promotion.
 The workflow needs no production secrets and does not
 publish data or deploy a website; it exports the same manifest, builds on Linux,
 checks actual function bytes, and saves only a small size receipt.

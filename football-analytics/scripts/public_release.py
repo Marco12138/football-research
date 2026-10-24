@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "release/public-manifest.json"
 CONTROLS = (MANIFEST, "scripts/public_release.py", "vercel.json", ".vercelignore", ".python-version")
 SOURCE_LIMIT = 210_000_000
-FUNCTION_LIMIT = 220_000_000
+# Builder 28 fills bytecode to 220 MiB, below its 225 MiB function allowance.
+FUNCTION_LIMIT = 222 * 1024 * 1024
 STATIC_LIMIT = 30_000_000
 BUILD_METADATA = {"analytics/football_interaction_analytics.egg-info/" + name for name in
                   ("PKG-INFO", "SOURCES.txt", "dependency_links.txt", "requires.txt", "top_level.txt")}

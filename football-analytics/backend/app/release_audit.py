@@ -6,7 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 
-FUNCTION_LIMIT = 220_000_000
+FUNCTION_LIMIT = 222 * 1024 * 1024
 APPLICATION_DIRS = {"api", "analytics", "backend", "frontend", "cloud_seed", "data", "outputs", "vercel_frontend"}
 BUILD_METADATA = {"analytics/football_interaction_analytics.egg-info/" + name for name in
                   ("PKG-INFO", "SOURCES.txt", "dependency_links.txt", "requires.txt", "top_level.txt")}
