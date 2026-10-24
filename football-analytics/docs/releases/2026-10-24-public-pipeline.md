@@ -56,8 +56,8 @@ remain mandatory; no model files are removed to pass them.
 Direct Git auto-deployment is disabled in versioned Vercel configuration. The
 `Public release checks` workflow is supplied under `.github/workflows/`.
 The user explicitly authorized GitHub's workflow permission on 2026-10-24 and
-completed GitHub's official device authorization. The check is installed on the
-repair branch; its actual run result must be recorded before promotion.
+completed GitHub's official device authorization. The check passed on the repair
+branch and then on `main` before final acceptance (run links below).
 The workflow needs no production secrets and does not
 publish data or deploy a website; it exports the same manifest, builds on Linux,
 checks actual function bytes, and saves only a small size receipt.
@@ -123,3 +123,70 @@ this document alone does not claim that build or publication succeeded.
 
 No new research fitting, data migration, PFF upload, practice-history synchronization,
 review-data publication, dependency-removal shortcut or destructive workspace cleanup.
+
+## Acceptance record, 2026-10-24
+
+The exact staged production candidate was promoted, without rebuilding, to
+https://football-research-neon.vercel.app. Deployment:
+`dpl_Evj6xjZvM2P7tzscD9he4n8ujBV7`, runtime source commit
+`94150b43ea0ccfb3850f60bef113075c51faf0d3`. Later commits only change CI,
+this report and the external smoke verifier, none of which changes the approved
+runtime inventory. Main was fast-forwarded without force to `2753c4f` before
+this documentation update. The original working directory was not updated or reset.
+
+| Check | Observed result |
+| --- | --- |
+| Approved upload | 1,220 files; 149,986,775 bytes including static assets |
+| Source manifest SHA-256 | `9af616d079b736d2c39785425d6684a54860b2070ed6f110724591018eb53a60` |
+| Remote immutable function | 230,688,086 bytes; passes 232,783,872-byte project gate |
+| Remote gate headroom | 2,095,786 bytes; additional content still requires a new size check |
+| CI Linux function | 230,687,842 bytes; independently passes the same gate |
+| CI static assets | 18,871,435 bytes |
+| Runtime asset integrity | 1,172/1,172 approved application files verified; zero missing, changed or unexpected files |
+| Runtime privacy | Zero private-file detections or external symlinks |
+| Regression suite | 726 collected; 722 passed; 4 skipped; 0 failed/errors |
+| Candidate smoke tests | 34 read-only HTTP checks passed; zero opinion/practice writes |
+
+The four skips are the private native PFF excerpt cases in `test_pff_network.py`.
+Those observations are deliberately absent from the public checkout; this is not
+a claim that the private-data tests ran. One existing Starlette/AnyIO deprecation
+warning remains. No scientific evaluation or frozen success gate was rerun.
+
+CI evidence: [repair branch](https://github.com/Marco12138/football-research/actions/runs/40122063935)
+and [main](https://github.com/Marco12138/football-research/actions/runs/40122197106), both successful.
+Earlier failed attempts remain visible: manylinux wheel compatibility, the
+initial decimal-byte budget, and the CI default knapsack packing were diagnosed;
+no failed history or test was removed to manufacture a passing result.
+
+Executed from the isolated checkout (tools resolve to pinned local executables):
+
+```sh
+python -m pytest tests -q --junitxml=/tmp/fia-public-release-final-regression.xml
+python football-analytics/scripts/verify_public_candidate.py --url https://football-research-i2b9voq6s-marco12138s-projects.vercel.app --report /tmp/fia-public-candidate-final-checks.json
+git push origin HEAD:main
+vercel promote dpl_Evj6xjZvM2P7tzscD9he4n8ujBV7 --scope marco12138s-projects --timeout 3m
+curl --fail-with-body https://football-research-neon.vercel.app/api/football/release-status
+vercel inspect football-research-neon.vercel.app --scope marco12138s-projects
+vercel logs --deployment dpl_Evj6xjZvM2P7tzscD9he4n8ujBV7 --query 'level:error' --since 30m --limit 20 --json --scope marco12138s-projects
+```
+
+The live domain resolves to the tested deployment and returns the exact manifest
+receipt. Unauthenticated health, English home, Chinese datasets, English game
+and English PDF requests returned HTTP 200. Candidate checks also cover all three
+Metrica analysis manifests and actual first frame chunks, team-style APIs,
+player-view, decision-game, Chinese/English Markdown and PDF hash verification.
+The PFF-local endpoint returns 404; the pressing-review endpoint returns 403.
+
+Browser verification used case `5ad41431ee0760790fb6`. The public replay retains
+126 native frames: at the anchor, 15 m shows 1 direct receiver, 3 second-hop
+receivers and 1 visible bridge; 20 m shows 3, 5 and 0 respectively. Stepping
+850.68 to 850.72 seconds updates the observed geometry. Playback was also tested
+locally in a serverless-mode isolated store, without recording human opinions.
+Desktop 1280 px and mobile 390 px have no horizontal overflow; the canvas,
+controls and boundary text render, and no browser console errors were captured.
+The new deployment's bounded runtime error query returned zero records for
+18:17:02-18:47:02 UTC; this is a time-bounded check, not continuous monitoring.
+
+Rollback target remains `dpl_BgHi3Ja8aHwDwepE3xWMaf2kj1gy` (`e6f8ec2`).
+Historical failed commit checks remain historical; subsequent pushes now run the
+whitelist/size workflow instead of automatically publishing the entire repository.
