@@ -23,8 +23,10 @@ def test_deployment_artifact_rules_fit_platform_schema() -> None:
     config = json.loads((ROOT / "vercel.json").read_text())["functions"]["api/index.py"]
     assert len(config["includeFiles"]) <= 256
     assert len(config["excludeFiles"]) <= 256
-    assert "target_dynamics" in config["includeFiles"]
-    assert "paired_errors.parquet" in config["excludeFiles"]
+    assert "outputs/**" in config["includeFiles"]
+    files = json.loads((ROOT / "release/public-manifest.json").read_text())["files"]
+    assert "outputs/target_dynamics/20260915-target-feasibility-v1/public_summary.json" in files
+    assert not any(name.endswith("paired_errors.parquet") for name in files)
 
 
 @pytest.fixture

@@ -46,6 +46,8 @@ def test_whitelist_matches_gitignore_semantics_and_excludes_neighbors(tmp_path):
     assert result.returncode == 0
     assert result.stdout.splitlines() == candidates[1:]
     assert release.verify(root, check_root_ignore=True)["status"] == "passed"
+    # Vercel's walker checks "api", not "api/", before descending into it.
+    assert "!/api" in (root / ".vercelignore").read_text().splitlines()
 
 
 def test_content_drift_and_source_budget(tmp_path, monkeypatch):

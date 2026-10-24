@@ -110,7 +110,10 @@ def test_vercel_report_inclusion_length() -> None:
     """Keep the runtime publication pattern within Vercel's schema limit."""
     pattern = json.loads((ROOT / "vercel.json").read_text())["functions"]["api/index.py"]["includeFiles"]
     assert len(pattern) <= 256
-    assert "**/report.md" in pattern and "evaluation/{latest.*,*.md}" in pattern
+    assert "outputs/**" in pattern
+    files = json.loads((ROOT / "release/public-manifest.json").read_text())["files"]
+    for entry in MANIFEST["reports"]:
+        assert entry["source"] in files
 
 
 def test_historical_report_only_publication_exception() -> None:
@@ -125,8 +128,8 @@ def test_historical_report_only_publication_exception() -> None:
             "/football-analytics/outputs/team_style/20261018-leverkusen-style-v1/*",
             "!/football-analytics/outputs/team_style/20261018-leverkusen-style-v1/report.md",
         ]
-        rules = (ROOT / ".vercelignore").read_text().splitlines()
-        assert rules[-3:] == [line.lstrip("/").replace("!/", "!")
-                              for line in historical_report_exception().splitlines()]
+        files = json.loads((ROOT / "release/public-manifest.json").read_text())["files"]
+        old_run = "outputs/team_style/20261018-leverkusen-style-v1/"
+        assert [name for name in files if name.startswith(old_run)] == [old_run + "report.md"]
     finally:
         sys.path.pop(0)
