@@ -1,0 +1,64 @@
+"""Read-only candidate smoke checks, authenticated with an existing Vercel login."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+
+from public_release import check_live
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--url", required=True)
+    parser.add_argument("--vercel", default="vercel")
+    parser.add_argument("--report", type=Path, required=True)
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[1]
+    receipt = check_live(args.url, args.vercel, root)
+    rows = []
+
+    def get(path, expected=200):
+        output = subprocess.check_output([args.vercel, "curl", args.url.rstrip("/") + path,
+            "--scope", "marco12138s-projects", "--", "-sS", "-L", "--max-time", "90", "-w", "\n%{http_code}"])
+        body, status = output.rsplit(b"\n", 1)
+        rows.append({"path": path, "status": int(status), "bytes": len(body),
+                     "passed": int(status) == expected})
+        if int(status) != expected:
+            raise RuntimeError(f"Unexpected HTTP {status.decode()} for {path}")
+        print(f"PASS {status.decode()} {path}", flush=True)
+        return body
+
+    for path in ["/health", "/?lang=zh-CN", "/?lang=en", "/history?lang=zh-CN", "/datasets?lang=en",
+                 "/research?lang=zh-CN", "/research/models?lang=en", "/research/team-style?lang=zh-CN",
+                 "/research/pressing-lab?lang=zh-CN", "/research/player-view?lang=en", "/research/decision-game?lang=zh-CN"]:
+        get(path)
+    for path in ["/api/football/research/player-view", "/api/football/research/decision-game",
+                 "/api/football/research/team-style/continuity", "/api/football/research/team-style/season-peers"]:
+        json.loads(get(path))
+    get("/api/football/research/pff-local", 404)
+    catalog = json.loads(get("/api/football/research/pressing-lab"))
+    assert catalog["publication"]["review_storage"] == "not_published"
+    case_id = "5ad41431ee0760790fb6"
+    base = f"/api/football/research/pressing-lab/{catalog['run_id']}/cases/{case_id}"
+    origin = json.loads(get(base + "/origin"))
+    judgment = origin["packet_sha256"]
+    # Published machine judgments are immutable. No POST, opinion or practice write is made.
+    query = f"?judgment_id={judgment}"
+    json.loads(get(base + "/outcome" + query))
+    chunk = json.loads(get(base + "/reception-network" + query + "&start=0&limit=25"))
+    assert chunk["frames"]
+    get(base + "/reviews" + query + "&reviewer_id=release-read-only-check", 403)
+    reports = json.loads(get("/api/football/research/reports"))["reports"]
+    sample = next(r for r in reports if r["id"] == "wide-pressure")
+    for lang in ("zh-CN", "en"):
+        get(sample["downloads"][lang])
+        pdf = get(sample["pdf_downloads"][lang])
+        assert pdf.startswith(b"%PDF-")
+        assert hashlib.sha256(pdf).hexdigest() == sample["pdf_metadata"][lang]["sha256"]
+    args.report.write_text(json.dumps({"candidate": args.url, "release": receipt, "checks": rows,
+        "writes": 0, "status": "passed"}, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()

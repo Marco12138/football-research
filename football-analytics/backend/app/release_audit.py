@@ -8,6 +8,8 @@ from pathlib import Path
 
 FUNCTION_LIMIT = 220_000_000
 APPLICATION_DIRS = {"api", "analytics", "backend", "frontend", "cloud_seed", "data", "outputs", "vercel_frontend"}
+BUILD_METADATA = {"analytics/football_interaction_analytics.egg-info/" + name for name in
+                  ("PKG-INFO", "SOURCES.txt", "dependency_links.txt", "requires.txt", "top_level.txt")}
 
 
 @lru_cache(maxsize=2)
@@ -29,7 +31,7 @@ def audit_release(root: Path) -> dict:
         parts = path.relative_to(root).parts
         if parts[0] in {"var", "private", "reviews", "practice"} or "pff_local_audit" in parts:
             private += 1
-        if parts[0] not in APPLICATION_DIRS:
+        if parts[0] not in APPLICATION_DIRS or name in BUILD_METADATA:
             continue
         if name.endswith(".pyc"):
             if "__pycache__" in parts:

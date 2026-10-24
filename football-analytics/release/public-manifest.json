@@ -140,14 +140,14 @@
     "backend/app/i18n.py": "df0a2d22bfe19ef77eb13978b7b4f8a8107f129509350ae01d841f8ba23b04fb",
     "backend/app/main.py": "f22c761b64063d69d1b4d1959b5057d88e1de4270c238ba4d6b4aff3bd180193",
     "backend/app/model_guide.py": "6b3ef411c77f39d18cf6ec521f891cb53692c03d6034ac296a90b425f8a24a29",
-    "backend/app/release_audit.py": "c69c6290b8f13ec77f4c8ed0e823c0b35bb7bdb1cc630aa5747e0ea70bbe0295",
+    "backend/app/release_audit.py": "f9e0c5cfa8dca7121f8947ec0abbfea3be5d045f5cbd821e3b90cb79f9173c49",
     "backend/app/repositories/__init__.py": "7b957652c54637566e9e2659934a497f8b5f220c3406f7273183e44bc7fa01e1",
     "backend/app/repositories/analyses.py": "e1e6ae8ecad753029df5316bb22b38cf4c5a5940b85c15bec156bed978708094",
     "backend/app/schemas.py": "b0f6b9a2e46dad3708c8ef5e63c2808c6d6845b661c6b23c52145410cf4d3205",
     "backend/app/services/__init__.py": "06d709d6e09682529478bb3ebc2ef495fce4d9f25a1eabf2830b8df007242f3e",
-    "backend/app/services/analysis.py": "9cf81a13a54806f0d29d89c86e972afbe4c4e3187fb01309ecc7eef4d0d673ae",
+    "backend/app/services/analysis.py": "48c80b7d2951de0c0c2480d819cac37f902a8c06face4752d556dc95eea5e89f",
     "backend/app/services/sample_data.py": "3612028e758f567130322c0a14f322aac2ad5dfae88929abba2a88ade0f7f74a",
-    "backend/app/services/storage.py": "1c12959ea8e855baffb652e605da1e3fd944d836330130d1648cbf441d316680",
+    "backend/app/services/storage.py": "b5bf7c2c8520c54ca7b2404b33451cb4a2818a9cc52c82d55cc39e3bca512a6d",
     "backend/app/settings.py": "de0f5db6128416b178b3001c7fa7e1f59c3f07545bbb1078df8405fcd4d1fa7a",
     "cloud_seed/inputs/6754b5ca-bb8c-41c9-8363-f0f5cb553dce/events.json": "aae2a1e51c98abb3f35f7898ddadc5641132907bd0a758b45ca0f5776e33c3a2",
     "cloud_seed/inputs/6754b5ca-bb8c-41c9-8363-f0f5cb553dce/lineups.json": "728b1bc41eecd3ae8773b923b3cb6c371345d776c1e12a9ef6f969c41587ee82",
@@ -389,83 +389,83 @@
     "outputs/defensive_forces/phase1.json": "249f09e820dd46326594f1b4ce315925bb1c8dc80efb11a4eba948bb093862f4",
     "outputs/defensive_forces/phase2.json": "5dc84ab7ac82e9e60b22e7b96cc9d3eae7160b8e7661e28b1c494f3345a6757d",
     "outputs/defensive_forces/sequences/manifest.json": "81d5c02c8dd73a23eab5b67f199d147a573d0d57d4a990010e0c5e5a5d6cdf1b",
-    "outputs/defensive_forces/sequences/sample-game-1/default.json": "56a3f337a92de53a824190beb9a3cef08b12c254cd4e609a5d5dccee5b7d454a",
+    "outputs/defensive_forces/sequences/sample-game-1/default.json.gz": "9d843e37e189757477232571a7e7be3c378aa6377d42e6c12738081ecf787a13",
     "outputs/defensive_forces/sequences/sample-game-1/default.png": "d6b8a3d812e30b665a154fcd1062deba083cf372b3e6f733b0ca3dfb45e9583d",
     "outputs/defensive_forces/sequences/sample-game-1/held_out_model.json": "de928e1c6737e86517186038da7642d573d582e11f8b16de48ad3e3fa6ec27eb",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-108611.json": "fe7301a979ccdd936e81132adda60d794e4b52a55f578842e4bdc9380b192084",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-118911.json": "7893d4037b32a8a7eaa4209a232f9fdb500209f477f442031e4c77fb5367161c",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-122923.json": "685bcfffdfab85a5105a33087cc521e7dd1d4faad7eaffe4310c993c01d1a4d1",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-124755.json": "51a3c9c632cff381098ccab09fe474c31e70684ff705d2bfae42426c0f8e12d6",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-134041.json": "47bbd264c8f5534d00515ddc73e6517714a3da7567b6c591b928af7a5620c5a9",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-135957.json": "6ed2993e585436dc48c72fc2393454a8d08b8ac53836a64ca5e8ad9ef4fa6f65",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-18270.json": "46c570ac0ec3aba667a36fa523e56c518b490868d74075b1dd9a9241d143858c",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-19470.json": "06e4c52612de8d49a432f7a6bfa4a103f2d352c4b9ce30db10f90ee482623ef8",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-2289.json": "8497e34efc9aade4224672cce9e8822c52c3da9b22e30d868691bce03fdbb8f7",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-26608.json": "9518559e32ac6d06224db2e1274ec54e2e5b79d8f815d778474b61b700233045",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-31190.json": "edc2beda4870db07610b40c949d90bde39dd642de3d715ba92db3987d691fb23",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-53695.json": "41fc17d8fe1ab428d89fe287e9594b94ae6d8fc0c528d6746e3b8d72d9dd49ab",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-53775.json": "3c4102fe9d3b6f3b867fcd30d85081fe75076be9e845db261125aabf615b6354",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-57668.json": "10fa5b10f6721259eb2e2108f3cd38f58c8fcf9f4c95b54f1f54c75ddb483769",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-5923.json": "6761f7e329d4cbd0c26f8fcacce15653429c41f210d47a1f66bba7906d0d77c2",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-62792.json": "4a1c4d8c0f2be1dfa03ddef1be361a45545aa15f71d414a876ccaea0ef03a9c8",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-67502.json": "f384536cd019c91fe08bbb55d2200d5ab1f995849f949f003622bd284a20953c",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-75262.json": "441c9524b36963eff9744b921b4fb78e7781370d50e837e0292a7dd75243b05c",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-77048.json": "b230ec028045a3fa52bfb3976459147e94c32d739c5e284b31d803cef7c4ab9c",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-7753.json": "e1f3359eab3a1041801e1ca6a80c8bf4ccb2571f3bcbd2dcfcd4eb574b85dbf3",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-90005.json": "393cdc7edb86c7cf3c6a4245ea7ffd71e187ee365d9909a3a5de36938de4e5ab",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-9628.json": "b401567d55c6e33a20ef229a87b8f7daf2481c0c91e85a62e196fc2c68a79b2e",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-99005.json": "e187615fd8388cc9666a7fc3bad7487e7cd4901b6fd68643017fc46b6a6a0781",
-    "outputs/defensive_forces/sequences/sample-game-1/shot-99032.json": "03300f5342c27bb01f935f083462d1fe8b5ea02ff5f1f3a9b55031704909094b",
-    "outputs/defensive_forces/sequences/sample-game-2/default.json": "d20090803e34c6d5d86af61a43ba0052bbd7c01192b76e52bd6f80329bc0dc5d",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-108611.json.gz": "58bc10df8f21a0ee8ffaf93d5b1b974e7a0e1b717f90d934e700955c300685b7",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-118911.json.gz": "870f24176835935b4d7f18c07d13e11427f93cc3a3269981034c6eacfe111df0",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-122923.json.gz": "f51f3a680dd6e9b6bf52b8c1176d9e23c06fc00c4dc8e9279a951c453be6c5f4",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-124755.json.gz": "a89ec9dfc047165d92de363b79a15d2217d2728d5c7ddb5a925fcd9eedf2ee31",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-134041.json.gz": "faec72414fe357774d3174146fb979cb1a88135a4bc188c8e4fa43045a26e78f",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-135957.json.gz": "b80dce4d20898d32618e27a2395dbc3aafa8baab3b9bd84afd1df6c728fe5090",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-18270.json.gz": "8df7c8b2dc0356ade89a4e259cfc37bbf9053206eae02f25673acfaa83667c71",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-19470.json.gz": "92fb5f4e3f86b5fd6c2497574ebd209232761160ea7b017cfb7d538ed9260fc6",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-2289.json.gz": "e6f6dd86b2fc02dd707878ad084f53a2ed842395c38882d325fe60f44bcf88f9",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-26608.json.gz": "7835f8b81e7614dceb9377b9d51e146094c68468354c59c313f4e2ca0d8837bc",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-31190.json.gz": "0b5772a6aa1143462a9e8e3b6b9d523fb30fdd5331ba5c2edb1ef1759111c7e3",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-53695.json.gz": "99ca195039d1782971b00c773ff8afe65fcdc73398311d738b429e9ac17eebd2",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-53775.json.gz": "e7d1acdad9d9288188e946f692dcca4892e5f7114cdf37b7bc1d1cd636140c78",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-57668.json.gz": "5965933526603b3f1036077682372a1a1b9e3c4cf1493c0c64b89eeb26020bb2",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-5923.json.gz": "2f8fe41cadae37ecfc1bd0d4dd1a8ad8e21307b89d4219a7c3f2f3c291695cfc",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-62792.json.gz": "12527bef15f492b791c4b93e0a67501abd0472a85ef88dbb30a39ea5cc1b51d8",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-67502.json.gz": "f064687db57b56540a5c3e991956c45b5972faa7b204a182808056e9c0a90012",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-75262.json.gz": "98fb206730a7a9284e75535d07bcfbfb52707fbb56797465f168ac699a6e0234",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-77048.json.gz": "4d0496ae942d7663e6464d1dba21864aedb7e3813f02e87410fdeffca7e9c614",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-7753.json.gz": "4a85834dc897f427d4e8a1297dfa8454558249f1040809a3beda40cd31b0f7c3",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-90005.json.gz": "fb367471456bfdd40d5c2115a8d3d068f106427b8880414da256048a286bb1c6",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-9628.json.gz": "7e15760295c75852012be0b7ff6ba3cbb94139e10fe827fde2fb2f3ed8fd4c6f",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-99005.json.gz": "40ea5ca14c2a39878ad3f850ae39cbdf9943f25978323b6027e61cfb773c7158",
+    "outputs/defensive_forces/sequences/sample-game-1/shot-99032.json.gz": "2d436472d610555138935e35a95753a133117f5fa1381fcc56e2e7df6d271b4d",
+    "outputs/defensive_forces/sequences/sample-game-2/default.json.gz": "9ddaf70373cf6ef3089a55a4e8d4b35053c87a0c7ad63d9e4f5e87b11101cc43",
     "outputs/defensive_forces/sequences/sample-game-2/default.png": "0197e3f5ff8c41fe28fcf8118337015086c573c94b85afd828f4de98b2d0c9ab",
     "outputs/defensive_forces/sequences/sample-game-2/held_out_model.json": "d8d9dfe30eea93f3b0c71d18f0eb9b997bf12b01650b1d02291d1da719e3701d",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-111758.json": "ba8cf362070ea7a0195f8f34a47dc19e5fe25e81ff0e1551167b22c53d4b128b",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-115009.json": "65daf88a6f31fe2402e33f7f3638c66d33b10922ef7f439fa71839f397eea40d",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-117218.json": "7c5126fc2f39033c8e1eda4aaef99c00258876c1f3e7b9e63701a08a973946fd",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-121027.json": "1e1660aee4b9a418ff7db7de028156094a559d82d1d135199551288759f6bfc8",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-12202.json": "448986f337cf32161302d7308b5845c59de4d9043ff1dc35402658d002a43788",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-124336.json": "370e10967f00d12e03e534e4c46161c5505c0f0f0c8202d8bfa73fb16f93cd28",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-132570.json": "cabde8918c99346f86b6b4334968c50eabf573d37de6e6a837009a2559706d52",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-136060.json": "bb3fb997f157da7a667af50ac500c94ba5bf3d6cb8f853a8905bccb686cac52d",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-139891.json": "79e38685ba8249cdbb9e91a780b57fc196cfd4b25b5dae1f45ceb70956c16dcc",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-16484.json": "488f7039a3cececbfd0be9c25b3cbb71dbedcc9ccfa2dbd17969a7746ce38b4f",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-18515.json": "636a559ce3718e29b29830aaf543882ac26fdb307bf45a0b8a29b5f20ef21c34",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-27345.json": "1c6b0433a96124fa6da5f1febda0b6f45c21b81ac0d70453e3f5250a9485fe33",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-29754.json": "218f8513cb5f831667c41a99c202b223e0b84a786dcf16d2bf72d8a7d2dc681c",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-4419.json": "7b2c29d1735dacb975c1a8e95ec476f6e081e4ae208f3f0d2f2fc1f52f27646a",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-53049.json": "45319b393332ee76dce7e6de4f8ccd75bc11bf5c709919ee85ed058968b67ca0",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-56079.json": "6320ee46088ef1ab672138b095bc5a8c1a8b0a28d711a576ba793dd017771bb6",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-63362.json": "805fe14f55c3e403d1768030a8a519e185cc4834f0dc2e26172288638467bd53",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-64772.json": "2c856c7c11182492ca59e7f57909e945c4bf2b3c332a542c5bedd0d80f8d34ce",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-67067.json": "857949651b0196ae505620ac68834da79be8fb34199e146abf7ac38aaa7210c9",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-69887.json": "0b1b44542c17105a58dc5a66bc5ac30c7602ad448d55aff037b44443257d00fb",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-73983.json": "06066a66a4104cc08c1e892f2cd2d5ef64f65b20bf1cbbe515b06733b5c49613",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-86191.json": "d577ce8ec8ae983b666fb83f9bad515059ccc156490102d11a7b885f38252921",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-90165.json": "fe4e0517b621b34002a0a6431914795c83630c0365139011c7a845ba8badff3b",
-    "outputs/defensive_forces/sequences/sample-game-2/shot-98880.json": "0cdb1042b619572288031c7bb88e5c7a418d2e795f99bf1d6ef6a77e5b12be04",
-    "outputs/defensive_forces/sequences/sample-game-3/default.json": "1b7b6bcb4b149cd1bc4838c1d010ecc18c118e9050fc2d215eb29977e2147b4d",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-111758.json.gz": "1b1caaf29f82c38b152618c157f21710a0de004fefe2f9d07ee40aaa05f53819",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-115009.json.gz": "64680d42738ce2d84a5462f39b5278dcc5e72f6633dc15ac1bdbb1fd0e2abbe9",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-117218.json.gz": "66f74cec652d56ff2297435d5ae64f3e2622bcb9e95ee079a10afd4d548c61a9",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-121027.json.gz": "d1b3de9f7fc247da12211392761fae20e359b5a64f867b921e9e58984e04eb42",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-12202.json.gz": "e5e8b19137aa94d795b477e7641987476c48b797d5d75e6740ba152eff99ca34",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-124336.json.gz": "f214e24829bb5d3f1e5a3f45933a40448a3b46e69e65f1f6a435d39f1c83b36a",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-132570.json.gz": "16befaddcd4bdb07e1569092cd69c15829f0d1ad43d269b3cfd885c0a4b1265a",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-136060.json.gz": "4ea8afa4af6d690a502b996d730def57d57200dde60488ca461b4cb2a7c8f0cb",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-139891.json.gz": "54d74c0638b08cc8ee18c722c35a965bea46bd876c219eb5430e4e7a4ce4ecf3",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-16484.json.gz": "960bf2807f31c2a80c999e2903975f671bc3ba8ca1bd6f228c9097bca6d6746c",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-18515.json.gz": "4befa5d36f4d3886d2fa61a191ac13956949cab7fdcb747ca676e000dd469f9c",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-27345.json.gz": "55f36b5c477e7c383949ca28da42423b69a227d937f0b35af76c258c6505aed4",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-29754.json.gz": "05d103318696951b48d31f59f373f5aaecd5d22f8f27b52a98c2d3323936846f",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-4419.json.gz": "fd70dbfec59e5202cd1b99ee2507b12298c75ba256b2ded7753eaa006e0ba361",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-53049.json.gz": "24e35490d96a22957d2ea7db99fc584cd62e974437561054009da5c10e14b2cc",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-56079.json.gz": "8850f489ab03be06c8e0ad4524e6c82f14270240a6823694ccbba5b03b7a330d",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-63362.json.gz": "90e823bcd42ccb4e0ae7806f681052ae9de22e6086602dbb0f406bb57946f458",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-64772.json.gz": "054597f52268d1ddb15b73acb44359cee3d52abf3381c113a3de77a28fe99bf9",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-67067.json.gz": "1175d62df11c05399ef2778d588b9c298d7a540608acc31a663ff5caf2527abe",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-69887.json.gz": "7fa6a2ab61b2bf9bf61b469dece32e6790bc3b9701851c9674821af186fc2ae8",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-73983.json.gz": "ec3e195ed302cfde5d6aff74ea9ab08a6941b6b51543d038e7bbe38b7f94e496",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-86191.json.gz": "3a857f7f909b5c648fc09ec71a767335872c439c92d4f2e355b2461fb7289696",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-90165.json.gz": "097a547cabd12673592d39b6458f18dd2494b4b9581b47526a06d8b14354be91",
+    "outputs/defensive_forces/sequences/sample-game-2/shot-98880.json.gz": "75d27c9c8cc91c22da58d080860d048aaa74e3473334563530e48255100d330e",
+    "outputs/defensive_forces/sequences/sample-game-3/default.json.gz": "c5035533cebececc8a14f518a38ac322315453e75464aa440cf9987a419fce81",
     "outputs/defensive_forces/sequences/sample-game-3/default.png": "eb0dd0663a1d971faa2ee4864634d336fe1354f3d56a229593f4aa606ffce7e3",
     "outputs/defensive_forces/sequences/sample-game-3/held_out_model.json": "2e7ff9dfd797b543383a3f3704135e574ae5a0e417b4179b2a2038a90b5601d2",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-107316.json": "eb15833ecbc631d2abbb909a54758cb42958da5918cee576fcc27bce39e5e180",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-114771.json": "0cc406a71a0379d4e5f22925d95d6dbc46dc5c6642b0ab7c6cfc22252aa7dab3",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-132764.json": "1fd917988323e9874933a0526e82d10d7fa7081601d7e9bb6eff22329016713d",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-137289.json": "d5ea40533cba5a768cb71f6ca7b46d03be36f77613f27d42cdd1cf4969a8b866",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-22833.json": "8e9fbc965ed6f822ad2e6ac151aa97847067b91534c7ab33baa4d40f50a29c81",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-26429.json": "f289bab21834ded119cbe4b2e22f4e54b7fa936afde04e888a3071f0d319b2ad",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-27525.json": "44213ba0b6a69b0cc5046af6338d9e80d950fed4fe8d99a62d9112ef4bb2ae08",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-29151.json": "3120d506c08c1ce03d01a2c1fc3348274b1f74f5364ca8f934d9b86cdca917df",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-36818.json": "e72bd9199a69dbf64b2c551ffe13003dd852493d6c621b4f24d89af3835c0109",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-45511.json": "076fa968a8a9b874f0e40f3b52c61468d0859edb516185f814f74732e9960c34",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-54159.json": "f9465cb095e87c5ab2dc5c42b8b0f11178d945bd153a170c1dd808d89cd9d96b",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-5829.json": "8ecefc4b57d031211b0b311152615cdd0188e7622ea3f7e584c7a5a98175c2c8",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-59649.json": "0059e0c2dff9e9bfec1a020fb433349db575737dcc77e76a9f07f3ec6f119d28",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-65292.json": "d50d0cdfc7f76a1f15edd6ada701f727242f9ca713b7b7b17cd571fcffc6b7b2",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-65585.json": "3e9d1631a58ae7d9b931d003d55164819741ed7ad05c7c78b7186e1c943ca3a9",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-80761.json": "380f7eb7a839bbe2f16ee9e4969d8173bfdd242ef9a2f56686cfe7cc11a285a2",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-87294.json": "76ea2859caf901d141fc25a99bae55bee9ed777ea28a7b7c8795b4ff8f182a5f",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-88907.json": "f911bf313ba0f6f480e136f7afe8574cb074574429fc6f7a9f6017748419c1dd",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-90994.json": "e492598cdbe2fea8557cdca12d381afab30c8b420d716eb6b81292c79d8efbe5",
-    "outputs/defensive_forces/sequences/sample-game-3/shot-91916.json": "67e2379bd7dbdbc5a26bdf601953211eda524b3e427804d492ab4e559bd3ea57",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-107316.json.gz": "5c93afe62469ebe5a9caf29310606e21906b59218cb5360f93b3368d3c00656f",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-114771.json.gz": "dbefa625dbfb302397ced0d569bc0276e7ecf8ef93e0d613c40c6ec4c274d801",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-132764.json.gz": "1f3dd69d23e85c79ae67c46305b212946e80fb1f86635d4de135cda4dd964c4a",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-137289.json.gz": "12fd80ff6aecdae8967deb4ecf220c12e67b99d06cd8c5e1fe973b04d7f26a14",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-22833.json.gz": "9def6f8801f923a4c6cce4192c5ac039787b922c0d6bcf3187a531eba805d386",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-26429.json.gz": "b320fe95aa6d70b4073a4d1851d05057637a9ac1d8407b592072be728dbd9493",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-27525.json.gz": "b9f900103e772967cdf49dd1ac3e2ee66e77b2ae4975db8f6b8ff22eba84fdae",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-29151.json.gz": "17274ce155cb46eb829e43f79d8619f94f77cdd0c6498ccd31ccdbf160f11618",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-36818.json.gz": "eb3a18ec65bef1b44d1f17b21f075016af41b1347019558c586c5d327c3c82f2",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-45511.json.gz": "1d615d75b7715b4ccf5b7e6889acb19c65192f4e0f1f204b66569aa9623b0d90",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-54159.json.gz": "3e10b5f480fa5bbf7efc20659928832efae3dd2c39d06f45b2f2056700de5427",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-5829.json.gz": "4c9e3a773d1e8f48e19bbd19fdf0edf34aae514fbbe3e6e35efcd74b1a18507a",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-59649.json.gz": "521cd71bfef63107f8c57d86b5f56c8e5e2d197456fd7b06015b764eaa0a6d73",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-65292.json.gz": "e591d5d0d9be90e679080e706f0628627f18560a358b08677586fba261665cd8",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-65585.json.gz": "721ecf5fe5f07c200f56ece0760842b2ffd21bba47346da1b65abd40e5d806e3",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-80761.json.gz": "931183563e60f081b1079da50f2f3acfa7b433d5f037702f5f7a0455fe5c8fa7",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-87294.json.gz": "e2cede7b8c8b29acf5a4c512181005eabd2bf033592bfa0f7181d06fd3525dfe",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-88907.json.gz": "f2ad400e02b8f33ac8b8a788487809c4ddec229de3d29bf3abba8d10c295d062",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-90994.json.gz": "cba4751653958f07f17dbc5436d9df74ebc689832131dda8a9e6df9327fa0055",
+    "outputs/defensive_forces/sequences/sample-game-3/shot-91916.json.gz": "cb3f00bc98f1eb052ba6e92fa9415c9468f98f38719dee929e9f2e0de9fd8527",
     "outputs/defensive_forces_causal/ablation.csv": "b45a7ac85465e72101f3ed96af8223686154da3f03e4b2758e045f2cc0bf2c96",
     "outputs/defensive_forces_causal/alignment_degradation.csv": "895088eb9edff8494d4395e502df5d1d2543637611c9351b03f9f76ab538b0c8",
     "outputs/defensive_forces_causal/alignment_strata.csv": "0b0da036794045bbd8a90c66f6fd0249ca6ec493a0bfa308736968236c50d180",
@@ -1224,5 +1224,362 @@
     "vercel_frontend/index.html": "921bebd543c832f962052397664b06f467ef71d425d5ad874162a3f1ec98a150",
     "vercel_frontend/styles.css": "a97c7de562631aa34b947136f193a42f6658cdb1404830614d20c23f9edf8d5b",
     "vercel_frontend/vercel.json": "714518328098bf8a4a9f423b46bf561f1b5295c84860f89a3f4fb4678108d7bd"
+  },
+  "compressed_sources": {
+    "outputs/defensive_forces/sequences/sample-game-1/default.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/default.json.gz",
+      "source_sha256": "56a3f337a92de53a824190beb9a3cef08b12c254cd4e609a5d5dccee5b7d454a",
+      "source_bytes": 2193853
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-108611.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-108611.json.gz",
+      "source_sha256": "fe7301a979ccdd936e81132adda60d794e4b52a55f578842e4bdc9380b192084",
+      "source_bytes": 645285
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-118911.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-118911.json.gz",
+      "source_sha256": "7893d4037b32a8a7eaa4209a232f9fdb500209f477f442031e4c77fb5367161c",
+      "source_bytes": 638462
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-122923.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-122923.json.gz",
+      "source_sha256": "685bcfffdfab85a5105a33087cc521e7dd1d4faad7eaffe4310c993c01d1a4d1",
+      "source_bytes": 638324
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-124755.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-124755.json.gz",
+      "source_sha256": "51a3c9c632cff381098ccab09fe474c31e70684ff705d2bfae42426c0f8e12d6",
+      "source_bytes": 645288
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-134041.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-134041.json.gz",
+      "source_sha256": "47bbd264c8f5534d00515ddc73e6517714a3da7567b6c591b928af7a5620c5a9",
+      "source_bytes": 647178
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-135957.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-135957.json.gz",
+      "source_sha256": "6ed2993e585436dc48c72fc2393454a8d08b8ac53836a64ca5e8ad9ef4fa6f65",
+      "source_bytes": 637911
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-18270.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-18270.json.gz",
+      "source_sha256": "46c570ac0ec3aba667a36fa523e56c518b490868d74075b1dd9a9241d143858c",
+      "source_bytes": 450492
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-19470.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-19470.json.gz",
+      "source_sha256": "06e4c52612de8d49a432f7a6bfa4a103f2d352c4b9ce30db10f90ee482623ef8",
+      "source_bytes": 642110
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-2289.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-2289.json.gz",
+      "source_sha256": "8497e34efc9aade4224672cce9e8822c52c3da9b22e30d868691bce03fdbb8f7",
+      "source_bytes": 560021
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-26608.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-26608.json.gz",
+      "source_sha256": "9518559e32ac6d06224db2e1274ec54e2e5b79d8f815d778474b61b700233045",
+      "source_bytes": 441303
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-31190.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-31190.json.gz",
+      "source_sha256": "edc2beda4870db07610b40c949d90bde39dd642de3d715ba92db3987d691fb23",
+      "source_bytes": 636587
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-53695.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-53695.json.gz",
+      "source_sha256": "41fc17d8fe1ab428d89fe287e9594b94ae6d8fc0c528d6746e3b8d72d9dd49ab",
+      "source_bytes": 638158
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-53775.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-53775.json.gz",
+      "source_sha256": "3c4102fe9d3b6f3b867fcd30d85081fe75076be9e845db261125aabf615b6354",
+      "source_bytes": 638137
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-57668.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-57668.json.gz",
+      "source_sha256": "10fa5b10f6721259eb2e2108f3cd38f58c8fcf9f4c95b54f1f54c75ddb483769",
+      "source_bytes": 566866
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-5923.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-5923.json.gz",
+      "source_sha256": "6761f7e329d4cbd0c26f8fcacce15653429c41f210d47a1f66bba7906d0d77c2",
+      "source_bytes": 638820
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-62792.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-62792.json.gz",
+      "source_sha256": "4a1c4d8c0f2be1dfa03ddef1be361a45545aa15f71d414a876ccaea0ef03a9c8",
+      "source_bytes": 511224
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-67502.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-67502.json.gz",
+      "source_sha256": "f384536cd019c91fe08bbb55d2200d5ab1f995849f949f003622bd284a20953c",
+      "source_bytes": 639242
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-75262.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-75262.json.gz",
+      "source_sha256": "441c9524b36963eff9744b921b4fb78e7781370d50e837e0292a7dd75243b05c",
+      "source_bytes": 610819
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-77048.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-77048.json.gz",
+      "source_sha256": "b230ec028045a3fa52bfb3976459147e94c32d739c5e284b31d803cef7c4ab9c",
+      "source_bytes": 401710
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-7753.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-7753.json.gz",
+      "source_sha256": "e1f3359eab3a1041801e1ca6a80c8bf4ccb2571f3bcbd2dcfcd4eb574b85dbf3",
+      "source_bytes": 611160
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-90005.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-90005.json.gz",
+      "source_sha256": "393cdc7edb86c7cf3c6a4245ea7ffd71e187ee365d9909a3a5de36938de4e5ab",
+      "source_bytes": 634729
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-9628.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-9628.json.gz",
+      "source_sha256": "b401567d55c6e33a20ef229a87b8f7daf2481c0c91e85a62e196fc2c68a79b2e",
+      "source_bytes": 639485
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-99005.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-99005.json.gz",
+      "source_sha256": "e187615fd8388cc9666a7fc3bad7487e7cd4901b6fd68643017fc46b6a6a0781",
+      "source_bytes": 634273
+    },
+    "outputs/defensive_forces/sequences/sample-game-1/shot-99032.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-1/shot-99032.json.gz",
+      "source_sha256": "03300f5342c27bb01f935f083462d1fe8b5ea02ff5f1f3a9b55031704909094b",
+      "source_bytes": 614330
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/default.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/default.json.gz",
+      "source_sha256": "d20090803e34c6d5d86af61a43ba0052bbd7c01192b76e52bd6f80329bc0dc5d",
+      "source_bytes": 2368761
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-111758.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-111758.json.gz",
+      "source_sha256": "ba8cf362070ea7a0195f8f34a47dc19e5fe25e81ff0e1551167b22c53d4b128b",
+      "source_bytes": 646608
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-115009.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-115009.json.gz",
+      "source_sha256": "65daf88a6f31fe2402e33f7f3638c66d33b10922ef7f439fa71839f397eea40d",
+      "source_bytes": 364301
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-117218.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-117218.json.gz",
+      "source_sha256": "7c5126fc2f39033c8e1eda4aaef99c00258876c1f3e7b9e63701a08a973946fd",
+      "source_bytes": 639076
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-121027.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-121027.json.gz",
+      "source_sha256": "1e1660aee4b9a418ff7db7de028156094a559d82d1d135199551288759f6bfc8",
+      "source_bytes": 638164
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-12202.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-12202.json.gz",
+      "source_sha256": "448986f337cf32161302d7308b5845c59de4d9043ff1dc35402658d002a43788",
+      "source_bytes": 635015
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-124336.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-124336.json.gz",
+      "source_sha256": "370e10967f00d12e03e534e4c46161c5505c0f0f0c8202d8bfa73fb16f93cd28",
+      "source_bytes": 640260
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-132570.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-132570.json.gz",
+      "source_sha256": "cabde8918c99346f86b6b4334968c50eabf573d37de6e6a837009a2559706d52",
+      "source_bytes": 360057
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-136060.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-136060.json.gz",
+      "source_sha256": "bb3fb997f157da7a667af50ac500c94ba5bf3d6cb8f853a8905bccb686cac52d",
+      "source_bytes": 647207
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-139891.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-139891.json.gz",
+      "source_sha256": "79e38685ba8249cdbb9e91a780b57fc196cfd4b25b5dae1f45ceb70956c16dcc",
+      "source_bytes": 358820
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-16484.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-16484.json.gz",
+      "source_sha256": "488f7039a3cececbfd0be9c25b3cbb71dbedcc9ccfa2dbd17969a7746ce38b4f",
+      "source_bytes": 642191
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-18515.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-18515.json.gz",
+      "source_sha256": "636a559ce3718e29b29830aaf543882ac26fdb307bf45a0b8a29b5f20ef21c34",
+      "source_bytes": 646216
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-27345.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-27345.json.gz",
+      "source_sha256": "1c6b0433a96124fa6da5f1febda0b6f45c21b81ac0d70453e3f5250a9485fe33",
+      "source_bytes": 631259
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-29754.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-29754.json.gz",
+      "source_sha256": "218f8513cb5f831667c41a99c202b223e0b84a786dcf16d2bf72d8a7d2dc681c",
+      "source_bytes": 637160
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-4419.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-4419.json.gz",
+      "source_sha256": "7b2c29d1735dacb975c1a8e95ec476f6e081e4ae208f3f0d2f2fc1f52f27646a",
+      "source_bytes": 633555
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-53049.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-53049.json.gz",
+      "source_sha256": "45319b393332ee76dce7e6de4f8ccd75bc11bf5c709919ee85ed058968b67ca0",
+      "source_bytes": 644237
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-56079.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-56079.json.gz",
+      "source_sha256": "6320ee46088ef1ab672138b095bc5a8c1a8b0a28d711a576ba793dd017771bb6",
+      "source_bytes": 634538
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-63362.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-63362.json.gz",
+      "source_sha256": "805fe14f55c3e403d1768030a8a519e185cc4834f0dc2e26172288638467bd53",
+      "source_bytes": 645525
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-64772.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-64772.json.gz",
+      "source_sha256": "2c856c7c11182492ca59e7f57909e945c4bf2b3c332a542c5bedd0d80f8d34ce",
+      "source_bytes": 646646
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-67067.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-67067.json.gz",
+      "source_sha256": "857949651b0196ae505620ac68834da79be8fb34199e146abf7ac38aaa7210c9",
+      "source_bytes": 636220
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-69887.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-69887.json.gz",
+      "source_sha256": "0b1b44542c17105a58dc5a66bc5ac30c7602ad448d55aff037b44443257d00fb",
+      "source_bytes": 644104
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-73983.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-73983.json.gz",
+      "source_sha256": "06066a66a4104cc08c1e892f2cd2d5ef64f65b20bf1cbbe515b06733b5c49613",
+      "source_bytes": 610876
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-86191.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-86191.json.gz",
+      "source_sha256": "d577ce8ec8ae983b666fb83f9bad515059ccc156490102d11a7b885f38252921",
+      "source_bytes": 584327
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-90165.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-90165.json.gz",
+      "source_sha256": "fe4e0517b621b34002a0a6431914795c83630c0365139011c7a845ba8badff3b",
+      "source_bytes": 642009
+    },
+    "outputs/defensive_forces/sequences/sample-game-2/shot-98880.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-2/shot-98880.json.gz",
+      "source_sha256": "0cdb1042b619572288031c7bb88e5c7a418d2e795f99bf1d6ef6a77e5b12be04",
+      "source_bytes": 626681
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/default.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/default.json.gz",
+      "source_sha256": "1b7b6bcb4b149cd1bc4838c1d010ecc18c118e9050fc2d215eb29977e2147b4d",
+      "source_bytes": 2394832
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-107316.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-107316.json.gz",
+      "source_sha256": "eb15833ecbc631d2abbb909a54758cb42958da5918cee576fcc27bce39e5e180",
+      "source_bytes": 652094
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-114771.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-114771.json.gz",
+      "source_sha256": "0cc406a71a0379d4e5f22925d95d6dbc46dc5c6642b0ab7c6cfc22252aa7dab3",
+      "source_bytes": 657967
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-132764.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-132764.json.gz",
+      "source_sha256": "1fd917988323e9874933a0526e82d10d7fa7081601d7e9bb6eff22329016713d",
+      "source_bytes": 652288
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-137289.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-137289.json.gz",
+      "source_sha256": "d5ea40533cba5a768cb71f6ca7b46d03be36f77613f27d42cdd1cf4969a8b866",
+      "source_bytes": 2396236
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-22833.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-22833.json.gz",
+      "source_sha256": "8e9fbc965ed6f822ad2e6ac151aa97847067b91534c7ab33baa4d40f50a29c81",
+      "source_bytes": 428938
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-26429.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-26429.json.gz",
+      "source_sha256": "f289bab21834ded119cbe4b2e22f4e54b7fa936afde04e888a3071f0d319b2ad",
+      "source_bytes": 658169
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-27525.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-27525.json.gz",
+      "source_sha256": "44213ba0b6a69b0cc5046af6338d9e80d950fed4fe8d99a62d9112ef4bb2ae08",
+      "source_bytes": 654524
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-29151.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-29151.json.gz",
+      "source_sha256": "3120d506c08c1ce03d01a2c1fc3348274b1f74f5364ca8f934d9b86cdca917df",
+      "source_bytes": 654662
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-36818.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-36818.json.gz",
+      "source_sha256": "e72bd9199a69dbf64b2c551ffe13003dd852493d6c621b4f24d89af3835c0109",
+      "source_bytes": 657129
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-45511.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-45511.json.gz",
+      "source_sha256": "076fa968a8a9b874f0e40f3b52c61468d0859edb516185f814f74732e9960c34",
+      "source_bytes": 661014
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-54159.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-54159.json.gz",
+      "source_sha256": "f9465cb095e87c5ab2dc5c42b8b0f11178d945bd153a170c1dd808d89cd9d96b",
+      "source_bytes": 651546
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-5829.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-5829.json.gz",
+      "source_sha256": "8ecefc4b57d031211b0b311152615cdd0188e7622ea3f7e584c7a5a98175c2c8",
+      "source_bytes": 358533
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-59649.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-59649.json.gz",
+      "source_sha256": "0059e0c2dff9e9bfec1a020fb433349db575737dcc77e76a9f07f3ec6f119d28",
+      "source_bytes": 658560
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-65292.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-65292.json.gz",
+      "source_sha256": "d50d0cdfc7f76a1f15edd6ada701f727242f9ca713b7b7b17cd571fcffc6b7b2",
+      "source_bytes": 655731
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-65585.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-65585.json.gz",
+      "source_sha256": "3e9d1631a58ae7d9b931d003d55164819741ed7ad05c7c78b7186e1c943ca3a9",
+      "source_bytes": 661062
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-80761.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-80761.json.gz",
+      "source_sha256": "380f7eb7a839bbe2f16ee9e4969d8173bfdd242ef9a2f56686cfe7cc11a285a2",
+      "source_bytes": 657529
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-87294.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-87294.json.gz",
+      "source_sha256": "76ea2859caf901d141fc25a99bae55bee9ed777ea28a7b7c8795b4ff8f182a5f",
+      "source_bytes": 653141
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-88907.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-88907.json.gz",
+      "source_sha256": "f911bf313ba0f6f480e136f7afe8574cb074574429fc6f7a9f6017748419c1dd",
+      "source_bytes": 651894
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-90994.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-90994.json.gz",
+      "source_sha256": "e492598cdbe2fea8557cdca12d381afab30c8b420d716eb6b81292c79d8efbe5",
+      "source_bytes": 652631
+    },
+    "outputs/defensive_forces/sequences/sample-game-3/shot-91916.json": {
+      "path": "outputs/defensive_forces/sequences/sample-game-3/shot-91916.json.gz",
+      "source_sha256": "67e2379bd7dbdbc5a26bdf601953211eda524b3e427804d492ab4e559bd3ea57",
+      "source_bytes": 657480
+    }
   }
 }

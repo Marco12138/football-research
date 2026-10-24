@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import gzip
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -10,6 +11,17 @@ import pytest
 
 from backend.app.services.analysis import AnalysisService
 from backend.app.settings import Settings
+
+
+def test_compressed_public_replay_preserves_full_api_payload(tmp_path):
+    service = _service(tmp_path)
+    original = service.load_defensive_interaction("analysis-1", 1)
+    path = service.storage.defensive_interaction_sequence_path()
+    path.with_suffix(".json.gz").write_bytes(gzip.compress(path.read_bytes(), mtime=0))
+    path.unlink()
+    # A fresh service avoids the in-process response cache masking decoding errors.
+    fresh = AnalysisService(service.settings, service.repository)
+    assert fresh.load_defensive_interaction("analysis-1", 1) == original
 
 
 class _Repository:

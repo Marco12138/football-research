@@ -1,5 +1,6 @@
 """Release privacy and size gates are tested without private input files."""
 import importlib.util
+import gzip
 import json
 from pathlib import Path
 import subprocess
@@ -127,6 +128,39 @@ def test_frozen_repository_manifest_and_rules():
     assert len(manifest["files"]) > 1000
     assert all(release.safe_path(name) for name in manifest["files"])
     assert "outputs/pff_local_audit" not in "\n".join(manifest["files"])
+
+
+def test_every_packed_replay_matches_unchanged_frozen_original():
+    manifest = release.load_manifest(ROOT)
+    assert len(manifest["compressed_sources"]) >= 60
+    for source, entry in manifest["compressed_sources"].items():
+        raw = (ROOT / source).read_bytes()
+        assert release.digest(raw) == entry["source_sha256"]
+        assert gzip.decompress((ROOT / entry["path"]).read_bytes()) == raw
+
+
+def test_missing_application_file_is_not_a_successful_small_bundle(tmp_path):
+    root = fixture_app(tmp_path)
+    output = tmp_path / "output"
+    (output / "functions/api/index.func").mkdir(parents=True)
+    with pytest.raises(ValueError, match="Missing"):
+        release.check_output(output, root)
+
+
+def test_only_known_packaging_metadata_is_allowed_and_counted(tmp_path):
+    root = fixture_app(tmp_path)
+    output = tmp_path / "output"
+    function = output / "functions/api/index.func"
+    (function / "api").mkdir(parents=True)
+    (function / "api/index.py").write_bytes((root / "api/index.py").read_bytes())
+    for name in release.BUILD_METADATA:
+        path = function / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"metadata")
+    assert release.check_output(output, root)["functions"][0]["bytes"] == 11 + 5 * 8
+    (path.parent / "private.json").write_text("private")
+    with pytest.raises(ValueError, match="Unapproved"):
+        release.check_output(output, root)
 
 
 def test_live_receipt_checks_size_and_exact_manifest(tmp_path, monkeypatch):

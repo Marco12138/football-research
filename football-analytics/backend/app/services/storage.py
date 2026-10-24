@@ -66,12 +66,16 @@ class AnalysisStorage:
     ) -> Path:
         """Return one observed Metrica sequence, preserving the Game-3 alias."""
         if dataset_id is None:
-            return self.defensive_interaction_dir() / "key_sequence.json"
+            path = self.defensive_interaction_dir() / "key_sequence.json"
+            compressed = path.with_suffix(".json.gz")
+            return compressed if not path.exists() and compressed.exists() else path
         game_id = dataset_id.removeprefix("metrica-")
         if game_id not in {"sample-game-1", "sample-game-2", "sample-game-3"}:
             raise ValueError("Unsupported Metrica defensive-interaction dataset")
         name = "default.json" if anchor_frame is None else f"shot-{int(anchor_frame)}.json"
-        return self.defensive_interaction_dir() / "sequences" / game_id / name
+        path = self.defensive_interaction_dir() / "sequences" / game_id / name
+        compressed = path.with_suffix(".json.gz")
+        return compressed if not path.exists() and compressed.exists() else path
 
     def defensive_interaction_model_path(self, dataset_id: str) -> Path:
         """Return the held-out fold model for one Metrica sample game."""

@@ -7,8 +7,9 @@ The Git-triggered build of `fa7d6e2` failed with `LAMBDA_SIZE_EXCEEDED`:
 225 MB allowance. Production remained on the verified `e6f8ec2` release.
 This is a packaging failure, not evidence that a research model or test failed.
 
-No model, API response, replay, frozen research result or private working-tree
-change is included in this repair. Work is performed in an independent checkout.
+No model calculation, existing API payload, replay frame, frozen research result or
+private working-tree change is altered. Work is performed in an independent checkout.
+An additive read-only release receipt endpoint verifies deployment contents.
 
 ## One release boundary
 
@@ -44,11 +45,10 @@ public result merely to pass a budget; investigate and document any required cha
 ## Deployment sequence
 
 Direct Git auto-deployment is disabled in versioned Vercel configuration. The
-`Public release checks` workflow is supplied as `.github/public-release-checks.yml.example`.
-It is NOT active: the current GitHub OAuth grant lacks `workflow` permission.
-Activating it requires explicit user authorization or manual installation under
-`.github/workflows/`. No account permission is expanded automatically.
-The prepared workflow needs no production secrets and does not
+`Public release checks` workflow is supplied under `.github/workflows/`.
+The user explicitly authorized GitHub's workflow permission on 2026-10-24;
+installation still requires completing GitHub's official device authorization.
+The workflow needs no production secrets and does not
 publish data or deploy a website; it exports the same manifest, builds on Linux,
 checks actual function bytes, and saves only a small size receipt.
 
@@ -58,9 +58,10 @@ After reviewing and committing a release:
 python football-analytics/scripts/public_release.py stage --ref COMMIT --destination /tmp/fia-release
 python football-analytics/scripts/public_release.py init-build --destination /tmp/fia-release
 cd /tmp/fia-release
-vercel build --prod --standalone --non-interactive
-python football-analytics/scripts/public_release.py check-output --output football-analytics/.vercel/output
-vercel deploy --prebuilt --prod --skip-domain --scope marco12138s-projects
+vercel deploy --prod --skip-domain --scope marco12138s-projects
+# Run from the reviewed source checkout, against this exact Linux deployment.
+python football-analytics/scripts/public_release.py check-live --url DEPLOYMENT_URL
+python football-analytics/scripts/verify_public_candidate.py --url DEPLOYMENT_URL --report /tmp/candidate-checks.json
 # Test this exact deployment before promotion.
 vercel promote DEPLOYMENT_URL --scope marco12138s-projects
 ```
@@ -71,8 +72,18 @@ in the existing CLI login or protected environment, never in the manifest, comma
 arguments or committed files. Runtime environment variables stay on Vercel.
 On macOS verify target architecture before deploying any prebuilt native dependency;
 Linux is authoritative; a macOS build with incompatible native wheels must not be
-deployed. Until workflow activation, run the gates manually and validate the exact
-Linux candidate before promotion. A prepared workflow is not a passed CI run.
+deployed. The Ubuntu workflow independently runs `vercel build` and `check-output`.
+The source deployment is built on Vercel's Linux infrastructure and must also pass
+`check-live` before promotion. A prepared workflow is not a passed CI run.
+
+## Lossless replay packaging
+
+Only previously approved public Metrica defensive replay JSON files are packaged
+as deterministic gzip. All original JSON files remain unchanged in Git. The
+manifest records each original digest, byte length and compressed path; verification
+decompresses every file and checks exact equality. The API prefers original JSON
+locally and reads gzip when only the public package is present. No sampling,
+rounding, removed frames, changed values or private-record discovery is involved.
 
 ## Verification and rollback
 

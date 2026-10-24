@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import gzip
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -739,7 +740,7 @@ class AnalysisService:
             raise FileNotFoundError(
                 "Defensive Interaction Phase-2 artifacts are unavailable."
             )
-        sequence = json.loads(sequence_path.read_text(encoding="utf-8"))
+        sequence = _read_replay_json(sequence_path)
         raw_root = (
             self.settings.project_root
             / "data"
@@ -753,7 +754,7 @@ class AnalysisService:
                 dataset_id,
                 anchor_frame,
             )
-            sequence = json.loads(sequence_path.read_text(encoding="utf-8"))
+            sequence = _read_replay_json(sequence_path)
         report = json.loads(report_path.read_text(encoding="utf-8"))
         if sequence.get("dataset_id") != dataset_id:
             raise ValueError(
@@ -1077,7 +1078,7 @@ class AnalysisService:
         )
         if not sequence_path.exists():
             _build_metrica_defensive_sequence(self.storage, dataset_id, anchor_frame)
-        sequence = json.loads(sequence_path.read_text(encoding="utf-8"))
+        sequence = _read_replay_json(sequence_path)
         selected_anchor = int(
             anchor_frame
             if anchor_frame is not None
@@ -3862,6 +3863,14 @@ def _interval_text(low: float | None, high: float | None) -> str:
 def _difference_text(value: float | None) -> str:
     """Format a nullable percentage-point difference."""
     return "数据不足" if value is None else f"{value * 100:+.1f} 个百分点"
+
+
+def _read_replay_json(path: Path) -> dict:
+    """Decode losslessly packaged public replays without changing their observations."""
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as handle:
+            return json.load(handle)
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def _build_metrica_defensive_sequence(

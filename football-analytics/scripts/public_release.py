@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import hashlib
+import gzip
+import io
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -17,6 +19,8 @@ CONTROLS = (MANIFEST, "scripts/public_release.py", "vercel.json", ".vercelignore
 SOURCE_LIMIT = 210_000_000
 FUNCTION_LIMIT = 220_000_000
 STATIC_LIMIT = 30_000_000
+BUILD_METADATA = {"analytics/football_interaction_analytics.egg-info/" + name for name in
+                  ("PKG-INFO", "SOURCES.txt", "dependency_links.txt", "requires.txt", "top_level.txt")}
 PRIVATE_PARTS = {"pff_local_audit", "var", "downloads", ".env", ".git", ".vercel",
                  "node_modules", "__pycache__", "private", "reviews", "practice"}
 
@@ -43,6 +47,9 @@ def load_manifest(root: Path) -> dict:
     for name, checksum in manifest["files"].items():
         if not safe_path(name) or not re.fullmatch(r"[0-9a-f]{64}", checksum):
             raise ValueError(f"Unsafe public manifest entry: {name}")
+    for source, entry in manifest.get("compressed_sources", {}).items():
+        if not safe_path(source) or entry["path"] != source + ".gz" or entry["path"] not in manifest["files"]:
+            raise ValueError("Invalid compressed public replay mapping")
     return manifest
 
 
@@ -84,6 +91,10 @@ def verify(root: Path, *, check_root_ignore: bool = False) -> dict:
         if name in manifest["files"] and digest(data) != manifest["files"][name]:
             raise ValueError(f"Public file hash changed: {name}")
         counts[name.split("/")[0]] += len(data)
+    for source, entry in manifest.get("compressed_sources", {}).items():
+        decoded = gzip.decompress(read_regular(root, entry["path"]))
+        if len(decoded) != entry["source_bytes"] or digest(decoded) != entry["source_sha256"]:
+            raise ValueError(f"Lossless replay verification failed: {source}")
     if (root / ".vercelignore").read_text() != ignore_rules(names):
         raise ValueError("App upload rules drifted from the public manifest")
     if check_root_ignore and (root.parent / ".vercelignore").read_text() != ignore_rules(names, "football-analytics/"):
@@ -98,6 +109,34 @@ def verify(root: Path, *, check_root_ignore: bool = False) -> dict:
             "source_limit_bytes": SOURCE_LIMIT, "bytes_by_directory": dict(counts),
             "manifest_sha256": digest((root / MANIFEST).read_bytes()),
             "private_records": "excluded", "pff_observations": "excluded"}
+
+
+def pack_replays(root: Path) -> dict:
+    """Compress only already-approved replay JSON; retain every original file."""
+    manifest = load_manifest(root)
+    compressed = manifest.setdefault("compressed_sources", {})
+    for name in list(manifest["files"]):
+        path = PurePosixPath(name)
+        if (not name.startswith("outputs/defensive_forces/sequences/")
+                or path.suffix != ".json" or not (path.name == "default.json" or path.name.startswith("shot-"))):
+            continue
+        raw = read_regular(root.resolve(), name)
+        if digest(raw) != manifest["files"][name]:
+            raise ValueError(f"Replay differs from approved bytes: {name}")
+        output = io.BytesIO()
+        with gzip.GzipFile(fileobj=output, mode="wb", filename="", mtime=0, compresslevel=9) as handle:
+            handle.write(raw)
+        packed = output.getvalue()
+        destination = root / (name + ".gz")
+        if destination.exists() and destination.read_bytes() != packed:
+            raise ValueError("Refusing to replace a different packed replay")
+        destination.write_bytes(packed)
+        compressed[name] = {"path": name + ".gz", "source_sha256": manifest["files"].pop(name), "source_bytes": len(raw)}
+        manifest["files"][name + ".gz"] = digest(packed)
+    manifest["files"] = dict(sorted(manifest["files"].items()))
+    (root / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n")
+    write_rules(root)
+    return verify(root, check_root_ignore=True)
 
 
 def git(repo: Path, *args: str) -> bytes:
@@ -167,7 +206,7 @@ def check_output(output: Path, root: Path) -> dict:
                 continue
             name = path.relative_to(function).as_posix()
             # Vendor libraries and Vercel runtime shims are separately counted.
-            if name.startswith(("outputs/", "data/", "cloud_seed/", "frontend/", "backend/", "analytics/", "vercel_frontend/", "api/")):
+            if name not in BUILD_METADATA and name.startswith(("outputs/", "data/", "cloud_seed/", "frontend/", "backend/", "analytics/", "vercel_frontend/", "api/")):
                 source_name = name
                 if name.endswith(".pyc"):
                     source = (path.parent.parent / (path.name.split(".")[0] + ".py")
@@ -236,7 +275,7 @@ def write_rules(root: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("verify", "stage", "rules", "init-build", "check-output", "check-live"))
+    parser.add_argument("command", choices=("verify", "stage", "rules", "init-build", "check-output", "check-live", "pack-replays"))
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--repo", type=Path, default=ROOT.parent)
     parser.add_argument("--ref", default="HEAD")
@@ -254,6 +293,8 @@ def main() -> None:
         if args.destination is None:
             parser.error("init-build requires --destination")
         result = init_build(args.destination)
+    elif args.command == "pack-replays":
+        result = pack_replays(args.root)
     elif args.command == "rules":
         write_rules(args.root)
         result = verify(args.root, check_root_ignore=True)
