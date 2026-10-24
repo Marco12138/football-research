@@ -29,13 +29,18 @@ def main():
         print(f"PASS {status.decode()} {path}", flush=True)
         return body
 
-    for path in ["/health", "/?lang=zh-CN", "/?lang=en", "/history?lang=zh-CN", "/datasets?lang=en",
-                 "/research?lang=zh-CN", "/research/models?lang=en", "/research/team-style?lang=zh-CN",
+    for path in ["/health", "/?lang=zh-CN", "/?lang=en", "/datasets?lang=en",
+                 "/research/marking-network?lang=zh-CN", "/research/models?lang=en", "/research/team-style?lang=zh-CN",
                  "/research/pressing-lab?lang=zh-CN", "/research/player-view?lang=en", "/research/decision-game?lang=zh-CN"]:
         get(path)
     for path in ["/api/football/research/player-view", "/api/football/research/decision-game",
                  "/api/football/research/team-style/continuity", "/api/football/research/team-style/season-peers"]:
         json.loads(get(path))
+    for analysis_id in ("261d970b-f5f5-4c1d-9f59-e0bcc9365c58", "4d91e44e-9e3e-411d-a9cb-238c1498fc1e",
+                        "e352ad30-2657-4b45-bce0-1a29d8ff49fb"):
+        get(f"/analyses/{analysis_id}?lang=zh-CN")
+        metadata = json.loads(get(f"/api/football/analyses/{analysis_id}/defensive-interaction/manifest"))
+        assert metadata
     get("/api/football/research/pff-local", 404)
     catalog = json.loads(get("/api/football/research/pressing-lab"))
     assert catalog["publication"]["review_storage"] == "not_published"

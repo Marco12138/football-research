@@ -41,7 +41,14 @@ jobs:
           python football-analytics/scripts/public_release.py init-build --destination "$RUNNER_TEMP/public-release"
       - name: Build Linux function without production credentials
         working-directory: ${{ runner.temp }}/public-release
-        run: vercel build --prod --standalone --non-interactive --output "$RUNNER_TEMP/public-release/.vercel/output"
+        env:
+          # Use the actual Linux libc for this CI-only build. Standalone defaults
+          # to manylinux_2_17 and force-bundles modern wheels unnecessarily.
+          VERCEL_BUILD_IMAGE: ubuntu-ci-audit
+        run: |
+          sudo mkdir -p /uv/python/bin
+          sudo ln -s "$(command -v python3.12)" /uv/python/bin/python3.12
+          vercel build --prod --standalone --non-interactive --output "$RUNNER_TEMP/public-release/.vercel/output"
       - name: Enforce actual function size and asset privacy
         run: |
           python football-analytics/scripts/public_release.py check-output --root "$RUNNER_TEMP/public-release/football-analytics" --output "$RUNNER_TEMP/public-release/.vercel/output" --report "$RUNNER_TEMP/function-budget.json"

@@ -86,6 +86,14 @@ deployed. The Ubuntu workflow independently runs `vercel build` and `check-outpu
 The source deployment is built on Vercel's Linux infrastructure and must also pass
 `check-live` before promotion. A prepared workflow is not a passed CI run.
 
+Standalone builder 28 defaults to manylinux_2_17, even on a newer Ubuntu runner.
+This incorrectly force-bundled modern compatible wheels in the first two CI runs.
+The CI-only build explicitly uses the runner's detected Linux libc through
+`VERCEL_BUILD_IMAGE=ubuntu-ci-audit` and supplies the builder's Python discovery
+path. This is not Vercel's Amazon Linux image and CI output must not be deployed.
+Production is always built remotely and its exact immutable function is checked
+again. No account credentials or production environment files enter CI.
+
 ## Lossless replay packaging
 
 Only previously approved public Metrica defensive replay JSON files are packaged
