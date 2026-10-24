@@ -1,11 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {"deploymentEnabled": false},
+  "buildCommand": "python3 scripts/public_release.py verify",
   "outputDirectory": "public",
   "functions": {
     "api/index.py": {
       "maxDuration": 300,
-      "includeFiles": "{frontend/**,vercel_frontend/data/**,cloud_seed/**,data/processed/**,outputs/{defensive*/**,evaluation/{latest.*,*.md},strong_*/public_summary.json,*corrections/*,{target_dynamics,*_diagnostics,*clock_audit,*pressure,*_lab,*view,*style}/**,**/report.md}}",
-      "excludeFiles": "{public/**,var/**,frontend/static/vendor/**,vercel_frontend/{research,figures}/**,outputs/{evaluation/evaluation-*,imputation/**,**/models/**,research_diagnostics/*/{paired_errors.parquet,candidate_manifest.json,fit_parameters.json,mask_manifest.json}}}"
+      "includeFiles": "{frontend/**,vercel_frontend/data/**,cloud_seed/**,data/processed/**,outputs/**}",
+      "excludeFiles": "{public/**,var/**,frontend/static/vendor/**,release/**,scripts/**,tests/**,docs/**}"
     }
   },
   "rewrites": [

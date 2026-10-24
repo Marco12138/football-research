@@ -1,0 +1,83 @@
+# Public release pipeline repair
+
+## Scope and failure
+
+The Git-triggered build of `fa7d6e2` failed with `LAMBDA_SIZE_EXCEEDED`:
+412.79 MB before optimization and 245.05 MB afterwards, against the builder's
+225 MB allowance. Production remained on the verified `e6f8ec2` release.
+This is a packaging failure, not evidence that a research model or test failed.
+
+No model, API response, replay, frozen research result or private working-tree
+change is included in this repair. Work is performed in an independent checkout.
+
+## One release boundary
+
+`release/public-manifest.json` replaces the sequence of temporary-directory
+dependencies for future releases. Its initial inventory is derived only from the
+previously verified `20261022-coordinate-quality-code-only-v1` release and its
+upload exclusions. Runtime sources, public datasets, bilingual reports and static
+PDF/Three.js assets have explicit paths and SHA-256 digests. Existing published
+gzip downloads are preserved byte-for-byte, including their container headers.
+
+Both repository and app `.vercelignore` files are generated from the same manifest.
+Every directory is denied by default; only named files are re-admitted. No private
+directory is scanned to discover additional release inputs. A new approved file
+requires a deliberate manifest update and review. Source edits require a new hash.
+
+The export command reads committed Git objects, not the working tree. It rejects
+symlinks, path traversal, missing objects and changed hashes. PFF observations,
+raw downloads, local databases, personal practice exports and human review records
+are excluded. Previously published code implementing local-only PFF routes remains;
+this does not authorize publishing PFF observations.
+
+## Size gates
+
+- Approved source budget: 210,000,000 bytes, including static assets.
+- Each built Python function: 220,000,000 uncompressed file bytes, including
+  dependencies and runtime shims. ZIP size and build cache size are not substitutes.
+- Static assets: 30,000,000 bytes, separately hash-checked.
+
+These are project safety budgets, not a universal claim about Vercel plan limits.
+The actual platform build must also succeed. Do not remove a feature or frozen
+public result merely to pass a budget; investigate and document any required change.
+
+## Deployment sequence
+
+Direct Git auto-deployment is disabled in versioned Vercel configuration. A push
+now runs the independent `Public release checks` workflow rather than publishing
+an unrestricted repository. The workflow needs no production secrets and does not
+publish data or deploy a website; it exports the same manifest, builds on Linux,
+checks actual function bytes, and saves only a small size receipt.
+
+After reviewing and committing a release:
+
+```sh
+python football-analytics/scripts/public_release.py stage --ref COMMIT --destination /tmp/fia-release
+python football-analytics/scripts/public_release.py init-build --destination /tmp/fia-release
+cd /tmp/fia-release
+vercel build --prod --standalone --non-interactive
+python football-analytics/scripts/public_release.py check-output --output football-analytics/.vercel/output
+vercel deploy --prebuilt --prod --skip-domain --scope marco12138s-projects
+# Test this exact deployment before promotion.
+vercel promote DEPLOYMENT_URL --scope marco12138s-projects
+```
+
+Use fixed Vercel CLI `65.0.0`. Project IDs are public metadata; credentials remain
+in the existing CLI login or protected environment, never in the manifest, command
+arguments or committed files. Runtime environment variables stay on Vercel.
+On macOS verify target architecture before deploying any prebuilt native dependency;
+Linux CI is the authoritative cross-platform size check.
+
+## Verification and rollback
+
+Test full committed-source regression, staged-source import and representative
+Chinese/English pages, reports, replay controls, 15/20 m reception networks and
+private-route rejection. Confirm the production version after promotion. No test
+human opinions may be written to a real review store. Preserve the previous
+production deployment for rollback. Update the release receipt with actual results;
+this document alone does not claim that build or publication succeeded.
+
+## Not changed
+
+No new research fitting, data migration, PFF upload, practice-history synchronization,
+review-data publication, dependency-removal shortcut or destructive workspace cleanup.
