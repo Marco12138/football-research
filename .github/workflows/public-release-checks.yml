@@ -51,6 +51,20 @@ jobs:
           vercel build --prod --standalone --non-interactive --output "$RUNNER_TEMP/public-release/.vercel/output"
       - name: Enforce actual function size and asset privacy
         run: |
+          python - <<'PY'
+          import os
+          from collections import Counter
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP']) / 'public-release/.vercel/output/functions'
+          for function in sorted(root.rglob('*.func')):
+              sizes = {p.relative_to(function).as_posix(): p.stat().st_size for p in function.rglob('*') if p.is_file()}
+              directories = Counter()
+              for name, size in sizes.items():
+                  directories[name.split('/')[0]] += size
+              print('Function bytes:', sum(sizes.values()))
+              print('Largest directories:', directories.most_common(15))
+              print('Largest files:', sorted(sizes.items(), key=lambda item: item[1], reverse=True)[:15])
+          PY
           python football-analytics/scripts/public_release.py check-output --root "$RUNNER_TEMP/public-release/football-analytics" --output "$RUNNER_TEMP/public-release/.vercel/output" --report "$RUNNER_TEMP/function-budget.json"
       - name: Save size receipt only
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
