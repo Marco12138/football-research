@@ -112,7 +112,9 @@ def test_empty_output_and_static_injection_denied(tmp_path):
     output = tmp_path / "output"
     with pytest.raises(ValueError, match="No built functions"):
         release.check_output(output, root)
-    (output / "functions/api/index.func").mkdir(parents=True)
+    function = output / "functions/api/index.func"
+    (function / "api").mkdir(parents=True)
+    (function / "api/index.py").write_bytes((root / "api/index.py").read_bytes())
     (output / "static").mkdir()
     (output / "static/private.json").write_text("private")
     with pytest.raises(ValueError, match="Unapproved public asset"):
@@ -125,3 +127,16 @@ def test_frozen_repository_manifest_and_rules():
     assert len(manifest["files"]) > 1000
     assert all(release.safe_path(name) for name in manifest["files"])
     assert "outputs/pff_local_audit" not in "\n".join(manifest["files"])
+
+
+def test_live_receipt_checks_size_and_exact_manifest(tmp_path, monkeypatch):
+    root = fixture_app(tmp_path)
+    receipt = {"status": "passed", "function_bytes": 123,
+               "manifest_sha256": release.digest((root / release.MANIFEST).read_bytes())}
+    monkeypatch.setattr(release.subprocess, "check_output", lambda args: json.dumps(receipt).encode())
+    assert release.check_live("https://football-research-test.vercel.app", "vercel", root)["function_bytes"] == 123
+    receipt["function_bytes"] = release.FUNCTION_LIMIT + 1
+    with pytest.raises(ValueError, match="does not pass"):
+        release.check_live("https://football-research-test.vercel.app", "vercel", root)
+    with pytest.raises(ValueError, match="exact"):
+        release.check_live("https://unrelated.example", "vercel", root)

@@ -340,6 +340,20 @@ def health() -> dict[str, object]:
     }
 
 
+@app.get("/api/football/release-status")
+def release_status():
+    """Expose aggregate publication checks, never local paths or record contents."""
+    if not settings.serverless:
+        raise HTTPException(404, "Release verification is serverless-only")
+    from .release_audit import audit_release
+    try:
+        result = audit_release(settings.project_root)
+    except (OSError, ValueError, KeyError):
+        raise HTTPException(503, "Release inventory unavailable") from None
+    return JSONResponse(result, status_code=200 if result["status"] == "passed" else 503,
+                        headers={"Cache-Control": "no-store"})
+
+
 @app.get("/api/football/deployment-capabilities")
 def deployment_capabilities() -> dict[str, object]:
     """Expose honest runtime and persistence capabilities to clients."""

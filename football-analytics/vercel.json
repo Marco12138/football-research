@@ -6,7 +6,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 300,
-      "includeFiles": "{frontend/**,vercel_frontend/data/**,cloud_seed/**,data/processed/**,outputs/**}",
+      "includeFiles": "{frontend/**,vercel_frontend/data/**,cloud_seed/**,data/processed/**,outputs/**,release/public-manifest.json}",
       "excludeFiles": "{public/**,var/**,frontend/static/vendor/**,release/**,scripts/**,tests/**,docs/**}"
     }
   },

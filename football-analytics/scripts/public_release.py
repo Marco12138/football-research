@@ -9,6 +9,7 @@ from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "release/public-manifest.json"
@@ -158,23 +159,40 @@ def check_output(output: Path, root: Path) -> dict:
     results = []
     for function in functions:
         total, by_dir = 0, Counter()
+        seen = set()
         for path in sorted(function.rglob("*")):
+            if path.is_symlink() and not path.resolve().is_relative_to(function.resolve()):
+                raise ValueError("External symlink in built function")
             if not path.is_file():
                 continue
             name = path.relative_to(function).as_posix()
             # Vendor libraries and Vercel runtime shims are separately counted.
             if name.startswith(("outputs/", "data/", "cloud_seed/", "frontend/", "backend/", "analytics/", "vercel_frontend/", "api/")):
-                if name not in manifest["files"]:
+                source_name = name
+                if name.endswith(".pyc"):
+                    source = (path.parent.parent / (path.name.split(".")[0] + ".py")
+                              if path.parent.name == "__pycache__" else path.with_suffix(".py"))
+                    source_name = source.relative_to(function).as_posix()
+                if source_name not in manifest["files"]:
                     raise ValueError(f"Unapproved application file in function: {name}")
-                if digest(path.read_bytes()) != manifest["files"][name]:
+                if not name.endswith(".pyc") and digest(path.read_bytes()) != manifest["files"][source_name]:
                     raise ValueError(f"Built application file changed: {name}")
-            if name.startswith(("var/", "docs/", "tests/", "release/", "scripts/")) or "pff_local_audit" in path.parts:
+                seen.add(source_name)
+            if name == MANIFEST and path.read_bytes() != (root / MANIFEST).read_bytes():
+                raise ValueError("Built release inventory differs")
+            if (name.startswith(("var/", "docs/", "tests/", "scripts/"))
+                    or (name.startswith("release/") and name != MANIFEST)
+                    or name.startswith(".env") or "pff_local_audit" in path.parts):
                 raise ValueError(f"Private or non-runtime file in function: {name}")
             size = path.stat().st_size
             total += size
             by_dir[name.split("/")[0]] += size
         if total > FUNCTION_LIMIT:
             raise ValueError(f"Function {function.name} exceeds budget: {total} > {FUNCTION_LIMIT} bytes")
+        required = {n for n in manifest["files"] if n.split("/")[0] in
+                    {"outputs", "data", "cloud_seed", "frontend", "backend", "analytics", "vercel_frontend", "api"}}
+        if required - seen:
+            raise ValueError(f"Missing {len(required - seen)} approved application files in function")
         results.append({"function": function.relative_to(output).as_posix(), "bytes": total,
                         "limit_bytes": FUNCTION_LIMIT, "headroom_bytes": FUNCTION_LIMIT - total,
                         "largest_directories": dict(by_dir.most_common(12))})
@@ -192,6 +210,24 @@ def check_output(output: Path, root: Path) -> dict:
             "measurement": "uncompressed_function_file_bytes_including_dependencies"}
 
 
+def check_live(url: str, vercel: str, root: Path) -> dict:
+    """Verify the protected Linux candidate via existing CLI login before promotion."""
+    parsed = urlsplit(url)
+    if (parsed.scheme != "https" or parsed.username or parsed.password or parsed.query
+            or parsed.fragment or parsed.path not in {"", "/"}
+            or not parsed.hostname or not parsed.hostname.startswith("football-research-")
+            or not parsed.hostname.endswith(".vercel.app")):
+        raise ValueError("Use the exact football-research HTTPS candidate origin")
+    body = subprocess.check_output([vercel, "curl", url.rstrip("/") + "/api/football/release-status",
+        "--scope", "marco12138s-projects", "--", "-fsS", "--max-time", "120"])
+    result = json.loads(body)
+    if (result.get("status") != "passed" or result.get("manifest_sha256") != digest((root / MANIFEST).read_bytes())
+            or not isinstance(result.get("function_bytes"), int)
+            or not 0 < result["function_bytes"] <= FUNCTION_LIMIT):
+        raise ValueError("Candidate runtime receipt or inventory does not pass")
+    return {**result, "candidate_origin": url.rstrip("/"), "verified_by": "authenticated_read_only_runtime_audit"}
+
+
 def write_rules(root: Path) -> None:
     names = allowed_names(load_manifest(root))
     (root / ".vercelignore").write_text(ignore_rules(names))
@@ -200,13 +236,15 @@ def write_rules(root: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("verify", "stage", "rules", "init-build", "check-output"))
+    parser.add_argument("command", choices=("verify", "stage", "rules", "init-build", "check-output", "check-live"))
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--repo", type=Path, default=ROOT.parent)
     parser.add_argument("--ref", default="HEAD")
     parser.add_argument("--destination", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--report", type=Path)
+    parser.add_argument("--url")
+    parser.add_argument("--vercel", default="vercel")
     args = parser.parse_args()
     if args.command == "stage":
         if args.destination is None:
@@ -219,6 +257,10 @@ def main() -> None:
     elif args.command == "rules":
         write_rules(args.root)
         result = verify(args.root, check_root_ignore=True)
+    elif args.command == "check-live":
+        if not args.url:
+            parser.error("check-live requires --url")
+        result = check_live(args.url, args.vercel, args.root)
     elif args.command == "check-output":
         if args.output is None:
             parser.error("check-output requires --output")
