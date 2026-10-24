@@ -18,6 +18,7 @@ def fixture_app(tmp_path):
     (root / "release").mkdir()
     (root / "scripts").mkdir()
     (root / "scripts/public_release.py").write_text("# fixture\n")
+    (root / ".python-version").write_text("3.12\n")
     (root / "vercel.json").write_text(json.dumps({"git": {"deploymentEnabled": False}}))
     (root / "api").mkdir()
     (root / "api/index.py").write_text("app = None\n")

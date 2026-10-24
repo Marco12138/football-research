@@ -30,8 +30,8 @@ jobs:
           python-version: '3.12'
       - name: Install gate tests and pinned builder
         run: |
-          python -m pip install pytest==8.4.2
-          npm install --global vercel@65.0.0
+          python -m pip install pytest==8.4.2 uv==0.13.5
+          npm install --global vercel@65.1.0
       - name: Test whitelist and budgets
         working-directory: football-analytics
         run: python -m pytest tests/test_public_release.py -q --confcutdir=tests

@@ -43,9 +43,12 @@ public result merely to pass a budget; investigate and document any required cha
 
 ## Deployment sequence
 
-Direct Git auto-deployment is disabled in versioned Vercel configuration. A push
-now runs the independent `Public release checks` workflow rather than publishing
-an unrestricted repository. The workflow needs no production secrets and does not
+Direct Git auto-deployment is disabled in versioned Vercel configuration. The
+`Public release checks` workflow is supplied as `.github/public-release-checks.yml.example`.
+It is NOT active: the current GitHub OAuth grant lacks `workflow` permission.
+Activating it requires explicit user authorization or manual installation under
+`.github/workflows/`. No account permission is expanded automatically.
+The prepared workflow needs no production secrets and does not
 publish data or deploy a website; it exports the same manifest, builds on Linux,
 checks actual function bytes, and saves only a small size receipt.
 
@@ -62,11 +65,14 @@ vercel deploy --prebuilt --prod --skip-domain --scope marco12138s-projects
 vercel promote DEPLOYMENT_URL --scope marco12138s-projects
 ```
 
-Use fixed Vercel CLI `65.0.0`. Project IDs are public metadata; credentials remain
+Use fixed Vercel CLI `65.1.0` and Python `3.12`, matching the verified Linux build.
+Project IDs are public metadata; credentials remain
 in the existing CLI login or protected environment, never in the manifest, command
 arguments or committed files. Runtime environment variables stay on Vercel.
 On macOS verify target architecture before deploying any prebuilt native dependency;
-Linux CI is the authoritative cross-platform size check.
+Linux is authoritative; a macOS build with incompatible native wheels must not be
+deployed. Until workflow activation, run the gates manually and validate the exact
+Linux candidate before promotion. A prepared workflow is not a passed CI run.
 
 ## Verification and rollback
 

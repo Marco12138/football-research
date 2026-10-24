@@ -12,7 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "release/public-manifest.json"
-CONTROLS = (MANIFEST, "scripts/public_release.py", "vercel.json", ".vercelignore")
+CONTROLS = (MANIFEST, "scripts/public_release.py", "vercel.json", ".vercelignore", ".python-version")
 SOURCE_LIMIT = 210_000_000
 FUNCTION_LIMIT = 220_000_000
 STATIC_LIMIT = 30_000_000
