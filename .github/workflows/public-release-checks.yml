@@ -45,6 +45,8 @@ jobs:
           # Use the actual Linux libc for this CI-only build. Standalone defaults
           # to manylinux_2_17 and force-bundles modern wheels unnecessarily.
           VERCEL_BUILD_IMAGE: ubuntu-ci-audit
+          # Match the production bytecode-first dependency packing strategy.
+          VERCEL_PYTHON_COMPILEALL: '1'
         run: |
           sudo mkdir -p /uv/python/bin
           sudo ln -s "$(command -v python3.12)" /uv/python/bin/python3.12

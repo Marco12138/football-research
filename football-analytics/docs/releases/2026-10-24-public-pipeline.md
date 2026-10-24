@@ -94,6 +94,13 @@ path. This is not Vercel's Amazon Linux image and CI output must not be deployed
 Production is always built remotely and its exact immutable function is checked
 again. No account credentials or production environment files enter CI.
 
+The CI build also sets `VERCEL_PYTHON_COMPILEALL=1`, matching the tested remote
+candidate's bytecode-first packing. Without it, builder 28 fills whole packages
+up to its 225 MiB knapsack ceiling, exceeding this project's stricter 222 MiB
+gate. This setting changes packing, not model calculations or source inventory;
+the budget is not relaxed. Directory and file size diagnostics are emitted before
+the gate so future packing differences remain visible.
+
 ## Lossless replay packaging
 
 Only previously approved public Metrica defensive replay JSON files are packaged

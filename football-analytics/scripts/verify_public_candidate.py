@@ -40,7 +40,12 @@ def main():
                         "e352ad30-2657-4b45-bce0-1a29d8ff49fb"):
         get(f"/analyses/{analysis_id}?lang=zh-CN")
         metadata = json.loads(get(f"/api/football/analyses/{analysis_id}/defensive-interaction/manifest"))
-        assert metadata
+        assert metadata["frame_count"] > 0
+        first_chunk = metadata["chunks"][0]
+        assert first_chunk["url"].startswith(f"/api/football/analyses/{analysis_id}/defensive-interaction/chunks/")
+        replay = json.loads(get(first_chunk["url"]))
+        assert len(replay["frames"]) == first_chunk["frame_count"]
+        assert all(frame["players"] for frame in replay["frames"])
     get("/api/football/research/pff-local", 404)
     catalog = json.loads(get("/api/football/research/pressing-lab"))
     assert catalog["publication"]["review_storage"] == "not_published"
