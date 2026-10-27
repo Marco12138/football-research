@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}PFF · {{ '无球互动' if lang == 'zh-CN' else 'Off-ball interaction' }}{% endblock %}
-{% block head %}<link rel="stylesheet" href="/static/css/pff-local.css?v=20261022-cadence-v1">{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/pff-local.css?v=20261025-scopes-v1">{% endblock %}
 {% block content %}
 {% set zh = lang == 'zh-CN' %}
 <div class="pff-workspace" data-user-content>
@@ -12,29 +12,81 @@
     <label>{{ '网络中心' if zh else 'Network centre' }}<select id="pff-centre"><option value="carrier">{{ '固定近球代理' if zh else 'Fixed near-ball proxy' }}</option><option value="offball">{{ '固定无球队友' if zh else 'Fixed off-ball teammate' }}</option></select></label>
     <label>{{ '坐标' if zh else 'Coordinates' }}<select id="pff-layer"><option value="raw">{{ '供应商原始列' if zh else 'Provider raw' }}</option><option value="smooth">{{ '供应商平滑列' if zh else 'Provider smoothed' }}</option></select></label>
     <label>{{ '画面' if zh else 'View' }}<select id="pff-scope"><option value="full" selected>{{ '完整球场' if zh else 'Full pitch' }}</option><option value="local">{{ '局部对位' if zh else 'Local pair' }}</option></select></label>
+    <label>{{ '桥与网络作用域' if zh else 'Bridge & graph scope' }}<select id="pff-bridge-scope"><option value="full" selected>{{ '完整可用队友图' if zh else 'Full eligible teammates' }}</option><option value="local">{{ '两跳局部图' if zh else 'Two-hop subgraph' }}</option></select></label>
   </div>
   <div class="pff-options"><label><input type="checkbox" id="pff-estimated">{{ '将估计位置纳入网络对照' if zh else 'Include estimated positions in comparison' }}</label><label><input type="checkbox" id="pff-trails" checked>{{ '历史轨迹' if zh else 'Past trails' }}</label><label><input type="checkbox" id="pff-network" checked>{{ '接应连接' if zh else 'Passing connections' }}</label><span id="pff-mode"></span></div>
+  <section class="pff-space-tools" aria-label="{{ '候选接应空间诊断' if zh else 'Candidate receiving-space diagnostics' }}">
+    <div class="pff-space-heading"><h2>{{ '候选接应空间' if zh else 'Candidate receiving space' }}</h2><span>{{ '本地探索 · 无综合评分' if zh else 'Local exploration · no combined score' }}</span></div>
+    <div class="pff-space-controls">
+      <fieldset><legend class="sr-only">{{ '空间图层' if zh else 'Space layer' }}</legend>
+        <label><input type="radio" name="space-layer" value="clearance" checked>{{ '净空' if zh else 'Clearance' }}</label>
+        <label><input type="radio" name="space-layer" value="arrival">{{ '名义可达性' if zh else 'Nominal arrival' }}</label>
+        <label><input type="radio" name="space-layer" value="support">{{ '数据支持' if zh else 'Data support' }}</label>
+        <label><input type="radio" name="space-layer" value="off">{{ '关闭底图' if zh else 'No field' }}</label>
+      </fieldset>
+      <label><input type="checkbox" id="pff-space-cut">{{ '最小割（实验）' if zh else 'Minimum cut (experimental)' }}</label>
+    </div>
+    <div id="pff-space-legend" class="pff-space-legend"></div>
+    <p id="pff-space-status" role="status"></p>
+  </section>
   <div class="pff-main">
     <section class="pff-pitch-section" aria-label="{{ '原生轨迹回放' if zh else 'Native trajectory replay' }}">
       <div class="pff-canvas-wrap"><canvas id="pff-pitch" width="1100" height="760" aria-label="{{ '固定三人轨迹、接应网络与线路距离' if zh else 'Fixed identities, passing network and lane distances' }}"></canvas><span id="pff-loading" role="status">{{ '正在读取本地片段…' if zh else 'Loading local excerpt…' }}</span></div>
-      <div class="pff-legend"><span class="pff-key carrier">{{ '近球代理' if zh else 'Near-ball proxy' }}</span><span class="pff-key offball">{{ '无球队友' if zh else 'Off-ball teammate' }}</span><span class="pff-key defender">{{ '邻近对手' if zh else 'Nearby opponent' }}</span><span class="pff-key bridge">{{ '局部桥' if zh else 'Local bridge' }}</span><span>{{ '实心：可见 / 空心：估计' if zh else 'Filled: visible / hollow: estimated' }}</span></div>
+      <div class="pff-legend"><span class="pff-key carrier">{{ '近球代理' if zh else 'Near-ball proxy' }}</span><span class="pff-key offball">{{ '无球队友' if zh else 'Off-ball teammate' }}</span><span class="pff-key defender">{{ '邻近对手' if zh else 'Nearby opponent' }}</span><span class="pff-key bridge">{{ '完整图桥' if zh else 'Full-graph bridge' }}</span><span class="pff-key local-only">{{ '仅局部为桥' if zh else 'Local-only bridge' }}</span><span class="pff-key actual-pair">{{ '事件传球对儿（前帧连线）' if zh else 'Event pair (pre-pass segment)' }}</span><span>{{ '实心：可见 / 空心：估计' if zh else 'Filled: visible / hollow: estimated' }}</span></div>
+      <p id="pff-bridge-note" class="pff-bridge-note"></p>
       <div class="pff-player"><button id="pff-prev" type="button" title="{{ '上一原生帧' if zh else 'Previous native frame' }}" aria-label="{{ '上一原生帧' if zh else 'Previous native frame' }}">‹</button><button id="pff-play" type="button" title="{{ '播放 / 暂停' if zh else 'Play / pause' }}" aria-label="{{ '播放 / 暂停' if zh else 'Play / pause' }}">▶</button><button id="pff-next" type="button" title="{{ '下一原生帧' if zh else 'Next native frame' }}" aria-label="{{ '下一原生帧' if zh else 'Next native frame' }}">›</button><select id="pff-speed" aria-label="{{ '播放速度' if zh else 'Playback speed' }}"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option><option value="2">2×</option></select><output id="pff-time"></output></div>
       <input id="pff-timeline" type="range" min="0" max="148" value="0" aria-label="{{ '原生帧时间轴' if zh else 'Native frame timeline' }}">
       <div class="pff-jumps"><button id="pff-start" type="button">{{ '片段起点' if zh else 'Excerpt start' }}</button><button id="pff-origin" type="button">{{ '身份固定点' if zh else 'Role-selection time' }}</button><button id="pff-event" type="button">{{ '实际传球时刻' if zh else 'Observed pass time' }}</button><button id="pff-warning" type="button" hidden>{{ '首个数据疑点' if zh else 'First data concern' }}</button></div>
+      <section class="pff-pass-audit" aria-label="{{ '实际传球核对' if zh else 'Observed pass comparison' }}">
+        <h2>{{ '实际传球与接应图' if zh else 'Observed pass & receiving graph' }}</h2>
+        <div id="pff-pass-summary"></div><button id="pff-pass-jump" type="button" disabled>{{ '传球前对照帧' if zh else 'Pre-pass comparison frame' }}</button>
+        <div id="pff-pass-lanes"></div>
+        <div class="pff-dynamic-table"><table><thead><tr><th>{{ '半径' if zh else 'Radius' }}</th><th>{{ '传球对儿有边' if zh else 'Pair edge' }}</th><th>{{ '全图桥' if zh else 'Full bridge' }}</th><th>{{ '两跳桥' if zh else 'Two-hop bridge' }}</th><th>{{ '去掉直连后的图上绕行' if zh else 'Graph bypass without the direct edge' }}</th></tr></thead><tbody id="pff-pass-radii"></tbody></table></div>
+        <p>{{ '橙线仅在固定传球前帧显示事件对儿的坐标连接，不是球的飞行轨迹。虚线仍是固定无球队友的假设线路；邻近不等于封堵，事件结果不证明防守因果。原始与平滑、可见与估计分别保留。人工评价：待复核。' if zh else 'The orange segment links the event pair at the fixed pre-pass frame, not ball flight. The dashed line remains the fixed off-ball hypothetical lane. Proximity is not a block; outcome does not prove defensive causality. Raw/smoothed and visible/estimated distinctions remain. Human review: pending.' }}</p>
+      </section>
+      <section class="pff-dynamic" aria-label="{{ '动态结构诊断' if zh else 'Dynamic structure diagnostics' }}">
+        <h2>{{ '这一秒，接应结构怎样变化' if zh else 'How receiving structure changed over this second' }}</h2>
+        <p id="pff-dynamic-status" role="status"></p>
+        <label class="pff-dynamic-option"><input id="pff-dynamic-ghost" type="checkbox" checked>{{ '虚圈：对照起点位置' if zh else 'Dashed circles: reference positions' }}</label>
+        <div class="pff-dynamic-grid">
+          <div><h3>{{ '记录坐标位移' if zh else 'Recorded displacement' }}</h3><div id="pff-dynamic-movement"></div></div>
+          <div><h3>{{ '假设接应线净空' if zh else 'Hypothetical lane clearance' }}</h3><div id="pff-dynamic-lane"></div></div>
+          <div><h3>{{ '可见性与数据质量' if zh else 'Visibility & data quality' }}</h3><div id="pff-dynamic-membership"></div></div>
+        </div>
+        <div class="pff-dynamic-table"><table><thead><tr><th>{{ '半径' if zh else 'Radius' }}</th><th>{{ '直接／第二层' if zh else 'Direct / second' }}</th><th>{{ '全图桥／两跳桥' if zh else 'Full / two-hop bridges' }}</th><th>{{ '完整显示集合增／减边' if zh else 'Full displayed edges + / −' }}</th><th>{{ '完整共同集合增／减边' if zh else 'Full common edges + / −' }}</th></tr></thead><tbody id="pff-dynamic-radii"></tbody></table></div>
+        <p id="pff-dynamic-radius-note"></p><div id="pff-dynamic-edges"></div>
+        <div id="pff-dynamic-jumps" class="pff-jumps"></div>
+        <details><summary>{{ '对照定义与边界' if zh else 'Comparison definition & boundaries' }}</summary>
+          <p>{{ '对照为一秒前或身份固定点之后首帧，显示实际间隔。共同集合要求区间内身份、来源和质量持续有效；C(t,D)=min d∈D distance(d(t), 球到固定无球队友的线段)。共同集合变化=C(t,D共同)−C(a,D共同)，不等于显示集合变化的因果分解。缺球、源状态切换或质量疑点时不补造对照。' if zh else 'Reference: one second earlier, bounded by the first post-role-selection frame; actual duration is reported. Common identities retain source and quality throughout. C(t,D)=min d∈D distance(d(t), ball-to-fixed-off-ball-player segment). C(t,Dcommon)−C(a,Dcommon) is not a causal decomposition of displayed changes. Missing ball, changed source or quality concerns withhold comparisons.' }}</p>
+          <p>{{ '虚圈只是过去的位置，不能证明连续路径。15／20米同帧差异来自规则；桥也依赖两跳范围。原始坐标更新不等于已确认真实跑动，平滑列不作为独立真值。邻近不等于封堵，图上可达不等于实际可传；不判断最佳传球。' if zh else 'Dashed circles are past positions, not proof of continuous paths. Same-frame15/20m differences come from the rule; bridges also depend on two-hop scope. Raw updates are not verified physical motion; smoothed data are not independent truth. Proximity is not a block and graph reachability is not pass feasibility; no best-pass judgement.' }}</p>
+        </details>
+      </section>
       <div id="pff-quality" role="status"></div>
       <div id="pff-cadence" class="pff-cadence" aria-label="{{ '坐标更新诊断' if zh else 'Coordinate update diagnostics' }}"></div>
     </section>
     <aside class="pff-readings">
+      <h2>{{ '空间读数' if zh else 'Space readings' }}</h2>
+      <p class="pff-space-boundary">{{ '网格是候选位置，不是推荐落点。阴影纹理表示附近有供应商估计位置，未知对手可能缩小净空。' if zh else 'Cells are candidate positions, not recommended targets. Hatching marks nearby provider estimates; unseen opponents can reduce clearance.' }}</p>
+      <dl id="pff-space-reading" class="pff-space-reading"></dl>
+      <p id="pff-cut-reading"></p>
+      <details class="pff-space-formulas"><summary>{{ '空间图公式与假设' if zh else 'Space formulas & assumptions' }}</summary>
+        <p>C(z) = min<sub>d∈D</sub> ‖z − d‖，{{ '单位米；D默认只含质量合格的可见对手。' if zh else 'metres; D defaults to quality-eligible visible opponents.' }}</p>
+        <p>T(z) = min<sub>p∈A</sub> (0.4 + ‖z − p‖ / 6)，{{ '单位秒；A不含固定近球代理。0.4秒、6米/秒是未标定的统一假设，不使用真实朝向或当前速度，不等于球能传到。' if zh else 'seconds; A excludes the fixed near-ball proxy. The0.4s and6m/s assumptions are uncalibrated, ignore actual direction/current velocity and do not establish pass feasibility.' }}</p>
+        <p>{{ '数据支持只说明最近已列出对手的位置来源，不是摄像机视野、置信概率或全员真值。带估计的对照同样可能有未知球员。' if zh else 'Support describes the nearest listed opponent’s provenance, not camera coverage, a confidence probability or complete ground truth. Estimates do not remove missing-data risk.' }}</p>
+        <p>cut = arg min<sub>s∈S,t∉S</sub> Σ<sub>uv∈δ(S)</sub> c<sub>uv</sub>;<br>c<sub>uv</sub> = 0.001 + ℓ<sub>uv</sub> min(C(u), C(v), 10).</p>
+        <p>{{ '四邻接网格；s为当前球格，t为对方球门口网格。ℓ为共边长度。容量单位平方米，仅为人造几何量；网格目标间隔3米。围住球／球门的端点退化保留，割不等于真实防线、封堵或最佳传球。' if zh else 'Four-neighbour grid; s is the ball cell, t the opponent goal-mouth cells. ℓ is shared-face length. Capacity is an artificial geometric quantity in m², nominal grid spacing3m. Terminal-local cuts are retained; a cut is not a defensive line, successful block or optimal pass.' }}</p>
+        <p>{{ 'B的“四场／3,352次传球”实验：未核实。未找到可对应的脚本与逐例结果，本页不是该实验复现。新图只用原始坐标；切换平滑列时暂停新图层。' if zh else 'B’s four-match/3,352-pass experiment: unverified. No matching executable and per-pass results located; this is not its replication. New maps use raw coordinates only and are withheld in the smoothed view.' }}</p>
+      </details>
       <h2 id="pff-match"></h2><p id="pff-event-note"></p><div id="pff-roles"></div>
       <h3>{{ '当前关系' if zh else 'Current relationships' }}</h3><dl id="pff-metrics"></dl>
       <h3>{{ '连接变化' if zh else 'Connection changes' }}</h3><p id="pff-change"></p><ul id="pff-edge-changes"></ul><ul id="pff-bridges"></ul>
-      <p class="pff-boundary">{{ '虚线：球到固定无球队友的假设接应线，不是实际传球线路。邻近不等于封堵，图上可达不等于实际可传。桥只属于当前局部图；缺失球员可能改变结论。' if zh else 'Dashed line: hypothetical ball-to-off-ball connection, not the actual pass. Proximity is not a block; graph reachability is not pass feasibility. Bridges belong only to this local graph; missing players may change the result.' }}</p>
+      <p class="pff-boundary">{{ '虚线是假设接应线，不是实际球路。完整图包含全部当前合格队友，不代表11人真值；两跳图只是其子图。仅局部为桥意味着全图仍有绕行。邻近不等于封堵，图上可达不等于实际可传。' if zh else 'The dashed lane is hypothetical, not ball flight. Full means all currently eligible teammates, not11 observed players; the two-hop graph is a subgraph. Local-only bridges have full-graph bypasses. Proximity is not a block; graph reachability is not pass feasibility.' }}</p>
     </aside>
   </div>
   <section class="pff-trends"><h2>{{ '沿原生时间观察距离变化' if zh else 'Distances over native time' }}</h2><div class="pff-trend-legend"><span class="offball">{{ '蓝：无球队友—固定对手距离' if zh else 'Blue: off-ball player to fixed opponent' }}</span><span class="defender">{{ '红：固定对手—接应线段距离' if zh else 'Red: fixed opponent to receiving segment' }}</span><span>{{ '单位 m · 缺测与跳变断线' if zh else 'Metres · gaps and jumps break lines' }}</span></div><canvas id="pff-trend" width="1200" height="230" aria-label="{{ '两种距离随时间的变化' if zh else 'Two distances over time' }}"></canvas></section>
   <details class="pff-method"><summary>{{ '定义、公式与数据边界' if zh else 'Definitions, formulas & data boundaries' }}</summary>
     <p>{{ '全场视图保持供应商米制坐标、原点和方向，显示两个球门及完整边界。场地长宽来自元数据，禁区、球门、中圈、罚球点和角球弧为常规尺寸示意，不是实测标线。全场画面不代表全员坐标均为观测；估计位置仍为空心点。' if zh else 'Full-pitch view preserves provider metre coordinates, origin and orientation. Pitch length and width come from metadata; goals, areas, circle, spots and corner arcs use conventional schematic dimensions, not surveyed markings. A full pitch does not imply complete observed tracking; estimates remain hollow.' }}</p>
-    <p>{{ '边：0 < 两名队友的距离 ≤ R；R=15 或20米。直接接应为距中心一条边，第二层为两条边。桥：移除后使当前局部图断开的边。局部连通半径：当前节点集最小生成树的最长边，不是全队指标。' if zh else 'Edges: 0 < teammate distance ≤ R, with R=15 or20m. Direct connections are one hop; second-layer connections two hops. Removing a bridge disconnects this local graph. Local connectivity radius is the longest Euclidean MST edge on its current nodes, not a full-team metric.' }}</p>
+    <p>{{ '边：0 < 两名队友的距离 ≤ R；R=15或20米。主桥口径为完整可用队友图 G，保留两跳诱导子图 L 对照。桥：删边后该图连通分量数增加；B局部独有=Bridges(L)−Bridges(G)。完整图桥的计数包含两跳外的桥，不将完整可用误称全员观测。旧局部字段与冻结结果保留。' if zh else 'Edges:0 < teammate distance ≤ R, R=15 or20m. Primary bridge scope is the full eligible graph G, compared with its two-hop induced subgraph L. A bridge increases component count when removed; local-only=Bridges(L)−Bridges(G). Full counts include bridges outside two hops and do not imply complete observed tracking. Legacy local fields and frozen results are retained.' }}</p>
     <p><code>u = clip(((d − b) · (r − b)) / ||r − b||², 0, 1); c = ||d − b − u(r − b)||</code></p>
     <p>{{ 'b为球、r为固定无球队友、d为对手；线路是假设接应线，不是实际球路。端点贴近与线段内部邻近单独显示；本页不按邻近距离删边。' if zh else 'b is the ball, r the fixed off-ball teammate, d an opponent. This is a hypothetical receiving line, not the actual ball path. Endpoint proximity is separated from interior proximity; no edge is deleted because of an opponent.' }}</p>
     <p>{{ '原生行间隔不等于坐标更新间隔。连续3个历史更新周期与当前周期一致时，用上次不同XY更新至今的间隔计算位移率；否则保留逐行增量疑点。重复XY可能是保持帧，也可能是真实静止，不自动确认。12m/s仅是球员疑点阈值，不是真实速度证明。' if zh else 'Record cadence is not coordinate-update cadence. After three consistent past update cycles, use the elapsed time since the previous coordinate update; otherwise retain the record-increment suspicion. Repeated XY may be held output or actual stillness. The12m/s player threshold is a diagnostic, not a measured-speed claim.' }}</p>
@@ -44,4 +96,4 @@
   </details>
 </div>
 {% endblock %}
-{% block scripts %}<script type="module" src="/static/js/pff-local.js?v=20261022-cadence-v1"></script>{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/pff-local.js?v=20261025-scopes-v1"></script>{% endblock %}

@@ -241,6 +241,7 @@ def reception_network(request: Request, run_id: str, case_id: str, judgment_id: 
                       start: int = Query(0, ge=0), limit: int = Query(25, ge=1, le=25)) -> Response:
     """Serve receipt-bound two-hop geometry; public access uses immutable machine records."""
     from football_analytics import reception_network as network
+    from football_analytics import bridge_scope
     record, case = locked_record(request, run_id, case_id, judgment_id)
     if not request.app.state.settings.serverless and not (record_root(request)/f"{judgment_id}.revealed.json").exists():
         raise HTTPException(409, "Reveal observations before loading the reception network")
@@ -250,7 +251,7 @@ def reception_network(request: Request, run_id: str, case_id: str, judgment_id: 
         raise HTTPException(422, str(exc)) from exc
     revision = passing_structure.digest({"source": record["source_sha256"], "judgment": judgment_id,
         "code": {m.__name__: hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest()
-                 for m in (network, passing_structure, pressing_dynamics)}})
+                 for m in (network, bridge_scope, passing_structure, pressing_dynamics)}})
     return cached_json(request, chunk | {"case_id": case_id, "run_id": run_id, "data_revision": revision})
 
 

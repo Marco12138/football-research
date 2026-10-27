@@ -1,5 +1,8 @@
 /* Local-only native replay. Presentation never alters observation coordinates. */
 import {pitchViewport, drawPitchMarkings} from './pff-pitch-layout.mjs';
+import {SpaceOverlay} from './pff-space.mjs';
+import {DynamicStructure} from './pff-dynamics.mjs';
+import {PassAudit} from './pff-pass-audit.mjs';
 (() => {
   'use strict';
   const $ = id => document.getElementById(`pff-${id}`);
@@ -19,6 +22,9 @@ import {pitchViewport, drawPitchMarkings} from './pff-pitch-layout.mjs';
   const short = id => {if(id==='__ball__')return T('球','Ball');const p=player(id);return p ? `#${p.shirt}` : id;};
   const visibleLabel = v => v==='VISIBLE' ? T('可见','Visible') : v==='ESTIMATED' ? T('估计','Estimated') : T('缺失／未知','Missing / unknown');
   const causeLabel = value => ({visibility_or_identity_change:T('可见性／身份变化','Visibility / identity'),data_quality_change:T('数据质量暂缓／恢复','Quality gating / recovery'),distance_threshold_crossing:T('连接距离越过阈值','Radius crossing'),two_hop_scope_change:T('两跳范围改变','Two-hop scope')})[value]||value;
+  const space = new SpaceOverlay(()=>{if(replay)render();},T);
+  const dynamics = new DynamicStructure(T,i=>seek(i));
+  const passAudit = new PassAudit(T,i=>seek(i));
 
   async function read(url) {
     const response = await fetch(url, {cache:'no-store',credentials:'same-origin'});
@@ -39,6 +45,14 @@ import {pitchViewport, drawPitchMarkings} from './pff-pitch-layout.mjs';
     try {
       const data=await read(`${api}/cases/${encodeURIComponent($('case').value)}?${params}`);
       if(token!==generation)return;
+      const dynamicParams=new URLSearchParams({layer:params.get('layer'),centre:params.get('centre'),include_estimated:params.get('include_estimated')});
+      const diagnostic=await read(`${api}/cases/${encodeURIComponent($('case').value)}/dynamics?${dynamicParams}`).catch(()=>null);
+      if(token!==generation)return;
+      const passParams=new URLSearchParams({layer:params.get('layer'),include_estimated:params.get('include_estimated')});
+      const passData=await read(`${api}/cases/${encodeURIComponent($('case').value)}/pass-audit?${passParams}`).catch(()=>null);
+      if(token!==generation)return;
+      dynamics.set(diagnostic);
+      passAudit.set(passData);
       replay=data; index=oldTime===null ? closest(roles().origin_time) : closest(oldTime);
       const c=replay.case;
       $('match').textContent=`${c.metadata.teams.home.join('/')} — ${c.metadata.teams.away.join('/')}`;
@@ -83,6 +97,7 @@ import {pitchViewport, drawPitchMarkings} from './pff-pitch-layout.mjs';
     const view=pitchViewport(w,h,L,W,focus,$('scope').value);
     const {scale,x:X,y:Y}=view;
     const line=(a,b,stroke,width=1,dash=[])=>{ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(X(a[0]),Y(a[1]));ctx.lineTo(X(b[0]),Y(b[1]));ctx.stroke();ctx.setLineDash([]);};
+    space.draw(ctx,view);
     drawPitchMarkings(ctx,view,L,W);
     if($('scope').value==='full'){
       const starts=replay.case.metadata.home_team_start_left;
@@ -96,9 +111,11 @@ import {pitchViewport, drawPitchMarkings} from './pff-pitch-layout.mjs';
     }
     const centre=player(roles()[replay.parameters.centre_role]);
     if(centre&&$('network').checked){ctx.setLineDash([5,6]);ctx.strokeStyle='#8ca79c';ctx.beginPath();ctx.arc(X(centre.x),Y(centre.y),replay.parameters.radius_m*scale,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);}
-    if($('network').checked&&f.graph)for(const e of f.graph.edges){
+    const fullScope=$('bridge-scope').value==='full';
+    if($('network').checked&&f.graph)for(const e of (fullScope?f.graph.full_edges:f.graph.edges)){
       const a=player(e.source),b=player(e.target);if(!a||!b)continue;
-      line(xy(a),xy(b),e.bridge?color.bridge:e.direct?'#5b91b5':'#a4b6b9',e.bridge?2.7:e.direct?1.7:1,e.uses_estimated?[3,5]:[]);
+      const bridge=fullScope?e.full_bridge:e.local_bridge;
+      line(xy(a),xy(b),e.local_only_bridge?'#8c4e8e':bridge?color.bridge:e.direct?'#5b91b5':'#a4b6b9',bridge?2.7:e.direct?1.7:1,e.uses_estimated?[3,5]:e.local_only_bridge?[6,3]:[]);
     }
     if($('trails').checked)for(const role of ['carrier','offball','defender']){
       for(let j=1;j<=index;j++){
@@ -108,6 +125,8 @@ import {pitchViewport, drawPitchMarkings} from './pff-pitch-layout.mjs';
       }
     }
     ctx.globalAlpha=1;
+    dynamics.draw(ctx,view);
+    passAudit.draw(ctx,view,index);
     if(f.lane){line(f.lane.start,f.lane.end,'#536e82',1.4,[5,5]);const d=f.lane.fixed_defender,p=player(roles().defender);
       if(d&&p){line(xy(p),d.projection,color.defender,1.8,[2,3]);ctx.fillStyle=color.defender;ctx.beginPath();ctx.arc(X(d.projection[0]),Y(d.projection[1]),3,0,Math.PI*2);ctx.fill();}}
     const used=[], pendingLabels=[];
@@ -120,6 +139,7 @@ import {pitchViewport, drawPitchMarkings} from './pff-pitch-layout.mjs';
       }
     }
     const depth=new Map((f.graph?.nodes||[]).map(p=>[p.id,p.depth]));
+    const fullIds=new Set((f.graph?.full_nodes||[]).map(p=>p.id));
     const ordered=[...f.players].sort((a,b)=>Number(Object.values(roles()).includes(a.id))-Number(Object.values(roles()).includes(b.id)));
     for(const p of ordered){
       const x=X(p.x),y=Y(p.y);if(x<0||x>w||y<0||y>h)continue;
@@ -128,9 +148,12 @@ import {pitchViewport, drawPitchMarkings} from './pff-pitch-layout.mjs';
       const visible=p.visibility==='VISIBLE';ctx.fillStyle=visible?tone:'#edf4f1';ctx.strokeStyle=tone;ctx.lineWidth=role?2:1.5;
       ctx.beginPath();if(p.team===replay.case.side)ctx.arc(x,y,r,0,Math.PI*2);else ctx.rect(x-r,y-r,r*2,r*2);ctx.fill();ctx.stroke();
       if(f.quality_excluded_ids?.includes(p.id)){ctx.strokeStyle='#b26d00';ctx.lineWidth=2;ctx.setLineDash([2,3]);ctx.beginPath();ctx.arc(x,y,r+5,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);}
+      const eventRole=index===passAudit.data?.pre_frame_index&&passAudit.data?.status==='ok'?(p.id===passAudit.data.receiver.id?T('事件接收者','event receiver'):p.id===passAudit.data.actor.id?T('传球者','passer'):null):null;
+      if(eventRole)pendingLabels.push({priority:-1,args:[`#${p.shirt} ${eventRole}`,x,y,'#c43f18']});
       if(role){ctx.strokeStyle=tone;ctx.globalAlpha=.23;ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
         pendingLabels.push({priority:0,args:[`#${p.shirt} ${role==='offball'?T('无球','off-ball'):role==='defender'?T('对手','opponent'):T('近球','proxy')}${visible?'':'*'}`,x,y,tone]});
       }else if(depth.has(p.id))pendingLabels.push({priority:2,args:[`#${p.shirt} · ${depth.get(p.id)}`,x,y,tone]});
+      else if($('bridge-scope').value==='full'&&fullIds.has(p.id))pendingLabels.push({priority:3,args:[`#${p.shirt}`,x,y,tone]});
     }
     const b=f.ball;if(b?.xy){ctx.fillStyle=b.visibility==='VISIBLE'?'#fff':'#edf4f1';ctx.strokeStyle='#202a2c';ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(X(b.xy[0]),Y(b.xy[1]),4,0,Math.PI*2);ctx.fill();ctx.stroke();pendingLabels.push({priority:1,args:[T('球','Ball'),X(b.xy[0]),Y(b.xy[1]),'#202a2c']});}
     pendingLabels.sort((a,b)=>a.priority-b.priority).forEach(item=>label(...item.args));
@@ -159,6 +182,7 @@ import {pitchViewport, drawPitchMarkings} from './pff-pitch-layout.mjs';
 
   function render() {
     if(!replay)return;
+    space.prepare(replay,index);
     const f=frame(),g=f.graph;
     $('timeline').value=index;
     $('time').textContent=`${T('事件','Event')} ${fmt(f.time-replay.case.event_time,3)} s · ${index+1}/${replay.frame_count} · ${T('比赛','Match')} ${fmt(f.clock,3)} s`;
@@ -175,7 +199,7 @@ import {pitchViewport, drawPitchMarkings} from './pff-pitch-layout.mjs';
       [T('最近对手—线路','Nearest opponent to lane'),metres(nearest?.distance_m)],
       [T('近球代理—球','Proxy to ball'),metres(f.carrier_ball_distance_m)],
       [T('直接 / 第二层','Direct / second layer'),g?`${g.direct_count} / ${g.second_count}`:'—'],
-      [T('局部桥 / 连通半径','Local bridges / radius'),g?`${g.bridge_ids.length} / ${Number.isFinite(g.critical_radius_m)?fmt(g.critical_radius_m,1)+' m':'—'}`:'—']];
+      [T('全图桥 / 两跳桥','Full / two-hop bridges'),g?`${g.bridge_scopes.full_bridge_ids.length} / ${g.bridge_scopes.local_bridge_ids.length}`:'—']];
     $('metrics').replaceChildren();for(const [key,value] of metrics){const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=value;div.append(dt,dd);$('metrics').append(div);}
     const categories=f.change_categories||[];
     $('change').textContent=(categories.length?categories.map(causeLabel).join(' · '):f.change_status==='no_comparable_previous'?T('暂无可比较的上一帧网络。','No comparable previous graph.'):T('连接集合未改变。','Edge set unchanged.'))+` ${T('固定对手位置：','Fixed opponent: ')}${region}。`;
@@ -192,7 +216,10 @@ import {pitchViewport, drawPitchMarkings} from './pff-pitch-layout.mjs';
       item.append(title,detail);$('cadence').append(item);
     }
     $('bridges').replaceChildren();
-    for(const id of (g?.bridge_ids||[])){const li=document.createElement('li');li.textContent=`${id.split('|').map(short).join(' ↔ ')} · ${T('当前局部图的桥','Bridge in current local graph')}`;$('bridges').append(li);}
+    const scopes=g?.bridge_scopes;
+    $('bridge-note').textContent=scopes?`${T('主口径：完整可用队友图','Primary scope: full eligible teammate graph')} · ${scopes.full_node_ids.length} ${T('人，不代表全员真值','players, not complete truth')} · ${T('两跳内','within two hops')} ${scopes.local_node_ids.length} · ${T('仅局部为桥','local-only bridges')} ${scopes.local_only_bridge_ids.length}`:T('桥对照不可用','Bridge comparison unavailable');
+    for(const id of (scopes?.full_bridge_ids||[])){const li=document.createElement('li');li.textContent=`${id.split('|').map(short).join(' ↔ ')} · ${T('完整可用图的桥','Bridge in the full eligible graph')}${scopes.outside_local_bridge_ids.includes(id)?T('（两跳外）',' (outside two hops)'):''}`;$('bridges').append(li);}
+    for(const route of (scopes?.bypass_routes||[])){const li=document.createElement('li');li.textContent=`${route.edge_id.split('|').map(short).join(' ↔ ')} · ${T('仅两跳图为桥；全图绕行','Two-hop-only bridge; full-graph bypass')}: ${route.node_ids.map(short).join(' → ')} · ${T('不保证实际可传','not guaranteed feasible')}`;$('bridges').append(li);}
     for(const id of f.quality_excluded_ids||[]){
       const data=f.coordinate_diagnostics[id],d=data.raw.quality_hold?data.raw:data.selected;
       const li=document.createElement('li');li.textContent=`${short(id)} · ${d.cadence_supported?T('更新周期仍超阈值','Update-cycle rate exceeds threshold'):d.repeated_xy?T('疑点后的保持帧，尚未解除','Held after concern; not cleared'):T('节奏未确认，保留逐行疑点','Unconfirmed cadence; record-rate concern retained')} · ${fmt(d.decision_rate_mps)} m/s`;$('edge-changes').append(li);
@@ -203,8 +230,8 @@ import {pitchViewport, drawPitchMarkings} from './pff-pitch-layout.mjs';
       f.status==='before_role_selection'?T('身份固定点之前：仅作历史背景回看，不计算这组事后固定角色的网络读数。','Before role selection: retrospective context only; fixed-role graph readings are withheld.'):
       f.status!=='ok'?T('当前网络数据不足或时间／身份异常，未补造读数。','Insufficient geometry or a time/identity anomaly; no invented readings.'):
       (isCounter?T('旧告警反例保留：保持帧造成的逐行速率放大已单独核对，不再据此熄灭网络。','Legacy-warning case retained: cadence-related record-rate inflation is checked separately, not used alone to blank the graph. '):T('候选可见连续片段。','Candidate visible continuous excerpt. '))+T('球独立显示；固定近球代理不代表此刻仍然持球。','Ball displayed independently; the fixed near-ball proxy is not confirmed current possession.');
-    drawPitch();drawTrend();
-    window.pffNetworkState={caseId:replay.case.case_id,index,time:f.time,playing,radius:replay.parameters.radius_m,layer:replay.parameters.layer,includeEstimated:replay.parameters.include_estimated,centre:replay.parameters.centre_role,status:f.status,bridges:g?.bridge_ids||[],frameCount:replay.frame_count,reviewStatus:'pending'};
+    dynamics.render(replay,index);passAudit.render(replay,index);drawPitch();drawTrend();
+    window.pffNetworkState={caseId:replay.case.case_id,index,time:f.time,playing,radius:replay.parameters.radius_m,layer:replay.parameters.layer,includeEstimated:replay.parameters.include_estimated,centre:replay.parameters.centre_role,status:f.status,bridges:g?.bridge_ids||[],bridgeScopes:g?.bridge_scopes,bridgeScope:$('bridge-scope').value,frameCount:replay.frame_count,reviewStatus:'pending'};
   }
 
   function seek(i) {pause();if(!replay)return;index=Math.max(0,Math.min(replay.frames.length-1,i));render();}
@@ -216,7 +243,8 @@ import {pitchViewport, drawPitchMarkings} from './pff-pitch-layout.mjs';
   $('warning').onclick=()=>replay&&seek(replay.frames.findIndex(f=>f.warnings.includes('coordinate_jump')));
   $('case').onchange=()=>load(true);
   for(const el of [$('layer'),$('centre'),$('estimated'),...document.querySelectorAll('[name=radius]')])el.onchange=()=>load(false);
-  for(const id of ['scope','trails','network'])$(id).onchange=render;
+  for(const id of ['scope','trails','network','bridge-scope'])$(id).onchange=render;
+  $('dynamic-ghost').onchange=render;
   window.addEventListener('resize',render);
   // Static labels are server-localized; reload the same case after a language switch.
   window.addEventListener('i18n:changed',()=>{pause();location.reload();});
@@ -224,7 +252,9 @@ import {pitchViewport, drawPitchMarkings} from './pff-pitch-layout.mjs';
     const delta=last?(now-last)/1000:0;last=now;
     if(playing&&replay){accumulated+=Math.min(delta,.1)*Number($('speed').value);let moved=false;
       while(index<replay.frames.length-1){const dt=replay.frames[index+1].time-replay.frames[index].time;
-        if(dt<=0){pause();break;}if(accumulated<dt)break;accumulated-=dt;index++;moved=true;}
+        if(dt<=0){pause();break;}if(accumulated<dt)break;
+        if(!space.ready(index+1)){accumulated=0;break;}
+        accumulated-=dt;index++;moved=true;}
       if(index===replay.frames.length-1)pause();if(moved)render();}
     requestAnimationFrame(tick);
   }

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_guide_has_complete_ordered_bodies(language):
     guide = get_model_guide(language)
     ids = [item["id"] for item in guide["chapters"]]
-    assert len(ids) == len(set(ids)) == 9
+    assert len(ids) == len(set(ids)) == 10
     for i, identifier in enumerate(ids):
         current = get_model_guide(language, identifier)
         c = current["chapter"]
@@ -22,7 +22,7 @@ def test_guide_has_complete_ordered_bodies(language):
         assert len(c["derivation"]) >= 3
         assert (current["previous"]["id"] if current["previous"] else None) == (ids[i-1] if i else None)
         assert (current["next"]["id"] if current["next"] else None) == (ids[i+1] if i+1 < len(ids) else None)
-        assert c["report_url"].startswith(("/api/football/research/", "/static/docs/coordinate-quality."))
+        assert c["report_url"].startswith(("/api/football/research/", "/static/docs/coordinate-quality.", "/static/docs/bridge-scope."))
         assert (ROOT / c["source"].split(":")[0]).is_file()
         if language == "en":
             assert not any("\u4e00" <= char <= "\u9fff" for key in ("concept", "symbols", "boundary") for char in c[key])
@@ -33,6 +33,18 @@ def test_no_silent_chapter_fallback_or_shared_mutation():
         get_model_guide("en", "invented")
     guide = get_model_guide(); guide["chapter"]["concept"] = "changed"
     assert get_model_guide()["chapter"]["concept"] != "changed"
+
+
+@pytest.mark.parametrize("language", ["zh-CN", "en"])
+def test_bridge_methods_are_public_but_private_observations_are_not_linked(language):
+    """A complete parallel methods chapter must not link unlicensed local examples."""
+    guide = get_model_guide(language, "bridge-scope")
+    chapter = guide["chapter"]
+    assert guide["previous"]["id"] == "coordinate-quality"
+    assert chapter["report_url"] == f"/static/docs/bridge-scope.{language}.md"
+    assert (ROOT / "frontend" / chapter["report_url"].lstrip("/")).is_file()
+    assert "pff-local" not in chapter["application_url"]
+    assert "local-only bridges" in " ".join(chapter["formula"])
 
 
 @pytest.mark.parametrize("language", ["zh-CN", "en"])

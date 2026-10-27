@@ -11,6 +11,10 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from football_analytics import pff_network as pn
+from football_analytics import receiving_space as rs
+from football_analytics import pff_dynamics as pd
+from football_analytics import pff_pass_audit as pa
+from dataclasses import asdict
 
 router = APIRouter(prefix="/api/football/research/pff-local", include_in_schema=False)
 
@@ -88,5 +92,67 @@ def replay(request: Request, case_id: str, radius: int = 15, layer: str = "raw",
     try:
         config.validate()
         return response(calculated(json.dumps(case, sort_keys=True), sha, config))
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@lru_cache(maxsize=48)
+def space_chunk(raw: str, sha: str, start: int, estimated: bool, cut: bool) -> dict:
+    """Bound local native-frame chunks; source bytes and all options key the cache."""
+    case = json.loads(raw)
+    source = calculated(raw, sha, pn.NetworkConfig(include_estimated=estimated))
+    frames = source["frames"][start:start+rs.CHUNK_SIZE]
+    return {"version": rs.VERSION, "run_id": rs.RUN, "source_sha256": sha,
+            "case_id": case["case_id"], "start": start, "total_frames": len(source["frames"]),
+            "parameters": asdict(rs.SpaceConfig()), "include_cut": cut,
+            "frames": [rs.space_frame(case, f, estimated, cut) for f in frames],
+            "b_experiment_status": "unverified", "public_upload": False,
+            "training": False, "review_status": "pending", "read_only": True}
+
+
+@router.get("/cases/{case_id}/space")
+def receiving_space(request: Request, case_id: str, start: int = 0,
+                    include_estimated: bool = False, include_cut: bool = False) -> JSONResponse:
+    """Read raw-coordinate space layers without public caching or opinion writes."""
+    case, sha = load_case(request, case_id)
+    if start < 0 or start >= len(case["frames"]) or start % rs.CHUNK_SIZE:
+        raise HTTPException(422, "start must be an in-range multiple of 8")
+    return response(space_chunk(json.dumps(case, sort_keys=True), sha, start, include_estimated, include_cut))
+
+
+@lru_cache(maxsize=8)
+def dynamic_readings(raw: str, sha: str, config: pn.NetworkConfig) -> dict:
+    """Cache only local content-keyed diagnostics; keep both radii in one timeline."""
+    return pd.build_diagnostics(json.loads(raw), config, calculated(raw, sha, config)) | {"source_sha256": sha}
+
+
+@router.get("/cases/{case_id}/dynamics")
+def dynamics(request: Request, case_id: str, layer: str = "raw",
+             include_estimated: bool = False, centre: str = "carrier") -> JSONResponse:
+    """Read past-only dynamic structure diagnostics under the existing local gate."""
+    case, sha = load_case(request, case_id)
+    config = pn.NetworkConfig(layer=layer, include_estimated=include_estimated, centre_role=centre)
+    try:
+        config.validate()
+        return response(dynamic_readings(json.dumps(case, sort_keys=True), sha, config))
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@lru_cache(maxsize=8)
+def pass_readings(raw: str, sha: str, config: pn.NetworkConfig) -> dict:
+    """Retain content-keyed retrospective labels outside the causal frame features."""
+    return pa.pass_comparison(json.loads(raw), config) | {"source_sha256": sha}
+
+
+@router.get("/cases/{case_id}/pass-audit")
+def pass_audit(request: Request, case_id: str, layer: str = "raw",
+               include_estimated: bool = False) -> JSONResponse:
+    """Compare a cached actual pass at one strict pre-event frame; never write reviews."""
+    case, sha = load_case(request, case_id)
+    config = pn.NetworkConfig(layer=layer, include_estimated=include_estimated)
+    try:
+        config.validate()
+        return response(pass_readings(json.dumps(case, sort_keys=True), sha, config))
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc

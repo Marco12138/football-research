@@ -8,8 +8,9 @@ import networkx as nx
 
 from .passing_structure import digest, segment_distance, team_structure
 from .coordinate_cadence import diagnose_frames, configuration
+from .bridge_scope import compare_scopes
 
-VERSION = "pff-local-network-v2-cadence"
+VERSION = "pff-local-network-v3-bridge-scopes"
 SOURCE_RUN = "20261021-pff-local-admission-v1"
 RUN = "20261021-pff-network-local-v1"
 CASE_IDS = ("pff-3813-10", "pff-3819-6", "pff-3827-8", "pff-3813-8")
@@ -145,8 +146,9 @@ def frame_geometry(case: dict, index: int, config: NetworkConfig, diagnostics: d
     depth = nx.single_source_shortest_path_length(graph, root_id, cutoff=2)
     local = graph.subgraph(depth).copy()
     bridge_ids = sorted("|".join(sorted(e)) for e in nx.bridges(local))
+    scopes = compare_scopes(graph, root_id)
     edges = []
-    for a, b, values in sorted(local.edges(data=True)):
+    for a, b, values in sorted(graph.edges(data=True)):
         a, b = sorted((a, b))
         start, end = [by_id[a]["x"], by_id[a]["y"]], [by_id[b]["x"], by_id[b]["y"]]
         readings = [lane_reading(start, end, d) for d in opponents]
@@ -154,10 +156,16 @@ def frame_geometry(case: dict, index: int, config: NetworkConfig, diagnostics: d
         key = "|".join((a, b))
         edges.append({"id": key, "source": a, "target": b, **values,
                       "bridge": key in bridge_ids, "direct": root_id in (a, b),
+                      "full_bridge": key in scopes["full_bridge_ids"],
+                      "local_bridge": key in bridge_ids, "local_only_bridge": key in scopes["local_only_bridge_ids"],
                       "uses_estimated": any(by_id[k]["visibility"] != "VISIBLE" for k in (a, b)),
                       "nearest_opponent": min(readings, key=lambda r: (r["distance_m"], r["defender_id"]), default=None)})
     local_people = [p | {"depth": depth[p["id"]]} for p in mates if p["id"] in depth]
-    row["graph"] = {"root_id": root_id, "nodes": local_people, "edges": edges, "bridge_ids": bridge_ids,
+    row["graph"] = {"root_id": root_id, "nodes": local_people,
+                    "edges": [e for e in edges if e["id"] in scopes["local_edge_ids"]], "bridge_ids": bridge_ids,
+                    "full_nodes": [p | {"depth": depth.get(p["id"])} for p in mates],
+                    "full_edges": edges, "bridge_scopes": scopes,
+                    "legacy_bridge_scope": "two_hop_induced_subgraph",
                     "direct_count": sum(d == 1 for d in depth.values()),
                     "second_count": sum(d == 2 for d in depth.values()),
                     "critical_radius_m": team_structure(local_people, config.radius_m)["radius_m"],
@@ -229,7 +237,7 @@ def build_replay(case: dict, config: NetworkConfig) -> dict:
             "input_sha256": digest({"frames": case["frames"], "roles": case["assessment"]["roles"], "config": asdict(config)}),
             "review_status": "pending", "training": False, "public": False,
             "limitations": ["Local visible graph only; unknown opponents may reduce true clearance.",
-                "Bridge means connectivity of this displayed graph, not a tactical weak point or minimum cut.",
+                "Full-eligible and two-hop bridges are reported separately; neither proves a tactical weak point.",
                 "Proximity is not an observed block; reachable is not a guaranteed pass.",
                 "Fixed near-ball and opponent roles are not confirmed possession or marking.",
                 "No interpolation, training, automatic review, or causal attribution."]}

@@ -388,6 +388,7 @@
 !/.vercelignore
 !/analytics/football_analytics/__init__.py
 !/analytics/football_analytics/action_chain.py
+!/analytics/football_analytics/bridge_scope.py
 !/analytics/football_analytics/causal_context.py
 !/analytics/football_analytics/causal_validation.py
 !/analytics/football_analytics/clock_audit.py
@@ -438,7 +439,9 @@
 !/analytics/football_analytics/pass_network.py
 !/analytics/football_analytics/passing_structure.py
 !/analytics/football_analytics/pff_audit.py
+!/analytics/football_analytics/pff_dynamics.py
 !/analytics/football_analytics/pff_network.py
+!/analytics/football_analytics/pff_pass_audit.py
 !/analytics/football_analytics/pipeline.py
 !/analytics/football_analytics/player_view.py
 !/analytics/football_analytics/pressing_dynamics.py
@@ -458,6 +461,7 @@
 !/analytics/football_analytics/providers/statsbomb.py
 !/analytics/football_analytics/providers/window.py
 !/analytics/football_analytics/rare_action.py
+!/analytics/football_analytics/receiving_space.py
 !/analytics/football_analytics/reception_network.py
 !/analytics/football_analytics/reconstruction_diagnostics.py
 !/analytics/football_analytics/reporting/__init__.py
@@ -612,6 +616,8 @@
 !/frontend/static/css/target-dynamics.css
 !/frontend/static/css/team-style.css
 !/frontend/static/css/wide-pressure.css
+!/frontend/static/docs/bridge-scope.en.md
+!/frontend/static/docs/bridge-scope.zh-CN.md
 !/frontend/static/docs/coordinate-quality.en.md
 !/frontend/static/docs/coordinate-quality.zh-CN.md
 !/frontend/static/i18n/content.json
@@ -647,8 +653,11 @@
 !/frontend/static/js/partition-network.js
 !/frontend/static/js/pass-network.js
 !/frontend/static/js/passing-structure.js
+!/frontend/static/js/pff-dynamics.mjs
 !/frontend/static/js/pff-local.js
+!/frontend/static/js/pff-pass-audit.mjs
 !/frontend/static/js/pff-pitch-layout.mjs
+!/frontend/static/js/pff-space.mjs
 !/frontend/static/js/player-presentation-core.mjs
 !/frontend/static/js/player-presentation.js
 !/frontend/static/js/player-view-core.mjs

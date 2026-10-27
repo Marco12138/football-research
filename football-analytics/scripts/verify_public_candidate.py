@@ -47,6 +47,14 @@ def main():
         assert len(replay["frames"]) == first_chunk["frame_count"]
         assert all(frame["players"] for frame in replay["frames"])
     get("/api/football/research/pff-local", 404)
+    get("/research/pff-local?lang=zh-CN", 404)
+    for endpoint in ("dynamics", "pass-audit", "space"):
+        get(f"/api/football/research/pff-local/cases/pff-3819-6/{endpoint}", 404)
+    for lang in ("zh-CN", "en"):
+        page = get(f"/research/models?chapter=bridge-scope&lang={lang}")
+        assert f"/static/docs/bridge-scope.{lang}.md".encode() in page
+        methods = get(f"/static/docs/bridge-scope.{lang}.md")
+        assert b"0-1-2-3-4-5-6-0" in methods
     catalog = json.loads(get("/api/football/research/pressing-lab"))
     assert catalog["publication"]["review_storage"] == "not_published"
     case_id = "5ad41431ee0760790fb6"
@@ -58,6 +66,13 @@ def main():
     json.loads(get(base + "/outcome" + query))
     chunk = json.loads(get(base + "/reception-network" + query + "&start=0&limit=25"))
     assert chunk["frames"]
+    for frame in chunk["frames"]:
+        if frame.get("status") == "ok":
+            for radius in ("15", "20"):
+                scopes = frame["networks"][radius]["bridge_scopes"]
+                assert set(scopes["displayed_full_bridge_ids"]) <= set(scopes["local_bridge_ids"])
+                assert set(scopes["local_only_bridge_ids"]).isdisjoint(scopes["full_bridge_ids"])
+                assert not scopes["is_complete_team_truth"]
     get(base + "/reviews" + query + "&reviewer_id=release-read-only-check", 403)
     reports = json.loads(get("/api/football/research/reports"))["reports"]
     sample = next(r for r in reports if r["id"] == "wide-pressure")

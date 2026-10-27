@@ -7,6 +7,7 @@ import math
 import networkx as nx
 
 from . import passing_structure
+from .bridge_scope import compare_scopes
 
 
 @dataclass(frozen=True)
@@ -78,6 +79,7 @@ def radius_network(nodes: list[dict], root_id: str, team: str, radius_m: float) 
                       "nearest_opponent": proximity(start, end, opponents)})
     edges.sort(key=lambda e: (hops[e["source"]], e["source"], hops[e["target"]], e["target"]))
     return empty | {"status": "ok", "nodes": [people[pid] | {"hop": hops[pid]} for pid in sorted(hops)],
+                    "bridge_scopes": compare_scopes(graph, root_id),
                     "edges": edges, "direct_ids": sorted(p for p, h in hops.items() if h == 1),
                     "second_ids": sorted(p for p, h in hops.items() if h == 2),
                     "bridge_count": sum(e["is_bridge"] for e in edges),
