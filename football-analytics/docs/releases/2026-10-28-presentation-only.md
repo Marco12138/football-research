@@ -105,3 +105,61 @@ Keep the verified presentation release separate from scientific iterations.
 Any future onboarding redesign should preserve the same source, comparison and
 evidence labels. Further formula coverage can be appended to the explicit display
 registry without editing the analysis implementations or historical publications.
+
+## 7. Publication receipt
+
+Published on 2026-10-28 after candidate verification; the runtime code commit is
+`00a8d4faa2abcf5edbc4236fddc83a2acdbdabcd`. The following documentation-only
+receipt does not imply a different deployed runtime.
+
+- GitHub: `https://github.com/Marco12138/football-research`; main was fast-forwarded,
+  without force-pushing or changing the user's dirty working copies.
+- Production: `https://football-research-neon.vercel.app`.
+- Immutable build: `https://football-research-49u3cc8us-marco12138s-projects.vercel.app`.
+- Deployment ID: `dpl_Ce9AsRUfJ1881qK4H6WqCQHPqV8d`.
+- CI passed: `https://github.com/Marco12138/football-research/actions/runs/40676163140`.
+- Candidate regression: 42 checks passed. Final complete test run: 780 passed,
+  13 skipped, one existing AnyIO deprecation warning.
+
+The public release-status endpoint matched the verified candidate manifest:
+`1abbca9e711e36cc47a7758cc3255b4497f911ff46cdf55e058401b2d14602a7`.
+All 1,184 approved application files were verified, with zero missing, changed,
+unexpected or private files and zero external symlinks. The uncompressed immutable
+function measured 230,688,487 bytes against a 232,783,872-byte release limit
+(2,095,385 bytes remaining). Runtime-downloaded dependencies are outside that
+measurement. The source stage contained 1,234 explicit allowlisted paths.
+
+PFF page, catalog, dynamics, pass-audit and space requests returned HTTP 404;
+private review access returned HTTP 403. Existing bilingual Markdown/PDF report
+requests returned HTTP 200 with unchanged report hashes. No personal practice or
+human review was written during this release's QA.
+
+The original pressing replay was checked in the candidate at 15 m and 20 m,
+including a next-frame action. Production was then checked directly at 390-pixel
+mobile and 1440-pixel desktop widths: collapsed navigation/directory, readable
+metric fractions, expandable guide formulas and retained evidence boundaries.
+There was no page-width overflow in these views and no captured application
+console error. The production runtime log query returned zero error records in
+the checked ten-minute window; persistent monitoring and longer-term performance
+were not audited. An initial production navigation exceeded the browser's short
+navigation timeout before successfully loading; no quantitative speedup is claimed.
+
+Deployment commands used the clean stage root, not its application subdirectory:
+
+```sh
+python3 football-analytics/scripts/public_release.py stage --ref 00a8d4f --destination /tmp/fia-presentation-final-20261028
+vercel promote https://football-research-49u3cc8us-marco12138s-projects.vercel.app --scope marco12138s-projects --timeout 3m
+vercel logs https://football-research-49u3cc8us-marco12138s-projects.vercel.app --scope marco12138s-projects --query 'level:error' --since 10m --limit 10
+```
+
+An initial CLI call from the wrong staging directory created a temporary
+`football-analytics` Vercel project instead of using the existing project binding.
+That new project was removed immediately. Its allowlisted source contained no
+PFF observations or personal records; the existing `football-research` project
+and production domain were not changed by that attempt. A fresh stage then used
+the correct binding. The first correctly bound candidate was held back to fix an
+English capability notice; only the final, reverified candidate was promoted.
+
+The prior production deployment remains the rollback reference:
+`dpl_DzpQidCh1pQ1w619BZKNiEvdTDxh` at
+`https://football-research-qbhk7f5pi-marco12138s-projects.vercel.app`.
