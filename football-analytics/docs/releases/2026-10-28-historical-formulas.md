@@ -117,4 +117,43 @@ needs a readable web explanation. Scientific changes remain separate iterations.
 
 ## 7. Publication receipt
 
-Pending candidate verification and production promotion.
+- Runtime commit: `c93c7f1f230f079d083f33b70507139c0c5d3a04`, pushed to the
+  release branch and fast-forwarded to GitHub `main`. No dirty user checkout was
+  reset or included. GitHub allowlist/function-budget CI passed in
+  [run 40763031264](https://github.com/Marco12138/football-research/actions/runs/40763031264).
+- Deployment: `dpl_4T3C8fR3CHhzcRxNpHtQymSopBTw`, initially staged without the
+  public-domain switch at
+  `https://football-research-8s81usqfx-marco12138s-projects.vercel.app`.
+- All 42 read-only candidate checks passed before promotion, including replay
+  chunks, bilingual Markdown/PDF downloads, PFF route rejection (404) and private
+  pressing-review access rejection (403). No opinions or practice records were
+  submitted. The immutable runtime audit found 1,185 approved files, zero missing,
+  changed, unexpected or private files, and zero external symlinks.
+- Runtime function size: 230,688,273 bytes against the existing 232,783,872-byte
+  release budget; remaining headroom 2,095,599 bytes. This is limited headroom,
+  not permission to add large assets to the next release.
+- Manifest SHA-256:
+  `50b3a6e12bb7cbfff212ca676b6b8e98f6c64d83408d70536e590b7cbd748512`.
+  The same hash and successful audit were verified on the public domain after
+  promotion to `https://football-research-neon.vercel.app`.
+- Candidate and production browser checks confirmed Chinese/English readings,
+  MathML typesetting, preserved disclosure state and no page-width overflow at
+  1,440 px and 390 px. Long expressions retain their own horizontal scrolling.
+  No application console errors appeared in the completed production flows.
+- Vercel's native CLI stalled during the first candidate verification attempt.
+  The attempt was stopped and all checks were rerun successfully using the
+  official Node CLI path (`VERCEL_CLI_USE_NATIVE_BINARY=0`). Deployment protection
+  and application code were not weakened to work around the transport issue.
+- A bounded production-error query returned zero records for
+  2026-10-28 20:24:11 to 20:34:11 UTC. This is a point-in-time check, not ongoing
+  monitoring or a claim about earlier traffic.
+- Rollback deployment retained: `dpl_Ce9AsRUfJ1881qK4H6WqCQHPqV8d`.
+  This receipt is documentation-only; the deployed runtime remains commit
+  `c93c7f1`.
+
+Key implementation locations at the runtime commit: display registry
+`frontend/static/js/historical-math.js:2`, group mounting at `:121`, expression
+state preservation in `frontend/static/js/readable-math.js:62`, responsive styles
+in `frontend/static/css/presentation.css:7`, asset inclusion in
+`frontend/templates/base.html:60`, and registry tests in
+`tests/test_presentation.py:118`.
