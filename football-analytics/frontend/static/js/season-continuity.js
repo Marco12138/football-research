@@ -40,7 +40,7 @@
     prev.onclick=()=>{selected=Math.max(0,selected-1);updateSelection();};next.onclick=()=>{selected=Math.min(rows().length-1,selected+1);updateSelection();};slider.oninput=()=>{selected=Number(slider.value);updateSelection();};
     el('div',null,root,{class:'sc-match',id:'sc-selected'});
     const formula=detail(t('指标公式与分母','Metric formula and denominator'));
-    const expressions={goals_for:'zᵢ = GFᵢ',goals_against:'zᵢ = GAᵢ',goal_difference:'zᵢ = GFᵢ − GAᵢ',points:'zᵢ = 3·𝟙(GFᵢ > GAᵢ) + 𝟙(GFᵢ = GAᵢ)',win_pct:'zᵢ = 100·𝟙(GFᵢ > GAᵢ)',clean_sheet_pct:'zᵢ = 100·𝟙(GAᵢ = 0)'};
+    const expressions={goals_for:t('单场值＝本队进球数','Match value = team goals scored'),goals_against:t('单场值＝本队失球数','Match value = goals conceded'),goal_difference:t('净胜球＝进球数－失球数','Goal difference = goals scored minus goals conceded'),points:t('单场积分：胜3分，平1分，负0分','Match points: win 3, draw 1, loss 0'),win_pct:t('单场胜利记100%，否则记0%；再对有效比赛取平均','Record 100% for a win, otherwise 0%; average over valid matches'),clean_sheet_pct:t('单场没有失球记100%，否则记0%；再对有效比赛取平均','Record 100% for a clean sheet, otherwise 0%; average over valid matches')};
     el('p',expressions[metric],formula,{class:'sc-formula'});el('p','Rᵢ = (zᵢ + zᵢ₋₁ + zᵢ₋₂ + zᵢ₋₃ + zᵢ₋₄) / 5',formula,{class:'sc-formula'});
     el('p',t('GF/GA为本队进球/失球；𝟙为条件成立时取1。赛季均值 = Σzᵢ / 有效比赛数。胜率与零封率单位为%；其余滚动值分别为球/场或分/场。比赛积分不处理纪律扣分，不是官方积分榜。','GF/GA are team goals for/against; 𝟙 is an indicator. Season mean = Σzᵢ / valid matches. Win and clean-sheet rates use %; other rolling values use goals/match or points/match. Result points exclude disciplinary deductions and are not an official table.'),formula);
     const fixture=detail(t('逐场清单 · 保留失利、平局和零进球','Match ledger · Losses, draws and scoreless games retained'));

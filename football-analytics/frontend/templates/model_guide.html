@@ -2,22 +2,22 @@
 {% block title %}{{ '模型与验证 · 概念路线' if lang == 'zh-CN' else 'Models & Validation · Concept Guide' }}{% endblock %}
 {% block head %}<link rel="stylesheet" href="/static/css/model-guide.css?v=20261021">{% endblock %}
 {% block content %}
-<article class="mg-page" data-user-content>
+<article data-math-chapter="{{ guide.chapter.id }}" class="mg-page" data-user-content>
   <header class="mg-heading"><p class="eyebrow">{{ '模型与验证' if lang == 'zh-CN' else 'Models & Validation' }}</p>
     <h1>{{ '从概念到球场证据' if lang == 'zh-CN' else 'From concepts to pitch evidence' }}</h1>
     <p>{{ '数学推导说明计算成立的条件；比赛数据检验足球解释是否成立。两者不互相替代。' if lang == 'zh-CN' else 'Mathematical derivations establish computational conditions; match data test football interpretations. Neither replaces the other.' }}</p>
   </header>
   <div class="mg-layout">
-    <nav class="mg-index" aria-label="{{ '章节' if lang == 'zh-CN' else 'Chapters' }}">
+    <details class="chapter-disclosure"><summary>{{ "章节目录" if lang == "zh-CN" else "Chapters" }}</summary><nav class="mg-index" aria-label="{{ '章节' if lang == 'zh-CN' else 'Chapters' }}">
       {% for item in guide.chapters %}<a href="/research/models?chapter={{ item.id }}&lang={{ lang }}" {% if item.id == guide.chapter.id %}aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
-    </nav>
+    </nav></details>
     <div class="mg-body">
       <section id="concept"><h2>{{ guide.chapter.title }}</h2><p>{{ guide.chapter.concept }}</p></section>
-      <section id="formulas"><h3>{{ '定义、公式与单位' if lang == 'zh-CN' else 'Definitions, formulas and units' }}</h3>
-        {% for formula in guide.chapter.formula %}<p class="mg-formula">{{ formula }}</p>{% endfor %}
-        <p>{{ guide.chapter.symbols }}</p>
+      <section id="formulas"><details><summary>{{ '定义、公式与单位' if lang == 'zh-CN' else 'Definitions, formulas and units' }}</summary>
+        {% for formula in guide.chapter.formula %}<div class="mg-formula">{{ formula }}</div>{% endfor %}
+        <p>{{ guide.chapter.symbols }}</p></details>
       </section>
-      <section id="derivation"><details open><summary>{{ '逐步推导与适用条件' if lang == 'zh-CN' else 'Step-by-step derivation and assumptions' }}</summary>
+      <section id="derivation"><details><summary>{{ '逐步推导与适用条件' if lang == 'zh-CN' else 'Step-by-step derivation and assumptions' }}</summary>
         <ol>{% for step in guide.chapter.derivation %}<li>{{ step }}</li>{% endfor %}</ol>
       </details></section>
       <section id="application"><h3>{{ '怎样用于足球分析' if lang == 'zh-CN' else 'Football application' }}</h3><p>{{ guide.chapter.application }}</p>

@@ -46,7 +46,9 @@
    if(!rows.length)box.append(el('p','当前层没有合格片段，不补造案例。'));
   }
  }
- function selectFeature(key){if(!data||!data.features.some(f=>f.metric===key))return;$('tc-feature').value=key;examples();$('tc-features').scrollIntoView({block:'start',behavior:'smooth'});}
+ let pendingFeature=null;
+ function selectFeature(key){if(!data){pendingFeature=key;return;}if(!data.features.some(f=>f.metric===key))return;$('tc-feature').value=key;examples();window.ResearchSections.reveal('tc-features');$('tc-features').scrollIntoView({block:'start',behavior:'smooth'});}
+ addEventListener('teamstyle:select-feature',e=>selectFeature(e.detail.metric));
  async function init(){
   const r=await fetch(api);if(!r.ok)throw Error('情境比较加载失败：'+r.status);data=await r.json();
   const cov=data.coverage;
@@ -64,7 +66,8 @@
   for(const r of data.strengths){const tr=el('tr');[`${r.date} · ${r.team}`,r.prior_games,f(r.shrunk_ppg,3),tiers[r.tier],r.latest_input_date||'无历史'].forEach(v=>tr.append(el('td',v)));$('tc-strength-body').append(tr);}
   for(const f of data.features)$('tc-feature').append(new Option(f.label,f.metric));
   league();examples();$('tc-league-metric').onchange=league;$('tc-feature').onchange=examples;
-  addEventListener('teamstyle:select-feature',e=>selectFeature(e.detail.metric));
+  const requested=pendingFeature||$('tc-feature').dataset.requestedMetric;
+  if(requested){selectFeature(requested);pendingFeature=null;delete $('tc-feature').dataset.requestedMetric;}
   const id=new URLSearchParams(location.search).get('feature_case'),chosen=data.examples.find(c=>c.case_id===id);
   if(chosen){$('tc-feature').value=chosen.metric;examples();}
  }
