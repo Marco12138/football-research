@@ -5,7 +5,7 @@
   if (!el('rd-status')) return;
   const api = '/api/football/evaluation/residual-diagnostics';
   const modes = {in_sample:'训练内残差', leave_half_out:'半场交叉残差', leave_match_out:'整场交叉残差'};
-  const models = {linear:'共享 h', quadratic:'共享 h²/2', per_horizon:'各时距独立', fixed:'固定比例 0.62', learned:'训练选择比例'};
+  const models = {linear:'共享线性时间修正', quadratic:'共享二次时间修正', per_horizon:'各时距独立', fixed:'固定比例 0.62', learned:'训练选择比例'};
   const number = x => Number.isFinite(x) ? x.toFixed(4) : '不可用';
   let data, reviewData, current, frame = 0, playing = false, timer, ticket = 0, busy = false;
   const canvas = el('rd-canvas'), ctx = canvas.getContext('2d');

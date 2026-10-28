@@ -4,7 +4,7 @@
   const el = id => document.getElementById(id);
   if (!el('tr-status')) return;
   const root = '/api/football/evaluation/temporal-response';
-  const names = {linear_vs_K_gs_b: '强基线 → 加 h 项', quadratic_vs_K_gs_b: '强基线 → 加 h²/2 项', quadratic_vs_linear: '加 h 项 → 加 h²/2 项'};
+  const names = {linear_vs_K_gs_b: '强基线 → 线性时间修正', quadratic_vs_K_gs_b: '强基线 → 二次时间修正', quadratic_vs_linear: '线性时间修正 → 二次时间修正'};
   const number = v => Number.isFinite(v) ? v.toFixed(4) : '不可用';
   const status = v => v === 'ok' ? '足量' : '样本不足';
   let data;

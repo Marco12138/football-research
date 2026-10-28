@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="/static/css/research-diagnostics.css?v=20260914">
 <section class="content-section" id="diagnostics-workspace">
-  <p data-user-content><a href="/research/models?chapter=directional-errors&lang={{ lang }}">{{ '概念与推导：方向误差与因果轨迹处理' if lang == 'zh-CN' else 'Concept and derivation: directional errors and causal trajectories' }}</a></p>
+  <p data-user-content><a href="/research/models?chapter=directional-errors&lang={{ lang }}" data-nav-zh="概念与推导：方向误差与因果轨迹处理" data-nav-en="Concept and derivation: directional errors and causal trajectories">{{ '概念与推导：方向误差与因果轨迹处理' if lang == 'zh-CN' else 'Concept and derivation: directional errors and causal trajectories' }}</a></p>
   <div class="section-heading"><div><p class="eyebrow">追加式探索性诊断 · 不改变旧发布门槛</p><h2>方向、轨迹与单球员复核</h2></div></div>
   <div class="diagnostic-controls">
     <label>运行记录<select id="diag-run"></select></label>
@@ -8,14 +8,18 @@
     <label>比较口径<select id="diag-comparison"><option value="A">A · 原规格强基线</option><option value="C_exploratory">C · 状态对齐探索性</option></select></label>
   </div>
   <p id="diag-status" class="message" role="status">正在读取诊断…</p>
-  <p class="section-note">A：K_g 对比 K_g+I_g；C：K_gs 对比 K_gs+I_gs。C 协议仍待冻结。x 正向朝本方球门，y 为正交横向。所有结果为 1 秒整场留出。</p>
+  <p class="section-note" data-user-content data-nav-zh="A：原规格强基线与交互模型；C：状态条件化强基线与匹配残差的交互模型。本历史批次的C协议仍待冻结。纵向正方向朝本方球门，横向与之正交。所有结果为1秒整场留出。" data-nav-en="A: original strong baseline and interaction model. C: state-conditioned baseline and interaction model fitted to matched residuals. In this historical batch, the C protocol remains pending freeze. Positive longitudinal direction points toward the defended goal, with an orthogonal lateral axis. All results use one-second whole-match holdouts.">{{ 'A：原规格强基线与交互模型；C：状态条件化强基线与匹配残差的交互模型。本历史批次的C协议仍待冻结。纵向正方向朝本方球门，横向与之正交。所有结果为1秒整场留出。' if lang == 'zh-CN' else 'A: original strong baseline and interaction model. C: state-conditioned baseline and interaction model fitted to matched residuals. In this historical batch, the C protocol remains pending freeze. Positive longitudinal direction points toward the defended goal, with an orthogonal lateral axis. All results use one-second whole-match holdouts.' }}</p>
+  <div data-history-math="comparison"></div>
   <h3>一 · 方向误差与配对改善</h3>
+  <div data-history-math="errors"></div>
   <div class="table-wrap"><table><thead><tr><th>比赛</th><th>基线 MSE x / y</th><th>模型 MSE x / y</th><th>改善 x / y（m²）</th><th>二维 RMSE 基线 / 模型（m）</th></tr></thead><tbody id="diag-directions"></tbody></table></div>
   <details><summary>原规格 A 的逐场误差图与时间块区间</summary><div class="diagnostic-figures"><img id="diag-direction-image" alt="纵横向平方误差"><img id="diag-paired-image" alt="配对平方改善及描述性时间块区间"></div></details>
   <h3>二 · 遮蔽重建验证</h3>
   <p class="section-note">双侧重建不用于在线预测；导数对照来自供应商完整轨迹的参考估计，并非无噪声真值。</p>
+  <div data-history-math="reconstruction"></div>
   <div class="table-wrap"><table><thead><tr><th>方法</th><th>模式</th><th>缺口（s）</th><th>例数</th><th>失败率</th><th>位置 RMSE（m）</th></tr></thead><tbody id="diag-reconstruction"></tbody></table></div>
   <h3>三 · 因果预处理敏感性</h3>
+  <div data-history-math="velocity"></div>
   <div class="table-wrap"><table><thead><tr><th>比赛</th><th>历史速度窗</th><th>基线 RMSE</th><th>模型 RMSE</th><th>相对 RMSE 改善</th></tr></thead><tbody id="diag-sensitivity"></tbody></table></div>
   <p><a id="diag-download-direction">方向表 CSV</a> · <a id="diag-download-reconstruction">重建表 CSV</a> · <a id="diag-download-sensitivity">预处理表 CSV</a></p>
 </section>

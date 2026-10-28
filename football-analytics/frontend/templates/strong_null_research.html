@@ -2,7 +2,7 @@
 {% block title %}强运动学基线验证 · 足球交互分析平台{% endblock %}
 {% block head %}<link rel="stylesheet" href="/static/css/target-dynamics.css"><link rel="stylesheet" href="/static/css/clock-audit.css?v=20260922">{% endblock %}
 {% block content %}
-<p data-user-content><a href="/research/models?chapter=strong-baseline&lang={{ lang }}">{{ '先读概念：强基线的公式、推导与比较口径 → 再看本页结果' if lang == 'zh-CN' else 'Read first: baseline formulas, derivation and comparison specifications → then inspect these results' }}</a></p>
+<p data-user-content><a href="/research/models?chapter=strong-baseline&lang={{ lang }}" data-nav-zh="先读概念：强基线的公式、推导与比较口径 → 再看本页结果" data-nav-en="Read first: baseline formulas, derivation and comparison specifications → then inspect these results">{{ '先读概念：强基线的公式、推导与比较口径 → 再看本页结果' if lang == 'zh-CN' else 'Read first: baseline formulas, derivation and comparison specifications → then inspect these results' }}</a></p>
 <section class="workspace-header compact strong-null-header">
   <div>
     <p class="eyebrow">独立研究结果页 · 历史检验与口径更正</p>
@@ -38,6 +38,7 @@
 {% include "residual_diagnostics.html" %}
 
 <p id="strong-null-message" class="message" role="status">正在读取预注册结果…</p>
+<div data-history-math="summary"></div>
 
 <aside class="warning-banner prominent research-correction" id="strong-null-release" role="status">
   <strong>口径更正：</strong><span>历史数字为 A 原规格口径；对齐诊断不是已完成的 P3 发布。正在核对结果。</span>
@@ -108,6 +109,7 @@
 
 <section class="content-section">
   <div class="section-heading"><div><p class="eyebrow">经验范围</p><h2>80% 预测范围的留出覆盖</h2><p class="section-note">经验半径来自训练比赛的内层留出残差，不是参数化置信区间。</p></div></div>
+  <div data-history-math="coverage"></div>
   <div class="table-wrap"><table><thead><tr><th>来源</th><th>时距</th><th>平均半径</th><th>平均实际覆盖</th><th>通过单元</th></tr></thead><tbody id="strong-uncertainty-table"></tbody></table></div>
 </section>
 
@@ -127,4 +129,4 @@
   <div id="report-library" aria-live="polite"></div>
 </details>
 {% endblock %}
-{% block scripts %}<script src="/static/js/strong_null_research.js?v=20260912-p1"></script><script type="text/plain" data-section-src="/static/js/research-diagnostics.js?v=20260914" data-sections="diagnostics-workspace diagnostic-case-section"></script><script type="text/plain" data-section-src="/static/js/target-dynamics.js?v=20260915" data-sections="target-dynamics-workspace"></script><script type="text/plain" data-section-src="/static/js/target-diagnostics.js?v=20260916" data-sections="target-diagnostics-workspace"></script><script type="text/plain" data-section-src="/static/js/temporal-response.js?v=20260919" data-sections="temporal-response-workspace"></script><script src="/static/js/observed-replay.js?v=20260928"></script><script type="text/plain" data-section-src="/static/js/residual-diagnostics.js?v=20260928" data-sections="residual-diagnostics-workspace"></script><script type="text/plain" data-section-src="/static/js/clock-audit.js?v=20260922" data-sections="clock-audit-workspace"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/strong_null_research.js?v=20260912-p1"></script><script type="text/plain" data-section-src="/static/js/research-diagnostics.js?v=20260914" data-sections="diagnostics-workspace diagnostic-case-section"></script><script type="text/plain" data-section-src="/static/js/target-dynamics.js?v=20260915" data-sections="target-dynamics-workspace"></script><script type="text/plain" data-section-src="/static/js/target-diagnostics.js?v=20260916" data-sections="target-diagnostics-workspace"></script><script type="text/plain" data-section-src="/static/js/temporal-response.js?v=20261028b" data-sections="temporal-response-workspace"></script><script src="/static/js/observed-replay.js?v=20260928"></script><script type="text/plain" data-section-src="/static/js/residual-diagnostics.js?v=20261028b" data-sections="residual-diagnostics-workspace"></script><script type="text/plain" data-section-src="/static/js/clock-audit.js?v=20260922" data-sections="clock-audit-workspace"></script>{% endblock %}

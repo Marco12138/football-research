@@ -51,6 +51,7 @@
   <p class="eg-quality">任务限定：接球后5秒内，同一球员、同一控球回合的首个传球／射门／过人记录。带球过程保留，但不自动算作突破；无目标动作记录不等于等待。</p>
   <div class="eg-controls"><label>评价方式 <select id="eg-scheme"><option value="leave_match_out">整场留一</option><option value="forward_time">按时间：前22场 → 后12场</option></select></label></div>
   <p id="eg-reading" class="eg-summary"></p><p id="eg-visibility" class="eg-note"></p>
+  <div data-history-math="scores"></div>
   <div class="table-wrap"><table><thead><tr><th>模型信息</th><th>Log-loss ↓</th><th>Brier ↓</th><th>宏F1 ↑</th><th>留出比赛</th></tr></thead><tbody id="eg-scores"></tbody></table></div>
   <p id="eg-class-warning" class="eg-note eg-warning"></p>
   <details><summary>逐场结果、类别召回与完整样本覆盖</summary>

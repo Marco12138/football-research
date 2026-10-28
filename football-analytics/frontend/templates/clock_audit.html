@@ -1,5 +1,5 @@
 <section class="content-section" id="clock-audit-workspace" aria-labelledby="clock-audit-title">
-  <p data-user-content><a href="/research/models?chapter=clock-audit&lang={{ lang }}">{{ '概念与推导：时钟对齐' if lang == 'zh-CN' else 'Concept and derivation: clock alignment' }}</a></p>
+  <p data-user-content><a href="/research/models?chapter=clock-audit&lang={{ lang }}" data-nav-zh="概念与推导：时钟对齐" data-nav-en="Concept and derivation: clock alignment">{{ '概念与推导：时钟对齐' if lang == 'zh-CN' else 'Concept and derivation: clock alignment' }}</a></p>
   <div class="section-heading">
     <div><p class="eyebrow">R0 / R1 · 只读研究审计</p><h2 id="clock-audit-title">时间语义与统计分母</h2></div>
     <a id="ca-report-link" class="text-link" hidden>下载审计报告</a>
@@ -24,6 +24,7 @@
       <p id="ca-time-note" class="section-note"></p>
     </details>
     <h3>S1：保持率的三种分母</h3>
+    <div data-history-math="clock"></div>
     <p class="section-note">同一对象 / 全部帧 = 有资格帧 / 全部帧 × 同一对象 / 有资格帧。失去资格不等于身份切换；条件保持率也不是真实盯防准确率。</p>
     <div class="table-wrap"><table><thead><tr><th>Metrica 比赛</th><th>全部帧 N</th><th>有资格 V</th><th>同一对象 S</th><th>S / N</th><th>V / N</th><th>S / V</th></tr></thead><tbody id="ca-denominators"></tbody></table></div>
     <figure class="ca-figure"><img id="ca-denominator-figure" alt="Metrica三场同一对象、候选资格和条件保持率对比" loading="lazy" width="1445" height="680"><figcaption>轨迹规则的描述性统计，不是人工有效性结论。</figcaption></figure>

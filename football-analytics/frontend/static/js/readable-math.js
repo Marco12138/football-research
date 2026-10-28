@@ -59,12 +59,14 @@
  const en=()=>window.currentLang?.()==='en';
  function mount(node,entry){
   if(!node||!entry)return;node.dataset.userContent='';node.dataset.readableMath='';
+  const wasOpen=node.querySelector(':scope > details')?.open || false;
   mounted.set(node,entry);node.removeAttribute('data-ps-zh');node.removeAttribute('data-ps-en');
   const reading=document.createElement('p'),detail=document.createElement('details'),summary=document.createElement('summary'),expression=document.createElement('div');
   reading.className='math-reading';reading.textContent=entry[en()?2:1];detail.className='math-detail';summary.textContent=en()?'Mathematical expression':'查看数学表达式';expression.className='math-expression';expression.tabIndex=0;expression.setAttribute('aria-label',reading.textContent);
   detail.append(summary,expression);node.replaceChildren(reading,detail);
   const render=()=>ready().then(()=>window.katex.render(entry[0],expression,{output:'mathml',displayMode:true,throwOnError:true,trust:false,strict:'error'})).catch(()=>{expression.textContent=en()?'Typesetting unavailable; the definition above is unchanged. Close and reopen to retry.':'排版暂不可用，上方定义保持不变。关闭后重新展开可重试。';});
   detail.addEventListener('toggle',()=>{if(detail.open)render();});
+  detail.open=wasOpen;
  }
  function annotate(root=document){
   const selectors=['#rn-panel details p','#pn-reading details p','.pl-method p','.pv-method p','#ps-series details p','.sc-formula','#sp-content details p','#cs-content details p','#sr-content details p','.strong-methods .method-grid p','#target-dynamics-workspace details p'];

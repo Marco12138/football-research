@@ -1,5 +1,5 @@
 <section class="content-section residual-workspace" id="residual-diagnostics-workspace">
-  <p data-user-content><a href="/research/models?chapter=residual-crossfit&lang={{ lang }}">{{ '概念与推导：残差交叉拟合' if lang == 'zh-CN' else 'Concept and derivation: residual cross-fitting' }}</a></p>
+  <p data-user-content><a href="/research/models?chapter=residual-crossfit&lang={{ lang }}" data-nav-zh="概念与推导：残差交叉拟合" data-nav-en="Concept and derivation: residual cross-fitting">{{ '概念与推导：残差交叉拟合' if lang == 'zh-CN' else 'Concept and derivation: residual cross-fitting' }}</a></p>
   <div class="section-heading"><div><p class="eyebrow">追加诊断 · 探索性</p><h2 id="rd-title">残差交叉拟合与独立复核</h2></div><a id="rd-report" hidden>完整报告</a></div>
   <label>研究批次<select id="rd-run-select" aria-label="研究批次"></select></label>
   <p id="rd-status" role="status">正在读取诊断结果…</p>
@@ -12,6 +12,7 @@
     </div>
     <div class="table-wrap"><table><thead><tr><th>残差来源</th><th>修正形式</th><th>参照 RMSE</th><th>候选 RMSE</th><th id="rd-comparison-heading">相对强基线</th><th>正折</th></tr></thead><tbody id="rd-table"></tbody></table></div>
     <p id="rd-model-note" class="section-note">单位：米；三场整场留出、等折平均。K_gs,b 为位置组×状态运动学＋球门坐标系截距。外层基线不变，仅替换训练修正所用的残差。默认模型与科学门槛不变。</p>
+    <div data-history-math="residual"></div>
     <details><summary id="rd-fold-caption">逐场二次修正、方向诊断与旧 E</summary>
       <div class="table-wrap"><table><thead><tr><th>比赛 / 残差</th><th>基线 / 候选 RMSE</th><th>ΔRMSE 区块区间</th><th>样本量</th></tr></thead><tbody id="rd-folds"></tbody></table></div>
       <div id="rd-legacy-section"><h3>独立时距的修正方向</h3><p class="section-note">1秒与3秒修正均至少0.01米的起点；夹角不是物理作用方向的证明。</p>

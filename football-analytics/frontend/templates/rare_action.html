@@ -4,6 +4,8 @@
 {% block content %}
 <section class="workspace-header compact"><div><p class="eyebrow">STATSBOMB · LOCKED MATCH TRANSFER</p><h1>少数动作诊断与新比赛验证</h1><p id="ra-status" role="status">正在读取固定研究批次…</p></div><a href="/research/team-style#eg-experiment">原始31场实验</a></section>
 <nav class="research-tabs"><a href="#ra-labels">标签与样本</a><a href="#ra-priors">频率与模型限制</a><a href="#ra-external">新比赛验证</a><a href="#ra-cases">失败片段</a></nav>
+<div data-history-math="scores"></div>
+<div data-history-math="prior"></div>
 <section class="content-section" id="ra-labels"><h2>2.60%究竟指什么？</h2><p>它是接球后五秒内首项射门或过人记录的召回，不是所有射门和过人的识别率。原四分类、17,717条评分行和测试集全部保留。</p><div id="ra-kpis" class="eg-kpis"></div>
 <div class="table-wrap"><table><thead><tr><th>原始事件类型</th><th>31场全部动作</th><th>进入共同样本</th><th>正确识别</th><th>召回率</th><th>预测成横回传</th></tr></thead><tbody id="ra-subtypes"></tbody></table></div>
 <p id="ra-label-reading"></p><p>本轮检查的是与供应商记录是否一致，不是人工确认球员意图。接球前提、五秒窗口、同一控球回合及360覆盖限制了可评分总体；带球不自动等于过人。不能把未纳入的动作算成模型漏判。</p></section>
