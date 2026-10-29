@@ -127,6 +127,48 @@ requires a separate protocol; clearer rendering does not validate the model.
 
 ## 7. Publication
 
-Candidate and public-domain identifiers will be appended after exact-build
-runtime, privacy and browser verification. The previous deployment remains
-available for rollback.
+Published release: `20261029-network-formula-reading-v1`.
+
+- Runtime commit: `2452fbde0f908ab3028cbe1fbfbe5f1090fb80ce`, pushed to
+  `codex/public-release-presentation` and `main` in
+  `Marco12138/football-research`.
+- GitHub checks: runs `40936214131` and `40936214279` succeeded.
+- Manifest SHA-256:
+  `8f729ec794d99c45fc0310ac08191b70c7ae295d06a36ad303f1d61b05180b36`.
+- Candidate deployment: `dpl_EysPKwXeTqhbH83nFjjrKjQGUHUE`,
+  `https://football-research-b5n2w53i4-marco12138s-projects.vercel.app`.
+- Promoted that exact verified build, without rebuilding, to
+  `https://football-research-neon.vercel.app`.
+- Rollback deployment: `dpl_4T3C8fR3CHhzcRxNpHtQymSopBTw`.
+
+The isolated stage contained 1,239 allowlisted source files, totaling
+150,459,334 bytes. Runtime verification checked 1,189 approved files: zero
+missing, changed, unexpected or private files, and zero external symlinks.
+The function package was 230,687,308 bytes against the 232,783,872-byte release
+budget (2,096,564 bytes remaining). No private databases or PFF source data were
+staged. A broken temporary CLI installation was replaced by a separate temporary
+installation of the same pinned Vercel CLI 65.1.0; project dependencies were not
+changed.
+
+All 42 candidate smoke checks passed, including existing replay/chunk endpoints,
+player-view and decision-game catalogues, bilingual Markdown/PDF downloads,
+five unavailable PFF paths returning 404, and private-review reads returning
+403. Candidate browser checks covered Chinese desktop and English mobile before
+promotion. Production release metadata matched the verified manifest and
+runtime audit after promotion.
+
+Production browser verification repeated the second retained case in Chinese
+at 1440x1000 and English at 390x844: archived machine judgment/reveal, same-frame
+15/20 m bridge contrast, lane readout, expandable MathML and evidence boundaries.
+At 850.68 s, the selected A19-A18 edge was a bridge at 15 m but not at 20 m;
+the nearest opponent H9 was 0.72 m from the ball-to-receiver segment, at its
+start endpoint. These are existing-packet display checks, not new evidence of
+defensive success. No page-width overflow or browser warning/error was observed.
+No human opinion or practice record was submitted.
+
+The bounded production error-log check returned zero records for
+2026-10-29 18:55:45-19:05:45 UTC; this is an observation window, not a guarantee
+about later traffic. Desktop and mobile screenshots were retained locally as
+`/tmp/fia-network-reading-public-desktop.png` and
+`/tmp/fia-network-reading-public-mobile-en.png`. This receipt is a documentation-only
+follow-up; the deployed runtime remains the commit identified above.
