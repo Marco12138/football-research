@@ -9,3 +9,11 @@
 #nr-panel p,#nr-panel dd,#nr-panel a{overflow-wrap:anywhere}#nr-panel summary{min-height:44px;padding:10px 0;cursor:pointer}
 #nr-panel a{display:inline-block;padding:10px 0}#nr-hash{font-size:12px}
 @media(max-width:600px){.nr-explanation{grid-template-columns:1fr;gap:4px}.nr-explanation dd{margin-bottom:10px}.nr-switch button{padding:10px 9px;font-size:14px}}
+#pf-panel{border-top:1px solid #cbd9d3;padding:16px 0;margin:16px 0;min-width:0;color:#223b35}
+.pl-outcome-grid>div{min-width:0}
+#pf-panel h3{font-size:18px;margin:0 0 8px;letter-spacing:0}
+#pf-panel p,#pf-panel dd{overflow-wrap:anywhere}#pf-panel summary{min-height:44px;padding:10px 0;cursor:pointer}
+#pf-pair{display:block;margin-top:12px;color:#1d4b5b}#pf-value{font-weight:600;line-height:1.7}
+#pf-jump{min-height:44px;border:1px solid #a9bdb2;border-radius:4px;background:white;color:#244536;padding:8px 12px;font:inherit;max-width:100%}
+#pf-clock{border-left:3px solid #92600e;padding-left:10px}#pf-panel[data-same-frame=true] #pf-clock{border-color:#087a68}
+#pf-hash{font-size:12px}

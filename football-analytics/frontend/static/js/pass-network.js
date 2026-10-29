@@ -10,8 +10,8 @@
   let value=null,context=null,serial=0,redraw=()=>{},latest=null,pathSignature='',renderSignature='';
   const event=()=>value?.comparisons.find(c=>c.evidence.comparison_id===$('event').value);
   function selected(parameters){return event()?.networks.find(n=>n.parameters.grouping===parameters.grouping&&n.parameters.group_radius_m===parameters.group_radius_m&&n.parameters.edge_length_m===parameters.edge_length_m);}
-  function reset(){serial++;value=null;context=null;latest=null;pathSignature='';renderSignature='';$('panel').hidden=true;for(const id of ['status','summary','distance','clock','route','review'])$(id).textContent='';for(const id of ['path','table','event','cases'])$(id).replaceChildren();for(const id of ['before','action','event','path'])$(id).disabled=true;}
-  function init(repaint){redraw=repaint;$('event').onchange=()=>{pathSignature='';renderSignature='';redraw();};$('path').onchange=redraw;
+  function reset(){serial++;value=null;context=null;latest=null;pathSignature='';renderSignature='';$('panel').hidden=true;window.PassFormulaReading?.reset();for(const id of ['status','summary','distance','clock','route','review'])$(id).textContent='';for(const id of ['path','table','event','cases'])$(id).replaceChildren();for(const id of ['before','action','event','path'])$(id).disabled=true;}
+  function init(repaint){redraw=repaint;window.PassFormulaReading?.init(redraw);$('event').onchange=()=>{pathSignature='';renderSignature='';redraw();};$('path').onchange=redraw;
     $('before').onclick=()=>{const n=event()?.networks[0],target=event()?.evidence.receiver_id;if(Number.isInteger(n?.frame_index))context.jump(n.frame_index,[value.carrier_id,target].sort().join('|'));};
     $('action').onclick=()=>{const t=event()?.evidence.event_time;if(!Number.isFinite(t))return;const i=context.frames.reduce((best,v,i)=>Math.abs(v.timestamp-t)<Math.abs(context.frames[best].timestamp-t)?i:best,0);context.jump(i);};
   }
@@ -22,8 +22,8 @@
     }catch(e){if(token===serial){$('status').textContent=e.message;redraw();}}
   }
   function render(frameIndex,active,parameters,variant){
-    $('panel').hidden=!active;latest=null;if(!active)return;
-    if(!value){if(!$('status').textContent)$('status').textContent=tr('读取揭晓后的传球结构对照…','Loading post-reveal pass comparison…');return;}
+    $('panel').hidden=!active;latest=null;if(!active){window.PassFormulaReading?.reset();return;}
+    if(!value){window.PassFormulaReading?.render(null,null,parameters,variant,frameIndex,null,true);if(!$('status').textContent)$('status').textContent=tr('读取揭晓后的传球结构对照…','Loading post-reveal pass comparison…');return;}
     const e=event()?.evidence,n=selected(parameters),v=n?.variants[variant];
     const same=frameIndex===n?.frame_index;
     $('clock').textContent=tr(`统计固定在 ${f(n?.timestamp)} 秒出球前帧；${same?'当前画面与统计同帧。':'当前正在回看其他时刻，替代路径暂不画出。'}`,`Statistics fixed at ${f(n?.timestamp)} s pre-pass; ${same?'canvas and statistics share this frame.':'replay is at another instant; alternative paths are hidden.'}`);
@@ -45,6 +45,7 @@
     const chosen=$('path').value===''?null:v?.paths[Number($('path').value)];
     $('route').textContent=v?tr(`移除直连：${v.alternative_exists?'仍可达':'不可达'}；最短替代 ${v.shortest_alternative_hops??'—'} 步；≤3步共 ${v.bounded_path_count} 条${v.paths_truncated?'，仅列前5条':''}。`,`Direct edge removed: ${v.alternative_exists?'still connected':'disconnected'}; shortest alternative ${v.shortest_alternative_hops??'—'} hops; ${v.bounded_path_count} routes ≤3 hops${v.paths_truncated?', first 5 listed':''}.`)+(chosen?tr(' 选中各段：',' Selected legs: ')+chosen.legs.map(l=>`${short(l.source)}↔${short(l.target)} ${f(l.distance_m)}m / ${tr('内部距','interior')} ${f(l.nearest_interior?.distance_m)}m`).join('；'):''):'';
     latest={frameIndex,same,e,n,v,chosen};
+    window.PassFormulaReading?.render(value,e?.comparison_id,parameters,variant,frameIndex,$('path').value===''?null:Number($('path').value),true);
   }
   function overlay(canvas,projection,row){
     if(!latest?.v?.pair||!row?.graph)return;
