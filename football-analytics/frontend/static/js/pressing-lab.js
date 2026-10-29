@@ -7,7 +7,7 @@
   let catalog,packet,packetHash,receipt,outcome,prepared,scenario='actual',receiver,frame=0,timer,playing=false,ticket=0,download;
   let dynamic=[],dynamicReady=false,dynamicScenario='actual',dynamicReceiver,replayView='lanes';
   const G=window.PassingStructure,N=window.ReceptionNetwork,ps=id=>document.getElementById('ps-'+id);
-  const P=window.PartitionNetwork,Q=window.PassNetwork;
+  const P=window.PartitionNetwork,Q=window.PassNetwork,NR=window.NetworkReading;
   let partitionRows=[],partitionTicket=0;
   if(P){
     const option=new Option('分区与线路敏感性','partition');option.dataset.psZh='分区与线路敏感性';option.dataset.psEn='Partition and lane sensitivity';ps('mode').append(option);
@@ -80,6 +80,7 @@
   async function loadCase(){
     window.LaneEvidence?.reset();
     Q?.reset();
+    NR?.reset();
     const current=++ticket;stop();packet=null;receipt=null;outcome=null;scenario='actual';dynamic=[];dynamicReady=false;dynamicScenario='actual';dynamicReceiver=null;replayView='lanes';el('workspace').hidden=true;el('after').hidden=true;
     structureRows=[];structureReady=false;structureMode='off';ps('mode').value='off';ps('reading').hidden=true;ps('series').hidden=true;ps('loading').textContent='';ps('radius-control').hidden=true;G.localize();
     receptionRows=[];receptionLoading=false;receptionReady=false;N.reset();
@@ -121,6 +122,7 @@
     N.render(receptionRows[frame],reception,dynamicReceiver);
     P?.render(partitionRows[frame],partition);
     Q?.render(frame,partition,P?.parameters(),P?.variant);
+    NR?.render(partition?partitionRows[frame]:receptionRows[frame],structureMode,partition?P.selected:N.selected,N.radius,P?.variant,{match_id:c.match_id,case_id:c.case_id,period:c.frames[frame].period??c.period??packet.origin.period});
     const rendered=R.draw(el('replay'),c,frame,prepared,{view:replayView,fullTrail:false,box:partition?P.bounds(partitionRows[frame]):reception?N.bounds(receptionRows[frame]):replayView==='lanes'?D.bounds(c,dynamicReceiver):null}),o=outcome.outcome,reading=dynamic[frame];
     if(o.event_line&&c.frames[frame].timestamp>=o.label.action_time){const ctx=el('replay').getContext('2d'),p=rendered.projection.point,
       a=p({x:o.event_line.start[0],y:o.event_line.start[1]}),b=p({x:o.event_line.end[0],y:o.event_line.end[1]});line(ctx,a,b,'#96591e',2,true);}
@@ -133,6 +135,7 @@
         a=p({x:o.event_line.start[0],y:o.event_line.start[1]}),b=p({x:o.event_line.end[0],y:o.event_line.end[1]});line(ctx,a,b,'#96591e',3,true);}
     }
     else G.overlay(el('replay'),rendered.projection,structureRows[frame],structureMode,Number(ps('radius').value),dynamicReceiver,c.frames[frame].ball);
+    if(networkView)NR?.overlay(el('replay'),rendered.projection);
     G.render(structureRows[frame],networkView?'off':structureMode,Number(ps('radius').value),dynamicReceiver,c.case_id);
     if(structureMode!=='off'&&!networkView)G.chart(ps('chart'),structureRows,frame,dynamicReceiver,R);
     D.chart(el('dynamic-chart'),c,frame,dynamic,dynamicReceiver,R);
@@ -237,6 +240,7 @@
   el('view').addEventListener('change',()=>{replayView=el('view').value;drawReplay();});
   ps('mode').addEventListener('change',()=>{structureMode=ps('mode').value;if(structureMode!=='off'){replayView=structureMode==='local'?'lanes':'full';el('view').value=replayView;dynamicScenario='actual';el('dynamic-scenario').value='actual';}el('dynamic-scenario').disabled=structureMode!=='off';if(structureMode==='reception')loadReception(ticket);if(structureMode==='partition')loadPartition();drawReplay();});
   N.init(drawReplay);
+  NR?.init(drawReplay);
   Q?.init(drawReplay);
   P?.init(drawReplay,loadPartition);
   ps('radius').addEventListener('input',drawReplay);

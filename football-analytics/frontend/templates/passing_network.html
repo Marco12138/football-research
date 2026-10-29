@@ -18,6 +18,7 @@
       <p class="pn-formula">q(u) = ‖d − b − u(r − b)‖²; &nbsp; u* = clip(((d − b) · (r − b)) / ‖r − b‖², 0, 1); &nbsp; c = √q(u*) [m]</p>
       <p>{{ 'b为当前球，r为当前接应者，d为防守者。对q求导并令其为零，得到无约束投影系数；因q为凸二次函数，在线段约束0≤u≤1下把系数截断即可取得最小值。b=r时分母为零，本实现返回缺失，不补造读数。1.5米和2米只是探索性标记阈值，不是数学定理。' if lang == 'zh-CN' else 'b is the current ball, r the current receiver, d a defender. Setting the derivative of q to zero gives the unconstrained projection. Since q is convex quadratic, clipping to 0≤u≤1 minimizes distance on the segment. When b=r the implementation returns unavailable. The1.5m and2m proximity thresholds are exploratory conventions, not theorems.' }}</p></details>
   </section>
+  {% include "network_example_links.html" %}
   <section id="pn-evidence"><h2>{{ '观测对照：起点 → 传球前 → 原事件' if lang == 'zh-CN' else 'Evidence: origin → pre-pass → provider event' }}</h2>
     <p>{{ '全部保留既有24例，包括没有传球、标签冲突和读数失败。接球者身份仅在揭晓后用于匹配；不回填起点，不重新排名。红色邻近线也可能出现实际传球，这正是需要复核的反例。' if lang == 'zh-CN' else 'All24 existing clips remain, including no-pass cases, conflicting labels and unavailable readings. Receiver identity is matched only after reveal; origin inputs and rankings remain unchanged. A recorded pass can coexist with a red proximity mark: these are counterexamples for review.' }}</p>
     <p id="pn-summary" role="status">{{ '正在读取冻结批次…' if lang == 'zh-CN' else 'Loading the frozen batch…' }}</p>

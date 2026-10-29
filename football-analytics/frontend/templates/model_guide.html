@@ -29,6 +29,7 @@
           <li><a href="{{ guide.chapter.application_url }}">{{ '再看：结果、片段与诊断' if lang == 'zh-CN' else 'Then: results, clips and diagnostics' }}</a></li></ol>
         <p class="mg-source">{{ '对应实现' if lang == 'zh-CN' else 'Implementation reference' }} · <code>{{ guide.chapter.source }}</code></p>
       </section>
+      {% if guide.chapter.id in ['passing-network', 'bridge-scope'] %}{% include "network_example_links.html" %}{% endif %}
       <nav class="mg-next" aria-label="{{ '阅读顺序' if lang == 'zh-CN' else 'Reading order' }}">
         {% if guide.previous %}<a href="/research/models?chapter={{ guide.previous.id }}&lang={{ lang }}"><span>{{ '上一章' if lang == 'zh-CN' else 'Previous' }}</span>{{ guide.previous.title }}</a>{% endif %}
         {% if guide.next %}<a href="/research/models?chapter={{ guide.next.id }}&lang={{ lang }}"><span>{{ '下一章' if lang == 'zh-CN' else 'Next' }}</span>{{ guide.next.title }}</a>{% else %}<a href="/research/passing-network?lang={{ lang }}"><span>{{ '进入实证复核' if lang == 'zh-CN' else 'Continue to evidence review' }}</span>{{ '线路读数与实际传球' if lang == 'zh-CN' else 'Lane readings and recorded passes' }}</a>{% endif %}
