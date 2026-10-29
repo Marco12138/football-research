@@ -1,0 +1,257 @@
+{
+  "candidate": "https://football-research-98rx1cjbt-marco12138s-projects.vercel.app",
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200,
+      "bytes": 83,
+      "passed": true
+    },
+    {
+      "path": "/?lang=zh-CN",
+      "status": 200,
+      "bytes": 387251,
+      "passed": true
+    },
+    {
+      "path": "/?lang=en",
+      "status": 200,
+      "bytes": 387454,
+      "passed": true
+    },
+    {
+      "path": "/datasets?lang=en",
+      "status": 200,
+      "bytes": 422957,
+      "passed": true
+    },
+    {
+      "path": "/research/marking-network?lang=zh-CN",
+      "status": 200,
+      "bytes": 389568,
+      "passed": true
+    },
+    {
+      "path": "/research/models?lang=en",
+      "status": 200,
+      "bytes": 389086,
+      "passed": true
+    },
+    {
+      "path": "/research/team-style?lang=zh-CN",
+      "status": 200,
+      "bytes": 403658,
+      "passed": true
+    },
+    {
+      "path": "/research/pressing-lab?lang=zh-CN",
+      "status": 200,
+      "bytes": 421394,
+      "passed": true
+    },
+    {
+      "path": "/research/player-view?lang=en",
+      "status": 200,
+      "bytes": 388688,
+      "passed": true
+    },
+    {
+      "path": "/research/decision-game?lang=zh-CN",
+      "status": 200,
+      "bytes": 387590,
+      "passed": true
+    },
+    {
+      "path": "/api/football/research/player-view",
+      "status": 200,
+      "bytes": 7180,
+      "passed": true
+    },
+    {
+      "path": "/api/football/research/decision-game",
+      "status": 200,
+      "bytes": 742,
+      "passed": true
+    },
+    {
+      "path": "/api/football/research/team-style/continuity",
+      "status": 200,
+      "bytes": 203422,
+      "passed": true
+    },
+    {
+      "path": "/api/football/research/team-style/season-peers",
+      "status": 200,
+      "bytes": 24263,
+      "passed": true
+    },
+    {
+      "path": "/analyses/261d970b-f5f5-4c1d-9f59-e0bcc9365c58?lang=zh-CN",
+      "status": 200,
+      "bytes": 420297,
+      "passed": true
+    },
+    {
+      "path": "/api/football/analyses/261d970b-f5f5-4c1d-9f59-e0bcc9365c58/defensive-interaction/manifest",
+      "status": 200,
+      "bytes": 27059,
+      "passed": true
+    },
+    {
+      "path": "/api/football/analyses/261d970b-f5f5-4c1d-9f59-e0bcc9365c58/defensive-interaction/chunks/phase2-0000?revision=1",
+      "status": 200,
+      "bytes": 116922,
+      "passed": true
+    },
+    {
+      "path": "/analyses/4d91e44e-9e3e-411d-a9cb-238c1498fc1e?lang=zh-CN",
+      "status": 200,
+      "bytes": 420297,
+      "passed": true
+    },
+    {
+      "path": "/api/football/analyses/4d91e44e-9e3e-411d-a9cb-238c1498fc1e/defensive-interaction/manifest",
+      "status": 200,
+      "bytes": 28763,
+      "passed": true
+    },
+    {
+      "path": "/api/football/analyses/4d91e44e-9e3e-411d-a9cb-238c1498fc1e/defensive-interaction/chunks/phase2-0000?revision=1",
+      "status": 200,
+      "bytes": 76240,
+      "passed": true
+    },
+    {
+      "path": "/analyses/e352ad30-2657-4b45-bce0-1a29d8ff49fb?lang=zh-CN",
+      "status": 200,
+      "bytes": 420297,
+      "passed": true
+    },
+    {
+      "path": "/api/football/analyses/e352ad30-2657-4b45-bce0-1a29d8ff49fb/defensive-interaction/manifest",
+      "status": 200,
+      "bytes": 29103,
+      "passed": true
+    },
+    {
+      "path": "/api/football/analyses/e352ad30-2657-4b45-bce0-1a29d8ff49fb/defensive-interaction/chunks/phase2-0000?revision=1",
+      "status": 200,
+      "bytes": 116088,
+      "passed": true
+    },
+    {
+      "path": "/api/football/research/pff-local",
+      "status": 404,
+      "bytes": 46,
+      "passed": true
+    },
+    {
+      "path": "/research/pff-local?lang=zh-CN",
+      "status": 404,
+      "bytes": 46,
+      "passed": true
+    },
+    {
+      "path": "/api/football/research/pff-local/cases/pff-3819-6/dynamics",
+      "status": 404,
+      "bytes": 46,
+      "passed": true
+    },
+    {
+      "path": "/api/football/research/pff-local/cases/pff-3819-6/pass-audit",
+      "status": 404,
+      "bytes": 46,
+      "passed": true
+    },
+    {
+      "path": "/api/football/research/pff-local/cases/pff-3819-6/space",
+      "status": 404,
+      "bytes": 46,
+      "passed": true
+    },
+    {
+      "path": "/research/models?chapter=bridge-scope&lang=zh-CN",
+      "status": 200,
+      "bytes": 393092,
+      "passed": true
+    },
+    {
+      "path": "/static/docs/bridge-scope.zh-CN.md",
+      "status": 200,
+      "bytes": 3973,
+      "passed": true
+    },
+    {
+      "path": "/research/models?chapter=bridge-scope&lang=en",
+      "status": 200,
+      "bytes": 393629,
+      "passed": true
+    },
+    {
+      "path": "/static/docs/bridge-scope.en.md",
+      "status": 200,
+      "bytes": 4465,
+      "passed": true
+    },
+    {
+      "path": "/api/football/research/pressing-lab",
+      "status": 200,
+      "bytes": 3753,
+      "passed": true
+    },
+    {
+      "path": "/api/football/research/pressing-lab/20260928-wide-pressure-v1a/cases/5ad41431ee0760790fb6/origin",
+      "status": 200,
+      "bytes": 54470,
+      "passed": true
+    },
+    {
+      "path": "/api/football/research/pressing-lab/20260928-wide-pressure-v1a/cases/5ad41431ee0760790fb6/outcome?judgment_id=d378d1cc69d844079e8dfb88b17e4268c777b976f8d60941f4b30b9d54e40855",
+      "status": 200,
+      "bytes": 252134,
+      "passed": true
+    },
+    {
+      "path": "/api/football/research/pressing-lab/20260928-wide-pressure-v1a/cases/5ad41431ee0760790fb6/reception-network?judgment_id=d378d1cc69d844079e8dfb88b17e4268c777b976f8d60941f4b30b9d54e40855&start=0&limit=25",
+      "status": 200,
+      "bytes": 562459,
+      "passed": true
+    },
+    {
+      "path": "/api/football/research/pressing-lab/20260928-wide-pressure-v1a/cases/5ad41431ee0760790fb6/reviews?judgment_id=d378d1cc69d844079e8dfb88b17e4268c777b976f8d60941f4b30b9d54e40855&reviewer_id=release-read-only-check",
+      "status": 403,
+      "bytes": 91,
+      "passed": true
+    },
+    {
+      "path": "/api/football/research/reports",
+      "status": 200,
+      "bytes": 16994,
+      "passed": true
+    },
+    {
+      "path": "/api/football/research/reports/wide-pressure?lang=zh-CN",
+      "status": 200,
+      "bytes": 3035,
+      "passed": true
+    },
+    {
+      "path": "/api/football/research/reports/wide-pressure?lang=zh-CN&format=pdf",
+      "status": 200,
+      "bytes": 481055,
+      "passed": true
+    },
+    {
+      "path": "/api/football/research/reports/wide-pressure?lang=en",
+      "status": 200,
+      "bytes": 4123,
+      "passed": true
+    },
+    {
+      "path": "/api/football/research/reports/wide-pressure?lang=en&format=pdf",
+      "status": 200,
+      "bytes": 225175,
+      "passed": true
+    }
+  ]
+}
