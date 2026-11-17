@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ '研究总览 · 模型与验证' if lang == 'zh-CN' else 'Research Overview · Models & Validation' }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/research-overview.css?v=20261117">{% endblock %}
+{% block content %}
+<article class="ro-page" data-user-content data-language="{{ lang }}">
+  <header class="ro-heading">
+    <p class="eyebrow">{{ '模型与验证 / 研究总览' if lang == 'zh-CN' else 'MODELS & VALIDATION / RESEARCH OVERVIEW' }}</p>
+    <h1>{{ '从球员跑动，到接应机会' if lang == 'zh-CN' else 'From movement to support opportunities' }}</h1>
+    <p>{{ '主线问题：历史接应结构，是否比当前距离与线路净空多提供信息？' if lang == 'zh-CN' else 'Main question: does historical support structure add information beyond current distance and lane clearance?' }}</p>
+    <ol class="ro-flow" aria-label="{{ '研究主线' if lang == 'zh-CN' else 'Research sequence' }}">
+      <li><a href="#standardize"><span>01</span>{{ '可靠观测' if lang == 'zh-CN' else 'Reliable observations' }}</a></li>
+      <li><a href="#duration"><span>02</span>{{ '动态结构' if lang == 'zh-CN' else 'Dynamic structure' }}</a></li>
+      <li><a href="#increment"><span>03</span>{{ '留出增量' if lang == 'zh-CN' else 'Held-out increment' }}</a></li>
+      <li><a href="#value"><span>04</span>{{ '机会价值 · 待研究' if lang == 'zh-CN' else 'Opportunity value · future' }}</a></li>
+    </ol>
+    <p class="ro-context">{{ '方法与内容快照 · 2026-11-17 · 未新增训练或科学通过结论' if lang == 'zh-CN' else 'Methods and content snapshot · 2026-11-17 · No new training or scientific acceptance claim' }}</p>
+  </header>
+  <div class="ro-layout">
+    <details class="ro-map" open>
+      <summary>{{ '研究思维导图 · 8条路径 / 38个节点' if lang == 'zh-CN' else 'Research map · 8 paths / 38 nodes' }}</summary>
+      <nav aria-label="{{ '研究路径' if lang == 'zh-CN' else 'Research paths' }}">
+        {% for branch in overview.branches %}
+        <details class="ro-branch" data-branch="{{ branch.id }}" {% if loop.first %}open{% endif %}>
+          <summary><span class="ro-number">{{ '%02d'|format(loop.index) }}</span>{{ branch.title }}</summary>
+          <ul>{% for id in branch.children %}{% set n = overview.nodes|selectattr('id', 'equalto', id)|first %}
+            <li><a href="#{{ id }}" data-node="{{ id }}"><span class="ro-dot {{ n.status }}" aria-hidden="true"></span>{{ n.title }}</a></li>
+          {% endfor %}</ul>
+        </details>
+        {% endfor %}
+      </nav>
+    </details>
+    <div class="ro-body">
+      <section id="ro-detail" aria-live="polite" aria-atomic="false"></section>
+      <noscript><p>{{ '启用JavaScript以展开交互导图，或直接阅读现有概念导读。' if lang == 'zh-CN' else 'Enable JavaScript for the interactive map, or read the existing concept guide.' }}</p><a href="/research/models?lang={{ lang }}">{{ '概念导读' if lang == 'zh-CN' else 'Concept guide' }}</a></noscript>
+      <aside class="ro-public-boundary"><strong>{{ '公开边界' if lang == 'zh-CN' else 'Public boundary' }}</strong><p>{{ '这里只发布方法、公开案例和旧报告入口。PFF坐标、私有片段、个人练习及人工评价不公开。公式成立、动画可看与足球假设得到验证是三件不同的事。' if lang == 'zh-CN' else 'Only methods, public cases and historical report links are published. PFF coordinates, private clips, personal practice and human reviews remain private. A valid formula, a working animation and a validated football hypothesis are different things.' }}</p></aside>
+    </div>
+  </div>
+  <script type="application/json" id="ro-content">{{ overview|tojson }}</script>
+</article>
+{% endblock %}
+{% block scripts %}<script src="/static/js/research-overview.js?v=20261117"></script>{% endblock %}

@@ -11,6 +11,6 @@
     'clock-audit':['数据时钟审计','Data clock audit'],
     'passing-network':['接应网络与逼抢结构','Passing networks & pressing structure']
   };
-  function update(){const lang=window.currentLang?.()||'zh-CN';document.querySelectorAll('[data-nav-zh]').forEach(n=>n.textContent=n.dataset[lang==='en'?'navEn':'navZh']);document.querySelectorAll('#nav-model a').forEach(a=>{const url=new URL(a.href),label=labels[url.searchParams.get('chapter')||''];if(label){(a.querySelector('.nav-title')||a).textContent=label[lang==='en'?1:0];url.searchParams.set('lang',lang);a.href=url.pathname+url.search;}});}
+  function update(){const lang=window.currentLang?.()||'zh-CN';document.querySelectorAll('[data-nav-zh]').forEach(n=>n.textContent=n.dataset[lang==='en'?'navEn':'navZh']);document.querySelectorAll('#nav-model a').forEach(a=>{const url=new URL(a.href),label=url.pathname==='/research/models'?labels[url.searchParams.get('chapter')||'']:null;if(label)(a.querySelector('.nav-title')||a).textContent=label[lang==='en'?1:0];url.searchParams.set('lang',lang);a.href=url.pathname+url.search+url.hash;});}
   window.addEventListener('i18n:changed',update);document.addEventListener('DOMContentLoaded',update);
 })();

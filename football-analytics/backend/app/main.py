@@ -311,6 +311,14 @@ def model_guide_page(request: Request, chapter: str = "strong-baseline"):
     return render_page(request, "model_guide.html", guide=guide)
 
 
+@app.get("/research/overview", response_class=HTMLResponse)
+def research_overview_page(request: Request):
+    """Read the public bilingual research map without loading observations or reviews."""
+    from .research_overview import get_research_overview
+    return render_page(request, "research_overview.html",
+                       overview=get_research_overview(request_lang(request)))
+
+
 @app.get("/analyses/{analysis_id}", response_class=HTMLResponse)
 def analysis_page(request: Request, analysis_id: str):
     """Render an API-backed analysis detail shell."""
