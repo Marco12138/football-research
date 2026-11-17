@@ -42,12 +42,12 @@ reviews are not accessed. Reserved matches are not opened.
 | Path | Change |
 | --- | --- |
 | `backend/app/research_overview.py:1` | Curated bilingual content and localization, 38 nodes |
-| `backend/app/main.py:316` | Additive read-only `/research/overview` route |
+| `backend/app/main.py:314` | Additive read-only `/research/overview` route |
 | `frontend/templates/research_overview.html:1` | Overview flow, expandable tree and detail surface |
 | `frontend/static/js/research-overview.js:1` | Hash navigation, lazy MathML, related readings and full-language reload |
 | `frontend/static/css/research-overview.css:1` | Responsive tree/detail layout and status styling |
-| `frontend/templates/base.html:28` | First Models & Validation entry |
-| `frontend/static/js/model-navigation.js:15` | Preserve overview title and language-specific URL |
+| `frontend/templates/base.html:29` | First Models & Validation entry |
+| `frontend/static/js/model-navigation.js:14` | Preserve overview title and language-specific URL |
 | `tests/test_research_overview.py:1` | Content, localization, privacy, route and read-only tests |
 | `tests/research_overview_browser.cjs:1` | All nodes/formulas, language switch and desktop/mobile checks |
 | `release/public-manifest.json:1` | New allowlist revision and seven explicit runtime deltas |
@@ -115,4 +115,59 @@ do not support the task, retain descriptive diagnostics instead of forcing a mod
 
 ## 7. Publication receipt
 
-Pending exact-candidate verification at the time of this implementation commit.
+Published to <https://football-research-neon.vercel.app/research/overview?lang=zh-CN>
+with complete English at the same route using `lang=en`.
+
+- Runtime commit: `0769bdaa154e209cd57d9900638e568c0c7f9310` on GitHub `main`.
+- Deployment: `dpl_2MUYBCbuhq472wyUcainY9egiBuL`.
+- Exact candidate: `https://football-research-feq58at4h-marco12138s-projects.vercel.app`.
+- Manifest SHA-256: `d03cf210fd9830e9be662b304d54c9565b962cc91ad9f94a7eb0b793bbd1674a`.
+- Function: 230,688,662 uncompressed bytes, below the 232,783,872-byte gate.
+- 1,195 approved application files verified remotely; zero missing, changed,
+  unexpected, private or external-symlink files.
+- [Branch CI](https://github.com/Marco12138/football-research/actions/runs/44103195873)
+  and [main CI](https://github.com/Marco12138/football-research/actions/runs/44103868987)
+  passed the existing allowlist and Linux function-budget workflow. These checks
+  do not erase the separately reported local numerical regression failure.
+- All 42 existing read-only candidate HTTP checks passed, including original
+  replay chunks, bilingual Markdown/PDF integrity, PFF rejection and review-read
+  rejection. No opinion or practice write occurred.
+- Candidate browser verification repeated all 152 node visits and 84 formula
+  checks at both sizes/languages. Protected candidate responses were delivered
+  through the caller's existing authenticated CLI, with no protection setting
+  change, token export or shared access link.
+- The exact tested candidate was promoted without rebuilding. The public domain
+  returned the same manifest and integrity receipt. Direct unauthenticated
+  production browser QA repeated all four overview views successfully.
+- The original second-case reception replay also passed in all four production
+  views: same-frame 15/20 m switching, teammate connections, previous/next frames,
+  playback, prior modes and case reset. Canvas colour diversity ranged from
+  162 to 230 sampled colours; no page overflow or browser errors. Human review
+  controls stayed unavailable and no private-opinion request was made.
+
+The first attempt to run that existing replay browser test against an empty
+local-mode store could not open its native-source workspace. Repeating against
+the isolated, serverless-mode public package used the frozen public packets and
+passed; production passed too. No private source files were imported to make it
+work. Both local QA stores were isolated from real opinions.
+
+The previous production deployment `dpl_CYzYty6YoAB8vCV4wEGfmAJYsZ8Q` is retained
+as the rollback target. Documentation and the candidate-browser transport helper
+are committed in a follow-up without altering the deployed runtime inventory.
+The bounded production error-log query returned zero records for
+2026-11-17 14:17:08 to 14:32:08 UTC; this is not continuous monitoring.
+
+Additional executed publication commands:
+
+```sh
+python football-analytics/scripts/public_release.py stage --ref 0769bda --destination /tmp/fia-overview-release-20261117
+python football-analytics/scripts/public_release.py init-build --destination /tmp/fia-overview-release-20261117
+vercel deploy --prod --skip-domain --scope marco12138s-projects --yes
+python football-analytics/scripts/public_release.py check-live --url CANDIDATE_URL
+python football-analytics/scripts/verify_public_candidate.py --url CANDIDATE_URL --report /tmp/fia-overview-candidate-smoke.json
+BASE_URL=CANDIDATE_URL VERCEL_CLI=vercel node tests/research_overview_browser.cjs
+git push origin 0769bda:main
+vercel promote CANDIDATE_URL --scope marco12138s-projects --timeout 3m
+BASE_URL=https://football-research-neon.vercel.app node tests/research_overview_browser.cjs
+TEST_BASE_URL=https://football-research-neon.vercel.app node tests/reception_network_browser.cjs
+```

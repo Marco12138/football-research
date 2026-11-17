@@ -2,6 +2,9 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
+const {execFile}=require('node:child_process');
+const {promisify}=require('node:util');
+const run=promisify(execFile), responses=new Map();
 const base=process.env.BASE_URL||'http://127.0.0.1:8075';
 const out=process.env.QA_DIR||'/tmp/fia-overview-qa';
 fs.mkdirSync(out,{recursive:true});
@@ -11,6 +14,22 @@ fs.mkdirSync(out,{recursive:true});
  try{
   for(const width of [1440,390])for(const lang of ['zh-CN','en']){
    const page=await browser.newPage({viewport:{width,height:1000},deviceScaleFactor:1});
+   if(process.env.VERCEL_CLI){
+    // Exact candidate responses through the caller's existing CLI authentication.
+    // No tokens, share URLs or protection-setting changes are needed.
+    await page.route(new URL(base).origin+'/**',async route=>{
+     const request=route.request();assert.ok(['GET','HEAD'].includes(request.method()));
+     if(!responses.has(request.url()))responses.set(request.url(),run(process.env.VERCEL_CLI,
+      ['curl',request.url(),'--scope','marco12138s-projects','--','-sS','--max-time','120','-w','\n__FIA_STATUS__%{http_code}\t%{content_type}'],
+      {encoding:'buffer',maxBuffer:20*1024*1024,timeout:150000}).then(({stdout})=>{
+       const index=stdout.lastIndexOf('\n__FIA_STATUS__');assert.ok(index>=0);
+       const [status,contentType]=stdout.subarray(index+15).toString().split('\t');
+       return {status:Number(status),contentType:contentType.trim()||'application/octet-stream',body:stdout.subarray(0,index)};
+      }));
+     await route.fulfill(await responses.get(request.url()));
+    });
+    result.transport='exact_candidate_via_authenticated_cli';
+   }
    page.on('pageerror',e=>result.errors.push(e.message));
    page.on('console',m=>{if(m.type()==='error')result.errors.push(m.text());});
    page.on('request',r=>{if(!['GET','HEAD'].includes(r.method()))result.writes.push(r.url());if(new URL(r.url()).origin!==new URL(base).origin)result.externalRequests.push(r.url());});
