@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% set zh = lang == 'zh-CN' %}
+{% block title %}{{ '两秒后的无球跑动' if zh else 'Predicting off-ball runs two seconds ahead' }} · FIA{% endblock %}
+{% block head %}
+<style>
+.run-report{max-width:54rem;margin:auto;padding:1rem;line-height:1.7}.run-report h1{font-size:2rem}.run-report h2{font-size:1.35rem;margin-top:2rem}.run-report table{width:100%;border-collapse:collapse}.run-report td,.run-report th{border-bottom:1px solid #cbd5d1;text-align:start;vertical-align:top;padding:.5rem}.run-report math[display=block]{display:block;max-width:100%;overflow-x:auto;padding:.5rem 0}.run-report math[display=inline]{max-width:100%;overflow-x:auto;vertical-align:middle}.run-report header{border-bottom:1px solid #cbd5d1;margin-bottom:1rem}.run-report p,.run-report li{overflow-wrap:break-word}@media(max-width:600px){.run-report{padding:.5rem}.run-report h1{font-size:1.55rem}.run-report td,.run-report th{padding:.3rem}}
+</style>
+{% endblock %}
+{% block content %}
+<article class="run-report" data-user-content lang="{{ lang }}">
+  <header>
+    <a href="/research/overview?lang={{ lang }}">{{ '模型与验证 / 研究总览' if zh else 'Models & Validation / Research overview' }}</a>
+    <h1>{{ '两秒后的无球跑动' if zh else 'Predicting off-ball runs two seconds ahead' }}</h1>
+    <p>{{ '阶段结论 · 六场开发比赛 · 整场留出' if zh else 'Stage findings · Six development matches · Whole-match holdout' }}</p>
+  </header>
+  {% if zh %}{% include "off_ball_body_zh.html" %}{% else %}{% include "off_ball_body_en.html" %}{% endif %}
+</article>
+{% endblock %}
+{% block scripts %}
+<script>
+  const reportLanguage = document.querySelector('.run-report').lang;
+  function syncReportLanguage(lang) {
+    if (lang && lang !== reportLanguage) {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', lang);
+      location.replace(url);
+    }
+  }
+  window.addEventListener('i18n:changed', event => syncReportLanguage(event.detail.lang));
+  document.addEventListener('DOMContentLoaded', () => syncReportLanguage(window.currentLang?.()));
+</script>
+{% endblock %}

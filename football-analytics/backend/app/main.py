@@ -311,6 +311,11 @@ def model_guide_page(request: Request, chapter: str = "strong-baseline"):
     return render_page(request, "model_guide.html", guide=guide)
 
 
+@app.get("/research/off-ball-runs", response_class=HTMLResponse)
+def off_ball_report_page(request: Request):
+    return render_page(request, "off_ball_report.html")
+
+
 @app.get("/research/overview", response_class=HTMLResponse)
 def research_overview_page(request: Request):
     """Read the public bilingual research map without loading observations or reviews."""
